@@ -239,7 +239,8 @@ from collections import Counter
 
 # %%
 # กำหนด API Key และ Model
-API_KEY = "AIzaSyD_6Q85aQEN0X4Kle-wzncdGtXfG0BDGTY"  # ใส่ API Key ของคุณ
+import os
+API_KEY = os.environ.get("GEMINI_API_KEY", "YOUR_API_KEY")  # ตั้งค่า GEMINI_API_KEY ใน environment หรือใส่ API Key ของคุณ (อย่า commit key จริง)
 MODEL_NAME = "gemini-2.0-flash"
 
 # สร้าง Client
