@@ -16,6 +16,18 @@ Repository ประกอบการเรียนการสอนราย
 | วิชาบังคับก่อน | – |
 | ข้อมูลรายวิชาทางการ | [it.kmitl.ac.th/th/subjects/06048208-69](https://www.it.kmitl.ac.th/th/subjects/06048208-69) |
 
+## Repository ของรายวิชา
+
+สแกน QR code เพื่อเปิด repository นี้
+
+<p align="center">
+  <a href="https://github.com/Tuchsanai/Master_MLOps">
+    <img src="images/qr_github_repo.png" alt="QR code: https://github.com/Tuchsanai/Master_MLOps" width="220">
+  </a>
+  <br>
+  <a href="https://github.com/Tuchsanai/Master_MLOps">https://github.com/Tuchsanai/Master_MLOps</a>
+</p>
+
 ## คำอธิบายรายวิชา
 
 ### ภาษาไทย
