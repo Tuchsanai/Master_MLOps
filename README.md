@@ -16,18 +16,17 @@ Repository ประกอบการเรียนการสอนราย
 | วิชาบังคับก่อน | – |
 | ข้อมูลรายวิชาทางการ | [it.kmitl.ac.th/th/subjects/06048208-69](https://www.it.kmitl.ac.th/th/subjects/06048208-69) |
 
-## คำอธิบายรายวิชา (สรุป)
+## คำอธิบายรายวิชา
 
-ศึกษาวงจรชีวิตของงาน Machine Learning ตั้งแต่ต้นจนจบ เพื่อสร้างบริการ ML ที่ทำซ้ำได้ (reproducible) และขยายขนาดได้ (scalable) ได้แก่
+### ภาษาไทย
 
-- การเตรียมข้อมูลและการสร้างฟีเจอร์ (Data Preparation & Feature Engineering)
-- การติดตามการทดลอง (Experiment Tracking) และการจัดการเวอร์ชันของโมเดล (Model Versioning)
-- การทดสอบอัตโนมัติ (Automated Testing)
-- CI/CD pipeline บนคอนเทนเนอร์ (Containerized CI/CD)
-- การ deploy แบบ cloud-native
-- การเฝ้าติดตามประสิทธิภาพโมเดล (Monitoring) และการปรับปรุงอย่างต่อเนื่อง (Continuous Improvement)
+วงจรชีวิตของการพัฒนาระบบการเรียนรู้ของเครื่องแบบครบวงจร ตั้งแต่การเตรียมข้อมูลและวิศวกรรมฟีเจอร์ การติดตามผลการทดลอง การจัดการเวอร์ชันของโมเดล การทดสอบแบบอัตโนมัติ ไปป์ไลน์การบูรณาการและส่งมอบอย่างต่อเนื่อง (CI/CD) บนคอนเทนเนอร์ การนำโมเดลขึ้นใช้งานแบบคลาวด์เนทีฟ การเฝ้าติดตามประสิทธิภาพของโมเดล และการปรับปรุงอย่างต่อเนื่อง ฝึกปฏิบัติด้วยเครื่องมือมาตรฐานด้าน MLOps ได้แก่ Git, DVC, MLflow และแพลตฟอร์ม CI/CD สมัยใหม่ เพื่อสร้างบริการการเรียนรู้ของเครื่องที่ทำซ้ำได้และขยายขนาดได้
 
-ฝึกปฏิบัติกับเครื่องมือมาตรฐานด้าน MLOps เช่น **Git, DVC, MLflow** และแพลตฟอร์ม CI/CD สมัยใหม่
+### English
+
+The end-to-end machine learning lifecycle: data preparation and feature engineering, experiment tracking, model versioning, automated testing, containerized CI/CD pipelines, cloud-native deployment, model performance monitoring, and continuous improvement. Hands-on practice with standard MLOps tools, including Git, DVC, MLflow, and modern CI/CD platforms, to build reproducible and scalable machine learning services.
+
+> คำอธิบายข้างต้นเรียบเรียงจากข้อมูลรายวิชาของคณะ ฉบับทางการดูได้ที่ [หน้ารายวิชา 06048208 (TH)](https://www.it.kmitl.ac.th/th/subjects/06048208-69) · [(EN)](https://www.it.kmitl.ac.th/en/subjects/06048208-69)
 
 ## หัวข้อหลัก
 
