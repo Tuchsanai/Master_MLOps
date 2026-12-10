@@ -1,0 +1,552 @@
+### 🔍 MLflow คืออะไร?
+
+**MLflow** เป็น Open Source Platform สำหรับจัดการ Machine Learning Lifecycle ทั้งหมด พัฒนาโดย Databricks และเปิดตัวครั้งแรกในปี 2018 ปัจจุบันเป็นหนึ่งในเครื่องมือ MLOps ที่ได้รับความนิยมมากที่สุด โดยมีจุดเด่นคือความยืดหยุ่นสูง รองรับหลายภาษาโปรแกรม (Python, R, Java, REST API) และสามารถทำงานร่วมกับ ML Framework ยอดนิยมได้ทุกตัว
+
+#### ปัญหาที่ MLflow แก้ไข
+
+ในการพัฒนา Machine Learning แบบดั้งเดิม Data Scientists มักประสบปัญหาหลายประการ:
+
+1. **Reproducibility Crisis**: ไม่สามารถทำซ้ำผลการทดลองได้เพราะลืมว่าใช้ hyperparameters อะไร ใช้ data version ไหน หรือใช้ code version ใด
+2. **Experiment Chaos**: มี notebook หลายสิบไฟล์ที่ชื่อคล้ายกัน เช่น `model_v1.ipynb`, `model_v2_final.ipynb`, `model_v2_final_real.ipynb` จนไม่รู้ว่าอันไหนดีที่สุด
+3. **Collaboration Difficulty**: ทีมงานไม่สามารถแชร์และเปรียบเทียบผลการทดลองได้อย่างมีประสิทธิภาพ
+4. **Deployment Gap**: การนำ Model ไป Deploy ต้องเขียน code ใหม่เกือบทั้งหมด
+
+MLflow ถูกออกแบบมาเพื่อแก้ไขปัญหาเหล่านี้โดยเฉพาะ
+
+#### องค์ประกอบหลัก 4 ส่วนของ MLflow Platform
+
+MLflow ประกอบด้วย 4 Components ที่ทำงานร่วมกันครอบคลุม ML Lifecycle ทั้งหมด:
+
+##### 📋 ตารางสรุป MLflow Components
+
+| Component | Icon | Tagline | หน้าที่หลัก | ใช้เมื่อไหร่? |
+|-----------|------|---------|-------------|---------------|
+| **Tracking** | 📊 | "บันทึกทุกการทดลอง" | บันทึก Parameters, Metrics, Artifacts | ตอน Train/Experiment |
+| **Projects** | 📦 | "รันที่ไหนก็ได้ผลเหมือนกัน" | Package code ให้ reproduce ได้ | ตอนแชร์ code กับทีม |
+| **Models** | 🤖 | "Train ครั้งเดียว Deploy ได้ทุกที่" | Package model ให้ deploy ได้หลายที่ | ตอน Deploy model |
+| **Registry** | 📋 | "จัดการ Model เหมือน Git" | Version control สำหรับ models | ตอนจัดการ Production |
+
+---
+
+##### 🔄 ML Lifecycle Flow
+
+```
+┌────────────────────────────────────────────────────────────────────────────────┐
+│                              ML Lifecycle Flow                                 │
+│                                                                                │
+│    ┌──────────────┐     ┌──────────────┐     ┌──────────────┐     ┌──────────────┐
+│    │  📊 TRACKING │ ──▶ │  📦 PROJECTS │ ──▶ │  🤖 MODELS   │ ──▶ │  📋 REGISTRY │
+│    │              │     │              │     │              │     │              │
+│    │  ทดลอง &     │     │  Package     │     │  Deploy      │     │  จัดการ      │
+│    │  บันทึกผล    │     │  Code        │     │  Model       │     │  Version     │
+│    └──────────────┘     └──────────────┘     └──────────────┘     └──────────────┘
+│                                                                                │
+│    "ทดลองจนได้      →   "แพ็คโค้ดให้     →   "นำ Model ไป   →   "จัดการ Model   │
+│     Model ที่ดี"         ทีมรันซ้ำได้"        ใช้งานจริง"        หลาย Versions" │
+│                                                                                │
+└────────────────────────────────────────────────────────────────────────────────┘
+```
+
+---
+
+##### 📊 เปรียบเทียบ Components ทั้ง 4
+
+| หัวข้อ | 📊 Tracking | 📦 Projects | 🤖 Models | 📋 Registry |
+|--------|-------------|-------------|-----------|-------------|
+| **บันทึกอะไร?** | Parameters, Metrics, Artifacts | Code, Dependencies, Entry points | Trained model, Model format | Model versions, Stages |
+| **Output** | Runs, Experiments | Reproducible package | Deployable model | Versioned model store |
+| **ไฟล์สำคัญ** | `mlruns/` folder | `MLproject`, `conda.yaml` | `MLmodel`, `model.pkl` | Registry database |
+| **คำสั่งหลัก** | `mlflow.log_*()` | `mlflow run` | `mlflow.*.log_model()` | `mlflow.register_model()` |
+| **UI** | Experiment UI | - | Model UI | Registry UI |
+
+---
+
+##### 🎯 เลือกใช้ Component ไหนดี?
+
+| สถานการณ์ | Component ที่ใช้ | เหตุผล |
+|-----------|-----------------|--------|
+| กำลังทดลอง hyperparameters หลายค่า | 📊 **Tracking** | บันทึกและเปรียบเทียบผลได้ |
+| ต้องการให้เพื่อนร่วมทีมรัน code เดียวกัน | 📦 **Projects** | มี dependencies ครบ รันได้ผลเหมือนกัน |
+| จะนำ model ไป deploy บน server | 🤖 **Models** | Package model ให้พร้อม serve |
+| มี model หลาย versions ต้องจัดการ | 📋 **Registry** | ติดตาม version, จัดการ Production |
+| ทำทุกอย่างครบวงจร | **ใช้ทั้ง 4** | ครอบคลุม ML Lifecycle |
+
+---
+
+##### 💡 ตัวอย่าง Use Case จริง
+
+| ขั้นตอน | สิ่งที่ทำ | Component |
+|---------|----------|-----------|
+| 1 | Data Scientist ทดลอง model หลายแบบ บันทึก accuracy แต่ละแบบ | 📊 Tracking |
+| 2 | เลือก model ที่ดีที่สุด แพ็คโค้ดให้ทีม ML Engineer | 📦 Projects |
+| 3 | ML Engineer นำ model ไป deploy เป็น REST API | 🤖 Models |
+| 4 | เมื่อมี model ใหม่ที่ดีกว่า เปลี่ยน Production version | 📋 Registry |
+
+---
+
+> 📝 **สำหรับ Lab นี้**: เราจะเน้นที่ **📊 MLflow Tracking** เป็นหลัก เพราะเป็น component พื้นฐานที่สำคัญที่สุดและใช้บ่อยที่สุด
+
+---
+
+### 📊 รายละเอียด MLflow Tracking
+
+#### 📊 1. MLflow Tracking (เน้นใน Lab นี้)
+
+> **"บันทึกทุกการทดลอง เปรียบเทียบได้ทุกผลลัพธ์"**
+
+MLflow Tracking คือระบบบันทึกและติดตามการทดลอง Machine Learning ช่วยให้คุณไม่ต้องจำว่าใช้ hyperparameters อะไร ได้ผลเท่าไหร่
+
+**สิ่งที่บันทึกได้:**
+
+| ประเภท | คำอธิบาย | ตัวอย่าง |
+|--------|----------|----------|
+| **Parameters** | ค่าที่ตั้งก่อนทดลอง (Input) | `learning_rate=0.001`, `epochs=100` |
+| **Metrics** | ค่าที่วัดได้จากการทดลอง (Output) | `accuracy=0.95`, `loss=0.05` |
+| **Artifacts** | ไฟล์ที่สร้างจากการทดลอง | `model.pkl`, `confusion_matrix.png` |
+| **Tags** | ข้อมูลเพิ่มเติมสำหรับจัดกลุ่ม | `developer=john`, `env=production` |
+
+**ตัวอย่างการใช้งาน:**
+```python
+import mlflow
+
+mlflow.set_experiment("my-experiment")
+
+with mlflow.start_run():
+    mlflow.log_param("learning_rate", 0.001)    # บันทึก Parameter
+    mlflow.log_metric("accuracy", 0.95)         # บันทึก Metric
+    mlflow.log_artifact("model.pkl")            # บันทึก Artifact
+```
+
+---
+
+### 📦 รายละเอียด MLflow Projects
+
+#### 📦 2. MLflow Projects
+
+> **"เขียนครั้งเดียว รันที่ไหนก็ได้ผลเหมือนกัน"**
+
+MLflow Projects คือ standard format สำหรับ packaging ML code ให้สามารถ reproduce ได้
+
+**องค์ประกอบหลัก:**
+
+```
+my_project/
+├── MLproject              # ไฟล์กำหนดค่า entry points
+├── conda.yaml             # Dependencies (conda)
+├── requirements.txt       # Dependencies (pip)
+└── train.py               # โค้ดหลัก
+```
+
+**ตัวอย่าง MLproject file:**
+```yaml
+name: my_ml_project
+
+conda_env: conda.yaml
+
+entry_points:
+  main:
+    parameters:
+      learning_rate: {type: float, default: 0.01}
+      epochs: {type: int, default: 100}
+    command: "python train.py --lr {learning_rate} --epochs {epochs}"
+```
+
+**การรัน Project:**
+```bash
+# รันจาก local
+mlflow run ./my_project -P learning_rate=0.001
+
+# รันจาก GitHub
+mlflow run git@github.com:user/repo.git -P epochs=50
+```
+
+---
+
+### 🤖 รายละเอียด MLflow Models
+
+#### 🤖 3. MLflow Models
+
+> **"Train ครั้งเดียว Deploy ได้ทุกที่"**
+
+MLflow Models คือ standard format สำหรับ packaging trained model ให้ deploy ได้หลาย platforms
+
+**Model Flavors ที่รองรับ:**
+
+| Category | Flavors |
+|----------|---------|
+| **Traditional ML** | sklearn, xgboost, lightgbm, catboost |
+| **Deep Learning** | pytorch, tensorflow, keras |
+| **Big Data** | spark, h2o |
+| **Other** | onnx, prophet, statsmodels, custom |
+
+**Deployment Targets:**
+
+| Target | คำอธิบาย |
+|--------|----------|
+| **Local** | รัน prediction บนเครื่อง |
+| **REST API** | Deploy เป็น REST endpoint |
+| **Docker** | Package เป็น Docker container |
+| **AWS SageMaker** | Deploy บน Amazon SageMaker |
+| **Azure ML** | Deploy บน Azure Machine Learning |
+| **Spark** | รันบน Apache Spark cluster |
+
+**ตัวอย่างการบันทึกและ Deploy Model:**
+```python
+# บันทึก Model
+import mlflow.sklearn
+mlflow.sklearn.log_model(model, "my_model")
+
+# Deploy เป็น REST API
+# mlflow models serve -m runs:/<run_id>/my_model -p 5000
+```
+
+---
+
+### 📋 รายละเอียด MLflow Model Registry
+
+> **"จัดการ Model เหมือนจัดการ Code ด้วย Git"**
+
+Model Registry คือ centralized store สำหรับจัดการ model versioning และ lifecycle เปรียบเทียบได้กับ Git ที่ใช้จัดการ source code
+
+---
+
+##### 🤔 ทำไมต้องมี Model Registry?
+
+**เปรียบเทียบ: ไม่มี vs มี Model Registry**
+
+| คำถามที่พบบ่อย | 😰 ไม่มี Model Registry | 😊 มี Model Registry |
+|----------------|------------------------|---------------------|
+| **"Model ที่รันบน Production คือไฟล์ไหน?"** | ไม่รู้... น่าจะเป็น `model_final_v2_new.pkl`? | `FraudDetector` version 3, stage: Production ✅ |
+| **"Model นี้ train ด้วย hyperparameters อะไร?"** | จำไม่ได้... ลองหาใน notebook ดู | คลิกดู lineage → Run `abc123`, lr=0.001, epochs=100 ✅ |
+| **"Model เมื่อวานดีกว่า rollback ได้ไหม?"** | ไม่ได้... ลบไฟล์เก่าไปแล้ว 😭 | ได้เลย! เปลี่ยน version 2 เป็น Production ✅ |
+| **"ใครเป็นคน deploy model นี้? เมื่อไหร่?"** | ไม่รู้... ไม่มี log | `john@company.com`, 2024-01-15 14:30:00 ✅ |
+| **"Model version ไหนดีที่สุด?"** | ต้องเปิด notebook เทียบเอง | ดูใน Registry UI เปรียบเทียบ metrics ได้เลย ✅ |
+| **"ทีม QA จะทดสอบ model ใหม่ได้ยังไง?"** | ส่งไฟล์ให้ทาง Slack/Email | เปลี่ยน stage เป็น Staging แล้วแจ้งทีม ✅ |
+
+---
+
+##### 🔄 เปรียบเทียบ Model Registry กับ Git
+
+| แนวคิด | Git (Code) | Model Registry (Model) |
+|--------|------------|------------------------|
+| **Repository** | Git Repository | Registered Model |
+| **Version** | Commit | Model Version |
+| **Branch/Tag** | main, develop, v1.0 | Production, Staging, Archived |
+| **History** | Commit History | Version History |
+| **Rollback** | `git checkout <commit>` | Transition to previous version |
+| **Collaboration** | Pull Request | Stage Transition + Approval |
+| **Metadata** | Commit Message | Description, Tags, Lineage |
+
+```
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                    Git vs Model Registry                                    │
+├─────────────────────────────────┬───────────────────────────────────────────┤
+│            Git                  │           Model Registry                  │
+├─────────────────────────────────┼───────────────────────────────────────────┤
+│                                 │                                           │
+│   Repository: my-app            │   Registered Model: FraudDetector         │
+│   ├── commit abc123 (v1.0)      │   ├── Version 1 (Archived)                │
+│   ├── commit def456 (v1.1)      │   ├── Version 2 (Staging)                 │
+│   └── commit ghi789 (latest)    │   └── Version 3 (Production) ← Current   │
+│            │                    │            │                              │
+│            ▼                    │            ▼                              │
+│   Branches:                     │   Stages:                                 │
+│   • main (production)           │   • Production (ใช้งานจริง)               │
+│   • develop (testing)           │   • Staging (ทดสอบ)                       │
+│   • feature/* (development)     │   • Archived (เก็บถาวร)                   │
+│                                 │                                           │
+└─────────────────────────────────┴───────────────────────────────────────────┘
+```
+
+---
+
+##### 🏷️ Model Stages อธิบายละเอียด
+
+Model Registry มี 4 Stages สำหรับจัดการ lifecycle ของ model:
+
+```
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                         Model Lifecycle Stages                              │
+│                                                                             │
+│                                                                             │
+│    ┌──────────────┐                                                         │
+│    │     None     │  ← Model ที่เพิ่งลงทะเบียน ยังไม่ได้กำหนด stage         │
+│    │  (ค่าเริ่มต้น) │                                                         │
+│    └──────┬───────┘                                                         │
+│           │                                                                 │
+│           │ เริ่มทดสอบ                                                      │
+│           ▼                                                                 │
+│    ┌──────────────┐                                                         │
+│    │   Staging    │  ← Model กำลังถูกทดสอบ (QA, Integration Test)           │
+│    │  (ทดสอบ)     │    เช่น ทดสอบกับข้อมูลจริง, ทดสอบ performance           │
+│    └──────┬───────┘                                                         │
+│           │                                                                 │
+│           │ ผ่านการทดสอบ ✅                                                  │
+│           ▼                                                                 │
+│    ┌──────────────┐                                                         │
+│    │  Production  │  ← Model ที่ใช้งานจริง serve ให้ users                  │
+│    │ (ใช้งานจริง)  │    ควรมีแค่ 1 version ต่อ 1 Registered Model            │
+│    └──────┬───────┘                                                         │
+│           │                                                                 │
+│           │ มี version ใหม่มาแทน / เลิกใช้                                   │
+│           ▼                                                                 │
+│    ┌──────────────┐                                                         │
+│    │   Archived   │  ← Model ที่เลิกใช้แล้ว เก็บไว้อ้างอิง/rollback          │
+│    │ (เก็บถาวร)    │    ไม่ลบทิ้ง เผื่อต้องการกลับมาใช้                       │
+│    └──────────────┘                                                         │
+│                                                                             │
+└─────────────────────────────────────────────────────────────────────────────┘
+```
+
+**สรุป Stage แต่ละประเภท:**
+
+| Stage | สัญลักษณ์ | คำอธิบาย | ใครใช้? |
+|-------|----------|----------|---------|
+| **None** | 🆕 | เพิ่งลงทะเบียน ยังไม่พร้อม | Data Scientist (กำลังพัฒนา) |
+| **Staging** | 🧪 | กำลังทดสอบ อาจมีหลาย versions | QA Team, ML Engineer |
+| **Production** | 🚀 | ใช้งานจริง ควรมี 1 version | End Users, Applications |
+| **Archived** | 📦 | เลิกใช้แล้ว เก็บไว้อ้างอิง | ไม่มีใครใช้ (backup) |
+
+---
+
+##### 📊 ตัวอย่าง Workflow จริง
+
+สมมติทีมพัฒนา Fraud Detection Model:
+
+```
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                    Fraud Detection Model - Version History                  │
+├─────────────────────────────────────────────────────────────────────────────┤
+│                                                                             │
+│  📋 Registered Model: "FraudDetector"                                       │
+│                                                                             │
+│  ┌─────────────────────────────────────────────────────────────────────┐    │
+│  │ Version 1                                                           │    │
+│  │ ├── Stage: Archived 📦                                              │    │
+│  │ ├── Created: 2024-01-01 by john@company.com                         │    │
+│  │ ├── Source: runs:/abc111/model                                      │    │
+│  │ ├── Metrics: accuracy=0.85, f1=0.82                                 │    │
+│  │ └── Note: "Baseline model with LogisticRegression"                  │    │
+│  └─────────────────────────────────────────────────────────────────────┘    │
+│                              │                                              │
+│                              │ ถูกแทนที่โดย Version 2                       │
+│                              ▼                                              │
+│  ┌─────────────────────────────────────────────────────────────────────┐    │
+│  │ Version 2                                                           │    │
+│  │ ├── Stage: Archived 📦                                              │    │
+│  │ ├── Created: 2024-01-15 by jane@company.com                         │    │
+│  │ ├── Source: runs:/abc222/model                                      │    │
+│  │ ├── Metrics: accuracy=0.91, f1=0.89                                 │    │
+│  │ └── Note: "Improved with RandomForest + feature engineering"        │    │
+│  └─────────────────────────────────────────────────────────────────────┘    │
+│                              │                                              │
+│                              │ ถูกแทนที่โดย Version 3                       │
+│                              ▼                                              │
+│  ┌─────────────────────────────────────────────────────────────────────┐    │
+│  │ Version 3                                                  🚀       │    │
+│  │ ├── Stage: Production                                               │    │
+│  │ ├── Created: 2024-02-01 by jane@company.com                         │    │
+│  │ ├── Source: runs:/abc333/model                                      │    │
+│  │ ├── Metrics: accuracy=0.95, f1=0.93                                 │    │
+│  │ └── Note: "XGBoost with hyperparameter tuning - BEST"               │    │
+│  └─────────────────────────────────────────────────────────────────────┘    │
+│                              │                                              │
+│                              │ กำลังพัฒนา Version 4                         │
+│                              ▼                                              │
+│  ┌─────────────────────────────────────────────────────────────────────┐    │
+│  │ Version 4                                                  🧪       │    │
+│  │ ├── Stage: Staging                                                  │    │
+│  │ ├── Created: 2024-02-15 by john@company.com                         │    │
+│  │ ├── Source: runs:/abc444/model                                      │    │
+│  │ ├── Metrics: accuracy=0.96, f1=0.94                                 │    │
+│  │ └── Note: "Testing Deep Learning approach"                          │    │
+│  └─────────────────────────────────────────────────────────────────────┘    │
+│                                                                             │
+└─────────────────────────────────────────────────────────────────────────────┘
+```
+
+**Workflow อธิบาย:**
+
+```
+วันที่ 1: John สร้าง Version 1 (Baseline)
+    → ลงทะเบียนเป็น FraudDetector Version 1
+    → ทดสอบผ่าน → เปลี่ยนเป็น Production
+
+วันที่ 15: Jane สร้าง Version 2 (ดีกว่า)
+    → ลงทะเบียนเป็น FraudDetector Version 2
+    → ทดสอบใน Staging
+    → ผ่านการทดสอบ → เปลี่ยนเป็น Production
+    → Version 1 ถูกเปลี่ยนเป็น Archived
+
+วันที่ 30: Jane สร้าง Version 3 (ดีที่สุด)
+    → ลงทะเบียน → ทดสอบ → Production
+    → Version 2 → Archived
+
+วันที่ 45: John กำลังทดสอบ Version 4
+    → อยู่ใน Staging รอทดสอบ
+    → ถ้าผ่าน จะขึ้น Production แทน Version 3
+```
+
+---
+
+##### 🔧 ตัวอย่าง Code การใช้งาน Model Registry
+
+```python
+import mlflow
+from mlflow.tracking import MlflowClient
+
+# สร้าง Client สำหรับจัดการ Registry
+client = MlflowClient()
+
+# ============================================
+# 1. ลงทะเบียน Model ใหม่
+# ============================================
+# หลังจาก train model เสร็จใน MLflow Run
+model_uri = "runs:/abc123def456/model"
+model_name = "FraudDetector"
+
+# ลงทะเบียน (ถ้ายังไม่มี จะสร้าง Registered Model ใหม่)
+result = mlflow.register_model(model_uri, model_name)
+print(f"Registered: {result.name} version {result.version}")
+# Output: Registered: FraudDetector version 1
+
+# ============================================
+# 2. เพิ่มคำอธิบายให้ Model Version
+# ============================================
+client.update_model_version(
+    name="FraudDetector",
+    version=1,
+    description="Baseline model using LogisticRegression. Accuracy: 85%"
+)
+
+# ============================================
+# 3. เปลี่ยน Stage
+# ============================================
+# ย้ายไป Staging เพื่อทดสอบ
+client.transition_model_version_stage(
+    name="FraudDetector",
+    version=1,
+    stage="Staging"
+)
+print("Version 1 → Staging 🧪")
+
+# ทดสอบผ่านแล้ว ย้ายไป Production
+client.transition_model_version_stage(
+    name="FraudDetector",
+    version=1,
+    stage="Production"
+)
+print("Version 1 → Production 🚀")
+
+# ============================================
+# 4. โหลด Model จาก Registry
+# ============================================
+# โหลดจาก Production (แนะนำ - ได้ model ล่าสุดที่ใช้งานจริง)
+model = mlflow.pyfunc.load_model("models:/FraudDetector/Production")
+
+# โหลดจาก version ที่ระบุ
+model_v1 = mlflow.pyfunc.load_model("models:/FraudDetector/1")
+
+# โหลดจาก Staging
+model_staging = mlflow.pyfunc.load_model("models:/FraudDetector/Staging")
+
+# ============================================
+# 5. ใช้ Model ทำ Prediction
+# ============================================
+import pandas as pd
+
+new_data = pd.DataFrame({
+    "amount": [1000, 50000],
+    "merchant": ["grocery", "electronics"]
+})
+
+predictions = model.predict(new_data)
+print(f"Predictions: {predictions}")
+# Output: Predictions: [0, 1]  (0=ปกติ, 1=fraud)
+
+# ============================================
+# 6. Rollback เมื่อมีปัญหา
+# ============================================
+# สมมติ Version 2 มีปัญหา ต้องกลับไปใช้ Version 1
+
+# ย้าย Version 2 ออกจาก Production
+client.transition_model_version_stage(
+    name="FraudDetector",
+    version=2,
+    stage="Archived"
+)
+
+# ย้าย Version 1 กลับมา Production
+client.transition_model_version_stage(
+    name="FraudDetector",
+    version=1,
+    stage="Production"
+)
+print("Rollback complete! Version 1 is now Production 🔄")
+
+# ============================================
+# 7. ดูรายการ Model ทั้งหมด
+# ============================================
+# ดู Registered Models ทั้งหมด
+for rm in client.search_registered_models():
+    print(f"Model: {rm.name}")
+    
+# ดู Versions ทั้งหมดของ Model
+for mv in client.search_model_versions("name='FraudDetector'"):
+    print(f"  Version {mv.version}: {mv.current_stage}")
+```
+
+---
+
+##### 📌 Model URI Formats
+
+การอ้างอิง Model ใน MLflow มีหลายรูปแบบ:
+
+| Format | ตัวอย่าง | ใช้เมื่อ |
+|--------|----------|----------|
+| **runs:/** | `runs:/abc123/model` | อ้างอิงจาก Run ID |
+| **models:/{name}/{version}** | `models:/FraudDetector/1` | อ้างอิง version ที่ระบุ |
+| **models:/{name}/{stage}** | `models:/FraudDetector/Production` | อ้างอิงจาก stage (แนะนำ) |
+| **models:/{name}/latest** | `models:/FraudDetector/latest` | version ล่าสุด |
+
+**แนะนำ:** ใช้ `models:/ModelName/Production` ในการ deploy เพราะ:
+- ไม่ต้องแก้ code เมื่อเปลี่ยน version
+- อัพเดท model แค่เปลี่ยน stage ใน Registry
+- Application จะใช้ model ใหม่อัตโนมัติ
+
+---
+
+##### ✅ ประโยชน์ของ Model Registry (สรุป)
+
+| ประโยชน์ | คำอธิบาย | ตัวอย่าง |
+|----------|----------|----------|
+| **🔢 Version Control** | ติดตามทุก version ไม่หายไปไหน | เก็บ Version 1, 2, 3, ... ครบถ้วน |
+| **🏷️ Stage Management** | รู้สถานะของทุก model | Version 3 = Production, Version 4 = Staging |
+| **🔗 Lineage Tracking** | รู้ที่มาที่ไปของ model | Model นี้มาจาก Run ไหน ใช้ data อะไร |
+| **👥 Collaboration** | ทีมทำงานร่วมกันได้ | John ทดสอบ Staging, Jane approve Production |
+| **⏪ Easy Rollback** | กลับ version เก่าได้ทันที | มีปัญหา? กลับ Version 2 ใน 1 นาที |
+| **📝 Audit Trail** | มี log ครบทุกการเปลี่ยนแปลง | ใคร deploy อะไร เมื่อไหร่ |
+| **🚀 Easy Deployment** | Deploy ง่าย แค่อ้างอิง stage | `models:/MyModel/Production` |
+
+---
+
+**ตัวอย่างการใช้งาน:**
+```python
+import mlflow
+
+# ลงทะเบียน Model ใหม่
+mlflow.register_model("runs:/<run_id>/model", "MyModel")
+
+# เปลี่ยน Stage เป็น Production
+client = mlflow.tracking.MlflowClient()
+client.transition_model_version_stage(
+    name="MyModel",
+    version=1,
+    stage="Production"
+)
+
+# โหลด Model จาก Production
+model = mlflow.pyfunc.load_model("models:/MyModel/Production")
+```
+
+---

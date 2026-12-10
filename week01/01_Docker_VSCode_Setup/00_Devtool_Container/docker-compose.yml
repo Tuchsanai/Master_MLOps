@@ -1,0 +1,46 @@
+# docker-compose.yml — รัน devtools container (SSH + JupyterLab + Docker-in-Docker + MLflow)
+#
+#   docker compose up -d          # ใช้ image จาก Docker Hub (tuchsanai/devtools:2569_2)
+#   docker compose up -d --build  # build จาก Dockerfile ในโฟลเดอร์นี้แทน
+#   docker compose down           # หยุดและลบ container (ข้อมูลใน ./workspace ยังอยู่)
+#
+# SSH ด้วย key: key สำเร็จรูปอยู่ที่ ./Devtool_SSH/devtoolSSH (+ .pub) — ถ้าโฟลเดอร์ว่าง container สร้างให้เอง
+#   ssh -i Devtool_SSH/devtoolSSH root@localhost -p 2222
+#
+# ไฟล์ .env อยู่ในโฟลเดอร์เดียวกับไฟล์นี้ (คัดลอกจาก .env.example แล้วแก้ค่า) ใช้ 2 หน้าที่:
+#   1) Compose อ่านค่าไปแทน ${...} ในไฟล์นี้ เช่น พอร์ตฝั่งเครื่องเรา (ทุกค่ามี default ไม่มีไฟล์ก็รันได้)
+#        SSH_PORT=2222  JUPYTER_PORT=8885  MLFLOW_PORT=5001  JUPYTER_PASSWORD=
+#   2) env_file ด้านล่างส่งทุกบรรทัดใน .env เข้าไปเป็น environment ของ container
+#        (เห็นใน terminal / kernel ของ JupyterLab และ docker exec; SSH session ไม่สืบทอด env นี้)
+# .env ถูกกันไว้ใน .gitignore และ .dockerignore แล้ว — อย่า commit ค่า token จริง
+
+services:
+  devtools:
+    image: tuchsanai/devtools:2569_2
+    build: .
+    container_name: devtools
+    hostname: devtools
+    privileged: true            # จำเป็นสำหรับ Docker-in-Docker (dockerd ข้างใน)
+    stdin_open: true            # -i
+    tty: true                   # -t  → start.sh จะเปิด bash ให้เมื่อ attach
+    restart: unless-stopped
+    env_file:                   # ค่าส่วนตัวของแต่ละคน (เช่น HF_TOKEN, VAST_API_KEY) เข้า container
+      - path: ./.env
+        required: false         # ยังไม่ได้สร้าง .env ก็รันได้
+    environment:
+      JUPYTER_PASSWORD: ${JUPYTER_PASSWORD:-}   # ว่าง = JupyterLab ไม่ถามรหัสผ่าน
+    ports:
+      - "${SSH_PORT:-2222}:22"        # SSH        → ssh root@localhost -p 2222 (password: passwd)
+                                      #              ssh -i Devtool_SSH/devtoolSSH root@localhost -p 2222 (key)
+      - "${JUPYTER_PORT:-8885}:8888"  # JupyterLab → http://localhost:8885  (ไม่มีรหัสผ่าน)
+      - "${MLFLOW_PORT:-5001}:5000"   # MLflow UI  → http://localhost:5001  (ต้องสั่ง mlflow server ข้างในก่อน)
+                                      #              host ใช้ 5001 เพราะ 5000 บน macOS ชนกับ AirPlay Receiver
+      # เปิดเท่าที่ใช้ 3 พอร์ต — LAB ที่ต้องใช้พอร์ตเพิ่ม (เช่น เว็บ 3000, REST API 8000) ให้เพิ่มบรรทัดที่นี่
+      # แล้ว docker compose up -d ใหม่ เช่น  - "3000:3000"
+    volumes:
+      - ./workspace:/workspace        # งานของนักศึกษาอยู่บน host ไม่หายเมื่อลบ container
+      - devtools-dind:/var/lib/docker # image/container ของ Docker-in-Docker
+      - ./Devtool_SSH:/etc/devtools/ssh  # devtoolSSH(.pub) → start.sh ใส่ .pub ใน authorized_keys (ว่าง = สร้างให้)
+
+volumes:
+  devtools-dind:

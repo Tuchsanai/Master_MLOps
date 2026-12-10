@@ -1,0 +1,834 @@
+# 🧪 MLflow Tracking Lab
+
+## 📚 บทนำ
+
+Lab นี้จะพานักศึกษาเรียนรู้การใช้งาน **MLflow Tracking** ซึ่งเป็นเครื่องมือสำคัญในการจัดการและติดตาม Machine Learning Experiments อย่างเป็นระบบ
+
+---
+
+
+### 🏗️ องค์ประกอบหลักของ MLflow Tracking
+
+MLflow Tracking มีองค์ประกอบสำคัญ 5 ส่วนที่ทำงานร่วมกันเป็นระบบ:
+
+#### 1️⃣ Experiment (การทดลอง)
+
+**Experiment** คือกลุ่มของ Runs ที่เกี่ยวข้องกัน เปรียบเสมือน "โปรเจกต์" หรือ "หัวข้อการทดลอง" ทุก Run ต้องอยู่ภายใต้ Experiment ใดเสมอ
+
+**หลักการตั้งชื่อ Experiment:**
+- ใช้ชื่อที่สื่อความหมายชัดเจน เช่น `fraud-detection-lstm`, `customer-churn-prediction`
+- หลีกเลี่ยงชื่อทั่วไป เช่น `test`, `experiment1`
+- ใช้ kebab-case หรือ snake_case เพื่อความสม่ำเสมอ
+
+```
+Experiment: "Image Classification"
+├── Run 1: ทดลองด้วย ResNet50
+├── Run 2: ทดลองด้วย VGG16
+├── Run 3: ทดลองด้วย EfficientNet
+└── Run 4: ทดลองด้วย MobileNet
+```
+
+**ตัวอย่างการใช้งาน:**
+```python
+import mlflow
+
+# สร้างหรือเลือก Experiment
+# ถ้า Experiment นี้มีอยู่แล้ว จะเลือกใช้อันเดิม
+# ถ้ายังไม่มี จะสร้างใหม่อัตโนมัติ
+mlflow.set_experiment("image-classification")
+
+# ดู Experiment ID ที่กำลังใช้อยู่
+experiment = mlflow.get_experiment_by_name("image-classification")
+print(f"Experiment ID: {experiment.experiment_id}")
+print(f"Artifact Location: {experiment.artifact_location}")
+```
+
+**Experiment Properties:**
+| Property | คำอธิบาย |
+|----------|----------|
+| `experiment_id` | Unique identifier (auto-generated) |
+| `name` | ชื่อ Experiment ที่ตั้ง |
+| `artifact_location` | ที่เก็บ Artifacts |
+| `lifecycle_stage` | `active` หรือ `deleted` |
+| `tags` | Metadata เพิ่มเติม |
+
+#### 2️⃣ Run (การรันทดลอง)
+
+**Run** คือการทดลองแต่ละครั้ง เป็นหน่วยพื้นฐานที่สุดของ MLflow Tracking ทุกครั้งที่ train model ด้วย hyperparameters ชุดใหม่ ควรสร้าง Run ใหม่
+
+**Run ประกอบด้วย:**
+- **Parameters**: ค่าที่ตั้งก่อนเริ่ม (input)
+- **Metrics**: ค่าที่วัดได้ (output)
+- **Artifacts**: ไฟล์ที่สร้างขึ้น
+- **Metadata**: เวลาเริ่ม, เวลาจบ, สถานะ, Git commit hash ฯลฯ
+- **Tags**: ข้อมูลเพิ่มเติมสำหรับการค้นหาและจัดกลุ่ม
+
+**รูปแบบการสร้าง Run:**
+
+```python
+# แบบที่ 1: ใช้ Context Manager (แนะนำ)
+# Run จะปิดอัตโนมัติเมื่อออกจาก with block
+with mlflow.start_run(run_name="resnet50-experiment"):
+    # โค้ดการทดลองอยู่ตรงนี้
+    mlflow.log_param("learning_rate", 0.001)
+    mlflow.log_metric("accuracy", 0.95)
+
+
+# แบบที่ 2: Nested Runs (สำหรับ Hyperparameter Tuning)
+with mlflow.start_run(run_name="parent-run"):
+    for lr in [0.001, 0.01, 0.1]:
+        with mlflow.start_run(run_name=f"child-lr-{lr}", nested=True):
+            mlflow.log_param("learning_rate", lr)
+```
+
+
+#### 3️⃣ Parameters (พารามิเตอร์)
+
+**Parameters** คือค่าที่เราตั้งก่อนเริ่มการทดลอง (Input Configuration) เป็นค่าคงที่ตลอดการทดลอง ไม่เปลี่ยนแปลง
+
+**ประเภทของ Parameters:**
+
+| ประเภท | ตัวอย่าง | คำอธิบาย |
+|--------|----------|----------|
+| **Model Hyperparameters** | learning_rate, batch_size, epochs, dropout | ค่าที่ควบคุมพฤติกรรมการเรียนรู้ของ Model |
+| **Data Parameters** | train_split, validation_split, image_size, augmentation | ค่าที่เกี่ยวกับการเตรียมข้อมูล |
+| **Architecture** | model_type, num_layers, hidden_units, activation | โครงสร้างของ Model |
+| **Training Config** | optimizer, loss_function, early_stopping_patience | การตั้งค่าการ Train |
+| **Environment** | random_seed, gpu_id, num_workers | การตั้งค่าสภาพแวดล้อม |
+
+**วิธีการบันทึก Parameters:**
+
+```python
+# วิธีที่ 1: บันทึกทีละค่า
+mlflow.log_param("learning_rate", 0.001)
+mlflow.log_param("batch_size", 32)
+mlflow.log_param("epochs", 100)
+
+# วิธีที่ 2: บันทึกหลายค่าพร้อมกัน (แนะนำ)
+mlflow.log_params({
+    "optimizer": "adam",
+    "dropout": 0.5,
+    "hidden_units": 256,
+    "activation": "relu"
+})
+
+# วิธีที่ 3: บันทึกจาก argparse หรือ config dict
+import argparse
+args = argparse.Namespace(lr=0.001, batch=32)
+mlflow.log_params(vars(args))
+```
+
+**ข้อควรระวัง:**
+- Parameter value ต้องเป็น string หรือ number เท่านั้น
+- ไม่สามารถแก้ไข Parameter หลังจากบันทึกแล้ว
+- ชื่อ Parameter ควรสื่อความหมายและใช้รูปแบบเดียวกันตลอด
+
+#### 4️⃣ Metrics (เมตริก)
+
+**Metrics** คือค่าที่วัดได้จากการทดลอง (Output/Results) สามารถบันทึกได้หลายครั้งพร้อม step number เพื่อติดตามการเปลี่ยนแปลงตามเวลา
+
+**ประเภทของ Metrics:**
+
+| ประเภท | ตัวอย่าง | คำอธิบาย |
+|--------|----------|----------|
+| **Performance Metrics** | accuracy, loss, f1_score, precision, recall, auc_roc | วัดประสิทธิภาพ Model |
+| **Training Metrics** | train_loss, val_loss, train_acc, val_acc | วัดระหว่างการ Train |
+| **Time Metrics** | training_time, inference_time, epoch_time | วัดเวลาที่ใช้ |
+| **Resource Metrics** | gpu_memory, cpu_usage | วัดการใช้ทรัพยากร |
+| **Custom Metrics** | business_metric, custom_score | Metrics ที่กำหนดเอง |
+
+**วิธีการบันทึก Metrics:**
+
+```python
+# วิธีที่ 1: บันทึก Metric ค่าเดียว (Final metric)
+mlflow.log_metric("accuracy", 0.95)
+mlflow.log_metric("f1_score", 0.92)
+
+# วิธีที่ 2: บันทึก Metric ที่เปลี่ยนแปลงตามเวลา
+# step parameter ใช้ระบุลำดับ (เช่น epoch number)
+for epoch in range(100):
+    train_loss, val_loss = train_one_epoch()
+    mlflow.log_metric("train_loss", train_loss, step=epoch)
+    mlflow.log_metric("val_loss", val_loss, step=epoch)
+
+# วิธีที่ 3: บันทึกหลาย Metrics พร้อมกัน
+mlflow.log_metrics({
+    "precision": 0.89,
+    "recall": 0.94,
+    "f1": 0.91
+}, step=epoch)
+
+# วิธีที่ 4: บันทึก Metric พร้อม timestamp
+mlflow.log_metric("accuracy", 0.95, timestamp=1234567890)
+```
+
+**ความแตกต่างระหว่าง Parameters และ Metrics:**
+
+| คุณสมบัติ | Parameters | Metrics |
+|-----------|------------|---------|
+| **เวลาบันทึก** | ก่อนเริ่มทดลอง | ระหว่าง/หลังทดลอง |
+| **จำนวนค่า** | ค่าเดียวต่อชื่อ | หลายค่าได้ (ต่าง step) |
+| **การเปลี่ยนแปลง** | คงที่ | เปลี่ยนได้ตามเวลา |
+| **วัตถุประสงค์** | บอกว่าทำอะไร (Input) | บอกว่าได้ผลอย่างไร (Output) |
+| **ตัวอย่าง** | learning_rate=0.001 | accuracy=0.95 |
+
+#### 5️⃣ Artifacts (สิ่งประดิษฐ์)
+
+**Artifacts** คือไฟล์ที่สร้างจากการทดลอง สามารถเป็นไฟล์ประเภทใดก็ได้ MLflow จะเก็บไว้ใน Artifact Store
+
+**ประเภทของ Artifacts:**
+
+| ประเภท | ตัวอย่าง | คำอธิบาย |
+|--------|----------|----------|
+| **Models** | model.pkl, model.h5, model.pt, model.onnx | ไฟล์ Model ที่ Train เสร็จ |
+| **Visualizations** | confusion_matrix.png, loss_curve.png, roc_curve.png | กราฟและภาพ |
+| **Data** | predictions.csv, feature_importance.json, test_results.parquet | ข้อมูลผลลัพธ์ |
+| **Code** | train.py, config.yaml, requirements.txt | Source code และ config |
+| **Reports** | report.html, summary.pdf | รายงานสรุป |
+
+**วิธีการบันทึก Artifacts:**
+
+```python
+import mlflow
+import matplotlib.pyplot as plt
+import os
+
+# สร้างโฟลเดอร์สำหรับเก็บไฟล์ชั่วคราว
+os.makedirs("outputs/models", exist_ok=True)
+os.makedirs("outputs/plots", exist_ok=True)
+os.makedirs("outputs/data", exist_ok=True)
+
+with mlflow.start_run():
+    
+    # ----- วิธีที่ 1: บันทึกไฟล์เดี่ยว -----
+    # ไฟล์จะถูกเก็บที่ root ของ artifacts/
+    mlflow.log_artifact("model.pkl")                    # → artifacts/model.pkl
+    mlflow.log_artifact("confusion_matrix.png")         # → artifacts/confusion_matrix.png
+    
+    # ----- วิธีที่ 2: บันทึกไฟล์ไปยัง subdirectory -----
+    # ใช้ artifact_path กำหนดโฟลเดอร์ปลายทาง
+    mlflow.log_artifact("model.pkl", artifact_path="models")           # → artifacts/models/model.pkl
+    mlflow.log_artifact("predictions.csv", artifact_path="data")       # → artifacts/data/predictions.csv
+    
+    # ----- วิธีที่ 3: บันทึกทั้งโฟลเดอร์ -----
+    # ไฟล์ทั้งหมดในโฟลเดอร์จะถูกบันทึก
+    mlflow.log_artifacts("./outputs/plots")                            # → artifacts/[ไฟล์ทั้งหมดใน plots]
+    mlflow.log_artifacts("./outputs/plots", artifact_path="visualizations")  # → artifacts/visualizations/[ไฟล์]
+    
+    # ----- วิธีที่ 4: บันทึก dict เป็น JSON (MLflow 2.0+) -----
+    config = {"learning_rate": 0.001, "batch_size": 32}
+    mlflow.log_dict(config, artifact_file="config/hyperparameters.json")  # → artifacts/config/hyperparameters.json
+    
+    # ----- วิธีที่ 5: บันทึก text (MLflow 2.0+) -----
+    mlflow.log_text("RandomForest v1.0", artifact_file="models/model_metadata.txt")  # → artifacts/models/model_metadata.txt
+    
+    # ----- วิธีที่ 6: บันทึก figure จาก matplotlib (MLflow 1.13+) -----
+    fig, ax = plt.subplots()
+    ax.plot([1, 2, 3], [1, 4, 9])
+    ax.set_title("Loss Curve")
+    mlflow.log_figure(fig, artifact_file="plots/loss_curve.png")       # → artifacts/plots/loss_curve.png
+    plt.close(fig)  # ปิด figure หลังบันทึกเพื่อป้องกัน memory leak
+```
+
+**Artifact Organization (ผลลัพธ์ที่ได้จาก Code ด้านบน):**
+
+```
+artifacts/
+│
+├── model.pkl                      ← วิธีที่ 1: log_artifact("model.pkl")
+├── confusion_matrix.png           ← วิธีที่ 1: log_artifact("confusion_matrix.png")
+│
+├── models/
+│   ├── model.pkl                  ← วิธีที่ 2: log_artifact("model.pkl", artifact_path="models")
+│   └── model_metadata.txt         ← วิธีที่ 5: log_text(..., artifact_file="models/model_metadata.txt")
+│
+├── data/
+│   └── predictions.csv            ← วิธีที่ 2: log_artifact("predictions.csv", artifact_path="data")
+│
+├── plots/
+│   └── loss_curve.png             ← วิธีที่ 6: log_figure(fig, artifact_file="plots/loss_curve.png")
+│
+├── visualizations/
+│   └── [ไฟล์จาก ./outputs/plots]  ← วิธีที่ 3: log_artifacts("./outputs/plots", artifact_path="visualizations")
+│
+└── config/
+    └── hyperparameters.json       ← วิธีที่ 4: log_dict(config, artifact_file="config/hyperparameters.json")
+```
+
+**สรุปความแตกต่างของแต่ละวิธี:**
+
+| วิธี | Function | Input | Output Location |
+|------|----------|-------|-----------------|
+| 1 | `log_artifact(local_path)` | ไฟล์ในเครื่อง | `artifacts/` (root) |
+| 2 | `log_artifact(local_path, artifact_path)` | ไฟล์ในเครื่อง | `artifacts/{artifact_path}/` |
+| 3 | `log_artifacts(local_dir)` | โฟลเดอร์ในเครื่อง | `artifacts/` หรือ `artifacts/{artifact_path}/` |
+| 4 | `log_dict(dict, artifact_file)` | Python dict | `artifacts/{artifact_file}` |
+| 5 | `log_text(text, artifact_file)` | Python string | `artifacts/{artifact_file}` |
+| 6 | `log_figure(fig, artifact_file)` | Matplotlib figure | `artifacts/{artifact_file}` |
+
+> 💡 **หมายเหตุ**: วิธีที่ 1-3 ใช้ `artifact_path` (ระบุโฟลเดอร์) ส่วนวิธีที่ 4-6 ใช้ `artifact_file` (ระบุ path เต็มรวมชื่อไฟล์)
+
+---
+
+### 📊 ภาพรวมความสัมพันธ์ขององค์ประกอบ
+
+```
+┌─────────────────────────────────────────────────────────────────────────┐
+│                           MLflow Tracking                               │
+│                                                                         │
+│  ┌───────────────────────────────────────────────────────────────────┐  │
+│  │                    Experiment: "spam-detection"                   │  │
+│  │                                                                   │  │
+│  │  ┌─────────────────────────────────────────────────────────────┐  │  │
+│  │  │                      Run: run_001                           │  │  │
+│  │  │                                                             │  │  │
+│  │  │  ┌─────────────┐  ┌─────────────┐  ┌─────────────────────┐  │  │  │
+│  │  │  │ Parameters  │  │   Metrics   │  │     Artifacts       │  │  │  │
+│  │  │  │             │  │             │  │                     │  │  │  │
+│  │  │  │ • lr=0.001  │  │ • acc=0.92  │  │ • model.pkl         │  │  │  │
+│  │  │  │ • epochs=50 │  │ • loss=0.23 │  │ • confusion.png     │  │  │  │
+│  │  │  │ • batch=32  │  │ • f1=0.89   │  │ • requirements.txt  │  │  │  │
+│  │  │  └─────────────┘  └─────────────┘  └─────────────────────┘  │  │  │
+│  │  └─────────────────────────────────────────────────────────────┘  │  │
+│  │                                                                   │  │
+│  │  ┌─────────────────────────────────────────────────────────────┐  │  │
+│  │  │                      Run: run_002                           │  │  │
+│  │  │                                                             │  │  │
+│  │  │  ┌─────────────┐  ┌─────────────┐  ┌─────────────────────┐  │  │  │
+│  │  │  │ Parameters  │  │   Metrics   │  │     Artifacts       │  │  │  │
+│  │  │  │             │  │             │  │                     │  │  │  │
+│  │  │  │ • lr=0.01   │  │ • acc=0.88  │  │ • model.pkl         │  │  │  │
+│  │  │  │ • epochs=30 │  │ • loss=0.31 │  │ • confusion.png     │  │  │  │
+│  │  │  │ • batch=64  │  │ • f1=0.85   │  │ • requirements.txt  │  │  │  │
+│  │  │  └─────────────┘  └─────────────┘  └─────────────────────┘  │  │  │
+│  │  └─────────────────────────────────────────────────────────────┘  │  │
+│  │                                                                   │  │
+│  │  ┌─────────────────────────────────────────────────────────────┐  │  │
+│  │  │                      Run: run_003                           │  │  │
+│  │  │                                                             │  │  │
+│  │  │  ┌─────────────┐  ┌─────────────┐  ┌─────────────────────┐  │  │  │
+│  │  │  │ Parameters  │  │   Metrics   │  │     Artifacts       │  │  │  │
+│  │  │  │             │  │             │  │                     │  │  │  │
+│  │  │  │ • lr=0.005  │  │ • acc=0.95  │  │ • model.pkl         │  │  │  │
+│  │  │  │ • epochs=100│  │ • loss=0.15 │  │ • confusion.png     │  │  │  │
+│  │  │  │ • batch=16  │  │ • f1=0.94   │  │ • requirements.txt  │  │  │  │
+│  │  │  └─────────────┘  └─────────────┘  └─────────────────────┘  │  │  │
+│  │  └─────────────────────────────────────────────────────────────┘  │  │
+│  └───────────────────────────────────────────────────────────────────┘  │
+│                                                                         │
+└─────────────────────────────────────────────────────────────────────────┘
+```
+
+```
+┌─────────────────────────────────────────────────────────────────────────────────────────────────────┐
+│                              Experiment: "spam-detection" - Summary Table                           │
+├─────────────────────────────────────────────────────────────────────────────────────────────────────┤
+│                                                                                                     │
+│  ┌───────────────────────────────────────────────────────────────────────────────────────────────┐  │
+│  │                                        PARAMETERS                                             │  │
+│  ├───────────┬─────────────────┬─────────────────┬─────────────────┬─────────────────────────────┤  │
+│  │    Run    │  Learning Rate  │     Epochs      │   Batch Size    │           Status            │  │
+│  ├───────────┼─────────────────┼─────────────────┼─────────────────┼─────────────────────────────┤  │
+│  │  run_001  │     0.001       │       50        │       32        │          Baseline           │  │
+│  ├───────────┼─────────────────┼─────────────────┼─────────────────┼─────────────────────────────┤  │
+│  │  run_002  │     0.01        │       30        │       64        │         Underfitting        │  │
+│  ├───────────┼─────────────────┼─────────────────┼─────────────────┼─────────────────────────────┤  │
+│  │  run_003  │     0.005       │      100        │       16        │        ⭐ Best Model        │  │
+│  └───────────┴─────────────────┴─────────────────┴─────────────────┴─────────────────────────────┘  │
+│                                                                                                     │
+│  ┌───────────────────────────────────────────────────────────────────────────────────────────────┐  │
+│  │                                         METRICS                                               │  │
+│  ├───────────┬─────────────────┬─────────────────┬─────────────────┬─────────────────────────────┤  │
+│  │    Run    │    Accuracy     │      Loss       │    F1-Score     │         Improvement         │  │
+│  ├───────────┼─────────────────┼─────────────────┼─────────────────┼─────────────────────────────┤  │
+│  │  run_001  │      0.92       │      0.23       │      0.89       │             -               │  │
+│  ├───────────┼─────────────────┼─────────────────┼─────────────────┼─────────────────────────────┤  │
+│  │  run_002  │      0.88       │      0.31       │      0.85       │          -4.35%             │  │
+│  ├───────────┼─────────────────┼─────────────────┼─────────────────┼─────────────────────────────┤  │
+│  │  run_003  │      0.95       │      0.15       │      0.94       │          +3.26%             │  │
+│  └───────────┴─────────────────┴─────────────────┴─────────────────┴─────────────────────────────┘  │
+│                                                                                                     │
+│  ┌───────────────────────────────────────────────────────────────────────────────────────────────┐  │
+│  │                                        ARTIFACTS                                              │  │
+│  ├───────────┬──────────────────────────────────────────────────────────────────────────────────┤  │
+│  │    Run    │                              Files Logged                                        │  │
+│  ├───────────┼──────────────────────────────────────────────────────────────────────────────────┤  │
+│  │  run_001  │  model.pkl, confusion.png, requirements.txt                                      │  │
+│  ├───────────┼──────────────────────────────────────────────────────────────────────────────────┤  │
+│  │  run_002  │  model.pkl, confusion.png, requirements.txt                                      │  │
+│  ├───────────┼──────────────────────────────────────────────────────────────────────────────────┤  │
+│  │  run_003  │  model.pkl, confusion.png, requirements.txt                                      │  │
+│  └───────────┴──────────────────────────────────────────────────────────────────────────────────┘  │
+│                                                                                                     │
+│  ┌───────────────────────────────────────────────────────────────────────────────────────────────┐  │
+│  │                                     KEY INSIGHTS                                              │  │
+│  ├───────────────────────────────────────────────────────────────────────────────────────────────┤  │
+│  │                                                                                               │  │
+│  │  📊 Best Accuracy:     run_003 (0.95)  ←  +3.26% improvement over baseline                   │  │
+│  │  📉 Lowest Loss:       run_003 (0.15)  ←  34.8% reduction from baseline                      │  │
+│  │  🎯 Best F1-Score:     run_003 (0.94)  ←  +5.6% improvement over baseline                    │  │
+│  │                                                                                               │  │
+│  │  💡 Insight: Smaller batch size (16) + more epochs (100) + moderate lr (0.005)               │  │
+│  │              yields the best performance for spam detection task                              │  │
+│  │                                                                                               │  │
+│  │  ⚠️  Warning: run_002 shows underfitting due to insufficient epochs (30)                     │  │
+│  │               and high learning rate (0.01)                                                   │  │
+│  │                                                                                               │  │
+│  └───────────────────────────────────────────────────────────────────────────────────────────────┘  │
+│                                                                                                     │
+└─────────────────────────────────────────────────────────────────────────────────────────────────────┘
+```
+
+---
+
+### 🗄️ Backend Store vs Artifact Store
+
+MLflow แยกการเก็บข้อมูลออกเป็น 2 ส่วนที่ชัดเจน เพื่อประสิทธิภาพและความยืดหยุ่นในการ Scale:
+
+```
+┌─────────────────────────────────────────────────────────────────┐
+│                    MLflow Storage Architecture                  │
+├─────────────────────────────────┬───────────────────────────────┤
+│         Backend Store           │        Artifact Store         │
+│      (เก็บ Metadata)            │      (เก็บไฟล์)               │
+├─────────────────────────────────┼───────────────────────────────┤
+│  เก็บอะไร?                      │  เก็บอะไร?                    │
+│  • Experiment info              │  • Model files                │
+│  • Run metadata                 │  • Images/Plots               │
+│  • Parameters                   │  • Data files                 │
+│  • Metrics                      │  • Any binary files           │
+│  • Tags                         │  • Large files                │
+├─────────────────────────────────┼───────────────────────────────┤
+│  ลักษณะข้อมูล:                  │  ลักษณะข้อมูล:                │
+│  • Structured (key-value)       │  • Unstructured (files)       │
+│  • Small size                   │  • Variable size              │
+│  • Query-able                   │  • Download/Upload            │
+├─────────────────────────────────┼───────────────────────────────┤
+│  ตัวเลือก:                      │  ตัวเลือก:                    │
+│  • File system (mlruns/)        │  • Local filesystem           │
+│  • SQLite                       │  • Amazon S3                  │
+│  • MySQL/PostgreSQL             │  • Azure Blob Storage         │
+│  • Cloud databases              │  • Google Cloud Storage       │
+│                                 │  • SFTP                       │
+└─────────────────────────────────┴───────────────────────────────┘
+```
+
+**ทำไมต้องแยก?**
+
+1. **Performance**: Metadata ถูก query บ่อย ต้องเร็ว ส่วนไฟล์ใหญ่เข้าถึงไม่บ่อย
+2. **Scalability**: สามารถ scale แต่ละส่วนแยกกันตามความต้องการ
+3. **Cost Optimization**: ใช้ storage ที่เหมาะสมกับประเภทข้อมูล
+4. **Flexibility**: เลือก backend ได้ตามโครงสร้างพื้นฐานที่มี
+
+**ใน Lab นี้เราใช้:**
+- Backend Store: **SQLite** (ไฟล์ `mlflow.db`) - เหมาะสำหรับการเรียนรู้และทีมขนาดเล็ก
+- Artifact Store: **Local filesystem** (โฟลเดอร์ `mlartifacts/`) - เก็บไฟล์ในเครื่อง
+
+**สำหรับ Production:**
+- Backend Store: **PostgreSQL** หรือ **MySQL** - รองรับ concurrent access
+- Artifact Store: **S3** หรือ **GCS** - ราคาถูก, scalable, durable
+
+---
+
+### 🔄 MLflow Tracking Workflow
+
+Workflow มาตรฐานในการใช้ MLflow Tracking:
+
+```
+┌────────────────────────────────────────────────────────────────────────┐
+│                      MLflow Tracking Workflow                          │
+│                                                                        │
+│   ┌──────────┐    ┌──────────┐    ┌──────────┐    ┌──────────────────┐ │
+│   │  1.SET   │───▶│  2.LOG   │───▶│  3.LOG   │───▶│    4.COMPARE     │ │
+│   │EXPERIMENT│    │  PARAMS  │    │ METRICS  │    │    & ANALYZE     │ │
+│   └──────────┘    └──────────┘    └──────────┘    └──────────────────┘ │
+│        │                                                    │          │
+│        │              ┌──────────┐                          │          │
+│        │              │  3.LOG   │                          │          │
+│        │              │ARTIFACTS │──────────────────────────┘          │
+│        │              └──────────┘                                     │
+│        │                                                               │
+│        ▼                                                               │
+│   ┌─────────────────────────────────────────────────────────────────┐  │
+│   │                        MLflow Server                            │  │
+│   │  ┌─────────────────────┐    ┌────────────────────────────────┐  │  │
+│   │  │   Backend Store     │    │        Artifact Store          │  │  │
+│   │  │   (SQLite DB)       │    │        (Local/S3/...)          │  │  │
+│   │  └─────────────────────┘    └────────────────────────────────┘  │  │
+│   └─────────────────────────────────────────────────────────────────┘  │
+│                              │                                         │
+│                              ▼                                         │
+│                    ┌─────────────────────┐                             │
+│                    │     MLflow UI       │                             │
+│                    │  http://127.0.0.1   │                             │
+│                    │       :8080         │                             │
+│                    └─────────────────────┘                             │
+└────────────────────────────────────────────────────────────────────────┘
+```
+
+**รายละเอียดแต่ละขั้นตอน:**
+
+**Step 1: Set Experiment**
+```python
+mlflow.set_tracking_uri("http://127.0.0.1:8080")  # เชื่อมต่อ Server
+mlflow.set_experiment("my-experiment")            # เลือก Experiment
+```
+
+**Step 2: Log Parameters**
+```python
+with mlflow.start_run():
+    mlflow.log_params({
+        "model": "RandomForest",
+        "n_estimators": 100,
+        "max_depth": 10
+    })
+```
+
+**Step 3: Log Metrics & Artifacts**
+```python
+    # Training loop
+    for epoch in range(epochs):
+        loss = train()
+        mlflow.log_metric("loss", loss, step=epoch)
+    
+    # Save artifacts
+    mlflow.log_artifact("model.pkl")
+    mlflow.log_artifact("confusion_matrix.png")
+```
+
+**Step 4: Compare & Analyze**
+- ใช้ MLflow UI เปรียบเทียบ Runs
+- Query Runs ด้วย Python API
+- Export ผลลัพธ์เป็น DataFrame
+
+---
+
+### 🔌 Tracking URI และ Remote Tracking
+
+**Tracking URI** คือที่อยู่ของ MLflow Tracking Server ที่จะบันทึกข้อมูล
+
+**รูปแบบของ Tracking URI:**
+
+```python
+# 1. Local file system (default)
+mlflow.set_tracking_uri("./mlruns")
+# หรือไม่ต้องตั้งค่า จะใช้ ./mlruns อัตโนมัติ
+
+# 2. Local SQLite database
+mlflow.set_tracking_uri("sqlite:///mlflow.db")
+
+# 3. Remote HTTP server
+mlflow.set_tracking_uri("http://127.0.0.1:8080")
+mlflow.set_tracking_uri("https://mlflow.company.com")
+
+# 4. Remote database
+mlflow.set_tracking_uri("postgresql://user:pass@host:5432/mlflow")
+mlflow.set_tracking_uri("mysql://user:pass@host:3306/mlflow")
+```
+
+**ตั้งค่าผ่าน Environment Variable:**
+```bash
+export MLFLOW_TRACKING_URI=http://127.0.0.1:8080
+```
+
+**ข้อดีของ Remote Tracking Server:**
+1. **Collaboration**: ทีมทุกคนเห็นผลการทดลองเดียวกัน
+2. **Persistence**: ข้อมูลไม่หายเมื่อปิดเครื่อง
+3. **Scalability**: รองรับข้อมูลจำนวนมาก
+4. **Security**: ควบคุม access ได้
+
+---
+
+### 🏷️ Tags และการจัดระเบียบ
+
+**Tags** คือ key-value pairs ที่ใช้เก็บ metadata เพิ่มเติม แตกต่างจาก Parameters ตรงที่ Tags ไม่ใช่ hyperparameters แต่เป็นข้อมูลเสริมสำหรับการจัดระเบียบและค้นหา
+
+**Use Cases ของ Tags:**
+
+| Tag | ตัวอย่างค่า | วัตถุประสงค์ |
+|-----|-------------|--------------|
+| `developer` | "john", "team_a" | ระบุผู้ทดลอง |
+| `environment` | "development", "production" | ระบุสภาพแวดล้อม |
+| `dataset_version` | "v2.1", "2024-01-15" | ระบุ version ของข้อมูล |
+| `experiment_type` | "baseline", "ablation", "final" | ประเภทการทดลอง |
+| `git_commit` | "abc1234" | ระบุ code version |
+| `priority` | "high", "low" | ความสำคัญ |
+| `status` | "in_progress", "completed", "failed" | สถานะ |
+
+**วิธีการใช้งาน Tags:**
+
+```python
+with mlflow.start_run():
+    # ตั้ง Tags ทีละค่า
+    mlflow.set_tag("developer", "john")
+    mlflow.set_tag("experiment_type", "baseline")
+    
+    # ตั้ง Tags หลายค่าพร้อมกัน
+    mlflow.set_tags({
+        "dataset_version": "v2.1",
+        "environment": "development",
+        "git_commit": "abc1234"
+    })
+```
+
+**System Tags (ตั้งโดย MLflow อัตโนมัติ):**
+- `mlflow.source.name`: ชื่อไฟล์ที่รัน
+- `mlflow.source.type`: ประเภท source (LOCAL, NOTEBOOK, PROJECT)
+- `mlflow.user`: username ของผู้รัน
+- `mlflow.source.git.commit`: Git commit hash (ถ้ารันใน Git repo)
+
+---
+
+### 🎭 Model Registry (ทฤษฎีเบื้องต้น)
+
+> ⚠️ **หมายเหตุ**: ส่วนนี้เป็นทฤษฎีเท่านั้น การปฏิบัติจะอยู่ใน Lab ถัดไป
+
+**Model Registry** คือระบบจัดการเวอร์ชันของ Model แบบรวมศูนย์ เป็น component สำคัญในการนำ Model ไป Production
+
+```
+┌─────────────────────────────────────────────────────────────────┐
+│                       Model Registry                            │
+│                                                                 │
+│  Registered Model: "spam-classifier"                            │
+│  ├── Version 1 (Stage: Archived)                                │
+│  │   └── Source: runs:/abc123/model                             │
+│  ├── Version 2 (Stage: Staging)                                 │
+│  │   └── Source: runs:/def456/model                             │
+│  └── Version 3 (Stage: Production)                              │
+│      └── Source: runs:/ghi789/model                             │
+│                                                                 │
+│  Model Stages:                                                  │
+│  ┌─────────┐    ┌─────────┐    ┌────────────┐    ┌──────────┐   │
+│  │  None   │───▶│ Staging │───▶│ Production │───▶│ Archived │   │
+│  └─────────┘    └─────────┘    └────────────┘    └──────────┘   │
+└─────────────────────────────────────────────────────────────────┘
+```
+
+**Model Stages อธิบาย:**
+
+| Stage | คำอธิบาย | การใช้งาน |
+|-------|----------|-----------|
+| **None** | เริ่มต้น ยังไม่ได้กำหนด stage | Model ที่เพิ่งลงทะเบียน |
+| **Staging** | กำลังทดสอบ | ทดสอบก่อนขึ้น Production |
+| **Production** | ใช้งานจริง | Model ที่ serve อยู่ |
+| **Archived** | เลิกใช้แล้ว | เก็บไว้อ้างอิง |
+
+**ประโยชน์ของ Model Registry:**
+1. **Version Control**: ติดตามทุก version ของ Model
+2. **Stage Management**: รู้ว่า Model ไหนอยู่ใน Production
+3. **Lineage Tracking**: รู้ว่า Model มาจาก Run ไหน ใช้ data อะไร
+4. **A/B Testing**: เปรียบเทียบ Model versions ได้ง่าย
+5. **Easy Rollback**: กลับไป version เก่าได้ทันที
+6. **Audit Trail**: มี history ครบถ้วน
+
+---
+
+### 🤖 Autolog - การบันทึกอัตโนมัติ
+
+MLflow รองรับการบันทึกข้อมูลอัตโนมัติสำหรับ ML Frameworks ยอดนิยม ลดการเขียน code ซ้ำซ้อน
+
+**Frameworks ที่รองรับ:**
+
+| Framework | Function | สิ่งที่บันทึกอัตโนมัติ |
+|-----------|----------|----------------------|
+| **scikit-learn** | `mlflow.sklearn.autolog()` | Parameters, Metrics, Model, Feature names |
+| **PyTorch** | `mlflow.pytorch.autolog()` | Parameters, Metrics, Model |
+| **TensorFlow/Keras** | `mlflow.tensorflow.autolog()` | Parameters, Metrics per epoch, Model |
+| **XGBoost** | `mlflow.xgboost.autolog()` | Parameters, Metrics, Feature importance |
+| **LightGBM** | `mlflow.lightgbm.autolog()` | Parameters, Metrics, Feature importance |
+| **Spark** | `mlflow.spark.autolog()` | Parameters, Metrics, Model |
+| **FastAI** | `mlflow.fastai.autolog()` | Parameters, Metrics, Model |
+
+**ตัวอย่างการใช้งาน Autolog:**
+
+```python
+import mlflow
+from sklearn.ensemble import RandomForestClassifier
+from sklearn.model_selection import train_test_split
+from sklearn.datasets import load_iris
+
+# เปิด Autolog ก่อน training
+mlflow.sklearn.autolog(
+    log_input_examples=True,      # บันทึก input ตัวอย่าง
+    log_model_signatures=True,    # บันทึก signature ของ Model
+    log_models=True,              # บันทึก Model
+    log_datasets=True,            # บันทึก dataset metadata
+    silent=False                  # แสดง log messages
+)
+
+# Load data
+X, y = load_iris(return_X_y=True)
+X_train, X_test, y_train, y_test = train_test_split(X, y)
+
+# Training - MLflow บันทึกทุกอย่างอัตโนมัติ!
+model = RandomForestClassifier(n_estimators=100, max_depth=5)
+model.fit(X_train, y_train)
+
+# ปิด Autolog หลังใช้งาน
+mlflow.sklearn.autolog(disable=True)
+```
+
+**สิ่งที่ Autolog บันทึกให้ (sklearn):**
+- **Parameters**: ทุก hyperparameter ของ Model
+- **Metrics**: accuracy, precision, recall, f1 (สำหรับ classification)
+- **Artifacts**: Trained model, Confusion matrix, Feature importance plot
+- **Model Signature**: Input/output schema
+
+---
+
+### 📐 Best Practices สำหรับ MLflow Tracking
+
+#### 1. การตั้งชื่อ (Naming Conventions)
+
+```
+Experiments:  project-name-task         เช่น fraud-detection-xgboost
+Runs:         model-variant-date        เช่น resnet50-augmented-20240115
+Parameters:   snake_case                เช่น learning_rate, batch_size
+Metrics:      snake_case                เช่น val_accuracy, f1_score
+Tags:         snake_case                เช่น experiment_type, developer
+```
+
+#### 2. การจัดระเบียบ Experiments
+
+```
+project-name/
+├── baseline/           # Baseline models
+├── feature-engineering/# ทดลอง features ใหม่
+├── hyperparameter/     # Hyperparameter tuning
+├── ablation/           # Ablation studies
+└── production/         # Final production models
+```
+
+#### 3. การบันทึก Metrics ที่ครบถ้วน
+
+```python
+# บันทึกทั้ง training และ validation metrics
+mlflow.log_metrics({
+    "train_loss": train_loss,
+    "val_loss": val_loss,
+    "train_accuracy": train_acc,
+    "val_accuracy": val_acc
+}, step=epoch)
+
+# บันทึก final metrics แยก
+mlflow.log_metrics({
+    "final_val_accuracy": best_val_acc,
+    "best_epoch": best_epoch,
+    "total_training_time": training_time
+})
+```
+
+#### 4. การ Reproduce Experiments
+
+```python
+# บันทึกทุกอย่างที่จำเป็นต้องใช้ reproduce
+mlflow.set_tag("git_commit", get_git_commit_hash())
+mlflow.log_artifact("config.yaml")
+mlflow.log_artifact("requirements.txt")
+
+# บันทึก random seeds
+mlflow.log_params({
+    "random_seed": 42,
+    "numpy_seed": 42,
+    "torch_seed": 42
+})
+```
+
+---
+
+## 🔬 Pipeline ภาพรวมของ Lab
+
+```
+┌─────────────────────────────────────────────────────────────────────────┐
+│                        Lab Pipeline Overview                            │
+│                                                                         │
+│  ┌─────────────────────────────────────────────────────────────────┐    │
+│  │ Pre-requisite: MLflow Server ต้องรันอยู่แล้ว                    │    │
+│  │ (จาก mlflowserver-lab ที่ http://127.0.0.1:8080)                │    │
+│  └─────────────────────────────────────────────────────────────────┘    │
+│                              │                                          │
+│                              ▼                                          │
+│  ┌─────────────────────────────────────────────────────────────────┐    │
+│  │ Lab 1: Basic Tracking                                           │    │
+│  │ • เรียนรู้การ log_param, log_metric, log_artifact               │    │
+│  │ • ดูผลลัพธ์ใน MLflow UI                                         │    │
+│  └─────────────────────────────────────────────────────────────────┘    │
+│                              │                                          │
+│                              ▼                                          │
+│  ┌─────────────────────────────────────────────────────────────────┐    │
+│  │ Lab 2: Training Loop Tracking                                   │    │
+│  │ • บันทึก Metrics ตลอดการ Training                               │    │
+│  │ • สร้างกราฟ Loss Curve                                          │    │
+│  └─────────────────────────────────────────────────────────────────┘    │
+│                              │                                          │
+│                              ▼                                          │
+│  ┌─────────────────────────────────────────────────────────────────┐    │
+│  │ Lab 3: Sklearn Integration                                      │    │
+│  │ • ใช้ mlflow.sklearn.autolog()                                  │    │
+│  │ • บันทึก Model อัตโนมัติ                                        │    │
+│  └─────────────────────────────────────────────────────────────────┘    │
+│                              │                                          │
+│                              ▼                                          │
+│  ┌─────────────────────────────────────────────────────────────────┐    │
+│  │ Lab 4: Hyperparameter Comparison                                │    │
+│  │ • ทดลองหลาย Hyperparameter combinations                         │    │
+│  │ • เปรียบเทียบผลลัพธ์ใน UI                                       │    │
+│  └─────────────────────────────────────────────────────────────────┘    │
+│                              │                                          │
+│                              ▼                                          │
+│  ┌─────────────────────────────────────────────────────────────────┐    │
+│  │ Lab 5: Custom Artifacts                                         │    │
+│  │ • บันทึก Confusion Matrix                                       │    │
+│  │ • บันทึก Feature Importance                                     │    │
+│  │ • บันทึก Custom Plots                                           │    │
+│  └─────────────────────────────────────────────────────────────────┘    │
+│                              │                                          │
+│                              ▼                                          │
+│  ┌─────────────────────────────────────────────────────────────────┐    │
+│  │ Lab 6: Query & Search Runs                                      │    │
+│  │ • ค้นหา Runs ด้วย MLflow API                                    │    │
+│  │ • เปรียบเทียบ Runs โดย Programming                              │    │
+│  └─────────────────────────────────────────────────────────────────┘    │
+│                              │                                          │
+│                              ▼                                          │
+│  ┌─────────────────────────────────────────────────────────────────┐    │
+│  │ สรุป: ทบทวนและทำความเข้าใจภาพรวม                                │    │
+│  └─────────────────────────────────────────────────────────────────┘    │
+└─────────────────────────────────────────────────────────────────────────┘
+```
+
+---
+
+## ⚙️ Pre-requisite: เตรียมความพร้อมก่อนเริ่ม Lab
+
+### 📋 สิ่งที่ต้องมี
+
+ก่อนเริ่ม Lab นี้ ตรวจสอบว่าคุณได้ทำสิ่งต่อไปนี้แล้ว:
+
+1. ✅ **MLflow Server** รันอยู่แล้วจาก `mlflowserver-lab`
+2. ✅ เข้าถึง MLflow UI ได้ที่ `http://127.0.0.1:8080`
+
+### 🔍 ตรวจสอบ MLflow Server
+
+เปิด Browser แล้วไปที่: [http://127.0.0.1:8080](http://127.0.0.1:8080)
+
+ถ้า Server ยังไม่รัน ให้ไปที่ Terminal ของ `mlflowserver-lab` และรันคำสั่ง:
+
+```bash
+# ไปที่โฟลเดอร์ mlflowserver-lab
+cd mlflowserver-lab
+
+# เปิดใช้งาน Virtual Environment
+source .venv/bin/activate
+
+# รัน MLflow Server
+mlflow server \
+  --host 127.0.0.1 --port 8080 \
+  --backend-store-uri sqlite:///mlruns_db/mlflow.db \
+  --artifacts-destination ./mlartifacts \
+  --serve-artifacts
+```
+
+---
+
+## 🚀 ขั้นตอนการเตรียม Lab Environment

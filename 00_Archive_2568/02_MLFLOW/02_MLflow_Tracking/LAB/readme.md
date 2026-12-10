@@ -1,0 +1,187 @@
+# 📖 คู่มือ MLflow Tracking พื้นฐาน
+
+## 📋 สารบัญ
+
+- [ภาพรวม](#ภาพรวม)
+- [Pre-requisite](#️-pre-requisite-เตรียมความพร้อมก่อนเริ่ม-lab)
+- [ส่วนที่ 1: การเชื่อมต่อ MLflow Server](#ส่วนที่-1-การเชื่อมต่อ-mlflow-server)
+- [ส่วนที่ 2: การสร้าง Experiment](#ส่วนที่-2-การสร้าง-experiment)
+- [ส่วนที่ 3: การสร้าง Run และบันทึก Parameters](#ส่วนที่-3-การสร้าง-run-และบันทึก-parameters)
+- [ส่วนที่ 4: การบันทึก Metrics](#ส่วนที่-4-การบันทึก-metrics)
+- [ส่วนที่ 5: การบันทึก Artifacts](#ส่วนที่-5-การบันทึก-artifacts)
+- [ส่วนที่ 6: การบันทึก Model](#ส่วนที่-6-การบันทึก-model)
+- [ส่วนที่ 7: Nested Runs](#ส่วนที่-7-nested-runs)
+- [ส่วนที่ 8: การดูข้อมูลจาก MLflow UI](#ส่วนที่-8-การดูข้อมูลจาก-mlflow-ui)
+- [สรุปและ Best Practices](#สรุปและ-best-practices)
+
+---
+
+## ภาพรวม
+
+Lab นี้สอนการใช้งาน **MLflow Tracking** ซึ่งเป็นเครื่องมือสำคัญใน MLOps สำหรับติดตามและจัดการการทดลอง Machine Learning โดยครอบคลุมองค์ประกอบหลัก 5 ส่วน:
+
+| องค์ประกอบ | คำอธิบาย | ตัวอย่าง |
+|------------|----------|----------|
+| **Experiment** | กลุ่มของการทดลองที่เกี่ยวข้องกัน | `fraud-detection`, `customer-churn` |
+| **Run** | การทดลองแต่ละครั้ง | แต่ละครั้งที่ train model |
+| **Parameters** | ค่าที่ตั้งก่อนเริ่มทดลอง (Input) | `learning_rate=0.001`, `epochs=100` |
+| **Metrics** | ค่าที่วัดได้จากการทดลอง (Output) | `accuracy=0.92`, `loss=0.15` |
+| **Artifacts** | ไฟล์ที่สร้างจากการทดลอง | `model.pkl`, `confusion_matrix.png` |
+
+---
+
+## Pre-requisite: เตรียมความพร้อมก่อนเริ่ม Lab
+
+### สิ่งที่ต้องมี
+
+ก่อนเริ่ม Lab นี้ ต้องมี services ต่อไปนี้รันอยู่และเข้าถึงได้:
+
+| Service          | URL                   | หน้าที่                       |
+| :--------------- | :-------------------- | :---------------------------- |
+| MLflow Server    | http://127.0.0.1:8080 | ติดตามและจัดการ experiments   |
+| Jupyter Notebook | http://127.0.0.1:8888 | เขียนและรัน code              |
+
+### ขั้นตอนการตรวจสอบ
+
+#### 1. ตรวจสอบ MLflow Server
+
+เปิด Browser แล้วไปที่ http://127.0.0.1:8080
+
+![MLflow UI](./img/1.png)
+
+หากเห็นหน้า MLflow UI แสดงว่า Server พร้อมใช้งาน
+
+#### 2. ตรวจสอบ Jupyter Server
+
+เปิด Browser แล้วไปที่ http://127.0.0.1:8888
+
+![Jupyter](./img/2.png)
+
+หากเห็นหน้า Jupyter Lab/Notebook แสดงว่า Server พร้อมใช้งาน
+
+#### 3. Clone Lab Repository
+
+เปิด Terminal ใน Jupyter แล้วรันคำสั่ง:
+```bash
+git clone -b dev https://github.com/Tuchsanai/MLOps.git
+```
+
+> **หมายเหตุ:** ใช้ branch `dev` สำหรับ Lab นี้
+
+#### 4. เปิดไฟล์ Lab
+
+เปิดไฟล์ `mlflow_tracking_lab.ipynb` ที่อยู่ใน path:
+```
+MLOps/02_MLFLOW/01_basic/02_MLflow_Tracking/LAB/mlflow_tracking_lab.ipynb
+```
+
+---
+
+---
+
+## ส่วนที่ 1: การเชื่อมต่อ MLflow Server
+
+### แนวคิด
+
+ก่อนใช้งาน MLflow Tracking ต้องกำหนด **Tracking URI** เพื่อบอกว่าจะเก็บข้อมูลการทดลองไว้ที่ไหน
+
+### ฟังก์ชันสำคัญ
+
+| ฟังก์ชัน | คำอธิบาย |
+|----------|----------|
+| `mlflow.set_tracking_uri(uri)` | กำหนด URL ของ MLflow Server |
+| `mlflow.get_tracking_uri()` | ตรวจสอบ URL ที่กำหนดไว้ |
+
+### ตัวอย่างโค้ด
+
+```python
+import mlflow
+
+# กำหนด Tracking URI ไปยัง MLflow Server
+mlflow.set_tracking_uri("http://127.0.0.1:8080")
+
+# ตรวจสอบว่าเชื่อมต่อถูกต้อง
+print(f"MLflow Tracking URI: {mlflow.get_tracking_uri()}")
+```
+
+### ผลลัพธ์ที่คาดหวัง
+
+```
+✅ MLflow Tracking URI: http://127.0.0.1:8080
+```
+
+### ทางเลือกอื่นสำหรับ Tracking URI
+
+| ประเภท | ตัวอย่าง URI | คำอธิบาย |
+|--------|--------------|----------|
+| Local File | `file:///path/to/mlruns` | เก็บในโฟลเดอร์ local |
+| Remote Server | `http://server:5000` | เก็บบน MLflow Server |
+| Databricks | `databricks` | เก็บบน Databricks |
+| SQLite | `sqlite:///mlflow.db` | เก็บใน SQLite database |
+
+---
+
+## ส่วนที่ 2: การสร้าง Experiment
+
+### แนวคิด
+
+**Experiment** คือกลุ่มของ Runs ที่เกี่ยวข้องกัน เปรียบเสมือน "โปรเจกต์" หรือ "หัวข้อการทดลอง"
+
+```
+Experiment: fraud-detection-project
+├── Run 1: baseline-model
+├── Run 2: lstm-v1
+├── Run 3: lstm-v2-tuned
+└── Run 4: transformer-model
+```
+
+### หลักการตั้งชื่อ Experiment
+
+| ✅ ชื่อที่ดี | ❌ ชื่อที่ควรหลีกเลี่ยง |
+|-------------|------------------------|
+| `fraud-detection-lstm` | `test` |
+| `customer-churn-prediction` | `experiment1` |
+| `image-classification-resnet` | `my_model` |
+
+### ฟังก์ชันสำคัญ
+
+| ฟังก์ชัน | คำอธิบาย |
+|----------|----------|
+| `mlflow.set_experiment(name)` | สร้างหรือเลือก Experiment |
+| `mlflow.get_experiment_by_name(name)` | ดึงข้อมูล Experiment |
+
+### ตัวอย่างโค้ด
+
+```python
+# สร้างหรือเลือก Experiment
+experiment_name = "mlflow-tracking-lab"
+mlflow.set_experiment(experiment_name)
+
+# ดูข้อมูล Experiment
+experiment = mlflow.get_experiment_by_name(experiment_name)
+print(f"Experiment Name: {experiment.name}")
+print(f"Experiment ID: {experiment.experiment_id}")
+print(f"Artifact Location: {experiment.artifact_location}")
+print(f"Lifecycle Stage: {experiment.lifecycle_stage}")
+```
+
+### ผลลัพธ์ที่คาดหวัง
+
+```
+📁 Experiment Name: mlflow-tracking-lab
+🆔 Experiment ID: 1
+📂 Artifact Location: mlflow-artifacts:/1
+🔄 Lifecycle Stage: active
+```
+
+### คุณสมบัติของ Experiment Object
+
+| คุณสมบัติ | คำอธิบาย |
+|-----------|----------|
+| `name` | ชื่อ Experiment |
+| `experiment_id` | ID เฉพาะของ Experiment |
+| `artifact_location` | ที่เก็บ Artifacts |
+| `lifecycle_stage` | สถานะ (`active` หรือ `deleted`) |
+| `tags` | Tags ที่กำหนด |
+
+---
