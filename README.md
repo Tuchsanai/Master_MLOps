@@ -28,6 +28,14 @@ Repository ประกอบการเรียนการสอนราย
   <a href="https://github.com/Tuchsanai/Master_MLOps">https://github.com/Tuchsanai/Master_MLOps</a>
 </p>
 
+## กลุ่มไลน์ของรายวิชา
+
+สแกน QR code เพื่อเข้ากลุ่ม LINE ของรายวิชา (ประกาศข่าวสาร และถาม-ตอบ)
+
+<p align="center">
+  <img src="images/qr_line_group.png" alt="QR code: กลุ่ม LINE ของรายวิชา" width="220">
+</p>
+
 ## คำอธิบายรายวิชา
 
 ### ภาษาไทย
