@@ -527,16 +527,16 @@ def secret():
 
 
 # ------------------------------------------------------------------ Git ช่วยงาน ML ตรงไหน (จับคู่ทีละข้อ)
-QA = [("โค้ดเทรนอยู่ที่ไหน นอกจากในเครื่องเรา", [("private repository บน GitHub และ ", False), ("git push", True)], "LAB 1, 2"),
-      ("ผลที่รายงานมาจากโค้ดรุ่นใด", [("commit ที่มีทั้ง ", False), ("train.py", True), (" และ ", False), ("result.txt", True)], "LAB 2, 3"),
-      ("ผลตกจากเมื่อวาน เราแก้อะไรไป", [("git status", True), (" และ ", False), ("git diff", True)], "LAB 3"),
-      ("รุ่นก่อนหน้าได้ผลเท่าไร", [("git log", True), (" และ ", False), ("git diff HEAD~1 HEAD", True)], "LAB 3"),
-      ("กันโมเดลกับข้อมูลไม่ให้ขึ้น repository", [(".gitignore", True)], "LAB 3")]
+QA = [("โค้ดเทรนอยู่ที่ไหน นอกจากในเครื่องเรา", [("private repository บน GitHub และ ", False), ("git push", True)]),
+      ("ผลที่รายงานมาจากโค้ดรุ่นใด", [("commit ที่มีทั้ง ", False), ("train.py", True), (" และ ", False), ("result.txt", True)]),
+      ("ผลตกจากเมื่อวาน เราแก้อะไรไป", [("git status", True), (" และ ", False), ("git diff", True)]),
+      ("รุ่นก่อนหน้าได้ผลเท่าไร", [("git log", True), (" และ ", False), ("git diff HEAD~1 HEAD", True)]),
+      ("กันโมเดลกับข้อมูลไม่ให้ขึ้น repository", [(".gitignore", True)])]
 
 
 def match(n):
     o = t(30, 34, "คำถามในงาน ML", 20, fill=WD, w=700) + t(790, 34, "Git ตอบด้วย", 20, fill=RP, w=700)
-    for k, (q, ans, lab) in enumerate(QA):
+    for k, (q, ans) in enumerate(QA):
         y = 54 + k * 112
         cur, done = k == n - 1, k < n
         o += r(20, y, 590, 88, "#fff", ORANGE if cur else WD, 10, 4 if cur else 2) + num(60, y + 44, k + 1, ORANGE if cur else WD, 20)
@@ -544,7 +544,7 @@ def match(n):
         if done:
             o += arrow(616, y + 44, 770, y + 44, ORANGE if cur else RP, 5 if cur else 3)
             o += r(778, y, 658, 88, "#fff" if not cur else "#fff8ef", ORANGE if cur else RP, 10, 4 if cur else 2)
-            o += rich(800, y + 53, ans, 22, fill=INK, w=500) + r(1316, y + 27, 104, 34, RP, "none", 17) + t(1368, y + 50, lab, 16, "middle", "#fff", 700)
+            o += rich(800, y + 53, ans, 22, fill=INK, w=500)
         else:
             o += r(778, y, 658, 88, "none", FAINT, 10, 2, "8 6")
     return svg(1456, 620, o)
