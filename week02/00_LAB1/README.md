@@ -1,124 +1,188 @@
-# LAB 1 · สร้าง private repository และ token แล้ว clone เข้า devtools
+# LAB 1 · จากหน้าแรก GitHub ถึงโปรเจกต์แรกใน devtools
 
 [เตรียม devtools ใน Week 01](../../week01/01_Docker_VSCode_Setup/README.md) · [ทฤษฎี Week 02](../README.md) · [LAB 2 →](../01_LAB2/README.md)
 
-ใช้บัญชี GitHub ของตัวเองและ container `devtools` จาก Week 01 เปิด JupyterLab ที่ `localhost:8885/lab` สำหรับขั้นตอนใน Terminal
+ทีมของคุณกำลังพัฒนาโมเดลคัดแยกคำร้องเร่งด่วน วันนี้เราจะสร้างที่เก็บโค้ดส่วนตัวชื่อ **`complaint-urgency`** บน GitHub แล้วคัดลอกโปรเจกต์ลงใน `devtools` เมื่อจบแล็บ คุณจะตรวจได้ว่าไฟล์ในเครื่องมาจาก GitHub รุ่นไหน และจะได้ลองแก้ไฟล์โดยไม่กระทบงานจริง
 
-> ภาพ GitHub ใช้ชื่อบัญชี `student` และแทนค่า token ด้วย `X` อย่าใส่ token ใน URL หรือไฟล์ของโปรเจกต์ และอย่าให้ติดไปในภาพหน้าจอที่ส่งงาน
-
-> ภาพ Terminal ใช้ธีมสีเข้ม หน้าจอจริงอาจเป็นพื้นขาวตามค่าเริ่มต้น
-
-**สถานการณ์** โค้ดเทรนอยู่ใน container เครื่องเดียว ทีมต้องมีที่เก็บกลางที่คนนอกมองไม่เห็น และ `devtools` ต้องส่งงานขึ้นไปได้โดยไม่ใช้รหัสผ่านบัญชี
-
-**ผลที่ต้องได้** โฟลเดอร์ `/workspace/complaint-urgency` ใน `devtools` ที่ `git status` ขึ้น `Your branch is up to date with 'origin/main'`
-
-LAB 1 มี 3 ช่วง (ช่วงที่ 1–2 ทำในเบราว์เซอร์ที่ [github.com](https://github.com) ต้องมีบัญชีและเข้าสู่ระบบแล้ว)
-
-| ช่วง | ขั้นที่ | ทำที่ไหน | ผลที่ได้ |
-|---|---|---|---|
-| 1 สร้าง private repository | 1–2 | github.com | repository `complaint-urgency` |
-| 2 สร้าง token | 3–7 | github.com | token ที่ขึ้นต้นด้วย `github_pat_` เก็บไว้ในที่ปลอดภัย |
-| 3 ตั้งค่า Git และ clone | 8–11 | Terminal ของ JupyterLab | โฟลเดอร์ `/workspace/complaint-urgency` |
-
-**token ใน LAB 1 ใช้ 4 จังหวะ**
-
-| จังหวะ | ทำที่ไหน | ทำอะไร |
+| ช่วง | เปิดที่ไหน | ผ่านเมื่อ |
 |---|---|---|
-| 1 สร้าง | github.com | **Settings → Developer settings → Fine-grained tokens** (ขั้นที่ 3–7) |
-| 2 คัดลอกทันที | github.com | GitHub แสดง token ให้เห็นครั้งเดียว (ขั้นที่ 7) |
-| 3 ให้ Git จำชั่วคราว | Terminal | `credential.helper cache` จำไว้ 4 ชั่วโมง ไม่เขียนลงไฟล์ (ขั้นที่ 9) |
-| 4 วางแทนรหัสผ่าน | Terminal | วางที่ช่อง `Password` ตอน `git clone` (ขั้นที่ 10) |
+| [ก · สร้างที่เก็บโค้ด](#repo) | GitHub ในเบราว์เซอร์ | เห็นป้าย Private และไฟล์ `README.md` |
+| [ข · สร้าง token](#pat) | Settings ของบัญชี GitHub | เลือกโปรเจกต์เดียวและเก็บ token ไว้ส่วนตัว |
+| [ค · ตั้งค่า Git และ clone](#clone) | Terminal ของ JupyterLab | เห็น `main` และ `Initial commit` |
+| [ง · ทดลอง 4 ชุด](#experiments) | Terminal และหน้าโปรเจกต์ | อธิบายได้ว่าไฟล์ ประวัติ และสำเนาเกี่ยวข้องกันอย่างไร |
+| [แก้ปัญหา](#help) | ดูตามข้อความที่พบ | กลับไปทำขั้นที่ติดอยู่ได้ |
 
-## ขั้นที่ 1 สร้าง private repository
+> [!CAUTION]
+> **หยุดแชร์หน้าจอก่อนสร้าง token** ปิดการบันทึกวิดีโอและอย่าถ่ายภาพหน้าที่แสดงรหัส ห้ามส่ง token ให้เพื่อน ผู้สอน หรือแชต ห้ามใส่ใน URL คำสั่ง หรือไฟล์งาน หากเผลอเผยแพร่ ให้เพิกถอน token นั้นใน GitHub ทันที แล้วสร้างใหม่
 
-![ภาพเคลื่อนไหว สร้าง repository: พิมพ์ชื่อ complaint-urgency เลือก Private เปิด Add README แล้วกด Create repository](../assets/lab1-a-create-repo.gif)
+## ก่อนเริ่ม
 
-*ภาพเคลื่อนไหวประกอบจากภาพหน้าจอจริงของ GitHub 4 ภาพ กรอบแดง เลขกำกับ และแถบคำอธิบายเพิ่มเข้าไปภายหลัง (14 วินาที วนซ้ำ)*
+- เตรียมบัญชี GitHub ส่วนตัว ถ้ายังไม่มี ให้เปิด [github.com](https://github.com/) เลือก **Sign up** แล้วทำตามคำแนะนำเพื่อยืนยันบัญชี ผู้ที่มีบัญชีแล้วเลือก **Sign in** และยืนยันตัวตนด้วยตนเอง
+- เตรียม container `devtools` จาก Week 01 ให้ทำงานอยู่ เปิด [JupyterLab](http://localhost:8885/lab) ไว้อีกแท็บ ยังไม่ต้องพิมพ์คำสั่ง
+- ภาพในบทนี้ใช้ **กรอบแดง** ชี้จุดที่ต้องดู และใช้ **แถบทึบ** ปิดชื่อบัญชีหรือรูปโปรไฟล์ บนจอของคุณจะเห็นข้อมูลของตัวเอง คลิกภาพเพื่อดูขนาดเต็มได้
 
-1. เปิด `github.com/new` (หรือกดปุ่ม **+** มุมขวาบน แล้วเลือก **New repository**)
-2. ช่อง **Repository name** พิมพ์ `complaint-urgency` รอจนขึ้นข้อความสีเขียว `complaint-urgency is available.`
+<a id="repo"></a>
 
-![ช่อง Repository name พิมพ์ complaint-urgency และมีข้อความสีเขียวว่าใช้ชื่อนี้ได้](../assets/lab1-01-repo-name.png)
+## ก · สร้างที่เก็บโค้ดบน GitHub
 
-3. ที่ **Choose visibility** คลิกปุ่ม **Public** แล้วเลือก **Private**
+### ขั้นที่ 1 เริ่มจากหน้าแรก
 
-![เมนู Choose visibility เปิดอยู่ มีตัวเลือก Public และ Private](../assets/lab1-02-repo-private.png)
+**1.1 หาเมนูสร้างโปรเจกต์** พิมพ์ `github.com` ในแถบที่อยู่แล้วกด Enter เมื่อเข้าสู่ระบบแล้ว ให้มองหาแถบด้านบนที่มีโลโก้ GitHub และคำว่า **Dashboard** เนื้อหาด้านล่างของแต่ละคนอาจต่างกัน คลิกปุ่ม **+ ▾** ด้านขวาบน
 
-4. เปิดสวิตช์ **Add README** ให้เป็น **On** แล้วกด **Create repository**
+![แถบ Dashboard ของ GitHub กรอบแดงชี้ปุ่มบวกทางขวา](images/01-dashboard.png)
 
-![หน้าสร้าง repository ตั้งเป็น Private เปิด Add README และปุ่ม Create repository](../assets/lab1-03-repo-readme-create.png)
+**1.2 เลือก New repository** คำว่า repository หรือ repo หมายถึงที่เก็บไฟล์พร้อมประวัติการแก้ไขของโปรเจกต์หนึ่ง
 
-| ค่าที่ตั้ง | เหตุผล |
+![เมนูปุ่มบวก เลือก New repository ระหว่าง New issue และ Import repository](images/02-new-repository.png)
+
+ถ้าหาปุ่มบวกไม่เจอ ให้เปิด [หน้าสร้าง repository](https://github.com/new) โดยตรง
+
+**1.3 ตั้งชื่อ** เมื่อเห็นหัวข้อ **Create a new repository** ให้ตรวจว่า **Owner** เป็นบัญชีส่วนตัวของคุณ ในช่อง **Repository name** พิมพ์ `complaint-urgency` ให้ตรงทั้งตัวสะกดและขีดกลาง เว้น **Description** ว่างได้
+
+![ช่อง Owner ถูกปิดไว้ ส่วนช่อง Repository name มีชื่อ complaint-urgency และข้อความสีเขียว](images/03-general.png)
+
+รอเครื่องหมายถูกและข้อความ **complaint-urgency is available.** หากชื่อนี้มีอยู่แล้วในบัญชีคุณ ให้เปิดดูโปรเจกต์เดิมก่อน หากเป็นงานเดิมของแล็บนี้ให้ตรวจตามขั้นที่ 2 โดยไม่ลบหรือสร้างซ้ำ
+
+**1.4 กำหนดว่าใครเห็นงานได้** เลื่อนลงมาที่ **Configuration** ดูค่าด้านขวาของ **Choose visibility** ภาพนี้แสดงค่าเริ่มต้น ให้คลิก **Public ▾** เพื่อเปิดรายการ
+
+![ค่าก่อนเปลี่ยนในแบบฟอร์มแสดง Public และ Add README เป็น Off](images/04-configuration.png)
+
+เลือก **Private** ที่มีรูปกุญแจ เพื่อจำกัดผู้ที่เข้าถึงงานได้ หากหน้าของคุณแสดง Private อยู่แล้ว ให้ข้ามไปข้อ 1.5
+
+![ตัวเลือก Private พร้อมไอคอนกุญแจอยู่ใต้ Public](images/05-private.png)
+
+**1.5 เปิด Add README** คลิกสวิตช์ด้านขวาให้ขึ้น **On** เพื่อให้ GitHub สร้างไฟล์แนะนำโปรเจกต์และบันทึกประวัติครั้งแรก หรือ *Initial commit* ตรวจสองจุดในกรอบแดงก่อนเลื่อนต่อ
+
+![ตรวจ Choose visibility เป็น Private และ Add README เป็น On](images/06-readme.png)
+
+**1.6 สร้างโปรเจกต์** คงค่า **No .gitignore** และ **No license** ไว้ ถ้ามี **Choose hash algorithm** ให้คงค่า **SHA-1** ตามตัวอย่าง ใน LAB 3 เราจะเขียน `.gitignore` เอง จากนั้นกด **Create repository** เพียงครั้งเดียว
+
+![ส่วนท้ายแบบฟอร์มพร้อมค่าตัวอย่างและปุ่ม Create repository สีเขียว](images/07-create.png)
+
+### ขั้นที่ 2 ตรวจผลและเก็บที่อยู่สำหรับ clone
+
+ในแท็บ **Code** ให้ตรวจว่าชื่อโปรเจกต์ถูกต้อง มีป้าย **Private** และมีไฟล์ **README.md** สำหรับงานที่เพิ่งสร้างควรเห็น branch `main` และประวัติ 1 commit
+
+![ภาพตัวอย่างหลังสร้างจากคู่มือเดิม แสดง Private และ README.md โดยใช้บัญชีสมมติ student](../assets/lab1-04-repo-created.png)
+
+*ภาพผลลัพธ์นี้มาจากคู่มือเดิมและใช้ชื่อสมมติ student รหัส commit บนหน้าจอของคุณจะแตกต่างออกไป*
+
+คลิกปุ่มสีเขียว **Code ▾** เลือก **Local → HTTPS** ดูที่อยู่ที่ลงท้ายด้วย `/complaint-urgency.git` นี่คือ URL ที่จะใช้ในขั้นที่ 10 ให้เปิดแท็บนี้ค้างไว้ แล้วเปิด [GitHub หน้าแรก](https://github.com/) ในอีกแท็บสำหรับช่วง ข
+
+> **ลองคิดก่อนทำต่อ** ถ้าสลับกลับไปดู JupyterLab ตอนนี้ จะเห็นโปรเจกต์ใหม่แล้วหรือยัง
+>
+> ตอนนี้ GitHub มีโปรเจกต์แล้ว ส่วนใน `devtools` จะมีสำเนาเมื่อเราใช้ `git clone`
+
+[วิธีสร้าง repository ในคู่มือ GitHub](https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-new-repository)
+
+<a id="pat"></a>
+
+## ข · สร้าง Fine-grained personal access token
+
+GitHub ที่เปิดใน Chrome กับ Git ที่ทำงานใน `devtools` ยืนยันตัวตนแยกกัน แล็บนี้ใช้ personal access token หรือ PAT สำหรับ Git ผ่าน HTTPS เราจะให้สิทธิ์เขียนเฉพาะโปรเจกต์นี้ เพื่อใช้ส่งโค้ดใน LAB 2 ด้วย
+
+### ขั้นที่ 3 เดินจากหน้าแรกไปยังแบบฟอร์ม token
+
+**3.1 เปิดเมนูบัญชี** คลิกรูปโปรไฟล์ที่มุมขวาบนของ GitHub ตรงตำแหน่งแถบทึบในภาพ
+
+![ตำแหน่งรูปโปรไฟล์ด้านขวาของไอคอนกล่องข้อความ](images/08-avatar.png)
+
+**3.2 เลือก Settings** ในเมนูที่เปิดออกมา หากยังไม่เห็น ให้เลื่อนลงจนพบรูปเฟืองและคำว่า **Settings** ใช้เมนูของบัญชีตรงนี้ เพราะแท็บ Settings ในหน้า repository ใช้ตั้งค่าเฉพาะโปรเจกต์
+
+![เมนูบัญชีแสดง Settings เหนือ Copilot settings](images/09-settings.png)
+
+**3.3 เปิด Developer settings** มองที่เมนูฝั่งซ้าย เลื่อนลงจนถึงท้ายรายการใต้ **Archives** แล้วคลิก **Developer settings**
+
+![ตำแหน่ง Developer settings ใต้รายการ Security log และ Sponsorship log](images/10-developer.png)
+
+**3.4 เลือกชนิด token** คลิก **Personal access tokens** เพื่อกางรายการ แล้วคลิก **Fine-grained tokens** ตัวเลือกนี้กำหนดสิทธิ์แยกตาม repository ได้
+
+![เมนู Fine-grained tokens อยู่เหนือ Tokens classic](images/11-token-menu.png)
+
+**3.5 เปิดฟอร์ม** หากยังไม่เคยสร้าง token จะเห็นข้อความ **No fine-grained tokens created** กด **Generate new token** เพื่อเปิดแบบฟอร์ม ถ้ามีรายการเดิมอยู่แล้ว ให้มองหาปุ่มชื่อเดียวกันโดยไม่แก้ไขรายการเดิม
+
+![หน้ารายการว่างและปุ่ม Generate new token เพื่อเปิดแบบฟอร์ม](images/12-generate-new.png)
+
+หาก GitHub ขอให้ยืนยันตัวตนอีกครั้ง ให้จัดการด้วยตนเองในหน้าของ GitHub ขณะหยุดแชร์หน้าจอ หากหาเมนูไม่พบ ใช้ [ลิงก์ไปยังแบบฟอร์ม](https://github.com/settings/personal-access-tokens/new)
+
+### ขั้นที่ 4 ตั้งชื่อ เจ้าของ และอายุ
+
+พิมพ์ `devtools-mlops` ในช่อง **Token name** ชื่อนี้ช่วยให้จำได้ว่าคุณสร้าง token ไว้ใช้กับอะไร รหัสลับที่จะใช้ตอน clone จะปรากฏหลังยืนยันในขั้นที่ 7 เท่านั้น
+
+![ตัวอย่างชื่อ devtools-mlops ในช่อง Token name](images/13-token-name.png)
+
+เว้น **Description** ว่างได้ ตรวจ **Resource owner** ให้ตรงกับ Owner ในข้อ 1.3 แล้วเปิด **Expiration** เลือก **90 days** ให้ดูจำนวนวันในกรอบแดง วันที่จริงขึ้นกับวันที่คุณสร้าง
+
+![ตัวเลือก 90 days ในรายการ Expiration ก่อนเลือก](images/14-expiration.png)
+
+### ขั้นที่ 5 จำกัดขอบเขตไว้ที่โปรเจกต์เดียว
+
+ที่ **Repository access** ลองอ่านตัวเลือกก่อนคลิก ค่า **Public repositories** อย่างเดียวจะไม่ครอบคลุมโปรเจกต์ Private ของเรา ส่วน **All repositories** กว้างเกินงานนี้ เลือก **Only select repositories**
+
+![เปรียบเทียบสามตัวเลือกใน Repository access โดยกรอบแดงชี้ Only select repositories](images/15-access.png)
+
+ปุ่ม **Select repositories** จะปรากฏขึ้น คลิกแล้วค้นหา `complaint-urgency` ติ๊กเฉพาะโปรเจกต์นั้น จากนั้นปิดรายการ
+
+![หลังเลือก Only select repositories จะเห็นปุ่ม Select repositories และอายุ 90 days](images/16-select.png)
+
+**จุดตรวจ** ต้องเลือกไว้ 1 repository และชื่อตรงกับขั้นที่ 2 ถ้าค้นไม่พบให้ตรวจ Resource owner ก่อน การจำกัดนี้ยังคงอนุญาตให้อ่าน repository สาธารณะตามปกติ
+
+### ขั้นที่ 6 กำหนดสิทธิ์สำหรับอ่านและส่งโค้ด
+
+**6.1** ที่หัวข้อ **Permissions** อยู่ในแท็บ **Repositories** แล้วคลิก **Add permissions**
+
+![กรอบแดงชี้ Add permissions ในแท็บ Repositories](images/17-permissions.png)
+
+**6.2** พิมพ์ `Contents` ในช่องค้นหา ติ๊กช่องด้านหน้าผลลัพธ์ **Contents** แล้วคลิกพื้นที่ว่างเพื่อปิดรายการ
+
+![ผลการค้นหา Contents และช่องที่ต้องเลือก](images/18-search.png)
+
+**6.3** สังเกตว่ามีสองแถว GitHub เพิ่ม **Metadata** ให้โดยอัตโนมัติ ให้คลิก **Access: Read-only** เฉพาะแถว **Contents**
+
+![สิทธิ์เริ่มต้นสองแถว กรอบแดงชี้ Access ของ Contents แถวบน](images/19-access.png)
+
+**6.4** เลือก **Read and write** เพื่อให้ส่งโค้ดกลับขึ้น GitHub ได้ใน LAB 2 ปล่อย Metadata เป็น **Read-only**
+
+![เมนูของ Contents เลือก Read and write](images/19-contents.png)
+
+### ขั้นที่ 7 ตรวจครั้งสุดท้ายแล้วเก็บ token ส่วนตัว
+
+| ตรวจอะไร | ค่าที่ควรเห็น |
 |---|---|
-| Private | โค้ดและผลของทีมไม่ควรเปิดให้ทุกคนเห็น |
-| Add README | ทำให้ repository มี commit แรก จึง `clone` ลงมาแล้วมี branch `main` พร้อมใช้ |
+| เจ้าของและโปรเจกต์ | บัญชีตัวเอง เลือก `complaint-urgency` เพียงรายการเดียว |
+| วันหมดอายุ | 90 วันนับจากวันสร้าง |
+| Contents | Read and write |
+| Metadata | Read-only |
+| สิทธิ์เพิ่มเติมใน Account | ไม่มี |
 
-## ขั้นที่ 2 ตรวจ repository ที่ได้
+> [!WARNING]
+> **ปิดแชร์หน้าจอและหยุดบันทึกภาพตอนนี้** ตั้งแต่กดปุ่มด้านล่าง ให้ทำส่วนนี้เองโดยไม่มีใครมองเห็นหน้าจอ
 
-![หน้า repository complaint-urgency มีป้าย Private และไฟล์ README.md](../assets/lab1-04-repo-created.png)
+![ตำแหน่งปุ่ม Generate token ที่ท้ายฟอร์ม ก่อนแสดงรหัสลับ](images/20-generate.png)
 
-ต้องเห็น 2 อย่าง: ป้าย **Private** ข้างชื่อ repository และไฟล์ `README.md` ในรายการไฟล์
+1. คลิก **Generate token** หากมีหน้าสรุปให้ตรวจว่าเข้าถึงเพียงโปรเจกต์ที่เลือกและมีสิทธิ์ตรงกับตาราง แล้วจึงยืนยัน
+2. เมื่อเห็นรหัส ให้คัดลอกทันทีและเก็บในโปรแกรมจัดการรหัสผ่านส่วนตัว เพื่อใช้ในขั้นที่ 10 และสัปดาห์ถัดไป GitHub จะแสดงรหัสนี้ครั้งเดียว
+3. ปิดหน้าที่แสดงรหัสก่อนกลับไปแชร์หน้าจอ หากปิดก่อนเก็บรหัส ให้เพิกถอนรายการที่เพิ่งสร้างและสร้างใหม่ ห้ามใช้ภาพหน้าจอเก็บรหัส
 
-> **ช่วงสร้าง token (ขั้นที่ 3–7)** ทำในเบราว์เซอร์ทั้งหมด ภาพเคลื่อนไหวแต่ละภาพเป็นหน้า GitHub ทั้งหน้าจอ เปลี่ยนภาพทุก 2–2.5 วินาที เลขในกรอบแดงตรงกับเลขข้อใต้ภาพ ระหว่างทาง GitHub อาจขอให้ยืนยันรหัสผ่านหรือ 2FA อีกครั้ง (sudo mode) ให้ยืนยันตามปกติ แล้วทำขั้นต่อไป
+ศึกษาวิธีตรวจสิทธิ์และเพิกถอนจาก [คู่มือ personal access token ของ GitHub](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens)
 
-## ขั้นที่ 3 ไปที่หน้าสร้าง token
+<a id="clone"></a>
 
-![ภาพเคลื่อนไหว หน้า GitHub ทั้งหน้าจอ คลิกรูปโปรไฟล์ เลือก Settings เลื่อนเมนูซ้ายไปที่ Developer settings เลือก Personal access tokens และ Fine-grained tokens แล้วกด Generate new token](../assets/lab1-p1-token-menu.gif)
+## ค · ตั้งค่า Git และ clone ลงใน devtools
 
-*ภาพเคลื่อนไหวจากภาพหน้าจอจริงของ GitHub ทั้งหน้าจอ แถบที่อยู่ด้านบน กรอบแดง เลขกำกับ และแถบคำอธิบายเพิ่มเข้าไปภายหลัง*
+### ขั้นที่ 8 เปิด Terminal และตั้งชื่อผู้ทำงาน
 
-1. คลิก **รูปโปรไฟล์** มุมขวาบน แล้วเลือก **Settings**
-2. เลื่อนเมนูด้านซ้ายลงล่างสุด คลิก **Developer settings**
-3. คลิก **Personal access tokens** แล้วเลือก **Fine-grained tokens**
-4. กด **Generate new token**
+กลับไปที่ [JupyterLab](http://localhost:8885/lab) กด **+** เปิด Launcher แล้วเลือก **Terminal** ในกลุ่ม **Other** พิมพ์คำสั่งทีละบรรทัด กด Enter หลังแต่ละคำสั่ง ไม่ต้องพิมพ์เครื่องหมายหน้าพรอมต์ เช่น `$` หรือ `#`
 
-ทางลัด: พิมพ์ `github.com/settings/personal-access-tokens/new` ในแถบที่อยู่ จะไปถึงฟอร์มเดียวกัน
+```bash
+git --version
+cd /workspace
+pwd
+```
 
-## ขั้นที่ 4 ตั้งชื่อ อายุ และจำกัดให้ token เข้าถึง repository เดียว
+บรรทัดแรกควรแสดง `git version` ตามด้วยเลขรุ่น ส่วน `pwd` ต้องพิมพ์ `/workspace` ถ้าเปิด JupyterLab ไม่ได้ ให้ตรวจว่า container `devtools` ทำงานอยู่ตาม [คู่มือ Week 01](../../week01/01_Docker_VSCode_Setup/README.md)
 
-![ภาพเคลื่อนไหว ฟอร์ม New fine-grained personal access token พิมพ์ชื่อ devtools-mlops เลือกอายุ 90 days เลือก Only select repositories แล้วเลือก complaint-urgency](../assets/lab1-p2-token-form.gif)
-
-*ภาพเคลื่อนไหวจากภาพหน้าจอจริงของ GitHub ครอบคลุมขั้นที่ 4 และ 5*
-
-1. ช่อง **Token name** พิมพ์ `devtools-mlops`
-2. ที่ **Expiration** เลือก **90 days** (ช่อง **Resource owner** ปล่อยเป็นชื่อบัญชีของเรา)
-
-## ขั้นที่ 5 เลือก repository ที่ token เข้าถึงได้
-
-3. ที่ **Repository access** เลือก **Only select repositories**
-4. คลิก **Select repositories** พิมพ์ `complaint-urgency` แล้วติ๊กเลือก ปิดหน้าต่างเลือก แล้วตรวจว่าขึ้น **Selected 1 repository.**
-
-## ขั้นที่ 6 ให้สิทธิ์ Contents แบบ Read and write
-
-![ภาพเคลื่อนไหว ส่วน Permissions กด Add permissions ค้นหาและติ๊ก Contents เปลี่ยน Access เป็น Read and write แล้วตรวจว่ามี Metadata Read-only](../assets/lab1-p3-token-permission.gif)
-
-*ภาพเคลื่อนไหวจากภาพหน้าจอจริงของ GitHub*
-
-1. ที่หัวข้อ **Permissions** กด **Add permissions** พิมพ์ `Contents` แล้วติ๊กเลือก
-2. ที่แถว **Contents** คลิกปุ่ม **Access: Read-only** แล้วเลือก **Read and write**
-3. ตรวจว่าแถว Contents เป็น **Read and write** ส่วน **Metadata: Read-only** GitHub เพิ่มให้เอง ไม่ต้องแก้
-
-ถ้าปล่อย Contents เป็น Read-only ขั้นที่ 10 จะ `clone` ได้ แต่ `git push` ใน LAB 2 จะไม่ผ่าน
-
-## ขั้นที่ 7 สร้าง token และคัดลอกเก็บไว้
-
-![ภาพเคลื่อนไหว กด Generate token กด Generate token ในหน้าต่างยืนยัน แล้วกดปุ่มคัดลอก token ที่ขึ้นต้นด้วย github_pat_](../assets/lab1-p4-token-generate.gif)
-
-*ภาพเคลื่อนไหวจากภาพหน้าจอจริงของ GitHub ค่า token ในภาพถูกแทนด้วยตัวอักษร X และ token นี้ถูกลบทิ้งแล้ว*
-
-1. เลื่อนลงล่างสุด กด **Generate token**
-2. GitHub แสดงสรุป: 2 permissions for 1 repository กด **Generate token** อีกครั้ง
-3. กดปุ่มคัดลอกท้ายช่อง token แล้ววางเก็บไว้ในที่ปลอดภัยบนเครื่องของเรา เช่น โปรแกรมจัดการรหัสผ่าน ห้ามเก็บไว้ในโฟลเดอร์ของโปรเจกต์ และต้องใช้ token นี้อีกใน Week 03 และ 04
-
-**GitHub แสดง token ให้เห็นครั้งเดียว** ถ้าปิดหน้านี้ก่อนคัดลอก ต้องลบ token แล้วสร้างใหม่ตั้งแต่ขั้นที่ 3
-
-## ขั้นที่ 8 ตั้งชื่อและอีเมลของผู้ commit
-
-![ภาพเคลื่อนไหว ใน Terminal ของ JupyterLab พิมพ์ git config 4 คำสั่ง แล้วตรวจด้วย git config --global --list](../assets/lab1-e-git-config.gif)
-
-*ภาพเคลื่อนไหวประกอบจากภาพหน้าจอจริงของ Terminal ใน JupyterLab ที่พิมพ์คำสั่งจริงใน `devtools` แถบคำแนะนำด้านล่างเพิ่มเข้าไปภายหลัง ครอบคลุมขั้นที่ 8 และ 9 (12 วินาที วนซ้ำ)*
-
-เปิด JupyterLab ที่ `localhost:8885/lab` คลิก **Terminal** แล้วพิมพ์ทีละคำสั่ง ใช้ชื่อและอีเมลของตัวเอง
+แทนชื่อและอีเมลตัวอย่างด้วยข้อมูลที่คุณต้องการให้ปรากฏใน commit หากต้องการเก็บอีเมลส่วนตัวไว้ ให้ใช้ที่อยู่ **noreply** ของบัญชีตนเองจาก [GitHub → Settings → Emails](https://github.com/settings/emails)
 
 ```bash
 git config --global user.name "Somchai Student"
@@ -126,86 +190,219 @@ git config --global user.email "student@example.com"
 git config --global init.defaultBranch main
 ```
 
-| คำสั่ง | ทำอะไร |
-|---|---|
-| `user.name`, `user.email` | ชื่อและอีเมลที่จะถูกบันทึกในทุก commit ควรใช้อีเมลเดียวกับบัญชี GitHub |
-| `init.defaultBranch main` | ให้ repository ที่สร้างใหม่ในเครื่องใช้ชื่อ branch หลักว่า `main` เหมือน GitHub ตั้งครั้งเดียวแล้วใช้ได้ตลอดวิชา |
+- `user.name` และ `user.email` ระบุผู้สร้าง commit ส่วนการยืนยันตัวตนกับ GitHub จะเกิดตอน clone
+- `init.defaultBranch` กำหนดชื่อ branch เริ่มต้นเมื่อสร้าง repository ใหม่ในเครื่อง ส่วนการ clone จะอิง branch เริ่มต้นของปลายทาง
+- `--global` มีผลกับทุก repository ของผู้ใช้คนนี้ใน container ใช้กับ `devtools` ส่วนตัวของคุณ
 
-## ขั้นที่ 9 ให้ Git จำ token ไว้ในหน่วยความจำ
+### ขั้นที่ 9 ให้ Git จำ token ชั่วคราวในหน่วยความจำ
 
 ```bash
 git config --global credential.helper "cache --timeout=14400"
-git config --global --list
+git config --global --get credential.helper
 ```
 
-ผลที่ต้องได้
+ตรวจว่าผลบรรทัดสุดท้ายเป็น `cache --timeout=14400` คำสั่งนี้ตั้งเวลาไว้ **4 ชั่วโมง** เมื่อ Git รับรหัสสำเร็จจึงเริ่มจำรหัสในหน่วยความจำ ยังไม่ต้องพิมพ์ token ในขั้นนี้ อายุ 90 วันที่ตั้งใน GitHub เป็นอีกค่าหนึ่ง
 
-```text
-user.name=Somchai Student
-user.email=student@example.com
-init.defaultbranch=main
-credential.helper=cache --timeout=14400
+<details>
+<summary>ดูภาพสาธิตการตั้งค่า Git ด้วยบัญชีตัวอย่างและวิธีตรวจค่าทีละรายการ</summary>
+
+![ภาพสาธิตเดิมใน Terminal ตั้งชื่อ อีเมล branch และเวลาเก็บ token ด้วยข้อมูลสมมติ](../assets/lab1-e-git-config.gif)
+
+ภาพเดิมแสดงรายการค่าทั้งหมดด้วยข้อมูลสมมติ ในเครื่องจริงให้ตรวจเฉพาะค่าที่ต้องการ และอย่าแชร์ภาพที่มีอีเมลส่วนตัว
+
+```bash
+git config --global --get user.name
+git config --global --get user.email
+git config --global --get init.defaultBranch
 ```
 
-`credential.helper cache` ทำให้ Git จำ token ไว้ในหน่วยความจำ 14,400 วินาที (4 ชั่วโมง) เราจึงวาง token ครั้งเดียวต่อคาบ และ Git ไม่เขียน token ลงไฟล์
+สองบรรทัดแรกควรตรงกับที่ตั้งไว้ บรรทัดสุดท้ายควรเป็น `main`
 
-## ขั้นที่ 10 clone repository
+</details>
 
-เปลี่ยน `<ชื่อผู้ใช้>` เป็นชื่อบัญชี GitHub ของตัวเอง
+เมื่อใช้เสร็จแล้ว หากต้องการให้ Git ลืมข้อมูลทั้งหมดที่เก็บใน cache ของผู้ใช้คนนี้ก่อนครบเวลา ใช้ `git credential-cache exit` แล้วครั้งต่อไปค่อยยืนยันตัวตนใหม่ การล้าง cache ไม่ได้เพิกถอน token บน GitHub ดู [คู่มือ git-credential-cache](https://git-scm.com/docs/git-credential-cache)
+
+### ขั้นที่ 10 คัดลอก repository ลงในเครื่อง
+
+กลับไปที่แท็บ GitHub จากขั้นที่ 2 กด **Code → HTTPS** แล้วคัดลอก URL กลับมาที่ Terminal ของ JupyterLab พิมพ์ `git clone` เว้นวรรคหนึ่งครั้ง แล้ววาง URL ของคุณ ตัวอย่างด้านล่างใช้ชื่อสมมติ `student`
 
 ```bash
 cd /workspace
-git clone https://github.com/<ชื่อผู้ใช้>/complaint-urgency.git
+git clone https://github.com/student/complaint-urgency.git
 ```
 
-Git จะถาม 2 อย่าง
+หาก Git ถามข้อมูล ให้กรอกทีละช่องโดยหยุดแชร์หน้าจอไว้ก่อน
 
 ```text
 Cloning into 'complaint-urgency'...
-Username for 'https://github.com': <ชื่อผู้ใช้>
-Password for 'https://<ชื่อผู้ใช้>@github.com':
+Username for 'https://github.com':
+Password for 'https://student@github.com':
 ```
 
-1. ที่ `Username` พิมพ์ชื่อบัญชี GitHub แล้วกด Enter
-2. ที่ `Password` **วาง token** (ไม่ใช่รหัสผ่านบัญชี) ด้วย `Ctrl+Shift+V` หรือคลิกขวาแล้วเลือก **Paste** (บางเบราว์เซอร์ `Ctrl+V` ใน Terminal ของ JupyterLab ไม่ทำงาน) จากนั้นกด Enter ขณะวางจะไม่มีตัวอักษรหรือ `*` ขึ้นบนจอ ให้วางครั้งเดียว
+1. ที่ **Username** พิมพ์ชื่อผู้ใช้ GitHub ของคุณแล้วกด Enter
+2. รอให้เห็น **Password** ก่อน จึงคัดลอก token จากที่เก็บส่วนตัว วางด้วย **Ctrl+Shift+V** หรือคลิกขวา **Paste** แล้วกด Enter ครั้งเดียว ช่องนี้ไม่แสดงตัวอักษรหรือดอกจัน
+3. ถ้าเห็นพรอมต์ปกติ เช่น `root@devtools:/workspace#` อย่าวาง token ที่ตรงนั้น หาก clone สำเร็จโดยไม่ถามรหัส อาจมีข้อมูลยืนยันตัวตนอยู่แล้ว ให้ตรวจขั้นที่ 11 ต่อได้เลย
 
-## ขั้นที่ 11 ตรวจว่าเชื่อมต่อแล้ว
+> เคย clone สำเร็จแล้วให้เข้าโฟลเดอร์เดิมในขั้นที่ 11 ไม่ต้อง clone ซ้ำทุกครั้งที่เปิด Terminal
 
-![ภาพเคลื่อนไหว เข้าโฟลเดอร์ complaint-urgency แล้วพิมพ์ git status และ git log --oneline](../assets/lab1-f-check-clone.gif)
-
-*ภาพเคลื่อนไหวประกอบจากภาพหน้าจอจริงของ Terminal ใน JupyterLab (10 วินาที วนซ้ำ)*
+### ขั้นที่ 11 ตรวจว่าได้โปรเจกต์ถูกตัว
 
 ```bash
 cd /workspace/complaint-urgency
+pwd
 git status
 git log --oneline
 ```
 
-ผลที่ต้องได้ (รหัส commit ของแต่ละคนไม่เหมือนกัน)
+ตัวอย่างผลสำหรับโปรเจกต์ที่เพิ่งสร้าง
 
 ```text
+/workspace/complaint-urgency
 On branch main
 Your branch is up to date with 'origin/main'.
 
 nothing to commit, working tree clean
-```
-
-```text
 af1c8f3 (HEAD -> main, origin/main, origin/HEAD) Initial commit
 ```
 
-`Initial commit` คือ commit ที่ GitHub สร้างให้ตอนเราเปิด **Add README** ในขั้นที่ 1 ข้อความในวงเล็บคือป้ายบอกตำแหน่ง: `HEAD -> main` คือจุดที่เราอยู่ และ `origin/main` คือจุดที่ GitHub อยู่ ตอนนี้ทั้งสองอยู่ที่ commit เดียวกัน
+![ตัวอย่างเดิมใน JupyterLab เมื่อ git status และ git log แสดง Initial commit](../assets/lab1-f-check-clone.gif)
 
-## ถ้าไม่ได้ผลตามนี้
-
-| อาการ | สาเหตุและวิธีแก้ |
+| จุดที่ต้องดู | สิ่งที่บอกเรา |
 |---|---|
-| `remote: Invalid username or token` หรือ `Authentication failed` | วางรหัสผ่านบัญชีแทน token, วาง token ซ้ำสองครั้ง หรือ token หมดอายุ ให้สั่ง `git clone` ใหม่แล้ววาง token ครั้งเดียว |
-| `remote: Repository not found` | ชื่อผู้ใช้ใน URL ผิด หรือ token ไม่ได้เลือก repository นี้ในขั้นที่ 5 |
-| `fatal: destination path 'complaint-urgency' already exists` | เคย clone แล้ว ใช้ `cd /workspace/complaint-urgency` ได้เลย |
-| ไม่ถาม `Username` แต่แจ้ง error ทันที | Git จำ token ที่ผิดไว้ ให้สั่ง `git credential-cache exit` แล้ว clone ใหม่ |
-| `git push` ใน LAB 2 ขึ้น `403` หรือ `Permission ... denied` | token ได้สิทธิ์ Contents เป็น Read-only ให้แก้สิทธิ์ของ token เป็น **Read and write** ในหน้า Fine-grained tokens แล้ว push ใหม่ |
+| `/workspace/complaint-urgency` | เปิดโฟลเดอร์ถูกที่ |
+| `On branch main` | กำลังทำงานบน branch หลักตามตัวอย่าง |
+| `up to date with 'origin/main'` | ประวัติในเครื่องตรงกับสถานะล่าสุดที่ Git รับรู้จาก GitHub |
+| `working tree clean` | ไม่มีการเปลี่ยนแปลงที่ Git รอให้บันทึก |
+| `Initial commit` | มีประวัติแรกจากการเปิด Add README รหัสย่อของแต่ละคนต่างกันได้ |
 
----
+หากผลลัพธ์หยุดที่ `(END)` ให้กด **q** เพื่อกลับไปพิมพ์คำสั่ง
 
-[เตรียม devtools ใน Week 01](../../week01/01_Docker_VSCode_Setup/README.md) · [ทฤษฎี Week 02](../README.md) · [LAB 2 →](../01_LAB2/README.md)
+<a id="experiments"></a>
+
+## ง · ทดลอง 4 ชุดก่อนเริ่ม LAB 2
+
+ใช้ Terminal เดิมใน `/workspace/complaint-urgency` ลองทายผลก่อนพิมพ์ แล้วเปิดเฉลยเทียบกับหน้าจอของตนเอง ทั้งสี่ชุดไม่ต้องสร้าง commit หรือ push
+
+### ทดลอง 1 · Git เก็บประวัติไว้ที่ไหน
+
+หน้า GitHub มีไฟล์เดียว ลองดูว่าในเครื่องมีสิ่งอื่นเพิ่มมาหรือไม่
+
+```bash
+pwd
+ls
+ls -a
+git ls-files
+```
+
+<details>
+<summary>ตรวจผล · ทำไมรายการทั้งสามแบบต่างกัน</summary>
+
+- `ls` แสดง `README.md` ส่วน `ls -a` แสดงชื่อที่ขึ้นต้นด้วยจุดด้วย เช่น `.git` อาจมีรายการอื่นจาก JupyterLab
+- `.git` เป็นโฟลเดอร์ที่ Git ใช้จัดเก็บประวัติและการตั้งค่าเฉพาะโปรเจกต์ อย่าแก้หรือลบไฟล์ภายใน
+- `git ls-files` แสดงไฟล์ที่ Git ติดตาม สำหรับโปรเจกต์ใหม่ควรมีเพียง `README.md`
+
+</details>
+
+### ทดลอง 2 · ไฟล์ที่เปิดอยู่เป็นรุ่นเดียวกับบน GitHub ไหม
+
+เปิดหน้า **Code** ใน GitHub ดูรหัสสั้นข้าง **Initial commit** แล้วเทียบกับผลจาก Terminal
+
+```bash
+git rev-parse --short HEAD
+git rev-list --count HEAD
+git show HEAD:README.md
+```
+
+<details>
+<summary>ตรวจผล · อะไรควรตรงกัน</summary>
+
+รหัสย่อบรรทัดแรกควรตรงกับส่วนต้นของรหัส commit บน GitHub บรรทัดที่สองควรเป็น `1` และคำสั่งสุดท้ายอ่านเนื้อหา README ของ commit นั้น เช่น `# complaint-urgency` เครื่องหมาย `#` ใน Markdown ทำให้ GitHub แสดงชื่อเป็นหัวเรื่อง
+
+</details>
+
+### ทดลอง 3 · เครื่องจำอะไรไว้ และ GitHub ตอบอะไรตอนนี้
+
+ลองทายว่าคำสั่งไหนต้องใช้อินเทอร์เน็ต แล้วเปรียบเทียบรหัสยาวที่ได้จากสองบรรทัดท้าย
+
+```bash
+git remote
+git rev-parse origin/main
+git ls-remote origin refs/heads/main
+```
+
+<details>
+<summary>ตรวจผล · บรรทัดไหนติดต่อ GitHub จริง</summary>
+
+`git remote` แสดงชื่อปลายทาง `origin` ส่วน `git rev-parse origin/main` อ่านรหัสที่เครื่องจำไว้ ทั้งสองคำสั่งทำงานในเครื่อง
+
+`git ls-remote` ติดต่อปลายทางจริง ถ้าถูกถามรหัส ให้ทำเหมือนขั้นที่ 10 เมื่อไม่มีคนแก้งาน รหัสก่อนคำว่า `refs/heads/main` ควรตรงกับบรรทัดก่อนหน้า หากต่างกัน ลองใช้ `git fetch origin` แล้วเทียบใหม่ คำสั่งนี้ปรับข้อมูลที่ Git จดจำโดยไม่เปลี่ยนไฟล์งาน
+
+การอ่านข้อมูลสำเร็จยังไม่ยืนยันว่ามีสิทธิ์เขียน เราจะลองส่ง commit ใน LAB 2
+
+</details>
+
+### ทดลอง 4 · แก้ไฟล์หนึ่งบรรทัดแล้ว GitHub จะเปลี่ยนตามไหม
+
+สร้างสำเนาในโฟลเดอร์ชั่วคราว ใช้ Terminal เดิมตลอดการทดลอง คำสั่ง `git -C` ทำให้ Git ไปทำงานในโฟลเดอร์ที่ระบุ โดยตัวคุณยังอยู่ที่เดิม
+
+```bash
+demo=$(mktemp -d)
+echo "$demo"
+git clone --no-hardlinks . "$demo/try"
+git -C "$demo/try" status --short
+```
+
+ต้องเห็นพาธชั่วคราว เช่น `/tmp/tmp.ABC123` และ clone สำเร็จ คำสั่งสุดท้ายจะไม่พิมพ์อะไรเมื่อสำเนายังสะอาด หากมีข้อผิดพลาดให้หยุดตรงนี้ก่อน
+
+เพิ่มข้อความเฉพาะใน README ของสำเนา แล้วดูความต่าง
+
+```bash
+printf '\nLab 1 practice\n' >> "$demo/try/README.md"
+git -C "$demo/try" status --short
+git -C "$demo/try" diff -- README.md
+```
+
+กลับมาตรวจต้นฉบับด้วยคำสั่งที่ไม่มี `-C` แล้วรีเฟรชหน้า GitHub
+
+```bash
+pwd
+git status --short
+git rev-list --count HEAD
+```
+
+<details>
+<summary>ตรวจผล · สำเนา ต้นฉบับ และ GitHub ต่างกันตรงไหน</summary>
+
+| จุดที่ตรวจ | ผลที่ควรเห็น |
+|---|---|
+| สำเนาชั่วคราว | ` M README.md` หมายถึงมีการแก้ไข และ `git diff` แสดง `+Lab 1 practice` |
+| ต้นฉบับใน `/workspace/complaint-urgency` | `git status --short` ไม่แสดงไฟล์ที่เปลี่ยน และยังมี 1 commit |
+| หน้า GitHub | README ไม่มีข้อความใหม่ เพราะเราแก้เพียงสำเนาชั่วคราว |
+
+สำเนาอยู่ในพื้นที่ชั่วคราวของ container แยกจากงานจริง ไม่ต้องนำเข้า Git หรือส่งงาน การทดลองครั้งถัดไปให้เริ่มตั้งแต่บรรทัด `demo=$(mktemp -d)`
+
+</details>
+
+<a id="help"></a>
+
+## หากผลไม่ตรงตัวอย่าง
+
+| อาการ | ตรวจจุดนี้ก่อน |
+|---|---|
+| เปิด `localhost:8885/lab` ไม่ได้ | ดูว่า `devtools` กำลังทำงานและใช้พอร์ตตาม Week 01 |
+| ไม่เห็น `complaint-urgency` ตอนสร้าง token | ตรวจว่าเลือกบัญชีเจ้าของถูกคน สร้าง repository สำเร็จแล้ว และเลือก Only select repositories |
+| `Authentication failed` หรือ `Invalid username or token` | ตรวจชื่อผู้ใช้ อายุ token และช่อง Password หาก cache จำค่าเก่า ใช้ `git credential-cache exit` แล้วลองใหม่ |
+| `Repository not found` | คัดลอก URL จาก Code → HTTPS อีกครั้ง และตรวจว่า token ครอบคลุมโปรเจกต์นี้ |
+| `destination path ... already exists` | อย่าลบโฟลเดอร์ เข้าไปตรวจ `pwd`, `git status` และประวัติในขั้นที่ 11 ก่อน |
+| `not a git repository` | ตรวจ `pwd` แล้วใช้ `cd /workspace/complaint-urgency` |
+| `You appear to have cloned an empty repository` | อาจลืมเปิด Add README ให้สร้าง README บนหน้า GitHub แล้วกลับมาใช้ `git pull` ในโฟลเดอร์ที่ clone แล้วถ้ายังไม่มีงานในเครื่อง |
+| `git push` ใน LAB 2 ขึ้น `403` | ตรวจบัญชี โปรเจกต์ และสิทธิ์ Contents ว่าเป็น Read and write ตามขั้นที่ 6 |
+
+## พร้อมทำ LAB 2 เมื่อ
+
+- [ ] GitHub แสดง `complaint-urgency` เป็น Private และมี README
+- [ ] Terminal อยู่ที่ `/workspace/complaint-urgency` บน `main` สถานะสะอาด มีเพียง `Initial commit` สำหรับงานใหม่
+- [ ] รู้วิธีเทียบ commit ในเครื่องกับ GitHub และอธิบายได้ว่าทำไมข้อความในสำเนาไม่ปรากฏบน GitHub
+- [ ] เก็บ token ไว้ส่วนตัว ไม่มีรหัสลับในไฟล์งาน ภาพหน้าจอ หรือข้อความที่จะส่ง
+
+[← ทฤษฎี Week 02](../README.md) · [ไป LAB 2 · เทรนโมเดลและบันทึกโค้ด →](../01_LAB2/README.md)
