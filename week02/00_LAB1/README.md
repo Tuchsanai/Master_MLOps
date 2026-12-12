@@ -13,7 +13,7 @@
 | ช่วง | เปิดที่ไหน | ผ่านเมื่อ |
 |---|---|---|
 | [ก · สร้างที่เก็บโค้ด](#repo) | GitHub ในเบราว์เซอร์ | เห็นป้าย Private และไฟล์ `README.md` |
-| [ข · สร้าง token](#pat) | Settings ของบัญชี GitHub | ตรวจ All repositories และสิทธิ์ Contents แล้วเก็บ token ไว้ส่วนตัว |
+| [ข · สร้าง token](#pat) | Settings ของบัญชี GitHub | เลือก Tokens (classic) กำหนดอายุและ scope `repo` แล้วเก็บรหัสไว้ส่วนตัว |
 | [ค · ตั้งค่า Git และ clone](#clone) | Terminal ของ JupyterLab | เห็น `main` และ `Initial commit` |
 | [ง · ทดลอง 4 ชุด](#experiments) | Terminal และหน้าโปรเจกต์ | อธิบายได้ว่าไฟล์ ประวัติ และสำเนาเกี่ยวข้องกันอย่างไร |
 | [แก้ปัญหา](#help) | ดูตามข้อความที่พบ | กลับไปทำขั้นที่ติดอยู่ได้ |
@@ -91,11 +91,27 @@
 
 <a id="pat"></a>
 
-## ข · สร้าง Fine-grained personal access token
+## ข · สร้าง Personal access token (classic)
 
-GitHub ที่เปิดใน Chrome กับ Git ที่ทำงานใน `devtools` ยืนยันตัวตนแยกกัน แล็บนี้ใช้ personal access token หรือ PAT สำหรับ Git ผ่าน HTTPS เมื่อ Git ถาม Password ใน Terminal ให้ใช้ PAT เพื่อยืนยันตัวตน เราจะอ่านโค้ดตอน clone ใน LAB 1 และส่งโค้ดกลับด้วย push ใน LAB 2–3
+**ทำไมเปิดโปรเจกต์ใน Chrome ได้ แต่ Terminal ยังถามรหัสผ่าน?** นักศึกษาคนหนึ่งสร้าง `complaint-urgency` เป็น Private เรียบร้อยแล้ว พอจะดึงงานลง `devtools` กลับพบว่า Git ใน container ยังไม่ได้ยืนยันตัวตนกับ GitHub เราจะเตรียม personal access token (PAT) สำหรับใช้แทนรหัสผ่านบัญชีตอนที่ Git ถามผ่าน HTTPS
 
-จำสองคำถามนี้ไว้ตอนกรอกฟอร์ม **Repository access** ถามว่า token ใช้กับโปรเจกต์ไหนบ้าง ส่วน **Permissions** ถามว่าทำอะไรกับโปรเจกต์เหล่านั้นได้
+![เรื่องราวสี่ฉากของนักศึกษาที่เลือก Tokens (classic) ตั้งอายุ 30 วัน เลือก repo แล้วใช้ token ที่ช่อง Password](images/classic-story.png)
+
+| ฉาก | สิ่งที่ต้องตัดสินใจ | ไปทำที่ไหน |
+|---|---|---|
+| 1 · เปิดเมนู | เลือก **Tokens (classic)** จาก Settings ของบัญชี | [ขั้นที่ 3](#classic-menu) |
+| 2 · ตั้งเวลา | ใช้ชื่อที่จำได้ และให้อายุครอบคลุมวันฝึก | [ขั้นที่ 4](#classic-note) |
+| 3 · เลือกสิทธิ์ | ใช้ `repo` สำหรับงาน Private ตรวจสิทธิ์ แล้วหยุดแชร์จอก่อนสร้าง | [ขั้นที่ 5–7](#classic-scope) |
+| 4 · นำไปใช้ | รอให้ Git ถาม **Password** แล้วจึงวาง token | [ขั้นที่ 10](#https-clone) |
+
+> [!WARNING]
+> **ใช้บัญชีฝึกที่ไม่มีงานสำคัญ** สิทธิ์ `repo` ของ Classic ใช้ได้กว้างถึง repository ส่วนตัวและของทีมที่บัญชีเข้าถึงได้ตามสิทธิ์และนโยบายขององค์กร เลือกจำกัดเฉพาะ `complaint-urgency` หรือแยกอ่านอย่างเดียวไม่ได้ GitHub [แนะนำ Fine-grained เมื่อต้องการจำกัดสิทธิ์](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens#types-of-personal-access-tokens) สำหรับแล็บนี้เราใช้ Classic
+
+**ดูรอบสาธิตก่อนลงมือ** GIF ยาว 18 วินาที มีคำบรรยายไทยและวนซ้ำ เริ่มจาก Developer settings แล้วหยุดที่ปุ่ม Generate token หากยังอยู่หน้าแรก ให้ทำตามภาพนิ่งตั้งแต่ข้อ 3.1 ด้านล่าง
+
+![GIF สาธิต 7 จังหวะ ตั้งแต่เปิด Tokens (classic) จนถึงหยุดแชร์หน้าจอก่อนสร้าง token](images/classic-walkthrough.gif)
+
+<a id="classic-menu"></a>
 
 ### ขั้นที่ 3 เดินจากหน้าแรกไปยังแบบฟอร์ม token
 
@@ -111,107 +127,91 @@ GitHub ที่เปิดใน Chrome กับ Git ที่ทำงาน
 
 ![ข้อ 3.3 · ตำแหน่ง Developer settings ใต้รายการ Security log และ Sponsorship log](images/10-developer.png)
 
-**3.4 กางเมนู** คลิก **Personal access tokens** ในแถบด้านซ้ายใต้ OAuth Apps
+**3.4 เปิดหมวด Personal access tokens** ในเมนูด้านซ้ายใต้ OAuth Apps ถ้ามองเห็นตัวเลือกย่อยทั้งสองอยู่แล้ว ให้ไปข้อ 3.5
 
-**3.5 เลือกชนิด token** คลิก **Fine-grained tokens** ที่ปรากฏด้านล่าง ตัวเลือกนี้ให้เลือกเจ้าของ ขอบเขต repository และประเภทสิทธิ์ได้ ส่วน **Tokens (classic)** เป็นรูปแบบเดิมที่ใช้กลุ่มสิทธิ์กว้างกว่า ขั้นต่อไปใช้แบบ Fine-grained
+**3.5 คลิก Tokens (classic)** แถวล่าง ตรวจว่าด้านขวาขึ้น **Personal access tokens (classic)** หากเห็น **Fine-grained tokens** ให้กลับมาเลือกแถวล่าง
 
-![ข้อ 3.4 และ 3.5 · เมนู Fine-grained tokens อยู่เหนือ Tokens classic](images/11-token-menu.png)
+**3.6 คลิก Generate new token ▾** ด้านขวาบนเพื่อเปิดเมนู แถบทึบในภาพปิดรายการส่วนตัวไว้ บัญชีใหม่อาจเห็นหน้าว่าง ให้มองหาปุ่มชื่อเดียวกัน
 
-**3.6 เปิดฟอร์ม** หากยังไม่เคยสร้าง token จะเห็นข้อความ **No fine-grained tokens created** กด **Generate new token** เพื่อเปิดแบบฟอร์ม ถ้ามีรายการเดิมอยู่แล้ว ให้มองหาปุ่มชื่อเดียวกันโดยไม่แก้ไขรายการเดิม
+![ข้อ 3.4–3.6 เปิด Personal access tokens เลือก Tokens (classic) แล้วเปิดเมนู Generate new token](images/classic-01.png)
 
-![ข้อ 3.6 · หน้ารายการว่างและปุ่ม Generate new token เพื่อเปิดแบบฟอร์ม](images/12-generate-new.png)
+**3.7 เลือก Generate new token (classic)** รายการล่างที่มีคำว่า **For general use** รายการบนจะพาไปฟอร์มคนละแบบ
 
-หาก GitHub ขอให้ยืนยันตัวตนอีกครั้ง ให้จัดการด้วยตนเองในหน้าของ GitHub ขณะหยุดแชร์หน้าจอ หากหาเมนูไม่พบ ใช้ [ลิงก์ไปยังแบบฟอร์ม](https://github.com/settings/personal-access-tokens/new)
+![ข้อ 3.7 เลือกรายการล่าง Generate new token (classic)](images/classic-02.png)
 
-### ขั้นที่ 4 ตั้งชื่อ เจ้าของ และอายุ
+หาก GitHub ขอให้ยืนยันตัวตน ให้หยุดแชร์หน้าจอแล้วทำด้วยตนเอง หากหาเมนูไม่พบ ให้เปิด [หน้า Tokens (classic)](https://github.com/settings/tokens) แล้วเริ่มที่ข้อ 3.6
 
-**4.1 ตั้งชื่อ token** พิมพ์ `devtools-mlops` ในช่อง **Token name** ชื่อนี้ช่วยให้จำได้ว่าคุณสร้าง token ไว้ใช้กับอะไร รหัสลับที่จะใช้ตอน clone จะปรากฏหลังยืนยันในขั้นที่ 7 เท่านั้น
+<a id="classic-note"></a>
 
-![ข้อ 4.1 · ตัวอย่างชื่อ devtools-mlops ในช่อง Token name](images/13-token-name.png)
+### ขั้นที่ 4 ตั้งชื่อและวันหมดอายุ
 
-**4.2 ตรวจเจ้าของและอายุ** เว้น **Description** ว่างได้ ตรวจ **Resource owner** ให้ตรงกับ Owner ในข้อ 1.3 แล้วเปิด **Expiration** เลือก **90 days** ให้ดูจำนวนวันในกรอบแดง วันที่จริงขึ้นกับวันที่คุณสร้าง
+**4.1 ดูหัวข้อ New personal access token (classic)** แล้วพิมพ์ `devtools-mlops` ในช่อง **Note** ชื่อนี้ใช้หาว่าต้องเพิกถอนรายการไหนเมื่อจบวิชา ห้ามใส่รหัสลับลงในช่องนี้
 
-| ช่อง | ใช้ทำอะไร | ตัวอย่างในแล็บ |
-|---|---|---|
-| **Token name** | ชื่อที่ใช้ค้นหารายการเมื่อต้องการเพิกถอน | `devtools-mlops` |
-| **Description** | บันทึกว่าใช้กับงานไหน ห้ามใส่รหัสลับ | เว้นว่างหรือใส่ `Week 02 labs` |
-| **Resource owner** | ระบุเจ้าของ repository ที่จะให้ token เข้าถึง | บัญชีส่วนตัวที่สร้าง `complaint-urgency` |
-| **Expiration** | เมื่อครบกำหนด GitHub จะปฏิเสธ token นี้ ไฟล์และประวัติยังอยู่ | ภาพใช้ 90 วัน เลือกระยะสั้นกว่านี้ได้ถ้าจบแล็บเร็ว |
+![ข้อ 4.1 ช่อง Note ในฟอร์ม Classic มีชื่อ devtools-mlops](images/classic-03.png)
 
-![ข้อ 4.2 · ตัวเลือก 90 days ในรายการ Expiration ก่อนเลือก](images/14-expiration.png)
+**4.2 เปิด Expiration** เลือก **30 days** ตามภาพ แล้วตรวจวันที่ในวงเล็บ วันที่ของแต่ละคนจะต่างกันตามวันที่สร้าง
 
-### ขั้นที่ 5 เลือก Repository access
+![ข้อ 4.2 รายการวันหมดอายุและเครื่องหมายถูกหน้า 30 days](images/classic-04.png)
 
-**5.1 คลิก All repositories** ตัวเลือกที่สองใต้หัวข้อ **Repository access** ในแล็บนี้เราใช้บัญชีฝึกเพื่อให้ token เดียวใช้ได้กับทุกโปรเจกต์ของบัญชีนั้น รวมถึงโปรเจกต์ที่จะสร้างในอนาคต
+| ตัวเลือก | ใช้เมื่อใด |
+|---|---|
+| **7 days** | ฝึกเสร็จภายในสัปดาห์และไม่ต้องใช้งานต่อ |
+| **30 days** | ตัวอย่างของแล็บนี้ เผื่อเวลาทำ LAB 2–3 และส่งงาน |
+| **60 days / 90 days** | งานใช้เวลาหลายเดือน หากรหัสหลุดก็มีเวลาถูกนำไปใช้ได้นานขึ้น |
+| **Custom** | ระบุวันสิ้นสุดเอง เช่น หลังวันส่งงาน |
+| **No expiration** | ไม่กำหนดวันหมดอายุไว้ล่วงหน้า ให้หลีกเลี่ยงสำหรับงานฝึก |
 
-| ตัวเลือก | ขอบเขตของ token | ผลกับงานในแล็บ |
-|---|---|---|
-| **Public repositories** | อ่าน repository สาธารณะได้เท่านั้น | เปิดดูตัวอย่างสาธารณะได้ แต่ clone `complaint-urgency` ที่เป็น Private ด้วย token นี้ไม่ได้ |
-| **All repositories** | ครอบคลุมทุก repository ของ **Resource owner** ที่เลือก ทั้ง Public และ Private ทั้งที่มีอยู่และที่จะสร้างใหม่ | ใช้กับ `complaint-urgency` และโปรเจกต์ถัดไปของเจ้าของเดียวกันได้โดยไม่ต้องเลือกชื่อเพิ่ม |
-| **Only select repositories** | กด **Select repositories** แล้วเลือกชื่อเป็นรายโปรเจกต์ ยังอ่านงานสาธารณะได้ | ถ้าเลือกเพียง `complaint-urgency` ก็ทำแล็บนี้ได้ โปรเจกต์ Private ที่สร้างใหม่ต้องเพิ่มเอง |
+เมื่อหมดอายุ GitHub จะไม่รับรหัสนี้อีก ไฟล์กับประวัติเดิมยังอยู่ ถ้ายังต้องใช้ Git ผ่าน HTTPS ให้สร้างรหัสใหม่แล้วใช้เมื่อ Git ถาม
 
-> [!WARNING]
-> **All repositories + Contents → Read and write** ทำให้ผู้ที่ได้ token ไปอาจแก้โค้ดในทุกโปรเจกต์ของเจ้าของที่เลือกได้ตามสิทธิ์ของบัญชีและกฎของแต่ละโปรเจกต์ ควรใช้บัญชีฝึกที่ไม่มีงานสำคัญ ถ้าใช้บัญชีที่มีงานจริง ให้เลือก **Only select repositories → complaint-urgency** เพื่อจำกัดความเสียหาย
+<a id="classic-scope"></a>
 
-![ข้อ 5.1 · จุดสีน้ำเงินอยู่ที่ All repositories แถวกลาง ใต้ Public repositories](images/15-access.png)
+### ขั้นที่ 5 เลือกสิทธิ์ใน Select scopes
 
-**5.2 ตรวจผลก่อนเพิ่มสิทธิ์** เมื่อเลือก **All repositories** จะไม่มีปุ่ม **Select repositories** ให้เลื่อนลงไปที่ **Permissions** แล้วดูแท็บ **Repositories** ตัวเลข `0` ข้างแท็บหมายถึงยังไม่ได้เพิ่มประเภทสิทธิ์ ไม่ต้องค้นหาชื่อโปรเจกต์
+**ติ๊กช่องหลัก `repo`** บรรทัดแรกที่เขียนว่า **Full control of private repositories** เพื่อให้ Git อ่านโค้ดตอน `clone` และส่ง commit ตอน `push` ได้ตามสิทธิ์บัญชี ตัวเลือก **All repositories** กับ **Contents** อยู่ในฟอร์ม Fine-grained จึงไม่ต้องหาในหน้านี้
 
-![ข้อ 5.2 · เมื่อเลือก All repositories แล้ว ให้มองหาแท็บ Repositories ใต้ Permissions](images/16-all.png)
+![ข้อ 5 ตำแหน่งช่องหลัก repo ก่อนเลือกในหัวข้อ Select scopes](images/classic-05.png)
+
+| เลือกอะไร | มีผลอย่างไรกับแล็บ |
+|---|---|
+| ไม่เลือก scope | เข้าถึงข้อมูลสาธารณะได้ แต่ใช้กับโปรเจกต์ Private นี้ไม่ได้ |
+| `public_repo` อย่างเดียว | ให้สิทธิ์ทำงานกับ repository สาธารณะตามสิทธิ์บัญชี ยังเข้า Private ไม่ได้ |
+| **`repo`** | ครอบคลุมงานใน repository ทั้ง Public และ Private รวมถึงสิทธิ์ที่กว้างกว่าการส่งโค้ด เช่น การจัดการ issues |
+
+### ขั้นที่ 6 ตรวจว่าช่องใดถูกเลือกตาม
+
+เมื่อติ๊ก `repo` แล้ว GitHub จะเลือกช่องย่อยในกลุ่มให้อัตโนมัติ บางช่องจึงแสดงเครื่องหมายถูกสีจาง ให้ตรวจว่า **ช่องหลัก `repo` มีเครื่องหมายถูก** แล้วเลื่อนลงตรวจว่ากลุ่มอื่นยังว่าง
+
+![ข้อ 6 ช่องหลัก repo มีเครื่องหมายถูกสีน้ำเงินและช่องย่อยในกลุ่มถูกเลือกตาม](images/classic-06.png)
+
+| ชื่อที่เห็น | ความหมาย |
+|---|---|
+| `repo:status` และ `repo_deployment` | สถานะของ commit และข้อมูลการนำโค้ดขึ้นใช้งาน |
+| `public_repo` และ `repo:invite` | งานใน repository สาธารณะและคำเชิญเข้าร่วม repository |
+| `security_events` | ข้อมูลเหตุการณ์ด้านความปลอดภัย เช่น ผลตรวจโค้ด |
+| `workflow` | เพิ่มหรือแก้ไฟล์ GitHub Actions workflow แล็บนี้ไม่ต้องเลือกเพิ่ม |
+| `delete_repo` | สิทธิ์ลบ repository ให้ปล่อยว่าง |
+| `admin:org` และกลุ่ม `admin:…` | สิทธิ์ดูแลงานอื่น เช่น องค์กรหรือ webhook ให้ปล่อยว่าง |
 
 <details>
-<summary>ลองตอบก่อนเปิดเฉลย · ถ้าพรุ่งนี้สร้าง Private repo ชื่อ lab-next ใครจะเห็นงานบ้าง</summary>
+<summary>ลองคิด · ถ้าเลือกเฉพาะ public_repo แล้วเปลี่ยนชื่อ Note ให้ตรงกับโปรเจกต์ จะ clone งานนี้ได้ไหม</summary>
 
-ถ้าใช้เจ้าของเดิมและ token ยังไม่หมดอายุ **All repositories** จะครอบคลุม `lab-next` ด้วย ส่วน **Only select repositories** ที่เลือกเฉพาะ `complaint-urgency` จะยังไม่ครอบคลุม ทั้งสองแบบยังคงสถานะ Private ของโปรเจกต์ไว้ เพื่อนที่ได้ลิงก์อย่างเดียวยังเปิดดูไม่ได้
+ไม่ได้ เพราะ Note เป็นเพียงป้ายชื่อ ส่วน scope กำหนดสิทธิ์ โปรเจกต์ของเราเป็น Private จึงต้องใช้ `repo` และบัญชีที่เข้าถึงโปรเจกต์ได้ การเลือก scope ไม่เปลี่ยนสถานะ Private ของงาน
 
 </details>
 
-### ขั้นที่ 6 กำหนดสิทธิ์สำหรับอ่านและส่งโค้ด
-
-**6.1 เลือกประเภทสิทธิ์** ในแท็บ **Repositories** คลิก **Add permissions** เพื่อเพิ่มสิทธิ์เกี่ยวกับไฟล์ในโปรเจกต์ ส่วน **Account** ใช้สำหรับข้อมูลและการทำงานระดับบัญชี ให้คงไว้ที่ 0
-
-![ข้อ 6.1 · กรอบแดงชี้ Add permissions ในแท็บ Repositories](images/17-permissions.png)
-
-**6.2 ค้นหาสิทธิ์สำหรับไฟล์และประวัติการแก้ไข** พิมพ์ `Contents` ในช่องค้นหา ติ๊กช่องด้านหน้าผลลัพธ์ **Contents** แล้วคลิกพื้นที่ว่างเพื่อปิดรายการ
-
-![ข้อ 6.2 · ผลการค้นหา Contents และช่องที่ต้องเลือก](images/18-search.png)
-
-**6.3 แยกสองแถวให้ถูก** GitHub เพิ่ม **Metadata** ให้โดยอัตโนมัติเพื่ออ่านข้อมูลพื้นฐาน เช่น ชื่อ repository และรายชื่อ branch ให้คลิก **Access: Read-only** เฉพาะแถว **Contents**
-
-![ข้อ 6.3 · สิทธิ์เริ่มต้นสองแถว กรอบแดงชี้ Access ของ Contents แถวบน](images/19-access.png)
-
-**6.4 เลือก Read and write** ในแถว **Contents** แล้วคง **Metadata** ไว้ที่ **Read-only**
-
-| ระดับของ Contents | อ่านไฟล์ด้วย `git clone` หรือ `git pull` | ส่ง commit ด้วย `git push` |
-|---|---|---|
-| **Read-only** | ได้ | ไม่ได้ จึงอาจผ่าน LAB 1 แล้วติดใน LAB 2 |
-| **Read and write** | ได้ | ได้ เมื่อบัญชีและกฎของ branch อนุญาต |
-
-การเลือก **All repositories** ในขั้นที่ 5 จึงยังไม่พอสำหรับ push และไม่ต้องเปิดสิทธิ์อื่น เช่น **Administration** เพื่อส่งไฟล์โค้ด
-
-![ข้อ 6.4 · เมนูของ Contents เลือก Read and write](images/19-contents.png)
-
 ### ขั้นที่ 7 ตรวจครั้งสุดท้ายแล้วเก็บ token ส่วนตัว
 
-| ตรวจอะไร | ค่าที่ควรเห็น |
-|---|---|
-| Resource owner | บัญชีที่เป็นเจ้าของ `complaint-urgency` |
-| Repository access | **All repositories** สำหรับบัญชีฝึก ถ้าเลือกแบบจำกัด ให้ตรวจชื่อ `complaint-urgency` |
-| วันหมดอายุ | ตรงกับวันที่เลือกในข้อ 4.2 (ตัวอย่าง 90 วัน) |
-| Contents | Read and write |
-| Metadata | Read-only |
-| สิทธิ์เพิ่มเติมใน Account | ไม่มี |
+- [ ] Note เป็น `devtools-mlops` และ Expiration ตรงกับวันที่ต้องการ
+- [ ] เลือกกลุ่มหลัก `repo` เท่านั้น พร้อมช่องย่อยที่ GitHub เลือกให้
+- [ ] หยุดแชร์หน้าจอ ปิดการบันทึก และเตรียมที่เก็บรหัสส่วนตัวแล้ว
 
-> [!WARNING]
-> **ปิดแชร์หน้าจอและหยุดบันทึกภาพตอนนี้** ตั้งแต่กดปุ่มด้านล่าง ให้ทำส่วนนี้เองโดยไม่มีใครมองเห็นหน้าจอ
+![ข้อ 7 ปุ่ม Generate token สีเขียวด้านล่างซ้ายของแบบฟอร์ม ก่อนแสดงรหัส](images/classic-07.png)
 
-![ข้อ 7 · ตำแหน่งปุ่ม Generate token ที่ท้ายฟอร์ม ก่อนแสดงรหัสลับ](images/20-generate.png)
+1. เมื่ออยู่ในที่ส่วนตัว ให้กด **Generate token** ท้ายฟอร์ม ภาพสาธิตหยุดก่อนกดปุ่มนี้
+2. ใช้ปุ่มคัดลอกแล้วเก็บรหัสในโปรแกรมจัดการรหัสผ่านทันที GitHub จะแสดงรหัสเต็มครั้งเดียว ชื่อ `devtools-mlops` ใช้แทนรหัสไม่ได้
+3. ปิดหน้าที่แสดงรหัสก่อนแชร์หน้าจออีกครั้ง ถ้าลืมเก็บหรือเผลอเปิดเผย ให้ไปที่ [Tokens (classic)](https://github.com/settings/tokens) ตรวจชื่อและวันที่ ลบเฉพาะ token นั้น แล้วสร้างใหม่ ห้ามเก็บด้วยการถ่ายภาพ
 
-1. คลิก **Generate token** ที่วงเลข **7** ด้านล่างซ้ายของแบบฟอร์ม หากมีหน้าสรุปให้เทียบชื่อเจ้าของ ขอบเขต และสิทธิ์กับตารางอีกครั้ง แล้วจึงยืนยัน
-2. เมื่อเห็นรหัส ให้คัดลอกทันทีและเก็บในโปรแกรมจัดการรหัสผ่านส่วนตัว เพื่อใช้ในขั้นที่ 10 และสัปดาห์ถัดไป GitHub จะแสดงรหัสนี้ครั้งเดียว
-3. ปิดหน้าที่แสดงรหัสก่อนกลับไปแชร์หน้าจอ หากปิดก่อนเก็บรหัส ให้เพิกถอนรายการที่เพิ่งสร้างและสร้างใหม่ ห้ามใช้ภาพหน้าจอเก็บรหัส
-
-ศึกษาวิธีตรวจสิทธิ์และเพิกถอนจาก [คู่มือ personal access token ของ GitHub](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens)
+อ่านเพิ่มเติมใน [วิธีสร้าง Classic PAT ของ GitHub](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens#creating-a-personal-access-token-classic) และ [รายละเอียดแต่ละ scope](https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/scopes-for-oauth-apps)
 
 <a id="clone"></a>
 
@@ -268,6 +268,8 @@ git config --global --get init.defaultBranch
 </details>
 
 เมื่อใช้เสร็จแล้ว หากต้องการให้ Git ลืมข้อมูลทั้งหมดที่เก็บใน cache ของผู้ใช้คนนี้ก่อนครบเวลา ใช้ `git credential-cache exit` แล้วครั้งต่อไปค่อยยืนยันตัวตนใหม่ การล้าง cache ไม่ได้เพิกถอน token บน GitHub ดู [คู่มือ git-credential-cache](https://git-scm.com/docs/git-credential-cache)
+
+<a id="https-clone"></a>
 
 ### ขั้นที่ 10 คัดลอก repository ลงในเครื่อง
 
@@ -437,19 +439,20 @@ git rev-list --count HEAD
 | อาการ | ตรวจจุดนี้ก่อน |
 |---|---|
 | เปิด `localhost:8885/lab` ไม่ได้ | ดูว่า `devtools` กำลังทำงานและใช้พอร์ตตาม Week 01 |
-| ไม่เห็นช่องเลือกชื่อโปรเจกต์ | เมื่อเลือก **All repositories** จะไม่มีช่องนี้ ตรวจ Resource owner ให้ตรงกับเจ้าของงานแล้วไปขั้นที่ 6 ได้เลย |
+| เห็น Token name และ Resource owner แทน Note | เปิดฟอร์มผิดแบบ ให้กลับไปข้อ 3.7 แล้วเลือกรายการที่ลงท้ายด้วย (classic) |
 | `Authentication failed` หรือ `Invalid username or token` | ตรวจชื่อผู้ใช้ อายุ token และช่อง Password หาก cache จำค่าเก่า ใช้ `git credential-cache exit` แล้วลองใหม่ |
-| `Repository not found` | คัดลอก URL จาก Code → HTTPS อีกครั้ง และตรวจว่า token ครอบคลุมโปรเจกต์นี้ |
+| `Repository not found` | คัดลอก URL จาก Code → HTTPS อีกครั้ง ตรวจว่าบัญชีเปิดโปรเจกต์ได้และ Classic token มี scope `repo` |
 | `destination path ... already exists` | อย่าลบโฟลเดอร์ เข้าไปตรวจ `pwd`, `git status` และประวัติในขั้นที่ 11 ก่อน |
 | `not a git repository` | ตรวจ `pwd` แล้วใช้ `cd /workspace/complaint-urgency` |
 | `You appear to have cloned an empty repository` | อาจลืมเปิด Add README ให้สร้าง README บนหน้า GitHub แล้วกลับมาใช้ `git pull` ในโฟลเดอร์ที่ clone แล้วถ้ายังไม่มีงานในเครื่อง |
-| `git push` ใน LAB 2 ขึ้น `403` | ตรวจบัญชี โปรเจกต์ และสิทธิ์ Contents ว่าเป็น Read and write ตามขั้นที่ 6 |
+| `git push` ใน LAB 2 ขึ้น `403` | ตรวจ `repo` ตามขั้นที่ 5–6 สิทธิ์เขียนของบัญชี และนโยบายองค์กรที่อาจจำกัด Classic |
 
 ## พร้อมทำ LAB 2 เมื่อ
 
 - [ ] GitHub แสดง `complaint-urgency` เป็น Private และมี README
 - [ ] Terminal อยู่ที่ `/workspace/complaint-urgency` บน `main` สถานะสะอาด มีเพียง `Initial commit` สำหรับงานใหม่
 - [ ] รู้วิธีเทียบ commit ในเครื่องกับ GitHub และอธิบายได้ว่าทำไมข้อความในสำเนาไม่ปรากฏบน GitHub
+- [ ] ตรวจวันหมดอายุและ scope `repo` ของ Classic แล้ว
 - [ ] เก็บ token ไว้ส่วนตัว ไม่มีรหัสลับในไฟล์งาน ภาพหน้าจอ หรือข้อความที่จะส่ง
 
 [← ทฤษฎี Week 02](../README.md) · [ไป LAB 2 · เทรนโมเดลและบันทึกโค้ด →](../01_LAB2/README.md)

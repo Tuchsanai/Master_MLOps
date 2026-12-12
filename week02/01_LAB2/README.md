@@ -282,7 +282,7 @@ To https://github.com/<ชื่อผู้ใช้>/complaint-urgency.git
 | รันสองครั้งแล้วผลยังไม่เท่ากัน | ยังไม่ได้บันทึกไฟล์หลังเพิ่ม `random_state=42` |
 | `Author identity unknown` ตอน commit | ยังไม่ได้ตั้ง `user.name` และ `user.email` ใน LAB 1 ขั้นที่ 8 |
 | `nothing added to commit` | ยังไม่ได้ `git add` |
-| `git push` ขึ้น 403 | ตรวจ Resource owner, Repository access และ Contents → Read and write ตาม [LAB 1 ขั้นที่ 4–7](../00_LAB1/README.md#pat) หาก Git จำข้อมูลเก่า ให้ใช้ `git credential-cache exit` แล้วลองใหม่ |
+| `git push` ขึ้น 403 | ตรวจสิทธิ์เขียนของบัญชี และดูว่า Classic token ยังไม่หมดอายุและเลือก `repo` ตาม [LAB 1 ขั้นที่ 4–7](../00_LAB1/README.md#pat) หาก Git จำข้อมูลเก่า ให้ใช้ `git credential-cache exit` แล้วลองใหม่ |
 
 ---
 

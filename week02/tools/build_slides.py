@@ -304,14 +304,14 @@ def build():
     CTX["kicker"] = "พื้นฐาน Git · 2.4 Personal Access Token"
     add(shot("GitHub ไม่รับรหัสผ่านเมื่อใช้ Git ผ่าน HTTPS จึงต้องใช้ PAT แทนเหมือนคีย์การ์ดเฉพาะงาน", A + "git-13-pat-why.jpg", [
         "รหัสผ่านบัญชีเปรียบเหมือนกุญแจที่ไขได้ทุกอย่างในบัญชี GitHub จึงไม่รับรหัสผ่านเมื่อใช้ Git ผ่าน HTTPS",
-        "เราต้องใช้ **personal access token (PAT)** ที่ขึ้นต้นด้วย `github_pat_` แทนรหัสผ่านตอน `git clone` และ `git push`",
+        "เราต้องใช้ **personal access token (PAT)** แทนรหัสผ่านบัญชีตอน `git clone` และ `git push`",
         "ถ้า token หลุด เราลบเฉพาะ token นั้นทิ้งได้โดยไม่ต้องเปลี่ยนรหัสผ่านบัญชี"],
         tag="ภาพประกอบสร้างด้วย AI"))
-    add(shot("วิชานี้เลือก Fine-grained PAT เพราะจำกัดขอบเขตความเสียหายได้ 3 ด้าน", A + "git-14-pat-fine-grained.jpg", [
+    add(shot("Fine-grained PAT จำกัดขอบเขตความเสียหายได้ 3 ด้าน", A + "git-14-pat-fine-grained.jpg", [
         "**repository ที่เข้าถึงได้**: จำกัดเฉพาะ `complaint-urgency` — ถ้า token หลุด repository อื่นไม่ถูกกระทบ",
         "**สิทธิ์**: ตั้งเป็น **Contents: Read and write** — พอสำหรับ `clone` และ `push` (ถ้าเป็น Read-only จะ `push` ไม่ผ่าน)",
         "**อายุ**: `90 วัน` — ครอบคลุมช่วงที่เรียนเรื่อง Git และหมดอายุเอง"],
-        post=note("GitHub ยังมี token แบบ classic (ขึ้นต้นด้วย `ghp_`) ซึ่งวิชานี้ไม่ใช้ เพราะ token ใบเดียวเข้าถึงได้ทุก repository ของบัญชี", label="หมายเหตุ"),
+        post=note("LAB 1 ใช้ Tokens (classic) อายุ 30 วัน โดย scope repo ครอบคลุมหลายโปรเจกต์ที่บัญชีเข้าถึงได้ จึงควรใช้บัญชีฝึก", label="หมายเหตุ"),
         tag="ภาพประกอบสร้างด้วย AI"))
     add(shot("token มีค่าเท่ากับรหัสผ่าน — ห้ามทำ 3 อย่างนี้เด็ดขาด", A + "git-15-pat-dont.jpg", [
         "ห้ามใส่ token ใน URL เช่น<br>`https://<token>@github.com/...`<br>เพราะ Git จะบันทึกลงไฟล์ `.git/config` และคำสั่งจะค้างในประวัติของ shell",

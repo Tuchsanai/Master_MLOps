@@ -294,7 +294,7 @@ af1c8f3 Initial commit
 
 ### เมื่อจบการใช้งาน
 
-ถ้าไม่ต้องใช้ token นี้ต่อ ให้เปิด [Fine-grained tokens](https://github.com/settings/personal-access-tokens) ตรวจชื่อ `devtools-mlops` และวันสร้างให้ตรงกับ LAB 1 แล้วเพิกถอนเฉพาะรายการที่เลิกใช้ จากนั้นใช้ `git credential-cache exit` ใน Terminal ส่วนตัวเพื่อล้างข้อมูลยืนยันตัวตนที่ Git จำไว้ในหน่วยความจำ การล้าง cache อย่างเดียวจะไม่ยกเลิก token บน GitHub
+ถ้าไม่ต้องใช้ token นี้ต่อ ให้เปิด [Tokens (classic)](https://github.com/settings/tokens) ตรวจ Note `devtools-mlops` และวันสร้างให้ตรงกับ LAB 1 แล้วกด **Delete** เฉพาะ token ที่เลิกใช้ จากนั้นใช้ `git credential-cache exit` ใน Terminal ส่วนตัวเพื่อล้างข้อมูลยืนยันตัวตนที่ Git จำไว้ในหน่วยความจำ การล้าง cache อย่างเดียวจะไม่ยกเลิก token บน GitHub
 
 ---
 
