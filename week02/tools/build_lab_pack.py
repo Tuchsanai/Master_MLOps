@@ -1,0 +1,48 @@
+"""Rebuild the Week 02 student ZIP from the lab guides and their linked images."""
+
+import re
+from pathlib import Path
+from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
+
+ROOT = Path(__file__).resolve().parents[1]
+LABS = ("00_LAB1", "01_LAB2", "03_LAB3")
+WEB = "https://github.com/Tuchsanai/Master_MLOps/blob/main/"
+START = """# Week 02 · คู่มือแล็บ Git สำหรับงาน MLOps
+
+เปิดโฟลเดอร์ที่แตกไฟล์แล้วด้วย VS Code เปิดไฟล์ Markdown แล้วกด `Ctrl+Shift+V` เพื่อดูภาพและตาราง
+เก็บโฟลเดอร์ `assets` และ `images` ไว้ตำแหน่งเดิมเพื่อให้ภาพแสดงครบ
+
+| เรียนตามลำดับ | ก่อนเริ่ม | เมื่อจบ |
+|---|---|---|
+| [LAB 1 · เริ่มจาก GitHub](00_LAB1/README.md) | เตรียมบัญชีฝึกและ devtools | มีสำเนาโปรเจกต์ Private ในเครื่อง |
+| [LAB 2 · เทรนซ้ำและเก็บโค้ด](01_LAB2/README.md) | ใช้โปรเจกต์เดิมและ [make_data.py](01_LAB2/make_data.py) | ส่งโค้ดที่ให้ผลซ้ำได้ขึ้น GitHub |
+| [LAB 3 · เทียบการทดลอง](03_LAB3/README.md) | เก็บไฟล์ผลลัพธ์จาก LAB 2 ไว้ | อธิบายผลที่เปลี่ยนและตรวจงานก่อนส่ง |
+
+อ่านคู่มือและดู GIF ได้โดยไม่ต้องต่ออินเทอร์เน็ต ส่วนการใช้ GitHub และเปิดลิงก์ภายนอกต้องออนไลน์
+ให้ทำงานในโปรเจกต์ที่ clone ใน LAB 1 แยกจากชุดคู่มือนี้
+ห้ามใส่ token ในไฟล์ ภาพ หรือข้อความที่ใช้ส่งงาน
+"""
+
+
+def build():
+    files = {"START.md": START.encode(), "01_LAB2/make_data.py": (ROOT / "01_LAB2/make_data.py").read_bytes()}
+    for lab in LABS:
+        guide = (ROOT / lab / "README.md").read_text(encoding="utf-8")
+        guide = re.sub(r"^\*\*เลือกวิธีเรียน\*\*.*$", "[กลับไปหน้ารวมแล็บ](../START.md)", guide, flags=re.M)
+        guide = guide.replace("(../README.md)", f"({WEB}week02/README.md)")
+        guide = guide.replace("(../../week", f"({WEB}week")
+        files[f"{lab}/README.md"] = guide.encode()
+        for link in re.findall(r"!\[[^\]]*\]\(([^)]+)\)", guide):
+            image = (ROOT / lab / link).resolve()
+            if image.parent not in (ROOT / lab / "images", ROOT / "assets") or image.suffix not in (".png", ".gif"):
+                raise ValueError(f"Unexpected image in {lab}: {link}")
+            files[image.relative_to(ROOT).as_posix()] = image.read_bytes()
+
+    # Fixed timestamps keep unchanged guides byte-identical across rebuilds.
+    with ZipFile(ROOT / "assets/week02-labs.zip", "w") as archive:
+        for name, content in sorted(files.items()):
+            archive.writestr(ZipInfo(name), content, compress_type=ZIP_DEFLATED)
+
+
+if __name__ == "__main__":
+    build()
