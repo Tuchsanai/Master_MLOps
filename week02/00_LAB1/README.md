@@ -19,7 +19,8 @@
 
 - เตรียมบัญชี GitHub ส่วนตัว ถ้ายังไม่มี ให้เปิด [github.com](https://github.com/) เลือก **Sign up** แล้วทำตามคำแนะนำเพื่อยืนยันบัญชี ผู้ที่มีบัญชีแล้วเลือก **Sign in** และยืนยันตัวตนด้วยตนเอง
 - เตรียม container `devtools` จาก Week 01 ให้ทำงานอยู่ เปิด [JupyterLab](http://localhost:8885/lab) ไว้อีกแท็บ ยังไม่ต้องพิมพ์คำสั่ง
-- ภาพในบทนี้ใช้ **กรอบแดง** ชี้จุดที่ต้องดู และใช้ **แถบทึบ** ปิดชื่อบัญชีหรือรูปโปรไฟล์ บนจอของคุณจะเห็นข้อมูลของตัวเอง คลิกภาพเพื่อดูขนาดเต็มได้
+- เริ่มดูจาก **วงเลขสีแดง** ที่ตรงกับข้อในคู่มือ แล้วตามเส้นไปยังปุ่มในกรอบแดง ภาพแสดงหน้า GitHub ตั้งแต่แถบด้านบนถึงท้ายหน้า ถ้าหน้าจอคุณสั้นกว่า ให้เลื่อนลงตามตำแหน่งในภาพ คลิกภาพเพื่อขยายได้
+- แถบทึบปิดชื่อบัญชี รูปโปรไฟล์ และข้อมูลส่วนตัว ภาพหน้าที่ยาวประกอบจากภาพหน้าจอหลายช่วง จึงเห็นเมนูด้านซ้ายและส่วนล่างพร้อมกัน
 
 <a id="repo"></a>
 
@@ -29,45 +30,47 @@
 
 **1.1 หาเมนูสร้างโปรเจกต์** พิมพ์ `github.com` ในแถบที่อยู่แล้วกด Enter เมื่อเข้าสู่ระบบแล้ว ให้มองหาแถบด้านบนที่มีโลโก้ GitHub และคำว่า **Dashboard** เนื้อหาด้านล่างของแต่ละคนอาจต่างกัน คลิกปุ่ม **+ ▾** ด้านขวาบน
 
-![แถบ Dashboard ของ GitHub กรอบแดงชี้ปุ่มบวกทางขวา](images/01-dashboard.png)
+![ข้อ 1.1 · แถบ Dashboard ของ GitHub กรอบแดงชี้ปุ่มบวกทางขวา](images/01-dashboard.png)
 
 **1.2 เลือก New repository** คำว่า repository หรือ repo หมายถึงที่เก็บไฟล์พร้อมประวัติการแก้ไขของโปรเจกต์หนึ่ง
 
-![เมนูปุ่มบวก เลือก New repository ระหว่าง New issue และ Import repository](images/02-new-repository.png)
+![ข้อ 1.2 · เมนูปุ่มบวก เลือก New repository ระหว่าง New issue และ Import repository](images/02-new-repository.png)
 
 ถ้าหาปุ่มบวกไม่เจอ ให้เปิด [หน้าสร้าง repository](https://github.com/new) โดยตรง
 
 **1.3 ตั้งชื่อ** เมื่อเห็นหัวข้อ **Create a new repository** ให้ตรวจว่า **Owner** เป็นบัญชีส่วนตัวของคุณ ในช่อง **Repository name** พิมพ์ `complaint-urgency` ให้ตรงทั้งตัวสะกดและขีดกลาง เว้น **Description** ว่างได้
 
-![ช่อง Owner ถูกปิดไว้ ส่วนช่อง Repository name มีชื่อ complaint-urgency และข้อความสีเขียว](images/03-general.png)
+![ข้อ 1.3 · ช่อง Owner ถูกปิดไว้ ส่วนช่อง Repository name มีชื่อ complaint-urgency และข้อความสีเขียว](images/03-general.png)
 
 รอเครื่องหมายถูกและข้อความ **complaint-urgency is available.** หากชื่อนี้มีอยู่แล้วในบัญชีคุณ ให้เปิดดูโปรเจกต์เดิมก่อน หากเป็นงานเดิมของแล็บนี้ให้ตรวจตามขั้นที่ 2 โดยไม่ลบหรือสร้างซ้ำ
 
 **1.4 กำหนดว่าใครเห็นงานได้** เลื่อนลงมาที่ **Configuration** ดูค่าด้านขวาของ **Choose visibility** ภาพนี้แสดงค่าเริ่มต้น ให้คลิก **Public ▾** เพื่อเปิดรายการ
 
-![ค่าก่อนเปลี่ยนในแบบฟอร์มแสดง Public และ Add README เป็น Off](images/04-configuration.png)
+![ข้อ 1.4 · ค่าก่อนเปลี่ยนในแบบฟอร์มแสดง Public และ Add README เป็น Off](images/04-configuration.png)
 
-เลือก **Private** ที่มีรูปกุญแจ เพื่อจำกัดผู้ที่เข้าถึงงานได้ หากหน้าของคุณแสดง Private อยู่แล้ว ให้ข้ามไปข้อ 1.5
+**1.5 เลือก Private** ที่มีรูปกุญแจ เพื่อจำกัดผู้ที่เข้าถึงงานได้ หากหน้าของคุณแสดง Private อยู่แล้ว ให้ข้ามไปข้อ 1.6
 
-![ตัวเลือก Private พร้อมไอคอนกุญแจอยู่ใต้ Public](images/05-private.png)
+![ข้อ 1.5 · ตัวเลือก Private พร้อมไอคอนกุญแจอยู่ใต้ Public](images/05-private.png)
 
-**1.5 เปิด Add README** คลิกสวิตช์ด้านขวาให้ขึ้น **On** เพื่อให้ GitHub สร้างไฟล์แนะนำโปรเจกต์และบันทึกประวัติครั้งแรก หรือ *Initial commit* ตรวจสองจุดในกรอบแดงก่อนเลื่อนต่อ
+**1.6 เปิด Add README** คลิกสวิตช์ด้านขวาให้ขึ้น **On** เพื่อให้ GitHub สร้างไฟล์แนะนำโปรเจกต์และบันทึกประวัติครั้งแรก หรือ *Initial commit* ตรวจว่าแถวบนขึ้น Private และสวิตช์ในกรอบแดงขึ้น On
 
-![ตรวจ Choose visibility เป็น Private และ Add README เป็น On](images/06-readme.png)
+![ข้อ 1.6 · ตรวจ Choose visibility เป็น Private และ Add README เป็น On](images/06-readme.png)
 
-**1.6 สร้างโปรเจกต์** คงค่า **No .gitignore** และ **No license** ไว้ ถ้ามี **Choose hash algorithm** ให้คงค่า **SHA-1** ตามตัวอย่าง ใน LAB 3 เราจะเขียน `.gitignore` เอง จากนั้นกด **Create repository** เพียงครั้งเดียว
+**1.7 สร้างโปรเจกต์** คงค่า **No .gitignore** และ **No license** ไว้ ถ้ามี **Choose hash algorithm** ให้คงค่า **SHA-1** ตามตัวอย่าง ใน LAB 3 เราจะเขียน `.gitignore` เอง จากนั้นกด **Create repository** เพียงครั้งเดียว
 
-![ส่วนท้ายแบบฟอร์มพร้อมค่าตัวอย่างและปุ่ม Create repository สีเขียว](images/07-create.png)
+![ข้อ 1.7 · ส่วนท้ายแบบฟอร์มพร้อมค่าตัวอย่างและปุ่ม Create repository สีเขียว](images/07-create.png)
 
 ### ขั้นที่ 2 ตรวจผลและเก็บที่อยู่สำหรับ clone
 
-ในแท็บ **Code** ให้ตรวจว่าชื่อโปรเจกต์ถูกต้อง มีป้าย **Private** และมีไฟล์ **README.md** สำหรับงานที่เพิ่งสร้างควรเห็น branch `main` และประวัติ 1 commit
+**2.1 ตรวจชื่อและป้าย Private** ในแท็บ **Code** ดูชื่อ `complaint-urgency` ที่มุมซ้ายบนและป้าย **Private** ข้างชื่อ
 
-![ภาพตัวอย่างหลังสร้างจากคู่มือเดิม แสดง Private และ README.md โดยใช้บัญชีสมมติ student](../assets/lab1-04-repo-created.png)
+**2.2 ตรวจไฟล์แรก** ใต้ปุ่มเลือก branch `main` ให้มองหาไฟล์ **README.md** งานที่เพิ่งสร้างควรมีเพียง 1 commit ชื่อ `Initial commit`
 
-*ภาพผลลัพธ์นี้มาจากคู่มือเดิมและใช้ชื่อสมมติ student รหัส commit บนหน้าจอของคุณจะแตกต่างออกไป*
+![หน้า Code ของโปรเจกต์ตัวอย่าง วง 2.1 ชี้ Private วง 2.2 ชี้ README.md และวง 2.3 ชี้ปุ่ม Code](images/07b-code.png)
 
-คลิกปุ่มสีเขียว **Code ▾** เลือก **Local → HTTPS** ดูที่อยู่ที่ลงท้ายด้วย `/complaint-urgency.git` นี่คือ URL ที่จะใช้ในขั้นที่ 10 ให้เปิดแท็บนี้ค้างไว้ แล้วเปิด [GitHub หน้าแรก](https://github.com/) ในอีกแท็บสำหรับช่วง ข
+*ภาพหน้า Code จากสื่อเดิมใช้ชื่อสมมติ student และถ่ายตอนโปรเจกต์มี 8 commits แล้ว ใช้ดูตำแหน่งปุ่มเท่านั้น ในขั้นนี้คุณยังไม่ต้องมี `train.py` หรือ `result.txt`*
+
+**2.3 ดูที่อยู่สำหรับ clone** คลิกปุ่มสีเขียว **Code ▾** เลือก **Local → HTTPS** ดูที่อยู่ที่ลงท้ายด้วย `/complaint-urgency.git` นี่คือ URL ที่จะใช้ในขั้นที่ 10 ให้เปิดแท็บนี้ค้างไว้ แล้วเปิด [GitHub หน้าแรก](https://github.com/) ในอีกแท็บสำหรับช่วง ข
 
 > **ลองคิดก่อนทำต่อ** ถ้าสลับกลับไปดู JupyterLab ตอนนี้ จะเห็นโปรเจกต์ใหม่แล้วหรือยัง
 >
@@ -85,65 +88,67 @@ GitHub ที่เปิดใน Chrome กับ Git ที่ทำงาน
 
 **3.1 เปิดเมนูบัญชี** คลิกรูปโปรไฟล์ที่มุมขวาบนของ GitHub ตรงตำแหน่งแถบทึบในภาพ
 
-![ตำแหน่งรูปโปรไฟล์ด้านขวาของไอคอนกล่องข้อความ](images/08-avatar.png)
+![ข้อ 3.1 · ตำแหน่งรูปโปรไฟล์ด้านขวาของไอคอนกล่องข้อความ](images/08-avatar.png)
 
 **3.2 เลือก Settings** ในเมนูที่เปิดออกมา หากยังไม่เห็น ให้เลื่อนลงจนพบรูปเฟืองและคำว่า **Settings** ใช้เมนูของบัญชีตรงนี้ เพราะแท็บ Settings ในหน้า repository ใช้ตั้งค่าเฉพาะโปรเจกต์
 
-![เมนูบัญชีแสดง Settings เหนือ Copilot settings](images/09-settings.png)
+![ข้อ 3.2 · เมนูบัญชีแสดง Settings เหนือ Copilot settings](images/09-settings.png)
 
 **3.3 เปิด Developer settings** มองที่เมนูฝั่งซ้าย เลื่อนลงจนถึงท้ายรายการใต้ **Archives** แล้วคลิก **Developer settings**
 
-![ตำแหน่ง Developer settings ใต้รายการ Security log และ Sponsorship log](images/10-developer.png)
+![ข้อ 3.3 · ตำแหน่ง Developer settings ใต้รายการ Security log และ Sponsorship log](images/10-developer.png)
 
-**3.4 เลือกชนิด token** คลิก **Personal access tokens** เพื่อกางรายการ แล้วคลิก **Fine-grained tokens** ตัวเลือกนี้กำหนดสิทธิ์แยกตาม repository ได้
+**3.4 กางเมนู** คลิก **Personal access tokens** ในแถบด้านซ้ายใต้ OAuth Apps
 
-![เมนู Fine-grained tokens อยู่เหนือ Tokens classic](images/11-token-menu.png)
+**3.5 เลือกชนิด token** คลิก **Fine-grained tokens** ที่ปรากฏด้านล่าง ตัวเลือกนี้กำหนดสิทธิ์แยกตาม repository ได้
 
-**3.5 เปิดฟอร์ม** หากยังไม่เคยสร้าง token จะเห็นข้อความ **No fine-grained tokens created** กด **Generate new token** เพื่อเปิดแบบฟอร์ม ถ้ามีรายการเดิมอยู่แล้ว ให้มองหาปุ่มชื่อเดียวกันโดยไม่แก้ไขรายการเดิม
+![ข้อ 3.4 และ 3.5 · เมนู Fine-grained tokens อยู่เหนือ Tokens classic](images/11-token-menu.png)
 
-![หน้ารายการว่างและปุ่ม Generate new token เพื่อเปิดแบบฟอร์ม](images/12-generate-new.png)
+**3.6 เปิดฟอร์ม** หากยังไม่เคยสร้าง token จะเห็นข้อความ **No fine-grained tokens created** กด **Generate new token** เพื่อเปิดแบบฟอร์ม ถ้ามีรายการเดิมอยู่แล้ว ให้มองหาปุ่มชื่อเดียวกันโดยไม่แก้ไขรายการเดิม
+
+![ข้อ 3.6 · หน้ารายการว่างและปุ่ม Generate new token เพื่อเปิดแบบฟอร์ม](images/12-generate-new.png)
 
 หาก GitHub ขอให้ยืนยันตัวตนอีกครั้ง ให้จัดการด้วยตนเองในหน้าของ GitHub ขณะหยุดแชร์หน้าจอ หากหาเมนูไม่พบ ใช้ [ลิงก์ไปยังแบบฟอร์ม](https://github.com/settings/personal-access-tokens/new)
 
 ### ขั้นที่ 4 ตั้งชื่อ เจ้าของ และอายุ
 
-พิมพ์ `devtools-mlops` ในช่อง **Token name** ชื่อนี้ช่วยให้จำได้ว่าคุณสร้าง token ไว้ใช้กับอะไร รหัสลับที่จะใช้ตอน clone จะปรากฏหลังยืนยันในขั้นที่ 7 เท่านั้น
+**4.1 ตั้งชื่อ token** พิมพ์ `devtools-mlops` ในช่อง **Token name** ชื่อนี้ช่วยให้จำได้ว่าคุณสร้าง token ไว้ใช้กับอะไร รหัสลับที่จะใช้ตอน clone จะปรากฏหลังยืนยันในขั้นที่ 7 เท่านั้น
 
-![ตัวอย่างชื่อ devtools-mlops ในช่อง Token name](images/13-token-name.png)
+![ข้อ 4.1 · ตัวอย่างชื่อ devtools-mlops ในช่อง Token name](images/13-token-name.png)
 
-เว้น **Description** ว่างได้ ตรวจ **Resource owner** ให้ตรงกับ Owner ในข้อ 1.3 แล้วเปิด **Expiration** เลือก **90 days** ให้ดูจำนวนวันในกรอบแดง วันที่จริงขึ้นกับวันที่คุณสร้าง
+**4.2 ตรวจเจ้าของและอายุ** เว้น **Description** ว่างได้ ตรวจ **Resource owner** ให้ตรงกับ Owner ในข้อ 1.3 แล้วเปิด **Expiration** เลือก **90 days** ให้ดูจำนวนวันในกรอบแดง วันที่จริงขึ้นกับวันที่คุณสร้าง
 
-![ตัวเลือก 90 days ในรายการ Expiration ก่อนเลือก](images/14-expiration.png)
+![ข้อ 4.2 · ตัวเลือก 90 days ในรายการ Expiration ก่อนเลือก](images/14-expiration.png)
 
 ### ขั้นที่ 5 จำกัดขอบเขตไว้ที่โปรเจกต์เดียว
 
-ที่ **Repository access** ลองอ่านตัวเลือกก่อนคลิก ค่า **Public repositories** อย่างเดียวจะไม่ครอบคลุมโปรเจกต์ Private ของเรา ส่วน **All repositories** กว้างเกินงานนี้ เลือก **Only select repositories**
+**5.1 จำกัดขอบเขต** ที่ **Repository access** ลองอ่านตัวเลือกก่อนคลิก ค่า **Public repositories** อย่างเดียวจะไม่ครอบคลุมโปรเจกต์ Private ของเรา ส่วน **All repositories** กว้างเกินงานนี้ เลือก **Only select repositories**
 
-![เปรียบเทียบสามตัวเลือกใน Repository access โดยกรอบแดงชี้ Only select repositories](images/15-access.png)
+![ข้อ 5.1 · เปรียบเทียบสามตัวเลือกใน Repository access โดยกรอบแดงชี้ Only select repositories](images/15-access.png)
 
-ปุ่ม **Select repositories** จะปรากฏขึ้น คลิกแล้วค้นหา `complaint-urgency` ติ๊กเฉพาะโปรเจกต์นั้น จากนั้นปิดรายการ
+**5.2 เลือกโปรเจกต์** ปุ่ม **Select repositories** จะปรากฏขึ้น คลิกแล้วค้นหา `complaint-urgency` ติ๊กเฉพาะโปรเจกต์นั้น จากนั้นปิดรายการ
 
-![หลังเลือก Only select repositories จะเห็นปุ่ม Select repositories และอายุ 90 days](images/16-select.png)
+![ข้อ 5.2 · หลังเลือก Only select repositories จะเห็นปุ่ม Select repositories และอายุ 90 days](images/16-select.png)
 
-**จุดตรวจ** ต้องเลือกไว้ 1 repository และชื่อตรงกับขั้นที่ 2 ถ้าค้นไม่พบให้ตรวจ Resource owner ก่อน การจำกัดนี้ยังคงอนุญาตให้อ่าน repository สาธารณะตามปกติ
+**จุดตรวจ** ภาพสาธิตในข้อ 5.2 ถึงขั้นที่ 7 เว้นรายชื่อโปรเจกต์ไว้เพื่อปิดข้อมูลบัญชี ในแบบฟอร์มของคุณต้องเลือกไว้ 1 repository และชื่อตรงกับขั้นที่ 2 ถ้าค้นไม่พบให้ตรวจ Resource owner ก่อน การจำกัดนี้ยังคงอนุญาตให้อ่าน repository สาธารณะตามปกติ
 
 ### ขั้นที่ 6 กำหนดสิทธิ์สำหรับอ่านและส่งโค้ด
 
 **6.1** ที่หัวข้อ **Permissions** อยู่ในแท็บ **Repositories** แล้วคลิก **Add permissions**
 
-![กรอบแดงชี้ Add permissions ในแท็บ Repositories](images/17-permissions.png)
+![ข้อ 6.1 · กรอบแดงชี้ Add permissions ในแท็บ Repositories](images/17-permissions.png)
 
 **6.2** พิมพ์ `Contents` ในช่องค้นหา ติ๊กช่องด้านหน้าผลลัพธ์ **Contents** แล้วคลิกพื้นที่ว่างเพื่อปิดรายการ
 
-![ผลการค้นหา Contents และช่องที่ต้องเลือก](images/18-search.png)
+![ข้อ 6.2 · ผลการค้นหา Contents และช่องที่ต้องเลือก](images/18-search.png)
 
 **6.3** สังเกตว่ามีสองแถว GitHub เพิ่ม **Metadata** ให้โดยอัตโนมัติ ให้คลิก **Access: Read-only** เฉพาะแถว **Contents**
 
-![สิทธิ์เริ่มต้นสองแถว กรอบแดงชี้ Access ของ Contents แถวบน](images/19-access.png)
+![ข้อ 6.3 · สิทธิ์เริ่มต้นสองแถว กรอบแดงชี้ Access ของ Contents แถวบน](images/19-access.png)
 
 **6.4** เลือก **Read and write** เพื่อให้ส่งโค้ดกลับขึ้น GitHub ได้ใน LAB 2 ปล่อย Metadata เป็น **Read-only**
 
-![เมนูของ Contents เลือก Read and write](images/19-contents.png)
+![ข้อ 6.4 · เมนูของ Contents เลือก Read and write](images/19-contents.png)
 
 ### ขั้นที่ 7 ตรวจครั้งสุดท้ายแล้วเก็บ token ส่วนตัว
 
@@ -158,9 +163,9 @@ GitHub ที่เปิดใน Chrome กับ Git ที่ทำงาน
 > [!WARNING]
 > **ปิดแชร์หน้าจอและหยุดบันทึกภาพตอนนี้** ตั้งแต่กดปุ่มด้านล่าง ให้ทำส่วนนี้เองโดยไม่มีใครมองเห็นหน้าจอ
 
-![ตำแหน่งปุ่ม Generate token ที่ท้ายฟอร์ม ก่อนแสดงรหัสลับ](images/20-generate.png)
+![ข้อ 7 · ตำแหน่งปุ่ม Generate token ที่ท้ายฟอร์ม ก่อนแสดงรหัสลับ](images/20-generate.png)
 
-1. คลิก **Generate token** หากมีหน้าสรุปให้ตรวจว่าเข้าถึงเพียงโปรเจกต์ที่เลือกและมีสิทธิ์ตรงกับตาราง แล้วจึงยืนยัน
+1. คลิก **Generate token** ที่วงเลข **7** ด้านล่างซ้ายของแบบฟอร์ม หากมีหน้าสรุปให้ตรวจว่าเข้าถึงเพียงโปรเจกต์ที่เลือกและมีสิทธิ์ตรงกับตาราง แล้วจึงยืนยัน
 2. เมื่อเห็นรหัส ให้คัดลอกทันทีและเก็บในโปรแกรมจัดการรหัสผ่านส่วนตัว เพื่อใช้ในขั้นที่ 10 และสัปดาห์ถัดไป GitHub จะแสดงรหัสนี้ครั้งเดียว
 3. ปิดหน้าที่แสดงรหัสก่อนกลับไปแชร์หน้าจอ หากปิดก่อนเก็บรหัส ให้เพิกถอนรายการที่เพิ่งสร้างและสร้างใหม่ ห้ามใช้ภาพหน้าจอเก็บรหัส
 
