@@ -6,26 +6,31 @@
 
 ![ภาพรวม LAB 2 เทรนสองรอบ ล็อก seed ที่ 42 เลือกไฟล์และสร้าง commit แล้ว push ขึ้น GitHub](images/overview.png)
 
+*ภาพประกอบสร้างด้วย AI*
+
 **เลือกวิธีเรียน** ทำตามขั้นตอนและ GIF ในหน้านี้ หรือ [ดาวน์โหลดชุด LAB 1–3 (.zip)](../assets/week02-labs.zip) แล้วแตกไฟล์ เปิด `START.md` ชุดนี้มี `make_data.py` สำหรับขั้นที่ 1 ด้วย
 
 | ช่วง | ลองทำอะไร | ตรวจผลอย่างไร |
 |---|---|---|
-| [ขั้น 1–3](#train) | สร้างข้อมูลแล้วเทรนสองรอบ | จด accuracy แต่ละรอบก่อนรันใหม่ |
-| [ขั้น 4](#seed) | ตั้ง `random_state=42` | รันสองรอบได้ `0.880` เท่ากันในสภาพแวดล้อมของแล็บ |
+| [ขั้น 1–3](#train) | สร้างข้อมูลใน PowerShell สร้าง `train.py` ใน JupyterLab แล้วเทรนสองรอบ | จด accuracy แต่ละรอบก่อนรันใหม่ |
+| [ขั้น 4](#seed) | ตั้ง `random_state=42` ใน JupyterLab แล้วกด `Ctrl+S` | รันสองรอบใน PowerShell ได้ `0.880` เท่ากันในสภาพแวดล้อมของแล็บ |
 | [ขั้น 5–8](#commit) | ใช้ `git add` เลือกไฟล์ แล้วใช้ `git commit` บันทึกในเครื่อง | มีเพียง `make_data.py` และ `train.py` ใน commit ใหม่ |
 | [ขั้น 9–10](#push) | ใช้ `git push` ส่ง commit | GitHub มี README กับสคริปต์ทั้งสอง รวมเป็น 3 ไฟล์ |
 
-**ก่อนเริ่ม** เปิด [JupyterLab](http://localhost:8885/lab) ใน `devtools` จาก LAB 1 แล้วเลือก Terminal ภาพตัวอย่างใช้ธีมสีเข้ม หน้าจอจริงอาจเป็นสีขาว
+**ก่อนเริ่ม — เปิดสองหน้าต่างคู่กัน**
+
+1. **หน้าต่าง PowerShell (Windows) หรือ Terminal (macOS/Linux)** — เชื่อมต่อ SSH เข้า `devtools` ด้วย `ssh root@localhost -p 2222` (รหัสผ่าน `passwd` ซึ่ง**คนละชุดกับ GitHub PAT**) แล้วย้ายเข้าโฟลเดอร์งานด้วย `cd /workspace/complaint-urgency` (ดูวิธีเข้า SSH ใน [LAB 1 ช่วง ค](../00_LAB1/README.md#clone)) ใช้หน้าต่างนี้สำหรับพิมพ์คำสั่งทั้งหมด
+2. **หน้าต่างเบราว์เซอร์เปิด JupyterLab** (`http://localhost:8885/lab`) — ใช้สร้างและแก้ไขไฟล์โค้ด `train.py` เท่านั้น ทั้งสองหน้าต่างมองเห็นไฟล์ชุดเดียวกันใน container `devtools` (**กด `Ctrl+S` บันทึกไฟล์ใน JupyterLab ทุกครั้งก่อนสลับกลับไปรันคำสั่งใน PowerShell**)
 
 <a id="train"></a>
 
-## ขั้นที่ 1 สร้างไฟล์ข้อมูล
+## ขั้นที่ 1 สร้างไฟล์ข้อมูล (PowerShell SSH)
 
-![ภาพเคลื่อนไหว พิมพ์ python make_data.py แล้วรัน python train.py สองครั้ง ได้ accuracy ไม่เท่ากัน](../assets/lab2-a-not-reproducible.gif)
+![ภาพจริงจากหน้าต่าง PowerShell ที่ SSH เข้า devtools สั่ง curl ดาวน์โหลด make_data.py ตรวจ ls และรัน python make_data.py](../assets/lab2-a1-make-data-ssh.gif)
 
-*ภาพเคลื่อนไหวประกอบจากภาพหน้าจอจริงของ Terminal ใน JupyterLab ครอบคลุมขั้นที่ 1 และ 3 ผลในภาพคือ 0.880 กับ 0.907 ผลของผู้เรียนจะต่างจากนี้เพราะเป็นการสุ่ม (12 วินาที วนซ้ำ)*
+*ภาพจริงจากหน้าต่าง PowerShell ที่ SSH เข้า devtools*
 
-เปิดโฟลเดอร์งานจาก LAB 1 ใน Terminal
+เปิดโฟลเดอร์งานจาก LAB 1 ในหน้าต่าง PowerShell ที่ SSH เข้า `devtools`
 
 ```bash
 cd /workspace/complaint-urgency
@@ -33,33 +38,47 @@ cd /workspace/complaint-urgency
 
 **เลือกวิธีนำเข้า `make_data.py` เพียงวิธีเดียว**
 
-- **จาก ZIP** ในแถบไฟล์ JupyterLab เปิด `/workspace/complaint-urgency` แล้วลาก [`01_LAB2/make_data.py`](make_data.py) ที่แตกไฟล์แล้วมาวางในโฟลเดอร์นี้ ตรวจว่าชื่อไฟล์ตรงกัน จากนั้นข้ามคำสั่ง `curl`
-- **จากเว็บ** รันคำสั่งนี้ใน Terminal เพื่อดาวน์โหลดสคริปต์รุ่นเดียวกับใน ZIP
+- **จากเว็บ (แนะนำใน SSH)** รันคำสั่งนี้ในหน้าต่าง PowerShell SSH เพื่อดาวน์โหลดสคริปต์รุ่นเดียวกับใน ZIP
 
 ```bash
 curl -fO https://raw.githubusercontent.com/Tuchsanai/MLOps/d56d9fb690a262c1096b05ee58c6c3c6a811d9af/week02/starter/make_data.py
 ```
 
-เมื่อมีไฟล์ในโฟลเดอร์งานแล้ว ให้รัน
+- **จาก ZIP (กรณีแตกไฟล์ไว้บนเครื่องเรา)** เปิด **PowerShell / Terminal อีกหน้าต่างบนเครื่องของเรา** (ยังไม่ SSH) ย้ายไปยังโฟลเดอร์ `01_LAB2` ที่แตกไฟล์ไว้ แล้วคัดลอกไฟล์ [`01_LAB2/make_data.py`](make_data.py) เข้า container ด้วยคำสั่งด้านล่าง (ใส่รหัสผ่าน SSH `passwd`) จากนั้นข้ามคำสั่ง `curl`
+
+```powershell
+scp -P 2222 make_data.py root@localhost:/workspace/complaint-urgency/
+```
+
+ตรวจรายชื่อไฟล์แล้วรันในหน้าต่าง PowerShell SSH
 
 ```bash
+ls
 python make_data.py
 ```
 
 ผลที่ต้องได้
 
 ```text
+README.md  make_data.py
 saved complaints.csv  rows=2000  urgent=23.1%
 ```
 
 สคริปต์ [`make_data.py`](https://raw.githubusercontent.com/Tuchsanai/MLOps/d56d9fb690a262c1096b05ee58c6c3c6a811d9af/week02/starter/make_data.py) สร้างข้อมูลสมมติด้วย seed คงที่ ทุกเครื่องจึงได้ `complaints.csv` เหมือนกัน
 
-## ขั้นที่ 2 เขียนโค้ดเทรน
+## ขั้นที่ 2 เขียนโค้ดเทรน (JupyterLab)
 
-1. ในแถบไฟล์ด้านซ้ายของ JupyterLab ดับเบิลคลิกเข้าโฟลเดอร์ `workspace` แล้ว `complaint-urgency`
-2. กดปุ่ม **+** สีน้ำเงินเหนือแถบไฟล์เพื่อเปิด Launcher แล้วคลิก **Python File** จะได้ไฟล์ `untitled.py` ในโฟลเดอร์นี้
-3. คลิกขวาที่ `untitled.py` เลือก **Rename** แล้วพิมพ์ `train.py`
-4. คัดลอกโค้ดด้านล่างไปวางในไฟล์ แล้วกด `Ctrl+S`
+สลับไปที่หน้าต่าง **JupyterLab** (`http://localhost:8885/lab`) เพื่อสร้างไฟล์ `train.py`
+
+![ภาพจริงจาก JupyterLab ใน devtools เปิดโฟลเดอร์ complaint-urgency กด Python File ใน Launcher วางโค้ด แล้วกด Ctrl+S เปลี่ยนชื่อเป็น train.py และบันทึก](../assets/lab2-jl-create-train.gif)
+
+*ภาพจริงจาก JupyterLab ใน devtools*
+
+1. ในแถบไฟล์ด้านซ้ายของ JupyterLab ดับเบิลคลิกโฟลเดอร์ `workspace` แล้วดับเบิลคลิก `complaint-urgency` (ตรงกับพาธ `/workspace/complaint-urgency`)
+2. ในแท็บ **Launcher** คลิกไอคอน **Python File** (ใต้หมวด Other)
+3. คัดลอกโค้ดด้านล่างทั้งหมดแล้ววางลงในไฟล์
+4. กด **Ctrl+S** (macOS: **Cmd+S**) — หน้าต่าง **Rename file** จะเปิดขึ้นมา ให้พิมพ์ `train.py` แล้วคลิก **Rename and Save**
+5. ตรวจแถบด้านล่างว่าขึ้น `Saving completed` และมี `train.py` ในแถบไฟล์ด้านซ้ายก่อนสลับกลับไปที่ PowerShell
 
 ```python
 import joblib
@@ -89,6 +108,8 @@ with open("result.txt", "w") as f:
 print(f"accuracy = {accuracy:.3f}")
 ```
 
+สามารถตรวจเนื้อหาไฟล์ในหน้าต่าง PowerShell SSH ด้วย `cat train.py` ก่อนรัน
+
 | ส่วนของโค้ด | ทำอะไร |
 |---|---|
 | `train_test_split(..., test_size=0.2)` | แบ่งข้อมูล 80% ไว้เทรน และ 20% ไว้วัดผล |
@@ -96,21 +117,27 @@ print(f"accuracy = {accuracy:.3f}")
 | `joblib.dump(model, "model.pkl")` | บันทึกโมเดลที่เทรนแล้วเป็นไฟล์ |
 | `result.txt` | บันทึกผลวัดเป็นไฟล์ข้อความ เพื่อเก็บคู่กับโค้ดใน Git |
 
-## ขั้นที่ 3 สถานการณ์: รันสองครั้ง ได้ผลไม่เท่ากัน
+## ขั้นที่ 3 สถานการณ์: รันสองครั้ง ได้ผลไม่เท่ากัน (PowerShell SSH)
+
+![ภาพจริงจากหน้าต่าง PowerShell ที่ SSH เข้า devtools รัน python train.py สองครั้ง ได้ accuracy = 0.902 และ 0.850](../assets/lab2-a2-not-reproducible-ssh.gif)
+
+*ภาพจริงจากหน้าต่าง PowerShell ที่ SSH เข้า devtools · ผลในภาพคือ `0.902` กับ `0.850` ของผู้เรียนจะต่างจากนี้เพราะเป็นการสุ่ม*
+
+กลับไปที่หน้าต่าง PowerShell SSH แล้วรันสองครั้งติดกัน
 
 ```bash
 python train.py
 python train.py
 ```
 
-อ่านบรรทัดสุดท้ายของแต่ละรอบ ตัวเลขอาจต่างกันดังตัวอย่าง หรือบังเอิญเท่ากันได้ ให้จดทั้งสองค่าก่อนทำขั้นที่ 4
+อ่านบรรทัดสุดท้ายของแต่ละรอบ ตัวเลขอาจต่างกันดังตัวอย่าง (หรือบังเอิญเท่ากันได้) ให้จดทั้งสองค่าก่อนทำขั้นที่ 4
 
 ```text
-accuracy = 0.865
+accuracy = 0.902
 ```
 
 ```text
-accuracy = 0.905
+accuracy = 0.850
 ```
 
 โค้ดและข้อมูลเหมือนเดิม แต่ `train_test_split` สุ่มแบ่งข้อมูลใหม่ทุกครั้ง ชุดทดสอบจึงไม่ใช่ชุดเดิม
@@ -119,19 +146,27 @@ accuracy = 0.905
 
 <a id="seed"></a>
 
-## ขั้นที่ 4 ทำให้ผลทำซ้ำได้
+## ขั้นที่ 4 ทำให้ผลทำซ้ำได้ (JupyterLab → PowerShell SSH)
 
-![ภาพเคลื่อนไหว หลังเพิ่ม random_state=42 รัน python train.py สองครั้ง ได้ 0.880 เท่ากัน](../assets/lab2-b-fixed-seed.gif)
+**ส่วนที่ 4.1 แก้โค้ดใน JupyterLab**
 
-*ภาพเคลื่อนไหวประกอบจากภาพหน้าจอจริงของ Terminal ใน JupyterLab (12 วินาที วนซ้ำ)*
+![ภาพจริงจาก JupyterLab ใน devtools แก้บรรทัด train_test_split ใน train.py เพิ่ม random_state=42 แล้วกด Ctrl+S](../assets/lab2-jl-add-seed.gif)
 
-เปิด `train.py` แก้บรรทัดที่แบ่งข้อมูล โดยเพิ่ม `random_state=42` แล้วกด `Ctrl+S`
+*ภาพจริงจาก JupyterLab ใน devtools*
+
+สลับไปที่หน้าต่าง JupyterLab ดับเบิลคลิกเปิด `train.py` แก้บรรทัดที่ 14 โดยเพิ่ม `, random_state=42` ก่อนวงเล็บปิดให้เป็นดังนี้ จากนั้น **กด `Ctrl+S` (macOS: `Cmd+S`) เพื่อบันทึกไฟล์ก่อนกลับไปรันใน PowerShell**
 
 ```python
 X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)
 ```
 
-รันสองครั้งอีกรอบ
+**ส่วนที่ 4.2 รันซ้ำสองครั้งใน PowerShell SSH**
+
+![ภาพจริงจากหน้าต่าง PowerShell ที่ SSH เข้า devtools รัน python train.py สองครั้งหลังเพิ่ม random_state=42 ได้ accuracy = 0.880 เท่ากันทั้งสองรอบ](../assets/lab2-b-fixed-seed-ssh.gif)
+
+*ภาพจริงจากหน้าต่าง PowerShell ที่ SSH เข้า devtools*
+
+กลับไปที่หน้าต่าง PowerShell SSH แล้วรันสองครั้งอีกรอบ
 
 ```bash
 python train.py
@@ -148,11 +183,11 @@ accuracy = 0.880
 
 <a id="commit"></a>
 
-## ขั้นที่ 5 ดูสถานะด้วย `git status`
+## ขั้นที่ 5 ดูสถานะด้วย `git status` (PowerShell SSH)
 
-![ภาพเคลื่อนไหว git status เห็น Untracked files แล้ว git add สองไฟล์ และ git status อีกครั้งเห็น Changes to be committed](../assets/lab2-c-status-add.gif)
+![ภาพจริงจากหน้าต่าง PowerShell ที่ SSH เข้า devtools สั่ง git status เห็น Untracked files รวม .ipynb_checkpoints/ แล้ว git add สองไฟล์ และ git status อีกครั้งเห็น Changes to be committed](../assets/lab2-c-status-add-ssh.gif)
 
-*ภาพเคลื่อนไหวประกอบจากภาพหน้าจอจริงของ Terminal ใน JupyterLab ครอบคลุมขั้นที่ 5 และ 6 (10 วินาที วนซ้ำ)*
+*ภาพจริงจากหน้าต่าง PowerShell ที่ SSH เข้า devtools · หมายเหตุ: บรรทัดในวงเล็บ (use "git ...") เป็นคำแนะนำที่ Git พิมพ์เอง สัปดาห์นี้ยังไม่ใช้*
 
 ```bash
 git status
@@ -164,6 +199,7 @@ Your branch is up to date with 'origin/main'.
 
 Untracked files:
   (use "git add <file>..." to include in what will be committed)
+	.ipynb_checkpoints/
 	complaints.csv
 	make_data.py
 	model.pkl
@@ -173,7 +209,7 @@ Untracked files:
 nothing added to commit but untracked files present (use "git add" to track)
 ```
 
-**Untracked files** คือไฟล์ที่อยู่ใน working directory แต่ Git ยังไม่ได้ติดตาม ตอนนี้ทั้ง 5 ไฟล์ยังไม่อยู่ในประวัติ
+**Untracked files** คือไฟล์และโฟลเดอร์ที่อยู่ใน working directory แต่ Git ยังไม่ได้ติดตาม สังเกตว่ามีโฟลเดอร์ **`.ipynb_checkpoints/`** โผล่มาด้วย — โฟลเดอร์นี้ถูกสร้างโดย JupyterLab อัตโนมัติเพื่อเก็บจุดสำรองตอนบันทึกไฟล์ ไม่ใช่โค้ดของเรา จึงไม่ต้อง `git add` และเราจะกันออกด้วย `.gitignore` ใน LAB 3
 
 ## ขั้นที่ 6 เลือกไฟล์เข้า staging area ด้วย `git add`
 
@@ -184,36 +220,39 @@ git add train.py make_data.py
 git status
 ```
 
+ตัวอย่างผล (คัดย่อ — คัดเฉพาะบรรทัดสถานะและชื่อไฟล์)
+
 ```text
 On branch main
 Your branch is up to date with 'origin/main'.
 
 Changes to be committed:
-  (use "git restore --staged <file>..." to unstage)
 	new file:   make_data.py
 	new file:   train.py
 
 Untracked files:
-  (use "git add <file>..." to include in what will be committed)
+	.ipynb_checkpoints/
 	complaints.csv
 	model.pkl
 	result.txt
 ```
 
-**Changes to be committed** คือ staging area ไฟล์ 2 ตัวนี้จะเข้า commit ถัดไป ส่วนอีก 3 ไฟล์ยังอยู่ที่เดิม: ไฟล์ข้อมูลกับโมเดลไม่ควรเข้า Git และ `result.txt` เราจะเก็บใน LAB 3 พร้อมกับการตั้ง `.gitignore`
+**Changes to be committed** คือ staging area ไฟล์ 2 ตัวนี้จะเข้า commit ถัดไป ส่วนอีก 4 รายการยังอยู่ที่เดิม: ไฟล์ข้อมูล โมเดล และ `.ipynb_checkpoints/` ไม่ควรเข้า Git ส่วน `result.txt` เราจะเก็บใน LAB 3 พร้อมกับการตั้ง `.gitignore`
 
 ## ขั้นที่ 7 สร้าง commit
 
-![ภาพเคลื่อนไหว git commit พร้อมข้อความ แล้ว git log --oneline และ git status](../assets/lab2-d-commit-log.gif)
+![ภาพจริงจากหน้าต่าง PowerShell ที่ SSH เข้า devtools สั่ง git commit, git log --oneline, git status, git push และ git status](../assets/lab2-d-commit-push-ssh.gif)
 
-*ภาพเคลื่อนไหวประกอบจากภาพหน้าจอจริงของ Terminal ใน JupyterLab ครอบคลุมขั้นที่ 7 และ 8 (12 วินาที วนซ้ำ)*
+*ภาพจริงจากหน้าต่าง PowerShell ที่ SSH เข้า devtools · จำลอง GitHub ด้วย bare repo ใน devtools (ปิดพาธปลายทางไว้ ของจริงจะเห็น URL GitHub ของคุณ) · รหัส commit ของแต่ละคนต่างกัน*
 
 ```bash
 git commit -m "Add training script with fixed random_state"
 ```
 
+ตัวอย่างผล (รหัสย่อ `331d87d` ของแต่ละคนต่างกัน)
+
 ```text
-[main ed212b4] Add training script with fixed random_state
+[main 331d87d] Add training script with fixed random_state
  2 files changed, 84 insertions(+)
  create mode 100644 make_data.py
  create mode 100644 train.py
@@ -228,9 +267,11 @@ git log --oneline
 git status
 ```
 
+ตัวอย่างผล (รหัสย่อของแต่ละคนต่างกัน)
+
 ```text
-ed212b4 (HEAD -> main) Add training script with fixed random_state
-af1c8f3 (origin/main, origin/HEAD) Initial commit
+331d87d (HEAD -> main) Add training script with fixed random_state
+933917c (origin/main, origin/HEAD) Initial commit
 ```
 
 ```text
@@ -240,6 +281,7 @@ Your branch is ahead of 'origin/main' by 1 commit.
 
 Untracked files:
   (use "git add <file>..." to include in what will be committed)
+	.ipynb_checkpoints/
 	complaints.csv
 	model.pkl
 	result.txt
@@ -247,7 +289,7 @@ Untracked files:
 nothing added to commit but untracked files present (use "git add" to track)
 ```
 
-ป้ายใน `git log` บอกว่า `main` ในเครื่องเราอยู่ที่ commit ใหม่ ส่วน `origin/main` ยังอยู่ที่ commit เดิม ตรงกับข้อความ `ahead of 'origin/main' by 1 commit`: เครื่องเรามี commit ที่ GitHub ยังไม่มี 1 ตัว ถ้าเสียสำเนาในเครื่องก่อน push จะยังดึง commit นี้จาก GitHub กลับมาไม่ได้
+ป้ายใน `git log --oneline` บอกว่า `main` ในเครื่องเราอยู่ที่ commit ใหม่ ส่วน `origin/main` ยังอยู่ที่ commit เดิม ตรงกับข้อความ `ahead of 'origin/main' by 1 commit`: เครื่องเรามี commit ที่ GitHub ยังไม่มี 1 ตัว ถ้าเสียสำเนาในเครื่องก่อน push จะยังดึง commit นี้จาก GitHub กลับมาไม่ได้
 
 ถ้าคำสั่งใดของ Git ค้างที่เครื่องหมาย `:` หรือ `(END)` แปลว่าผลยาวกว่าหน้าจอ ให้กด `q` เพื่อออก
 
@@ -257,29 +299,38 @@ nothing added to commit but untracked files present (use "git add" to track)
 
 ```bash
 git push
+git status
 ```
 
-บรรทัดสุดท้ายต้องเป็นรูปแบบนี้
+บรรทัดสำคัญของ `git push` ต้องจบด้วย `main -> main` และ `git status` กลับมาเป็น `up to date` (รหัสย่อของแต่ละคนต่างกัน)
 
 ```text
 To https://github.com/<ชื่อผู้ใช้>/complaint-urgency.git
-   af1c8f3..ed212b4  main -> main
+   933917c..331d87d  main -> main
 ```
 
-ถ้า Git ยังจำ token จากตอน clone ได้ จะส่งงานได้เลย ถ้า Git ถามอีกครั้ง ให้หยุดแชร์หน้าจอก่อน กรอกชื่อบัญชีแล้ววาง token เฉพาะที่ช่อง **Password** ตาม LAB 1 ขั้นที่ 10
+ผลของ `git status` (คัดย่อ — ยังมี Untracked 4 รายการตามเดิม เป็นเรื่องปกติ):
+
+```text
+On branch main
+Your branch is up to date with 'origin/main'.
+```
+
+ถ้า Git ยังจำ token จากตอน clone ได้ จะส่งงานได้เลย ถ้า Git ถามอีกครั้ง ให้หยุดแชร์หน้าจอก่อน กรอกชื่อบัญชีแล้ววาง **GitHub PAT** เฉพาะที่ช่อง **Password** (**ไม่ใช่รหัสผ่าน SSH `passwd`** · ใน PowerShell กด **คลิกขวา** หรือ **Ctrl+V** แล้ว Enter โดยไม่ขึ้นตัวอักษร) ตาม [LAB 1 ขั้นที่ 10](../00_LAB1/README.md#https-clone)
 
 ## ขั้นที่ 10 ตรวจบน GitHub
 
-เปิดหน้า repository บน GitHub แล้วกดรีเฟรช ต้องเห็น 3 ไฟล์: `README.md`, `make_data.py`, `train.py` และข้อความ commit ของเรา ต้อง **ไม่** เห็น `complaints.csv` และ `model.pkl`
+เปิดหน้า repository บน GitHub แล้วกดรีเฟรช ต้องเห็น 3 ไฟล์: `README.md`, `make_data.py`, `train.py` และข้อความ commit ของเรา ต้อง **ไม่** เห็น `complaints.csv`, `model.pkl` และ `.ipynb_checkpoints/`
 
-**ก่อนเข้า LAB 3** เก็บ `result.txt`, `complaints.csv` และ `model.pkl` ไว้ในโฟลเดอร์เดิม ทั้งสามไฟล์ยังเป็น Untracked เราจะตัดสินใจในแล็บถัดไปว่าไฟล์ใดควรเก็บใน Git
+**ก่อนเข้า LAB 3** เก็บ `result.txt`, `complaints.csv` และ `model.pkl` ไว้ในโฟลเดอร์เดิม ไฟล์เหล่านี้ยังเป็น Untracked เราจะตัดสินใจในแล็บถัดไปว่าไฟล์ใดควรเก็บใน Git
 
 ## ถ้าไม่ได้ผลตามนี้
 
 | อาการ | สาเหตุและวิธีแก้ |
 |---|---|
-| `FileNotFoundError: complaints.csv` | ยังไม่ได้รัน `python make_data.py` หรืออยู่ผิดโฟลเดอร์ |
-| รันสองครั้งแล้วผลยังไม่เท่ากัน | ยังไม่ได้บันทึกไฟล์หลังเพิ่ม `random_state=42` |
+| `Connection refused` / `Permission denied` / `REMOTE HOST IDENTIFICATION HAS CHANGED` ตอน SSH | ตรวจว่า `devtools` กำลังรันและเปิดพอร์ต `2222:22` ใช้รหัสผ่าน SSH `passwd` (คนละชุดกับ PAT) หาก host key เปลี่ยนให้หยุดและสอบถามผู้สอนตามคู่มือ Week 01 ดูรายละเอียดใน [LAB 1 แก้ปัญหา](../00_LAB1/README.md#help) |
+| `FileNotFoundError: complaints.csv` | ยังไม่ได้รัน `python make_data.py` หรืออยู่ผิดโฟลเดอร์ (ตรวจด้วย `pwd` ต้องได้ `/workspace/complaint-urgency`) |
+| รันสองครั้งแล้วผลยังไม่เท่ากัน | ยังไม่ได้กด **Ctrl+S** (macOS: **Cmd+S**) บันทึกไฟล์ `train.py` ใน JupyterLab หลังเพิ่ม `random_state=42` (ตรวจว่าไม่มีจุดสีเทาบนแท็บ `train.py` และตรวจโค้ดใน PowerShell ด้วย `cat train.py`) |
 | `Author identity unknown` ตอน commit | ยังไม่ได้ตั้ง `user.name` และ `user.email` ใน LAB 1 ขั้นที่ 8 |
 | `nothing added to commit` | ยังไม่ได้ `git add` |
 | `git push` ขึ้น 403 | ตรวจสิทธิ์เขียนของบัญชี และดูว่า Classic token ยังไม่หมดอายุและเลือก `repo` ตาม [LAB 1 ขั้นที่ 4–7](../00_LAB1/README.md#pat) หาก Git จำข้อมูลเก่า ให้ใช้ `git credential-cache exit` แล้วลองใหม่ |

@@ -2,9 +2,11 @@
 
 [เตรียม devtools ใน Week 01](../../week01/01_Docker_VSCode_Setup/README.md) · [ทฤษฎี Week 02](../README.md) · [LAB 2 →](../01_LAB2/README.md)
 
-ทีมของคุณกำลังพัฒนาโมเดลคัดแยกคำร้องเร่งด่วน วันนี้เราจะสร้างที่เก็บโค้ดส่วนตัวชื่อ **`complaint-urgency`** บน GitHub แล้วคัดลอกโปรเจกต์ลงใน `devtools` เมื่อจบแล็บ คุณจะตรวจได้ว่าไฟล์ในเครื่องมาจาก GitHub รุ่นไหน และจะได้ลองแก้ไฟล์โดยไม่กระทบงานจริง
+ทีมของคุณกำลังพัฒนาโมเดลคัดแยกคำร้องเร่งด่วน วันนี้เราจะสร้างที่เก็บโค้ดส่วนตัวชื่อ **`complaint-urgency`** บน GitHub แล้วคัดลอกโปรเจกต์ลงใน `devtools` ผ่าน SSH เมื่อจบแล็บ คุณจะตรวจได้ว่าไฟล์ในเครื่องมาจาก GitHub รุ่นไหน และเข้าใจความต่างระหว่างไฟล์ในเครื่องกับงานบน GitHub
 
 ![ภาพรวม LAB 1 จากการสร้าง Private repository และ token บน GitHub ไปสู่การ clone และตรวจสถานะใน devtools](images/overview.png)
+
+*ภาพประกอบสร้างด้วย AI*
 
 **เลือกวิธีเรียน** ทำตามภาพด้านล่างทีละข้อ หรือ [ดาวน์โหลดชุด LAB 1–3 (.zip)](../assets/week02-labs.zip) ถ้า GitHub เปิดหน้าไฟล์ให้กด **Download raw file** แล้วแตกไฟล์และเปิด `START.md` ใน VS Code กด `Ctrl+Shift+V` เพื่อดูภาพพร้อมคำอธิบาย
 
@@ -14,8 +16,8 @@
 |---|---|---|
 | [ก · สร้างที่เก็บโค้ด](#repo) | GitHub ในเบราว์เซอร์ | เห็นป้าย Private และไฟล์ `README.md` |
 | [ข · สร้าง token](#pat) | Settings ของบัญชี GitHub | เลือก Tokens (classic) กำหนดอายุและ scope `repo` แล้วเก็บรหัสไว้ส่วนตัว |
-| [ค · ตั้งค่า Git และ clone](#clone) | Terminal ของ JupyterLab | เห็น `main` และ `Initial commit` |
-| [ง · ทดลอง 4 ชุด](#experiments) | Terminal และหน้าโปรเจกต์ | อธิบายได้ว่าไฟล์ ประวัติ และสำเนาเกี่ยวข้องกันอย่างไร |
+| [ค · เข้า SSH, ตั้งค่า Git และ clone](#clone) | PowerShell / Terminal (SSH เข้า `devtools`) | เห็น `main` และ `Initial commit` |
+| [ง · ทดลอง 4 ชุด](#experiments) | PowerShell / Terminal (SSH) และหน้าโปรเจกต์ | อธิบายได้ว่าโฟลเดอร์ `.git` ประวัติ ปลายทาง และไฟล์ในเครื่องเกี่ยวข้องกันอย่างไร |
 | [แก้ปัญหา](#help) | ดูตามข้อความที่พบ | กลับไปทำขั้นที่ติดอยู่ได้ |
 
 > [!CAUTION]
@@ -24,7 +26,9 @@
 ## ก่อนเริ่ม
 
 - เตรียมบัญชี GitHub ส่วนตัว ถ้ายังไม่มี ให้เปิด [github.com](https://github.com/) เลือก **Sign up** แล้วทำตามคำแนะนำเพื่อยืนยันบัญชี ผู้ที่มีบัญชีแล้วเลือก **Sign in** และยืนยันตัวตนด้วยตนเอง
-- เตรียม container `devtools` จาก Week 01 ให้ทำงานอยู่ เปิด [JupyterLab](http://localhost:8885/lab) ไว้อีกแท็บ ยังไม่ต้องพิมพ์คำสั่ง
+- เตรียม container `devtools` จาก Week 01 ให้ทำงานอยู่ (ตรวจใน Docker Desktop ว่า `devtools` มีจุดสีเขียว เปิดพอร์ต `2222:22` สำหรับ SSH และพอร์ต `8885:8888` สำหรับ JupyterLab ที่ `http://localhost:8885/lab`)
+- แบ่งการใช้งานเป็น **สองหน้าต่างคู่กัน**: ใช้ **PowerShell** (Windows) หรือ **Terminal** (macOS/Linux) เชื่อมต่อ SSH เข้า `devtools` สำหรับพิมพ์คำสั่งทั้งหมด และใช้ **JupyterLab** ในเบราว์เซอร์สำหรับสร้าง/แก้ไฟล์โค้ดใน LAB 2–3 (ทั้งสองหน้าต่างมองเห็นไฟล์ชุดเดียวกันใน container)
+- **แยกให้ชัด**: รหัสผ่านเข้า SSH (`passwd`) เป็นคนละชุดกับ **GitHub Personal Access Token (PAT)** ที่จะสร้างในช่วง ข และใช้ตอน `git clone`/`git push`
 - เริ่มดูจาก **วงเลขสีแดง** ที่ตรงกับข้อในคู่มือ แล้วตามเส้นไปยังปุ่มในกรอบแดง ภาพแสดงหน้า GitHub ตั้งแต่แถบด้านบนถึงท้ายหน้า ถ้าหน้าจอคุณสั้นกว่า ให้เลื่อนลงตามตำแหน่งในภาพ คลิกภาพเพื่อขยายได้
 - แถบทึบปิดชื่อบัญชี รูปโปรไฟล์ และข้อมูลส่วนตัว ภาพหน้าที่ยาวประกอบจากภาพหน้าจอหลายช่วง จึงเห็นเมนูด้านซ้ายและส่วนล่างพร้อมกัน
 
@@ -83,7 +87,7 @@
 
 **2.3 ดูที่อยู่สำหรับ clone** คลิกปุ่มสีเขียว **Code ▾** เลือก **Local → HTTPS** ดูที่อยู่ที่ลงท้ายด้วย `/complaint-urgency.git` นี่คือ URL ที่จะใช้ในขั้นที่ 10 ให้เปิดแท็บนี้ค้างไว้ แล้วเปิด [GitHub หน้าแรก](https://github.com/) ในอีกแท็บสำหรับช่วง ข
 
-> **ลองคิดก่อนทำต่อ** ถ้าสลับกลับไปดู JupyterLab ตอนนี้ จะเห็นโปรเจกต์ใหม่แล้วหรือยัง
+> **ลองคิดก่อนทำต่อ** ถ้าสลับไปดูใน `devtools` ตอนนี้ จะเห็นโปรเจกต์ใหม่แล้วหรือยัง
 >
 > ตอนนี้ GitHub มีโปรเจกต์แล้ว ส่วนใน `devtools` จะมีสำเนาเมื่อเราใช้ `git clone`
 
@@ -93,9 +97,11 @@
 
 ## ข · สร้าง Personal access token (classic)
 
-**ทำไมเปิดโปรเจกต์ใน Chrome ได้ แต่ Terminal ยังถามรหัสผ่าน?** นักศึกษาคนหนึ่งสร้าง `complaint-urgency` เป็น Private เรียบร้อยแล้ว พอจะดึงงานลง `devtools` กลับพบว่า Git ใน container ยังไม่ได้ยืนยันตัวตนกับ GitHub เราจะเตรียม personal access token (PAT) สำหรับใช้แทนรหัสผ่านบัญชีตอนที่ Git ถามผ่าน HTTPS
+**ทำไมเปิดโปรเจกต์ใน Chrome ได้ แต่ Git ใน `devtools` ยังถามรหัสผ่าน?** นักศึกษาคนหนึ่งสร้าง `complaint-urgency` เป็น Private เรียบร้อยแล้ว พอจะดึงงานลง `devtools` กลับพบว่า Git ใน container ยังไม่ได้ยืนยันตัวตนกับ GitHub เราจะเตรียม personal access token (PAT) สำหรับใช้แทนรหัสผ่านบัญชีตอนที่ Git ถามผ่าน HTTPS
 
 ![เรื่องราวสี่ฉากของนักศึกษาที่เลือก Tokens (classic) ตั้งอายุ 30 วัน เลือก repo แล้วใช้ token ที่ช่อง Password](images/classic-story.png)
+
+*ภาพประกอบสร้างด้วย AI*
 
 | ฉาก | สิ่งที่ต้องตัดสินใจ | ไปทำที่ไหน |
 |---|---|---|
@@ -217,17 +223,43 @@
 
 ## ค · ตั้งค่า Git และ clone ลงใน devtools
 
-### ขั้นที่ 8 เปิด Terminal และตั้งชื่อผู้ทำงาน
+### เข้า `devtools` ด้วย SSH
 
-กลับไปที่ [JupyterLab](http://localhost:8885/lab) กด **+** เปิด Launcher แล้วเลือก **Terminal** ในกลุ่ม **Other** พิมพ์คำสั่งทีละบรรทัด กด Enter หลังแต่ละคำสั่ง ไม่ต้องพิมพ์เครื่องหมายหน้าพรอมต์ เช่น `$` หรือ `#`
+ตลอด LAB 1–3 เราจะพิมพ์คำสั่งทั้งหมดผ่าน **PowerShell** (Windows) หรือ **Terminal** (macOS/Linux) โดยเชื่อมต่อ SSH เข้าไปทำงานใน container `devtools` จริง เหมือนใน [Week 01 ข้อ 4.3](../../week01/01_Docker_VSCode_Setup/README.md#43-ssh-จากเครื่องของเรา) (ส่วนการสร้างและแก้ไฟล์โค้ดใน LAB 2–3 จะทำในตัวแก้ไฟล์ของ JupyterLab คู่กัน)
+
+![ภาพจริงจากหน้าต่าง PowerShell พิมพ์ ssh root@localhost -p 2222 ใส่รหัสผ่าน แล้ว prompt เปลี่ยนเป็น root@devtools:~#](../assets/lab1-ssh-login.gif)
+
+*ภาพจริงจากหน้าต่าง PowerShell ที่ SSH เข้า devtools · จบที่ prompt `root@devtools:~#` หลังใส่รหัสผ่าน (จากนั้นพิมพ์ `cd /workspace` และ `pwd` เอง ไม่อยู่ใน GIF นี้) · รหัสผ่าน SSH (`passwd`) เป็นคนละชุดกับ GitHub PAT*
+
+1. เปิด **PowerShell** จาก Start menu (macOS และ Linux ใช้ **Terminal**)
+2. พิมพ์คำสั่งด้านล่างแล้วกด Enter
+
+```powershell
+ssh root@localhost -p 2222
+```
+
+3. ครั้งแรก `ssh` จะถามยืนยันตัวตนของเครื่องปลายทาง ให้พิมพ์ `yes` แล้วกด Enter
+4. ใส่รหัสผ่าน `passwd` แล้วกด Enter ขณะพิมพ์รหัสผ่านจะไม่มีตัวอักษรหรือดอกจันขึ้นบนจอ (**รหัสผ่านนี้คือรหัสผ่าน SSH ของ `devtools` คนละชุดกับ GitHub PAT**)
+5. เมื่อเห็น prompt `root@devtools:~#` แปลว่าเข้ามาอยู่ใน container `devtools` แล้ว จากนั้นพิมพ์คำสั่งด้านล่างเพื่อย้ายเข้า `/workspace` และตรวจตำแหน่งเอง (ไม่ได้แสดงใน GIF ด้านบน · พิมพ์ `exit` เมื่อต้องการออกจาก SSH)
 
 ```bash
-git --version
 cd /workspace
 pwd
 ```
 
-บรรทัดแรกควรแสดง `git version` ตามด้วยเลขรุ่น ส่วน `pwd` ต้องพิมพ์ `/workspace` ถ้าเปิด JupyterLab ไม่ได้ ให้ตรวจว่า container `devtools` ทำงานอยู่ตาม [คู่มือ Week 01](../../week01/01_Docker_VSCode_Setup/README.md)
+ผลที่ควรเห็นคือ `/workspace` และ prompt เปลี่ยนเป็น `root@devtools:/workspace#`
+
+> ถ้าเชื่อมต่อ SSH ไม่ได้ หรือเห็น `REMOTE HOST IDENTIFICATION HAS CHANGED` ให้ดูวิธีแก้ในตาราง [หากผลไม่ตรงตัวอย่าง](#help) ท้ายหน้านี้
+
+### ขั้นที่ 8 ตรวจ Git และตั้งชื่อผู้ทำงาน
+
+ในหน้าต่าง PowerShell / Terminal ที่ขึ้น prompt `root@devtools:/workspace#` แล้ว พิมพ์คำสั่งทีละบรรทัด กด Enter หลังแต่ละคำสั่ง ไม่ต้องพิมพ์เครื่องหมายหน้าพรอมต์ เช่น `$` หรือ `#`
+
+```bash
+git --version
+```
+
+ควรแสดง `git version` ตามด้วยเลขรุ่น (เช่น `git version 2.56.1`) ถ้า SSH เข้าไม่ได้ ให้ตรวจว่า container `devtools` ทำงานอยู่ตาม [คู่มือ Week 01](../../week01/01_Docker_VSCode_Setup/README.md)
 
 แทนชื่อและอีเมลตัวอย่างด้วยข้อมูลที่คุณต้องการให้ปรากฏใน commit หากต้องการเก็บอีเมลส่วนตัวไว้ ให้ใช้ที่อยู่ **noreply** ของบัญชีตนเองจาก [GitHub → Settings → Emails](https://github.com/settings/emails)
 
@@ -253,9 +285,9 @@ git config --global --get credential.helper
 <details>
 <summary>ดูภาพสาธิตการตั้งค่า Git ด้วยบัญชีตัวอย่างและวิธีตรวจค่าทีละรายการ</summary>
 
-![ภาพสาธิตเดิมใน Terminal ตั้งชื่อ อีเมล branch และเวลาเก็บ token ด้วยข้อมูลสมมติ](../assets/lab1-e-git-config.gif)
+![ภาพจริงจากหน้าต่าง PowerShell ที่ SSH เข้า devtools ตั้งชื่อ อีเมล branch และเวลาเก็บ token ด้วยข้อมูลสมมติ แล้วตรวจด้วย git config --global --get credential.helper](../assets/lab1-e-git-config-ssh.gif)
 
-ภาพเดิมแสดงรายการค่าทั้งหมดด้วยข้อมูลสมมติ ในเครื่องจริงให้ตรวจเฉพาะค่าที่ต้องการ และอย่าแชร์ภาพที่มีอีเมลส่วนตัว
+*ภาพจริงจากหน้าต่าง PowerShell ที่ SSH เข้า devtools · แสดงด้วยข้อมูลสมมติ ในเครื่องจริงให้ใช้ชื่อและอีเมลของคุณเอง และอย่าแชร์ภาพที่มีอีเมลส่วนตัว*
 
 ```bash
 git config --global --get user.name
@@ -263,7 +295,7 @@ git config --global --get user.email
 git config --global --get init.defaultBranch
 ```
 
-สองบรรทัดแรกควรตรงกับที่ตั้งไว้ บรรทัดสุดท้ายควรเป็น `main`
+สองบรรทัดแรกควรตรงกับที่ตั้งไว้ บรรทัดสุดท้ายควรเป็น `main` (หรือดูทุกรายการพร้อมกันด้วย `git config --global --list` เมื่อไม่ได้แชร์หน้าจอ)
 
 </details>
 
@@ -273,7 +305,7 @@ git config --global --get init.defaultBranch
 
 ### ขั้นที่ 10 คัดลอก repository ลงในเครื่อง
 
-กลับไปที่แท็บ GitHub จากขั้นที่ 2 กด **Code → HTTPS** แล้วคัดลอก URL กลับมาที่ Terminal ของ JupyterLab พิมพ์ `git clone` เว้นวรรคหนึ่งครั้ง แล้ววาง URL ของคุณ ตัวอย่างด้านล่างใช้ชื่อสมมติ `student`
+กลับไปที่แท็บ GitHub จากขั้นที่ 2 กด **Code → HTTPS** แล้วคัดลอก URL กลับมาที่หน้าต่าง PowerShell / Terminal ที่ SSH เข้า `devtools` อยู่ พิมพ์ `git clone` เว้นวรรคหนึ่งครั้ง แล้ววาง URL ของคุณ (ใน PowerShell กด **คลิกขวา** หรือ **Ctrl+V** · macOS ใช้ **Cmd+V** · Linux ใช้ **Ctrl+Shift+V**) ตัวอย่างด้านล่างใช้ชื่อสมมติ `student`
 
 ```bash
 cd /workspace
@@ -289,10 +321,10 @@ Password for 'https://student@github.com':
 ```
 
 1. ที่ **Username** พิมพ์ชื่อผู้ใช้ GitHub ของคุณแล้วกด Enter
-2. รอให้เห็น **Password** ก่อน จึงคัดลอก token จากที่เก็บส่วนตัว วางด้วย **Ctrl+Shift+V** หรือคลิกขวา **Paste** แล้วกด Enter ครั้งเดียว ช่องนี้ไม่แสดงตัวอักษรหรือดอกจัน
+2. รอให้เห็น **Password** ก่อน จึงคัดลอก **GitHub PAT** จากที่เก็บส่วนตัว (**ไม่ใช่รหัสผ่าน SSH `passwd`**) วางใน PowerShell ด้วย **คลิกขวา** หรือ **Ctrl+V** (macOS ใช้ **Cmd+V** / Linux ใช้ **Ctrl+Shift+V**) แล้วกด Enter ครั้งเดียว ช่องนี้ไม่แสดงตัวอักษรหรือดอกจัน
 3. ถ้าเห็นพรอมต์ปกติ เช่น `root@devtools:/workspace#` อย่าวาง token ที่ตรงนั้น หาก clone สำเร็จโดยไม่ถามรหัส อาจมีข้อมูลยืนยันตัวตนอยู่แล้ว ให้ตรวจขั้นที่ 11 ต่อได้เลย
 
-> เคย clone สำเร็จแล้วให้เข้าโฟลเดอร์เดิมในขั้นที่ 11 ไม่ต้อง clone ซ้ำทุกครั้งที่เปิด Terminal
+> เคย clone สำเร็จแล้วให้เข้าโฟลเดอร์เดิมในขั้นที่ 11 ไม่ต้อง clone ซ้ำทุกครั้งที่เปิด SSH ใหม่
 
 ### ขั้นที่ 11 ตรวจว่าได้โปรเจกต์ถูกตัว
 
@@ -303,7 +335,7 @@ git status
 git log --oneline
 ```
 
-ตัวอย่างผลสำหรับโปรเจกต์ที่เพิ่งสร้าง
+ตัวอย่างผลสำหรับโปรเจกต์ที่เพิ่งสร้าง (รหัสย่อ `933917c` เป็นตัวอย่างจากรอบจับภาพ ของแต่ละคนจะต่างกัน)
 
 ```text
 /workspace/complaint-urgency
@@ -311,10 +343,12 @@ On branch main
 Your branch is up to date with 'origin/main'.
 
 nothing to commit, working tree clean
-af1c8f3 (HEAD -> main, origin/main, origin/HEAD) Initial commit
+933917c (HEAD -> main, origin/main, origin/HEAD) Initial commit
 ```
 
-![ตัวอย่างเดิมใน JupyterLab เมื่อ git status และ git log แสดง Initial commit](../assets/lab1-f-check-clone.gif)
+![ภาพจริงจากหน้าต่าง PowerShell ที่ SSH เข้า devtools สั่ง git clone เข้าโฟลเดอร์ complaint-urgency แล้วตรวจ pwd, git status และ git log --oneline](../assets/lab1-f-clone-check-ssh.gif)
+
+*ภาพจริงจากหน้าต่าง PowerShell ที่ SSH เข้า devtools · จำลอง GitHub ด้วย bare repo ใน devtools (ปิดพาธปลายทางไว้ ของจริงจะเห็น URL GitHub ของคุณ) · รหัส commit ของแต่ละคนต่างกัน*
 
 | จุดที่ต้องดู | สิ่งที่บอกเรา |
 |---|---|
@@ -330,105 +364,132 @@ af1c8f3 (HEAD -> main, origin/main, origin/HEAD) Initial commit
 
 ## ง · ทดลอง 4 ชุดก่อนเริ่ม LAB 2
 
-ใช้ Terminal เดิมใน `/workspace/complaint-urgency` ลองทายผลก่อนพิมพ์ แล้วเปิดเฉลยเทียบกับหน้าจอของตนเอง ทั้งสี่ชุดไม่ต้องสร้าง commit หรือ push
+ใช้หน้าต่าง PowerShell / Terminal ที่ SSH อยู่ใน `/workspace/complaint-urgency` ลองทายผลก่อนพิมพ์ แล้วเปิดเฉลยเทียบกับหน้าจอของตนเอง ทั้งสี่ชุดไม่ต้องสร้าง commit หรือ push
+
+![ภาพจริงจากหน้าต่าง PowerShell ที่ SSH เข้า devtools แสดงการทดลองทั้ง 4 ชุด ได้แก่ ls/ls -a, git log --oneline/cat README.md, git remote -v/git branch -r และสร้างแล้วลบ notes.txt](../assets/lab1-x-experiments-ssh.gif)
+
+*ภาพจริงจากหน้าต่าง PowerShell ที่ SSH เข้า devtools · จำลอง GitHub ด้วย bare repo ใน devtools (ปิดพาธปลายทางไว้ ของจริงจะเห็น URL GitHub ของคุณ) · รหัส commit ของแต่ละคนต่างกัน*
 
 ### ทดลอง 1 · Git เก็บประวัติไว้ที่ไหน
 
-หน้า GitHub มีไฟล์เดียว ลองดูว่าในเครื่องมีสิ่งอื่นเพิ่มมาหรือไม่
+หน้า GitHub มีไฟล์เดียว ลองดูว่าในโฟลเดอร์เครื่องเรามีสิ่งอื่นซ่อนอยู่หรือไม่
 
 ```bash
-pwd
 ls
 ls -a
-git ls-files
+```
+
+ตัวอย่างผล
+
+```text
+README.md
+.  ..  .git  README.md
 ```
 
 <details>
-<summary>ตรวจผล · ทำไมรายการทั้งสามแบบต่างกัน</summary>
+<summary>ตรวจผล · ทำไมผลของ ls กับ ls -a ต่างกัน</summary>
 
-- `ls` แสดง `README.md` ส่วน `ls -a` แสดงชื่อที่ขึ้นต้นด้วยจุดด้วย เช่น `.git` อาจมีรายการอื่นจาก JupyterLab
-- `.git` เป็นโฟลเดอร์ที่ Git ใช้จัดเก็บประวัติและการตั้งค่าเฉพาะโปรเจกต์ อย่าแก้หรือลบไฟล์ภายใน
-- `git ls-files` แสดงไฟล์ที่ Git ติดตาม สำหรับโปรเจกต์ใหม่ควรมีเพียง `README.md`
+- `ls` แสดงเฉพาะไฟล์ปกติ (`README.md`) ส่วน `ls -a` แสดงชื่อที่ขึ้นต้นด้วยจุดด้วย จึงเห็นโฟลเดอร์ซ่อน `.git`
+- `.git` คือโฟลเดอร์ที่ Git ใช้จัดเก็บประวัติ commit และการตั้งค่าเฉพาะโปรเจกต์ **อย่าแก้หรือลบไฟล์ข้างใน**
 
 </details>
 
 ### ทดลอง 2 · ไฟล์ที่เปิดอยู่เป็นรุ่นเดียวกับบน GitHub ไหม
 
-เปิดหน้า **Code** ใน GitHub ดูรหัสสั้นข้าง **Initial commit** แล้วเทียบกับผลจาก Terminal
+เปิดหน้า **Code** ใน GitHub ดูรหัสย่อข้าง **Initial commit** แล้วเทียบกับผลจากหน้าต่าง SSH
 
 ```bash
-git rev-parse --short HEAD
-git rev-list --count HEAD
-git show HEAD:README.md
+git log --oneline
+cat README.md
+```
+
+ตัวอย่างผล (รหัสย่อของแต่ละคนต่างกัน)
+
+```text
+933917c (HEAD -> main, origin/main, origin/HEAD) Initial commit
+# complaint-urgency
 ```
 
 <details>
 <summary>ตรวจผล · อะไรควรตรงกัน</summary>
 
-รหัสย่อบรรทัดแรกควรตรงกับส่วนต้นของรหัส commit บน GitHub บรรทัดที่สองควรเป็น `1` และคำสั่งสุดท้ายอ่านเนื้อหา README ของ commit นั้น เช่น `# complaint-urgency` เครื่องหมาย `#` ใน Markdown ทำให้ GitHub แสดงชื่อเป็นหัวเรื่อง
+- รหัสย่อ 7 ตัวอักษรจาก `git log --oneline` ตรงกับรหัส commit บนหน้า Code ของ GitHub
+- `cat README.md` แสดงเนื้อหาไฟล์จริงในโฟลเดอร์ (`# complaint-urgency`) เครื่องหมาย `#` ใน Markdown ทำให้ GitHub แสดงเป็นหัวเรื่อง
 
 </details>
 
-### ทดลอง 3 · เครื่องจำอะไรไว้ และ GitHub ตอบอะไรตอนนี้
+### ทดลอง 3 · เครื่องเชื่อมกับปลายทางไหนอยู่
 
-ลองทายว่าคำสั่งไหนต้องใช้อินเทอร์เน็ต แล้วเปรียบเทียบรหัสยาวที่ได้จากสองบรรทัดท้าย
+ลองตรวจว่าเครื่องนี้จำชื่อปลายทางและป้ายสาขาจากตอน `git clone` ไว้อย่างไร
 
 ```bash
-git remote
-git rev-parse origin/main
-git ls-remote origin refs/heads/main
+git remote -v
+git branch -r
+```
+
+ตัวอย่างผล (ของจริงจะแสดง URL GitHub ของคุณ)
+
+```text
+origin	https://github.com/<ชื่อผู้ใช้>/complaint-urgency.git (fetch)
+origin	https://github.com/<ชื่อผู้ใช้>/complaint-urgency.git (push)
+  origin/HEAD -> origin/main
+  origin/main
 ```
 
 <details>
-<summary>ตรวจผล · บรรทัดไหนติดต่อ GitHub จริง</summary>
+<summary>ตรวจผล · คำสั่งสองบรรทัดนี้บอกอะไร</summary>
 
-`git remote` แสดงชื่อปลายทาง `origin` ส่วน `git rev-parse origin/main` อ่านรหัสที่เครื่องจำไว้ ทั้งสองคำสั่งทำงานในเครื่อง
-
-`git ls-remote` ติดต่อปลายทางจริง ถ้าถูกถามรหัส ให้ทำเหมือนขั้นที่ 10 เมื่อไม่มีคนแก้งาน รหัสก่อนคำว่า `refs/heads/main` ควรตรงกับบรรทัดก่อนหน้า หากต่างกัน ลองใช้ `git fetch origin` แล้วเทียบใหม่ คำสั่งนี้ปรับข้อมูลที่ Git จดจำโดยไม่เปลี่ยนไฟล์งาน
-
-การอ่านข้อมูลสำเร็จยังไม่ยืนยันว่ามีสิทธิ์เขียน เราจะลองส่ง commit ใน LAB 2
+- `git remote -v` แสดงชื่อเล่นปลายทาง `origin` และ URL ที่ `git clone` ผูกไว้ให้ทั้งทิศ `(fetch)` และ `(push)` โดยอ่านจากค่าตั้งในเครื่อง ไม่ได้ต่ออินเทอร์เน็ต
+- `git branch -r` แสดงป้ายสาขาปลายทางที่เครื่องจำไว้ (`origin/main`) ซึ่งเราจะติดตามการขยับของป้ายนี้ใน LAB 2 และ LAB 3
 
 </details>
 
-### ทดลอง 4 · แก้ไฟล์หนึ่งบรรทัดแล้ว GitHub จะเปลี่ยนตามไหม
+### ทดลอง 4 · สร้างไฟล์ใหม่ในเครื่องแล้ว GitHub จะเปลี่ยนตามไหม
 
-สร้างสำเนาในโฟลเดอร์ชั่วคราว ใช้ Terminal เดิมตลอดการทดลอง คำสั่ง `git -C` ทำให้ Git ไปทำงานในโฟลเดอร์ที่ระบุ โดยตัวคุณยังอยู่ที่เดิม
+ลองสร้างไฟล์ข้อความเล็ก ๆ ชื่อ `notes.txt` ในเครื่อง ตรวจด้วย `git status` แล้วรีเฟรชหน้า GitHub ดูว่ามีไฟล์นี้ขึ้นไปหรือไม่ จากนั้นลบไฟล์ฝึกออก
 
 ```bash
-demo=$(mktemp -d)
-echo "$demo"
-git clone --no-hardlinks . "$demo/try"
-git -C "$demo/try" status --short
+echo "practice" > notes.txt
+git status
 ```
 
-ต้องเห็นพาธชั่วคราว เช่น `/tmp/tmp.ABC123` และ clone สำเร็จ คำสั่งสุดท้ายจะไม่พิมพ์อะไรเมื่อสำเนายังสะอาด หากมีข้อผิดพลาดให้หยุดตรงนี้ก่อน
+ตัวอย่างผลหลังสร้างไฟล์
 
-เพิ่มข้อความเฉพาะใน README ของสำเนา แล้วดูความต่าง
+```text
+On branch main
+Your branch is up to date with 'origin/main'.
 
-```bash
-printf '\nLab 1 practice\n' >> "$demo/try/README.md"
-git -C "$demo/try" status --short
-git -C "$demo/try" diff -- README.md
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+	notes.txt
+
+nothing added to commit but untracked files present (use "git add" to track)
 ```
 
-กลับมาตรวจต้นฉบับด้วยคำสั่งที่ไม่มี `-C` แล้วรีเฟรชหน้า GitHub
+เมื่อดูบนหน้า GitHub แล้ว ให้ลบไฟล์ฝึกทิ้งและตรวจสถานะอีกครั้ง
 
 ```bash
-pwd
-git status --short
-git rev-list --count HEAD
+rm notes.txt
+git status
+```
+
+ตัวอย่างผลหลังลบไฟล์
+
+```text
+On branch main
+Your branch is up to date with 'origin/main'.
+
+nothing to commit, working tree clean
 ```
 
 <details>
-<summary>ตรวจผล · สำเนา ต้นฉบับ และ GitHub ต่างกันตรงไหน</summary>
+<summary>ตรวจผล · ทำไมหน้า GitHub ไม่มี notes.txt</summary>
 
 | จุดที่ตรวจ | ผลที่ควรเห็น |
 |---|---|
-| สำเนาชั่วคราว | ` M README.md` หมายถึงมีการแก้ไข และ `git diff` แสดง `+Lab 1 practice` |
-| ต้นฉบับใน `/workspace/complaint-urgency` | `git status --short` ไม่แสดงไฟล์ที่เปลี่ยน และยังมี 1 commit |
-| หน้า GitHub | README ไม่มีข้อความใหม่ เพราะเราแก้เพียงสำเนาชั่วคราว |
-
-สำเนาอยู่ในพื้นที่ชั่วคราวของ container แยกจากงานจริง ไม่ต้องนำเข้า Git หรือส่งงาน การทดลองครั้งถัดไปให้เริ่มตั้งแต่บรรทัด `demo=$(mktemp -d)`
+| `git status` หลังสร้าง `notes.txt` | ขึ้น `Untracked files: notes.txt` (Git เห็นไฟล์ใหม่แต่ยังไม่ติดตาม) |
+| หน้า GitHub | ไม่มี `notes.txt` เพราะเรายังไม่ได้ `git add`, `git commit` และ `git push` |
+| `git status` หลัง `rm notes.txt` | กลับมาเป็น `nothing to commit, working tree clean` พร้อมเริ่ม LAB 2 |
 
 </details>
 
@@ -438,9 +499,11 @@ git rev-list --count HEAD
 
 | อาการ | ตรวจจุดนี้ก่อน |
 |---|---|
-| เปิด `localhost:8885/lab` ไม่ได้ | ดูว่า `devtools` กำลังทำงานและใช้พอร์ตตาม Week 01 |
+| `Connection refused` ตอนสั่ง `ssh` | container `devtools` ยังไม่ได้รัน หรือระบุพอร์ตไม่ตรงกับ Week 01 (ตรวจใน Docker Desktop ว่า `devtools` มีจุดสีเขียวและเปิดพอร์ต `2222:22`) |
+| `Permission denied` ตอนใส่รหัสผ่าน SSH | รหัสผ่านไม่ถูกต้อง รหัสผ่านเข้า SSH ของ `devtools` คือ `passwd` ตัวพิมพ์เล็กทั้งหมด (ขณะพิมพ์จะไม่ขึ้นตัวอักษรบนจอ และ**คนละชุดกับ GitHub PAT**) |
+| `REMOTE HOST IDENTIFICATION HAS CHANGED` | เคยลบแล้วสร้าง container `devtools` ใหม่ หรือ host key เปลี่ยน ให้หยุดและตรวจสอบกับผู้สอนตามคู่มือ Week 01 ก่อนเชื่อมต่อใหม่ |
 | เห็น Token name และ Resource owner แทน Note | เปิดฟอร์มผิดแบบ ให้กลับไปข้อ 3.7 แล้วเลือกรายการที่ลงท้ายด้วย (classic) |
-| `Authentication failed` หรือ `Invalid username or token` | ตรวจชื่อผู้ใช้ อายุ token และช่อง Password หาก cache จำค่าเก่า ใช้ `git credential-cache exit` แล้วลองใหม่ |
+| `Authentication failed` หรือ `Invalid username or token` | ตรวจชื่อผู้ใช้ อายุ token และช่อง Password (ต้องวาง **GitHub PAT** ไม่ใช่ `passwd`) หาก cache จำค่าเก่า ใช้ `git credential-cache exit` แล้วลองใหม่ |
 | `Repository not found` | คัดลอก URL จาก Code → HTTPS อีกครั้ง ตรวจว่าบัญชีเปิดโปรเจกต์ได้และ Classic token มี scope `repo` |
 | `destination path ... already exists` | อย่าลบโฟลเดอร์ เข้าไปตรวจ `pwd`, `git status` และประวัติในขั้นที่ 11 ก่อน |
 | `not a git repository` | ตรวจ `pwd` แล้วใช้ `cd /workspace/complaint-urgency` |
@@ -450,8 +513,8 @@ git rev-list --count HEAD
 ## พร้อมทำ LAB 2 เมื่อ
 
 - [ ] GitHub แสดง `complaint-urgency` เป็น Private และมี README
-- [ ] Terminal อยู่ที่ `/workspace/complaint-urgency` บน `main` สถานะสะอาด มีเพียง `Initial commit` สำหรับงานใหม่
-- [ ] รู้วิธีเทียบ commit ในเครื่องกับ GitHub และอธิบายได้ว่าทำไมข้อความในสำเนาไม่ปรากฏบน GitHub
+- [ ] หน้าต่าง SSH อยู่ที่ `/workspace/complaint-urgency` บน `main` สถานะสะอาด มีเพียง `Initial commit` สำหรับงานใหม่
+- [ ] รู้วิธีเทียบ commit ในเครื่องกับ GitHub และอธิบายได้ว่าทำไมไฟล์ใหม่ในเครื่องยังไม่ปรากฏบน GitHub จนกว่าจะ add, commit และ push
 - [ ] ตรวจวันหมดอายุและ scope `repo` ของ Classic แล้ว
 - [ ] เก็บ token ไว้ส่วนตัว ไม่มีรหัสลับในไฟล์งาน ภาพหน้าจอ หรือข้อความที่จะส่ง
 
