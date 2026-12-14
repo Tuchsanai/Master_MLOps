@@ -17,7 +17,7 @@
 | [ข · สร้าง token](#pat) | Settings ของบัญชี GitHub | เลือก Tokens (classic) กำหนดอายุและ scope `repo` แล้วเก็บรหัสไว้ส่วนตัว |
 | [ค · กลับมาที่ SSH แล้ว clone](#clone) | PowerShell / Terminal (SSH เข้า `devtools`) | เห็น `main` และ `Initial commit` |
 | [ง · ทดลอง 4 ชุด](#experiments) | PowerShell / Terminal (SSH) และหน้าโปรเจกต์ | อธิบายได้ว่าโฟลเดอร์ `.git` ประวัติ ปลายทาง และไฟล์ในเครื่องเกี่ยวข้องกันอย่างไร |
-| [สาธิต Git ก่อน LAB 2](#practice) | สไลด์หน้า 51–69 | อธิบาย add, commit, push, fetch และ pull ได้ |
+| [สาธิต Git ก่อน LAB 2](#practice) | สไลด์หน้า 53–71 | อธิบาย add, commit, push, fetch และ pull ได้ |
 | [แก้ปัญหา](#help) | ดูตามข้อความที่พบ | กลับไปทำขั้นที่ติดอยู่ได้ |
 
 > [!CAUTION]
@@ -166,7 +166,7 @@ git branch --show-current
 
 <a id="local-sequence"></a>
 
-### หน้า 22–32 · จากสามไฟล์สู่สาม commit บน main
+### หน้า 22–34 · จากสามไฟล์สู่ห้า commit บน main
 
 ถ้ารัน git init ตามหน้า 21 แล้ว ให้ข้ามบรรทัดแรกและเริ่มที่ git status ทำต่อใน `/workspace/git-local` ที่เพิ่งสร้างไว้ ตรวจว่าไม่มีไฟล์งานอื่นก่อนเริ่ม เพราะ `>` เขียนทับไฟล์ชื่อเดิมได้
 
@@ -207,12 +207,42 @@ git add README.md
 git status --short
 git commit -m "Add run instructions"
 git status
+```
+
+รุ่นที่ 4 โหลดข้อมูล Iris จาก scikit-learn คัดลอกชุด echo เพียงครั้งเดียวเพราะ >> เขียนต่อท้ายไฟล์ ตรวจว่าได้ (150, 4) ก่อนบันทึก
+
+```bash
+echo 'from sklearn.datasets import load_iris
+X, y = load_iris(return_X_y=True)
+print(X.shape)' >> train.py
+python train.py
+git status --short
+git add train.py
+git status --short
+git commit -m "Load Iris data"
+git status
+```
+
+รุ่นที่ 5 ใช้ข้อมูลเดิมฝึกต้นไม้ตัดสินใจ บรรทัดสุดท้ายแสดงความลึก 3 ขั้น เราบันทึกโค้ดฝึกโมเดลลง Git
+
+```bash
+echo 'from sklearn import tree
+model = tree.DecisionTreeClassifier(
+    max_depth=3, random_state=42)
+model.fit(X, y)
+print(model.get_depth())' >> train.py
+python train.py
+git status --short
+git add train.py
+git status --short
+git commit -m "Train Iris tree"
+git status
 git log --oneline
 git status
 cd /workspace
 ```
 
-ข้อความหลัง `-m` อธิบายสิ่งที่เปลี่ยนไป รุ่นที่สองเพิ่มสองไฟล์และยังมี train.py จากรุ่นแรก ใช้รหัสย่อของแต่ละ commit ในเครื่องตนเอง รหัสอาจต่างจากภาพในสไลด์ รุ่นที่สามเพิ่มวิธีรันใน README.md ด้วย >> ซึ่งเขียนต่อท้ายไฟล์ เมื่อเลือกไฟล์ด้วย git add ตัว M จะเปลี่ยนจากคอลัมน์ขวาไปอยู่คอลัมน์ซ้ายในผลแบบย่อ ทั้งสามรุ่นอยู่ในเครื่องบน main โดยรุ่นที่สามอ้างถึงรุ่นที่สอง และรุ่นที่สองอ้างถึงรุ่นแรก
+ข้อความหลัง `-m` อธิบายสิ่งที่เปลี่ยนไป รุ่นที่สองเพิ่มสองไฟล์และยังมี train.py จากรุ่นแรก ใช้รหัสย่อของแต่ละ commit ในเครื่องตนเอง รหัสอาจต่างจากภาพในสไลด์ รุ่นที่สามเพิ่มวิธีรันใน README.md ด้วย >> ซึ่งเขียนต่อท้ายไฟล์ เมื่อเลือกไฟล์ด้วย git add ตัว M จะเปลี่ยนจากคอลัมน์ขวาไปอยู่คอลัมน์ซ้ายในผลแบบย่อ ทั้งห้ารุ่นอยู่ในเครื่องบน main ลองไล่จากรุ่นที่ 5 ย้อนไปรุ่นที่ 1 ด้วย git log --oneline
 
 ไปที่ [เตรียมเชื่อมต่อ GitHub](#เตรียมเชื่อมต่อ-github) เพื่อเริ่ม LAB 1 ข้อ 2–4 ต่อไปนี้เป็นแบบฝึกเสริมแยกต่างหาก เมื่อจะฝึกให้เริ่มด้วย repo ว่างตามข้อ 1 โดยใช้ชื่อโฟลเดอร์ใหม่
 
@@ -748,7 +778,7 @@ nothing to commit, working tree clean
 
 ## สาธิตก่อน LAB 2 · ไฟล์เดียว สามพื้นที่ และประวัติสามรุ่น
 
-**ช่วงนี้เป็นตัวอย่างแยก ไม่มีงานเพิ่มที่ต้องส่ง** ดูหน้า 51–69 ของสไลด์ กดลูกศรขวาทีละครั้งที่หน้า 60 และ 68 เพื่อดูการเปลี่ยนแปลง กดลูกศรซ้ายเพื่อย้อน หรือเลือกเล่นขั้นเดิมซ้ำ
+**ช่วงนี้เป็นตัวอย่างแยก ไม่มีงานเพิ่มที่ต้องส่ง** ดูหน้า 53–71 ของสไลด์ กดลูกศรขวาทีละครั้งที่หน้า 62 และ 70 เพื่อดูการเปลี่ยนแปลง กดลูกศรซ้ายเพื่อย้อน หรือเลือกเล่นขั้นเดิมซ้ำ
 
 ### มี repo แล้วใช้ clone ถ้าเริ่มจากโฟลเดอร์ใช้ init
 
