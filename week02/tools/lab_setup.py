@@ -56,35 +56,76 @@ LAB=[
  ('http://localhost:8885/lab','เปิดเบราว์เซอร์','ถ้าไม่เห็น Launcher ให้กด +',''),
  ('Launcher   /   Other   /   Terminal','คลิก Terminal','เลือกในหมวด Other','')]
 
+CSS+="""
+.mini-shell{position:absolute;inset:0;z-index:3}
+.mini-shell[hidden]{display:none}
+#shellToggle{background:#006c63;color:white;font:600 22px var(--font);border:none;border-radius:9px;padding:8px 18px;margin-right:14px;cursor:pointer}
+.shell-title{height:101px;display:flex;align-items:center;justify-content:space-between;padding:0 43px;font:700 32px var(--font);color:#112948}
+.shell-title span{font-size:27px;color:#00786e}
+.shell-window{margin:0 28px;height:460px;border-radius:18px;background:#0b1524;color:#f0f6ff;overflow:hidden;font:32px/49px var(--mono);font-variant-ligatures:none;letter-spacing:0}
+.shell-bar{display:flex;justify-content:space-between;padding:0 32px;background:#203249;color:#d0def1;font:24px/60px var(--mono)}
+.shell-screen{padding:21px 34px;white-space:pre}
+.shell-screen i{color:#69e7bc;font-style:normal}
+.shell-screen b{color:#83c3ff;font-weight:400}
+.shell-screen .typing{display:inline-block;vertical-align:top;overflow:hidden;width:calc(var(--chars)*1ch)}
+.shell-screen .caret{display:inline-block;width:.58ch;height:1.07em;background:#b9f8de;vertical-align:-.14em}
+@media(prefers-reduced-motion:no-preference){
+.shell-screen .typing{animation:writeCommand var(--time) steps(var(--chars),end) .35s backwards}
+.shell-screen .result{animation:enterCommand .01s step-end calc(var(--time) + .67s) backwards}
+.shell-screen .key-caret{animation:enterCommand .01s step-end calc(var(--time) + .67s) reverse both}
+.shell-screen .result .caret{animation:blinkShell 1.2s step-end infinite}
+@keyframes writeCommand{from{width:0}}
+@keyframes enterCommand{from{visibility:hidden}to{visibility:visible}}
+@keyframes blinkShell{50%{opacity:.12}}
+.setup.paused .shell-screen *{animation-play-state:paused}
+}
+@media(prefers-reduced-motion:reduce){.key-caret{display:none!important}}
+"""
+
+def shell(step, source='Terminal'):
+    cmd,title,_,_=CHECKS[step]
+    def prompt(path):
+        return f'<i>root@devtools</i>:<b>{path}</b># '
+    rows=[]
+    for j,(command,_,_,result) in enumerate(CHECKS[:step+1]):
+        prefix=prompt('~' if j==0 else '/workspace')
+        if j<step:
+            rows.append(prefix+command+'\n'+(result+'\n' if result else ''))
+        else:
+            rows.append(prefix+f'<span class="net-command typing">{command}</span><span class="caret key-caret"></span>')
+            rows.append('<span class="result">\n'+(result+'\n' if result else '')+prompt('/workspace')+'<span class="caret"></span></span>')
+    advice=['สังเกตว่า ~ เปลี่ยนเป็น /workspace','ผลต้องเป็น /workspace','เลขรุ่นอาจต่างกันได้'][step]
+    return (f'<div class="shell-title">{title}<span>{advice}</span></div>'
+            f'<div class="shell-window"><div class="shell-bar"><span>{source} · devtools</span><span>bash</span></div>'
+            f'<div class="shell-screen" style="--chars:{len(cmd)};--time:{len(cmd)*105}ms">{"".join(rows)}</div></div>')
+
 def route(ssh,i):
     start=SSH if ssh else LAB
-    cmd,title,hint,_=(start+CHECKS)[i]
+    if i>=len(start):
+        return shell(i-len(start),'SSH' if ssh else 'JupyterLab')
+    cmd,title,hint,_=start[i]
     body=rect(28,24,1400,86,NAVY)+f'<g class="net-command">{left(60,80,cmd,35,"#87f4de")}</g>'
-    if not ssh and i<2:
+    if not ssh:
         body+='<svg x="45" y="125" width="795" height="437" viewBox="'+('12 0 414 228' if i==0 else '93 142 414 228')+'" overflow="hidden">'
         body+=screen('setupLauncher' if i else 'setupAddress',0,0,640,424,*[(115,36),(226,311)][i])+'</svg>'
     else:
         body+=rect(28,132,838,425,'#102239')
-        body+=left(59,180,'PowerShell   /   SSH' if ssh else 'JupyterLab   /   Terminal',25,'#a6c7ea')
+        body+=left(59,180,'PowerShell   /   SSH',25,'#a6c7ea')
         body+=line(59,202,832,202,'#365373',2)
-        lines=[('PS > '+SSH[0][0],'white'),('Password:','#ffca79'),('root@devtools:~#','#8fe9c9')][:i+1] if ssh else [('root@devtools','#8fe9c9')]
-        for command,_,_,result in CHECKS[:max(0,i-len(start)+1)]:
-            lines.append(('# '+command,'white'))
-            if result:
-                lines.append((result,'#ffca79'))
+        lines=[('PS > '+SSH[0][0],'white'),('Password:','#ffca79'),('root@devtools:~#','#8fe9c9')][:i+1]
         for j,(s,c) in enumerate(lines):
             body+=('<g class="typed">' if j==len(lines)-1 else '<g>')+left(60,248+40*j,s,28,c)+'</g>'
     body+=left(910,198,'วิธีที่ 1   /   SSH' if ssh else 'วิธีที่ 2   /   JupyterLab',30,TEAL)
     body+=left(910,280,title,36)+left(910,345,hint,28,MUTED,False)
     explain=['พิมพ์คำสั่งด้านบนแล้วกด Enter','ขณะพิมพ์จะไม่เห็นตัวอักษร','ต่อไปใช้คำสั่งในเครื่องฝึก'] if ssh else ['ใช้พอร์ต 8885 ของ Week 01','จะได้เชลล์ใน devtools']
-    explain+=['cd ใช้เปลี่ยนโฟลเดอร์','pwd แสดงโฟลเดอร์ปัจจุบัน','เห็น git version แล้วไปต่อได้']
     return svg(body+line(910,395,1400,395,'#d2f4ec',4)+left(910,460,explain[i],28,TEAL))
 
-def player(frames):
+def player(frames,mini=False):
     body=''.join(f'<div class="net-frame" data-index-case="{i}"{"" if i==0 else " hidden"}>{f}</div>' for i,f in enumerate(frames))
     buttons=''.join(f'<button type="button" data-net="{k}">{s}</button>' for k,s in
                     [('reset','เริ่มใหม่'),('play','หยุดชั่วคราว'),('back','↑ ย้อนขั้น'),('next','↓ ขั้นถัดไป')])
-    return ('<div class="scene-stage devcases network-demo setup" data-delay="3500">'+body+
+    attrs=' mini-shell" hidden' if mini else '"'
+    return ('<div class="scene-stage devcases network-demo setup'+attrs+' data-delay="3500">'+body+
             '<div class="net-controls">'+buttons+'<span class="net-count" aria-live="polite"></span></div></div>')
 
 def setup(out,reg,content,group):
@@ -119,6 +160,7 @@ CHECK_NOTES=[
     ('ผลที่ควรเห็นคืออะไร','ให้ผู้เรียนอ่านผล pwd ถ้าไม่ใช่ /workspace ให้ลอง cd /workspace แล้วตรวจซ้ำ'),
     ('เลขรุ่นต้องตรงกับสไลด์ไหม','ขอให้เห็น git version ตามด้วยเลขรุ่น หากไม่พบคำสั่ง ให้ตรวจว่าอยู่ใน devtools ของ Week 01')]
 STEPS={
+    'MiniShell':CHECK_NOTES,
     'S81':[
         ('เปิด Docker Desktop แล้วเริ่มพิมพ์ Git ได้เลยไหม','เปิด Containers เพื่อดูรายการเครื่องฝึกของเรา ลองค้นหา devtools'),
         ('จะรู้ได้อย่างไรว่าเครื่องฝึกพร้อม','ดูจุดสีเขียวข้างชื่อ ถ้าเป็น Stopped ให้กด Start ถ้าไม่พบให้ล้างตัวกรองก่อนกลับไปตรวจ Week 01'),

@@ -1,4 +1,5 @@
 """Two developers, one file, four questions. The teacher chooses when to reveal each answer."""
+import lab_setup
 import team_sim
 from git_intro import divider,label,rect,line,svg,TEAL,NAVY,AMBER,MUTED,LIGHT
 
@@ -169,8 +170,8 @@ def opening(reg,content,group):
         'กด → เพื่อดูคำตอบ แล้วกดอีกครั้งเพื่อไปปัญหาถัดไป • กด ← เพื่อย้อนดูทีละจังหวะ',[path]),
       slide('Ivcs','แก้โค้ดบรรทัดเดียว สแปมหลุดเพิ่มกี่ฉบับ',
         ''.join(f'<div class="dev-frame" data-index-case="{j}"{"" if j==0 else " hidden"}>'+summary(j)+'</div>' for j in range(4))
-        +'<div class="dev-frame intro-break" data-index-case="4" hidden>'+divider()+'</div>',
-        '<span id="sectionCue">แต่ละจุดคือรุ่นที่ทีมบันทึกไว้ใน Git (commit) • กด → ดูรุ่นถัดไป หรือ ← ย้อนดูโค้ด</span>', ['git-divider-intro.png'])]
+        +'<div class="dev-frame intro-break" data-index-case="4" hidden>'+divider()+'</div>'+lab_setup.player([lab_setup.shell(i) for i in range(3)],mini=True),
+        '<button type="button" id="shellToggle" aria-expanded="false">ดูเดโม Terminal</button><span id="sectionCue">แต่ละจุดคือรุ่นที่ทีมบันทึกไว้ใน Git (commit) • กด → ดูรุ่นถัดไป หรือ ← ย้อนดูโค้ด</span>', ['git-divider-intro.png'])]
 
 CSS=team_sim.CSS+"""
 [data-id="Ivcs"].break-open .stage-wrap {inset:0;width:1600px;height:900px;z-index:9}
@@ -203,9 +204,22 @@ JS=team_sim.JS+"""
    const frames=bridge.querySelectorAll('.dev-frame');
    const cue=document.getElementById('sectionCue');
    const text=cue.textContent;
+   const mini=bridge.querySelector('.mini-shell');
+   const toggle=document.getElementById('shellToggle');
+   const heading=bridge.querySelector('h2');
+   const original=heading.innerHTML;
+   function terminal(open){
+     mini.hidden=!open;
+     toggle.textContent=open?'กลับไปดูประวัติ':'ดูเดโม Terminal';
+     toggle.setAttribute('aria-expanded',String(open));
+     heading.innerHTML=open?'ลองตรวจ Git ในเครื่องฝึกก่อนเริ่มงาน':original;
+     cue.textContent=open?'Space หยุดหรือเล่นต่อ  •  ↑ ↓ เดินทีละคำสั่ง  •  กดกลับไปดูประวัติเพื่อสอนต่อ':text;
+   }
+   toggle.onclick=()=>terminal(mini.hidden);
    let at=0;
    const end=frames.length-1;
    function selectVersion(n){
+     if(!mini.hidden)terminal(false);
      at=n;
      bridge.classList.toggle('break-open',n===end);
      frames.forEach((frame,i)=>frame.hidden=i!==n);
@@ -213,6 +227,7 @@ JS=team_sim.JS+"""
    }
    bridge.setDivider=visible=>selectVersion(visible?end:0);
    bridge.querySelector('.devcases').advanceCase=delta=>{
+     if(!mini.hidden){terminal(false);return true}
      if(at+delta<0||at+delta>end)return false;
      selectVersion(at+delta);return true;
    };
@@ -232,6 +247,7 @@ JS=team_sim.JS+"""
    }
    swap.onclick=()=>selectFrame(1-at);
    chat.advanceCase=delta=>{
+     if(!mini.hidden){terminal(false);return true}
      if(at+delta<0||at+delta>1)return false;
      selectFrame(at+delta);return true;
    };

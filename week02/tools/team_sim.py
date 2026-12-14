@@ -225,17 +225,21 @@ JS="""
    function controls(){
      btn('back').disabled=at===0;
      btn('next').disabled=at===last;
-     btn('play').textContent=timer!==null?'หยุดชั่วคราว':at===last?'เล่นซ้ำ':'เล่นต่อ';
+     btn('play').textContent=timer!==null?'หยุดชั่วคราว':at===last&&(!typing()||remaining===0)?'เล่นซ้ำ':'เล่นต่อ';
    }
    function cancel(){
      clearTimeout(timer);
      timer=null;
    }
+   const typing=()=>!!frames[at].querySelector('.typing');
    function play(){
-     if(at===last){show(0,true);return}
+     if(at===last&&(!typing()||remaining===0)){show(0,true);return}
      stage.classList.remove('paused');
      due=performance.now()+remaining;
-     timer=setTimeout(()=>show(at+1,true),remaining);
+     timer=setTimeout(()=>{
+       if(at<last)show(at+1,true);
+       else{cancel();remaining=0;controls()}
+     },remaining);
      controls();
    }
    function pause(){
@@ -248,12 +252,19 @@ JS="""
    function show(n,auto=false){
      if(n<0||n>last){pause();return}
      cancel();
+     if(n===at&&typing()){
+       // Reset restarts the current command even when already on step one.
+       frames[at].querySelectorAll('.shell-screen *').forEach(el=>{
+         for(const animation of el.getAnimations?.()||[])animation.currentTime=0;
+       });
+     }
      at=n;
      remaining=duration(at);
      stage.classList.remove('paused');
      frames.forEach((f,i)=>f.hidden=i!==at);
      stage.querySelector('.net-count').textContent=(at+1)+' / '+frames.length;
-     if(auto&&at<last)play();
+     if(!auto&&at===last)remaining=0;
+     if(auto&&(at<last||typing()))play();
      else controls();
    }
    stage.stepFrame=delta=>show(at+delta);
@@ -266,7 +277,7 @@ JS="""
    if(btn('summary'))btn('summary').onclick=()=>show(last);
    let suspended=false;
    function sync(){
-     const on=slide.classList.contains('active');
+     const on=slide.classList.contains('active')&&!stage.hidden;
      if(!on){active=false;suspended=false;pause();return}
      if(document.hidden||document.body.classList.contains('ov')){
        if(timer!==null){suspended=true;pause()}
@@ -278,6 +289,7 @@ JS="""
      suspended=false;
    }
    const observer=new MutationObserver(sync);
+   observer.observe(stage,{attributes:true,attributeFilter:['hidden']});
    observer.observe(slide,{attributes:true,attributeFilter:['class']});
    observer.observe(document.body,{attributes:true,attributeFilter:['class']});
    document.addEventListener('visibilitychange',sync);
