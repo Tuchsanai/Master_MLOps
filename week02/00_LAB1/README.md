@@ -219,9 +219,7 @@ git status
 git commit -m "Add config and README"
 git status
 echo 'Run python train.py' >> README.md
-git status --short
 git add README.md
-git status --short
 git commit -m "Add run instructions"
 git status
 ```
@@ -233,9 +231,7 @@ echo 'from sklearn.datasets import load_iris
 X, y = load_iris(return_X_y=True)
 print(X.shape)' >> train.py
 python train.py
-git status --short
 git add train.py
-git status --short
 git commit -m "Load Iris data"
 git status
 ```
@@ -249,9 +245,7 @@ model = tree.DecisionTreeClassifier(
 model.fit(X, y)
 print(model.get_depth())' >> train.py
 python train.py
-git status --short
 git add train.py
-git status --short
 git commit -m "Train Iris tree"
 git status
 git log --oneline
@@ -259,7 +253,7 @@ git status
 cd /workspace
 ```
 
-ข้อความหลัง `-m` อธิบายสิ่งที่เปลี่ยนไป รุ่นที่สองเพิ่มสองไฟล์และยังมี train.py จากรุ่นแรก ใช้รหัสย่อของแต่ละ commit ในเครื่องตนเอง รหัสอาจต่างจากภาพในสไลด์ รุ่นที่สามเพิ่มวิธีรันใน README.md ด้วย >> ซึ่งเขียนต่อท้ายไฟล์ เมื่อเลือกไฟล์ด้วย git add ตัว M จะเปลี่ยนจากคอลัมน์ขวาไปอยู่คอลัมน์ซ้ายในผลแบบย่อ ทั้งห้ารุ่นอยู่ในเครื่องบน main ลองไล่จากรุ่นที่ 5 ย้อนไปรุ่นที่ 1 ด้วย git log --oneline
+ข้อความหลัง `-m` อธิบายสิ่งที่เปลี่ยนไป รุ่นที่สองเพิ่มสองไฟล์และยังมี train.py จากรุ่นแรก ใช้รหัสย่อของแต่ละ commit ในเครื่องตนเอง รหัสอาจต่างจากภาพในสไลด์ รุ่นที่สามเพิ่มวิธีรันใน README.md ด้วย >> ซึ่งเขียนต่อท้ายไฟล์ หลังบันทึกแต่ละรุ่น ตรวจด้วย `git status` ว่าไม่มีการเปลี่ยนแปลงค้างอยู่ ทั้งห้ารุ่นอยู่ในเครื่องบน main ลองไล่จากรุ่นที่ 5 ย้อนไปรุ่นที่ 1 ด้วย git log --oneline
 
 ไปที่ [เตรียมเชื่อมต่อ GitHub](#เตรียมเชื่อมต่อ-github) เพื่อเริ่ม LAB 1 ข้อ 2–4 ต่อไปนี้เป็นแบบฝึกเสริมแยกต่างหาก เมื่อจะฝึกให้เริ่มด้วย repo ว่างตามข้อ 1 โดยใช้ชื่อโฟลเดอร์ใหม่
 
