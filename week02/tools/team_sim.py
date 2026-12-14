@@ -33,7 +33,7 @@ STEPS = [
      'เพื่อนทั้งสองคนเห็นผลเหมือนมินไหม','ทั้งคู่สลับกลับ main แล้วใช้ git pull ตอนนี้ทั้งสามเครื่องมี V3 เมื่อใช้ข้อมูลเดียวกันจะเห็นทั้งจำนวนและกราฟเหมือนกัน'),
     ('git log --all','สรุปบนรีโมต','V3 รวมงานจากสาขาใดบ้าง','ไล่จาก V2 ไปตามเส้นสีส้มและสีม่วง แล้วตามกลับมาที่ V3 ทั้งสองสาขาต่างมี commit ของตนเอง ส่วน V3 เป็น merge commit ของมิน รีโมตมีห้า commit ที่ไม่ซ้ำกัน ใช้รหัสย่อจากการทดลองด้วย Git จริงในเครื่อง'),
 ]
-NOTES=[('ตอนนี้ทั้งสองรุ่นอยู่ที่ไหน','มินบันทึกสองรุ่นในเครื่องแล้ว บน GitHub ยังว่างอยู่ ลองให้ผู้เรียนทายว่าต้องส่งกี่ครั้ง แล้วกด ↓ เพื่อส่งงาน')]+[row[2:] for row in STEPS]
+NOTES=[('ตอนนี้ทั้งสองรุ่นอยู่ที่ไหน','มินบันทึกสองรุ่นในเครื่องแล้ว บน GitHub ยังว่างอยู่ ลองให้ผู้เรียนทายว่าต้องส่งกี่ครั้ง หากต้องการรอคำตอบ ให้กดหยุดก่อน')]+[row[2:] for row in STEPS]
 GOLD='#ad5016'
 PURPLE='#7349ac'
 REPORT='print("Blocked:", blocked)'
@@ -94,7 +94,7 @@ def board(i):
     cmd,story,*_=STEPS[i]
     s=asset('teamArt',3,445,-4,161)+label(525,171,'GitHub',28)
     if i<0:
-        story='มินมีทั้ง V1 และ V2 ในเครื่อง กด ↓ เพื่อส่งทั้งสองรุ่นครั้งเดียว'
+        story='มินมี V1 และ V2 ในเครื่อง ทั้งสองรุ่นยังไม่ได้ส่งขึ้น GitHub'
         cmd='พร้อมส่งงาน'
         s+=label(760,98,'ยังไม่มีงานบน GitHub',29,MUTED)
     else:
@@ -186,7 +186,7 @@ def demo():
     frames=''.join(f'<div class="net-frame" data-index-case="{i}"{"" if not i else " hidden"}>'+board(i-1)+'</div>'
                    for i in range(len(NOTES)))
     buttons=''.join(f'<button type="button" data-net="{k}">{v}</button>' for k,v in
-                    [('reset','เริ่มใหม่'),('back','↑ ย้อนขั้น'),('next','↓ ขั้นถัดไป')])
+                    [('reset','เริ่มใหม่'),('play','หยุดชั่วคราว'),('back','↑ ย้อนขั้น'),('next','↓ ขั้นถัดไป')])
     jumps='<button data-net="merge">ดูการรวมงาน</button><button data-net="summary">สรุป</button>'
     return ('<div class="scene-stage devcases network-demo">'+frames+
             '<div class="net-controls">'+buttons+jumps+'<span class="net-count" aria-live="polite"></span></div></div>')
@@ -197,16 +197,16 @@ CSS="""
 .net-frame[hidden]{display:none}
 .net-controls{position:absolute;inset:auto 0 13px;display:flex;align-items:center;justify-content:center;gap:16px}
 .net-controls button{border:2px solid #006c63;color:#006c63;background:white;font:600 23px var(--font);border-radius:10px;padding:7px 23px;cursor:pointer}
-.net-controls button[data-net=next]{background:#006c63;color:white;width:224px}
+.net-controls button[data-net=play]{background:#006c63;color:white;width:200px}
 .net-controls button:disabled{opacity:.42;cursor:default}
 .net-count{font:600 22px var(--font);color:#112948}
 @media(prefers-reduced-motion:no-preference){
-.network-demo .stream{animation:sendDot 1.35s ease-in-out both}
+.network-demo .stream{animation:sendDot 1s ease-in-out both}
 @keyframes sendDot{from{transform:translate(0,0)}to{transform:translate(var(--tx),var(--ty))}}
-.network-demo .parcel{animation:passVersion 1.35s ease-in-out both}
-.network-demo .arrive{transform-box:fill-box;transform-origin:center;animation:popVersion .55s ease-out both}
-.network-demo .net-frame:has(.stream) .arrive{animation-delay:1.15s}
-.network-demo.still :is(.parcel,.arrive,.stream){animation:none}
+.network-demo .parcel{animation:passVersion 1s ease-in-out both}
+.network-demo .arrive{transform-box:fill-box;transform-origin:center;animation:popVersion .4s ease-out both}
+.network-demo .net-frame:has(.stream) .arrive{animation-delay:.85s}
+.network-demo.paused :is(.parcel,.arrive,.stream){animation-play-state:paused}
 @keyframes passVersion{from{transform:translate(var(--x),var(--y))}to{transform:translate(calc(-1 * var(--x)),calc(-1 * var(--y)))}}
 @keyframes popVersion{0%{opacity:.3;transform:scale(.78)}65%{transform:scale(1.12)}100%{transform:scale(1)}}
 }
@@ -217,29 +217,65 @@ JS="""
    const frames=Array.from(stage.querySelectorAll('.net-frame'));
    const btn=k=>stage.querySelector('[data-net="'+k+'"]');
    const last=frames.length-1;
-   let at=0;
-   function show(n){
-     if(n<0||n>last)return;
-     at=n;
-     stage.classList.remove('still');
-     frames.forEach((f,i)=>f.hidden=i!==at);
+   const slide=stage.closest('.slide');
+   // Allow more reading time for two-version transfers, feature code and integration.
+   const focusSteps=new Set([2,3,5,8,10,11,12,13,15]);
+   const duration=n=>focusSteps.has(n+1)?2000:1500;
+   let at=0, timer=null, due=0, remaining=duration(0), active=false;
+   function controls(){
      btn('back').disabled=at===0;
      btn('next').disabled=at===last;
+     btn('play').textContent=timer!==null?'หยุดชั่วคราว':at===last?'เล่นซ้ำ':'เล่นต่อ';
+   }
+   function cancel(){
+     clearTimeout(timer);
+     timer=null;
+   }
+   function play(){
+     if(at===last){show(0,true);return}
+     stage.classList.remove('paused');
+     due=performance.now()+remaining;
+     timer=setTimeout(()=>show(at+1,true),remaining);
+     controls();
+   }
+   function pause(){
+     if(timer===null)return;
+     remaining=Math.max(0,due-performance.now());
+     cancel();
+     stage.classList.add('paused');
+     controls();
+   }
+   function show(n,auto=false){
+     if(n<0||n>last){pause();return}
+     cancel();
+     at=n;
+     remaining=duration(at);
+     stage.classList.remove('paused');
+     frames.forEach((f,i)=>f.hidden=i!==at);
      stage.querySelector('.net-count').textContent=(at+1)+' / '+frames.length;
+     if(auto&&at<last)play();
+     else controls();
    }
    stage.stepFrame=delta=>show(at+delta);
+   stage.togglePlay=()=>timer===null?play():pause();
+   btn('play').onclick=stage.togglePlay;
    btn('back').onclick=()=>stage.stepFrame(-1);
    btn('next').onclick=()=>stage.stepFrame(1);
-   btn('reset').onclick=()=>show(0);
-   if(btn('merge')){
-     btn('merge').onclick=()=>show(10);
-     btn('summary').onclick=()=>show(last);
+   btn('reset').onclick=()=>show(0,timer!==null);
+   btn('merge').onclick=()=>show(10);
+   btn('summary').onclick=()=>show(last);
+   function sync(){
+     const on=slide.classList.contains('active');
+     if(on&&!active)show(0,true);
+     active=on;
+     if(!on||document.hidden||document.body.classList.contains('ov'))pause();
    }
-   const slide=stage.closest('.slide');
-   new MutationObserver(()=>{
-     if(!slide.classList.contains('active'))stage.classList.add('still');
-   }).observe(slide,{attributes:true,attributeFilter:['class']});
+   const observer=new MutationObserver(sync);
+   observer.observe(slide,{attributes:true,attributeFilter:['class']});
+   observer.observe(document.body,{attributes:true,attributeFilter:['class']});
+   document.addEventListener('visibilitychange',sync);
    show(0);
+   sync();
  }
 })();
 """

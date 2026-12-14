@@ -2172,13 +2172,18 @@ APP_JS = r"""
   document.addEventListener('keydown', e => {
     if (e.target.tagName === 'INPUT' || e.ctrlKey || e.metaKey || e.altKey) return;
     const k = e.key;
+    const demo=slides[cur].querySelector('.network-demo');
+    if(demo && k===' ' && !document.body.classList.contains('ov') && !lb.classList.contains('on')){
+      e.preventDefault();
+      if(!e.repeat)demo.togglePlay();
+      return;
+    }
     if (e.target.closest?.('.dev-controls button,.net-controls button,#fileSwap') && (k === 'Enter' || k === ' ')) return;
     if (e.repeat && slides[cur].querySelector('.dev-frame')) return;
     if (lb.classList.contains('on')) {
       if (k === 'Escape' || k === 'Enter' || k === ' ') { e.preventDefault(); closeLightbox(); }
       return;
     }
-    const demo=slides[cur].querySelector('.network-demo');
     if (demo && !document.body.classList.contains('ov') && ['ArrowUp','ArrowDown'].includes(k)) {
       e.preventDefault();
       if(!e.repeat)demo.stepFrame(k==='ArrowDown'?1:-1);
