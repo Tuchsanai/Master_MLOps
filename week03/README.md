@@ -1,213 +1,232 @@
-# Week 03 — branch, merge และ pull request ในงาน ML
+# Week 03 — branch, merge, config และ pull request ในงาน ML
 
-**Machine Learning Operations (MLOps)** · Git สำหรับงาน ML สัปดาห์ที่ 2 จาก 3
+**ภาคทฤษฎี · Machine Learning Operations (MLOps)** · Git สำหรับงาน ML สัปดาห์ที่ 2 จาก 3
 
-สัปดาห์นี้ผู้เรียนจะทดลองปรับโมเดลบน **branch** แยก รวมงานกลับด้วย **merge** แก้ **conflict** เมื่อสองคนแก้บรรทัดเดียวกัน และใช้ **pull request** เป็นด่านตรวจก่อนโมเดลรุ่นใหม่เข้า `main`
+เมื่อทีมต้องปรับปรุงโมเดลที่มีผู้ใช้งานอยู่แล้ว การทดลองหลายแนวทางพร้อมกันบนสายงานหลักจะทำให้รุ่นที่ใช้ได้ปะปนกับโค้ดที่ยังไม่ผ่านการตรวจ บทนี้ใช้กรณีศึกษาการคัดแยกคำร้องเร่งด่วนต่อจาก Week 02 เพื่ออธิบายวิธีตั้งค่าตัวตนผู้เขียนด้วย `git config`, แยกการทดลองด้วย **branch**, รวมงานด้วย **merge**, จัดการ **conflict** เมื่อค่าตั้งไม่ตรงกัน และใช้ **pull request** เป็นด่านตรวจหาปัญหาอย่าง **data leakage** ก่อนรับโมเดลรุ่นใหม่เข้า `main`
 
-ทุก LAB ทำต่อจาก repository `complaint-urgency` ของ [Week 02](../week02/README.md) ใน container `devtools` พิมพ์คำสั่งใน **Terminal ของ JupyterLab** ที่ `localhost:8885/lab`
+**[เปิดสไลด์](Week03_Git_Slides.html)** · เปิดไฟล์ HTML ในเบราว์เซอร์ ใช้ลูกศรเปลี่ยนหน้า กด O เพื่อเปิดสารบัญ และคลิกภาพเพื่อขยาย
 
-ข้อมูล ณ วันที่ 9 ธันวาคม 2026 · ผลลัพธ์ของคำสั่งในบทนี้ได้จากการรันจริงใน image `tuchsanai/devtools:2569_2` (git 2.56.1, scikit-learn 1.9.1) · ภาพหน้า GitHub เป็นภาพหน้าจอจริงจาก pull request ทดสอบ เปลี่ยนชื่อบัญชีเป็น `student` · ภาพเคลื่อนไหวของ Terminal ใช้ธีมสีเข้มเพื่อให้อ่านง่าย หน้าจอของผู้เรียนเป็นพื้นขาวตามค่าเริ่มต้น ข้อความที่แสดงเหมือนกัน · คำสั่ง `git push` และ `git pull` ในบทนี้เขียนตามรูปแบบผลลัพธ์มาตรฐานของ Git และยังไม่ได้บันทึกภาพจากเครื่องจริง
-
-> **สไลด์ประกอบการสอน:** [Week03_Git_Slides.html](Week03_Git_Slides.html) (100 หน้า · Single-file HTML เปิดในเบราว์เซอร์ได้ทันที · ลูกศรเปลี่ยนหน้า · ปุ่ม O เปิดสารบัญ · คลิกภาพเพื่อขยาย)
+> **คู่มือปฏิบัติแยกตามลำดับ**
+>
+> [LAB 1 · ตั้งค่าและทดลองบน branch แล้ว merge แบบ fast-forward](01_LAB1/README.md) → [LAB 2 · สองคนทำพร้อมกัน: 3-way merge และ conflict](02_LAB2/README.md) → [LAB 3 · pull request ดักจับ data leakage](03_LAB3/README.md)
 
 ## ลำดับของบท
 
-| ส่วน | เรื่อง | ผลที่ต้องได้ |
+| ส่วน | เรื่อง | เมื่ออ่านจบ |
 |---|---|---|
-| [1](#1-ทฤษฎี-git) | ทฤษฎี Git | อธิบาย branch, HEAD, merge สองแบบ, conflict และ pull request ได้ |
-| [2](#2-ทฤษฎี-mlops-ทดลองอย่างไรไม่ให้ของที่ใช้อยู่พัง) | ทฤษฎี MLOps | อธิบายได้ว่าทำไม accuracy อย่างเดียวไม่พอ และ data leakage คืออะไร |
-| [3](#3-git-ช่วยงาน-ml-ตรงไหน) | Git ช่วยงาน ML ตรงไหน | จับคู่ปัญหา ML กับคำสั่ง Git ได้ |
-| [4](#4-สถานการณ์ของสัปดาห์นี้-สองคนแก้โมเดลเดียวกัน) | สถานการณ์ของสัปดาห์นี้ | เข้าใจโจทย์ก่อนลงมือ |
-| [LAB 1](#lab-1--ทดลองบน-branch-แล้ว-merge-กลับ) | `branch`, `switch`, `merge` | `main` มีทั้งการปรับสเกล การวัด recall และเอกสารของเพื่อน |
-| [LAB 2](#lab-2--แก้-conflict-และตรวจงานด้วย-pull-request) | conflict, `push` branch, pull request, `pull` | แก้ conflict ได้ และ pull request ที่ตรวจแล้วถูก merge เข้า `main` |
+| [1](#1-สถานการณ์ของสัปดาห์นี้-ลดคำร้องเร่งด่วนที่หลุดโดยไม่ให้-main-พัง) | สถานการณ์ของสัปดาห์นี้ | เข้าใจคำถามของพี่เลี้ยง บทบาทของทีม และกติกาของ `main` |
+| [2](#2-git-config-ใครเป็นผู้เขียน-commit) | `git config` — ใครเป็นผู้เขียน commit | แยกค่าระดับ `--global` กับ `--local` อธิบาย `init.defaultBranch` กับ `pull.rebase` และแยกตัวตน Git ออกจากบัญชี GitHub |
+| [3](#3-branch-และ-head) | branch และ HEAD | อธิบายป้าย branch, `HEAD` และใช้คำสั่งสร้าง สลับ เปลี่ยนชื่อ และลบ branch ได้ถูกต้อง |
+| [4](#4-merge-fast-forward-3-way-และ-conflict) | merge และ conflict | แยก fast-forward กับ 3-way merge อ่านเครื่องหมาย conflict ถอยด้วย `--abort` และแก้ไฟล์ผลที่สร้างจากโค้ดได้ |
+| [5](#5-remote-branch-pull-request-และข้อควรระวังในงาน-ml) | remote branch, pull request และงาน ML | อธิบายวงจร pull request, ปัญหา accuracy บนข้อมูลไม่สมดุล, data leakage และ trade-off ของการถ่วงน้ำหนัก |
+| [6](#6-สรุป-ตารางคำสั่ง-คู่มือปฏิบัติ-และอ้างอิง) | สรุป คำสั่ง คู่มือปฏิบัติ และอ้างอิง | ตอบคำถามพี่เลี้ยงด้วยตัวเลขจริง เลือกคำสั่งให้เหมาะกับงาน และพร้อมลงมือทำ LAB 1–3 |
+
+ข้อมูล ณ วันที่ 13 ธันวาคม 2026 · ผลลัพธ์ได้จากการรันจริงใน image `tuchsanai/devtools:2569_2` (git 2.56.1, Python 3.12.3, scikit-learn 1.9.1) · ข้อมูลคำร้องเป็นข้อมูลสมมติ
 
 ---
 
-## 1. ทฤษฎี Git
+## 1. สถานการณ์ของสัปดาห์นี้: ลดคำร้องเร่งด่วนที่หลุดโดยไม่ให้ `main` พัง
 
-### 1.1 branch คือป้ายที่ชี้ไปยัง commit
+บทนี้ทำงานต่อจาก repository `complaint-urgency` ของ [Week 02](../week02/README.md) ในสถานการณ์ร้านค้าออนไลน์ที่มีโมเดลคัดแยกคำร้องเร่งด่วนจากไฟล์ `complaints.csv` (2,000 แถว มีคำร้องเร่งด่วน 23.1%)
 
-ใน Week 02 ทุก commit ต่อกันเป็นสายเดียวบน `main` คำว่า `main` คือชื่อของ **branch** และ branch คือป้ายชื่อที่ชี้ไปยัง commit หนึ่งตัว
-
-```text
-af1c8f3 ── ed212b4 ── bfc8b3e ── b0a5430 ── f1f4b8a
-                                              ▲
-                                             main
-```
-
-เมื่อเรา commit ใหม่ ป้ายของ branch ที่เราอยู่จะเลื่อนตามไปที่ commit ใหม่ การสร้าง branch จึงเป็นแค่การเพิ่มป้ายอีกหนึ่งใบ ไม่ได้คัดลอกไฟล์
-
-### 1.2 HEAD บอกว่าเราอยู่บน branch ใด
-
-**HEAD** คือตัวชี้ที่บอกว่าตอนนี้เราทำงานอยู่บน branch ใด commit ใหม่จะไปต่อท้าย branch ที่ HEAD ชี้อยู่
-
-```text
-af1c8f3 ── … ── f1f4b8a ── b37feed
-                   ▲          ▲
-                  main   fix/scaling ◄── HEAD
-```
-
-ชื่อ branch และรหัส commit ในแผนภาพของบทนี้คืองานที่จะทำจริงใน LAB ในภาพนี้เราอยู่บน `fix/scaling` commit `b37feed` จึงอยู่บน branch นี้เท่านั้น ส่วน `main` ยังชี้ที่ `f1f4b8a` เหมือนเดิม
-
-| คำสั่ง | ทำอะไร |
-|---|---|
-| `git branch` | แสดงรายชื่อ branch เครื่องหมาย `*` คือ branch ที่ HEAD ชี้อยู่ |
-| `git switch <ชื่อ>` | ย้าย HEAD ไป branch นั้น ไฟล์ในโฟลเดอร์จะเปลี่ยนเป็นรุ่นของ branch นั้น |
-| `git switch -c <ชื่อ>` | สร้าง branch ใหม่ที่ commit ปัจจุบัน แล้วย้ายไปทันที |
-| `git branch -d <ชื่อ>` | ลบป้ายของ branch ที่รวมแล้ว commit ยังอยู่ครบ |
-
-### 1.3 merge แบบ fast-forward
-
-**merge** คือการนำงานของอีก branch เข้ามารวมกับ branch ที่เราอยู่ ถ้า `main` ไม่มี commit ใหม่เลยตั้งแต่แยก branch ออกไป Git แค่เลื่อนป้าย `main` ไปข้างหน้า เรียกว่า **fast-forward**
-
-```text
-ก่อน   … ── f1f4b8a ── b37feed            หลัง   … ── f1f4b8a ── b37feed
-               ▲          ▲                                         ▲
-              main   fix/scaling                           main, fix/scaling
-```
-
-ไม่มี commit ใหม่เกิดขึ้น ประวัติยังเป็นเส้นตรง
-
-### 1.4 merge แบบ 3-way
-
-ถ้าทั้งสอง branch มี commit ของตัวเองหลังจุดที่แยกกัน Git เลื่อนป้ายเฉย ๆ ไม่ได้ จึงสร้าง **merge commit** ที่มี commit ก่อนหน้าสองตัว
-
-```text
-            ┌── 1cf15f8 ───────────┐
-b37feed ────┤   (วัด recall)        ├── 37100a4 (merge commit)
-            └── 3023e05 ───────────┘        ▲
-                (เอกสารของเพื่อน)           main
-```
-
-ชื่อ 3-way มาจากการที่ Git เทียบ 3 จุด คือปลายของสอง branch และ commit ร่วมตัวล่าสุด ถ้าสองฝั่งแก้คนละไฟล์หรือคนละส่วนของไฟล์ Git รวมให้เอง
-
-### 1.5 conflict เกิดเมื่อสองฝั่งแก้บรรทัดเดียวกัน
-
-ถ้าสอง branch แก้ **บรรทัดเดียวกัน** เป็นคนละแบบ Git ไม่รู้ว่าควรเก็บแบบใด จึงหยุดและใส่เครื่องหมายไว้ในไฟล์ให้เราตัดสิน
-
-```text
-<<<<<<< HEAD
-X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.25, random_state=42)
-=======
-X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=42)
->>>>>>> exp/test-size-30
-```
-
-| ส่วน | ความหมาย |
-|---|---|
-| ระหว่าง `<<<<<<< HEAD` กับ `=======` | ของ branch ที่เราอยู่ |
-| ระหว่าง `=======` กับ `>>>>>>> exp/test-size-30` | ของ branch ที่กำลังรวมเข้ามา |
-
-วิธีแก้มี 3 ขั้น: แก้ไฟล์ให้เหลือเนื้อหาที่ต้องการและลบเครื่องหมายทั้งสามบรรทัด, `git add` ไฟล์นั้น, แล้ว `git commit`
-
-### 1.6 remote branch และ pull request
-
-branch ที่สร้างในเครื่องยังไม่อยู่บน GitHub จนกว่าจะ `git push` branch นั้นขึ้นไป
-
-**pull request** คือคำขอบน GitHub ให้รวม branch หนึ่งเข้ากับอีก branch หนึ่ง ก่อนรวม คนในทีมเปิดดูได้ว่าบรรทัดใดเปลี่ยน เขียนความเห็นที่บรรทัดนั้น และขอให้แก้ pull request จึงเป็นด่านตรวจก่อนงานเข้า `main`
-
-| คำสั่งหรือปุ่ม | ทำอะไร |
-|---|---|
-| `git push -u origin <ชื่อ>` | ส่ง branch ขึ้น GitHub ครั้งแรก และจำไว้ว่า branch นี้คู่กับ branch บน GitHub |
-| **Compare & pull request** | เปิด pull request จาก branch ที่เพิ่ง push |
-| **Files changed** | ดูความต่างของทุกไฟล์ และเขียนความเห็นรายบรรทัด |
-| **Merge pull request** | รวม branch เข้า `main` บน GitHub |
-| `git pull` | ดึง commit ใหม่จาก GitHub ลงมารวมในเครื่อง |
-
----
-
-## 2. ทฤษฎี MLOps: ทดลองอย่างไรไม่ให้ของที่ใช้อยู่พัง
-
-### 2.1 การทดลองหนึ่งแนว = หนึ่ง branch
-
-งาน ML คือการทดลองซ้ำ: ลองปรับข้อมูล ลองโมเดลใหม่ ลองตัววัดใหม่ ส่วนใหญ่ได้ผลไม่ดีกว่าเดิม ถ้าทดลองบน `main` ตรง ๆ รุ่นที่ใช้ได้จะปนกับรุ่นที่ยังไม่รู้ผล
-
-แนวปฏิบัติคือให้ `main` เป็นรุ่นที่ทีมยอมรับแล้วเสมอ การทดลองแต่ละแนวอยู่บน branch ของตัวเอง ได้ผลดีจึง merge กลับ ได้ผลไม่ดีก็ทิ้ง branch นั้นไปโดย `main` ไม่ถูกแตะ
-
-### 2.2 accuracy อย่างเดียวหลอกเราได้
-
-โมเดลบน `main` ตอนจบ Week 02 (`test_size=0.2` ยังไม่ปรับสเกล) ได้ accuracy 0.880 ฟังดูดี แต่ในชุดทดสอบ 400 เรื่อง มีคำร้องเร่งด่วนจริง 80 เรื่อง
-
-| ตัววัด | ถามว่า | ค่าของโมเดลตอนจบ Week 02 |
-|---|---|---|
-| accuracy | ทำนายถูกกี่เรื่องจากทั้งหมด | 0.880 |
-| recall | คำร้องเร่งด่วนจริง 80 เรื่อง โมเดลจับได้กี่เรื่อง | 0.637 (จับได้ 51 พลาด 29) |
-
-โมเดลที่ตอบ "ไม่เร่งด่วน" ทุกเรื่องได้ accuracy ถึง 0.800 เพราะคำร้องส่วนใหญ่ไม่เร่งด่วน เมื่อข้อมูลสองกลุ่มมีจำนวนต่างกันมาก (**ข้อมูลไม่สมดุล**) เราต้องดูตัววัดที่ตรงกับเป้าของงาน งานนี้ต้องการไม่ให้คำร้องเร่งด่วนหลุด จึงต้องดู **recall**
-
-### 2.3 data leakage: ผลดีเพราะโมเดลเห็นคำตอบล่วงหน้า
-
-**Data leakage** คือการที่ข้อมูลของชุดทดสอบหลุดเข้าไปในการเทรน ผลวัดจึงสูงกว่าที่จะได้เมื่อใช้งานจริง
-
-ตัวอย่างที่ใช้ใน LAB 2: เพื่อนแก้ปัญหาข้อมูลไม่สมดุลด้วยการคัดลอกแถวคำร้องเร่งด่วนเพิ่มอีก 3 ชุด (รวมเป็น 4 เท่าของเดิม) แต่ทำ **ก่อน** แบ่ง train/test
-
-```text
-ทำผิดลำดับ   ข้อมูล ──► คัดลอกแถวเร่งด่วน ──► แบ่ง train/test     แถวเดียวกันอยู่ทั้งสองฝั่ง
-ทำถูกลำดับ   ข้อมูล ──► แบ่ง train/test ──► ปรับเฉพาะฝั่ง train     ชุดทดสอบไม่ถูกแตะ
-```
-
-| วิธี | accuracy | recall |
-|---|---|---|
-| โมเดลบน `main` ตอนเริ่ม LAB 2 (ปรับสเกลแล้ว `test_size=0.25`) | 0.882 | 0.627 |
-| คัดลอกแถวก่อนแบ่งข้อมูล + RandomForest (รั่ว) | 0.937 | 0.991 |
-| ใช้ `class_weight="balanced"` ไม่คัดลอกแถว (ไม่รั่ว) | 0.854 | 0.843 |
-
-ตัวเลขของโมเดลบน `main` ในตารางนี้ต่างจากหัวข้อ 2.2 เล็กน้อย เพราะระหว่างทางเราจะปรับสเกลใน LAB 1 และเปลี่ยน `test_size` ใน LAB 2
-
-ตัวเลข 0.991 ไม่ใช่ความสามารถของโมเดล แต่เป็นผลจากการที่โมเดลเคยเห็นแถวเดียวกับในชุดทดสอบมาแล้ว สัญญาณเตือนคือผลที่ดีขึ้นมากผิดปกติจากการแก้เพียงไม่กี่บรรทัด
-
-### 2.4 ไฟล์ผลที่สร้างจากโค้ด ไม่ต้องแก้ด้วยมือ
-
-`result.txt` ถูกเขียนโดย `train.py` ถ้าไฟล์นี้เกิด conflict เราไม่เลือกตัวเลขด้วยมือ ให้แก้ `train.py` ให้ถูกก่อน แล้วรันใหม่ ไฟล์ผลจะถูกสร้างใหม่ตรงกับโค้ดเสมอ
-
----
-
-## 3. Git ช่วยงาน ML ตรงไหน
-
-| สิ่งที่ต้องการในงาน ML | Git ตอบด้วย | LAB |
-|---|---|---|
-| ทดลองโดยไม่ทำให้รุ่นที่ใช้อยู่เสียหาย | branch ต่อหนึ่งการทดลอง | 1 |
-| นำการทดลองที่ได้ผลเข้ารุ่นหลัก | `git merge` | 1 |
-| รวมงานของหลายคนที่ทำพร้อมกัน | merge แบบ 3-way | 1 |
-| สองคนตั้งค่าไม่ตรงกัน | conflict บังคับให้ทีมตัดสิน | 2 |
-| ตรวจหาความผิดพลาดก่อนโมเดลเข้ารุ่นหลัก | pull request และความเห็นรายบรรทัด | 2 |
-
-สิ่งที่ Git **ไม่ได้** ช่วย: Git แสดงว่าบรรทัดใดเปลี่ยน แต่ไม่บอกว่าการเปลี่ยนนั้นถูกหลัก ML หรือไม่ data leakage ใน LAB 2 ถูกพบเพราะมีคนอ่านโค้ด ไม่ใช่เพราะ Git เตือน
-
----
-
-## 4. สถานการณ์ของสัปดาห์นี้: "สองคนแก้โมเดลเดียวกัน"
-
-> หัวหน้าทีมบริการลูกค้าแจ้งว่า โมเดลที่รายงานว่าได้ accuracy 0.880 ปล่อยคำร้องเร่งด่วนหลุดไปเกินหนึ่งในสาม
->
-> พี่เลี้ยงให้คุณกับเพื่อนฝึกงานช่วยกันแก้ โดยมีเงื่อนไขข้อเดียว: โมเดลบน `main` ต้องใช้งานได้ตลอดเวลา
->
-> งานของคุณคือแก้คำเตือน `ConvergenceWarning` ที่ค้างมาจากสัปดาห์ก่อน และเพิ่มการวัด recall ส่วนเพื่อนจะเขียนเอกสารอธิบายข้อมูล แล้วลองวิธีเพิ่ม recall
-
-ใน LAB ผู้เรียนคนเดียวเล่นทั้งสองบทบาท โดยสลับ branch แทนการสลับคน
-
----
-
-## LAB 1 · ทดลองบน branch แล้ว merge กลับ
-
-**สถานการณ์ ก** ต้องแก้คำเตือน `ConvergenceWarning` โดยไม่แตะรุ่นบน `main` จนกว่าจะรู้ว่าแก้แล้วได้ผล
-
-**สถานการณ์ ข** คุณเพิ่มการวัด recall ส่วนเพื่อนเขียนเอกสารใน `README.md` ในเวลาเดียวกัน แล้วต้องรวมงานของสองคนเข้า `main`
-
-**ผลที่ต้องได้** `git log --oneline --graph` บน `main` เห็นเส้นแยกเป็นสองทางแล้วรวมกัน และ `python train.py` พิมพ์ทั้ง accuracy และ recall โดยไม่มีคำเตือน
-
-เริ่มที่โฟลเดอร์ `/workspace/complaint-urgency` ซึ่งอยู่ที่ commit สุดท้ายของ Week 02 (ถ้า Git ถาม token ระหว่าง LAB ให้วาง token เดิม)
-
-**ข้อควรระวังตลอดสัปดาห์นี้** เมื่อสั่ง `git switch` หรือ `git merge` ไฟล์ในโฟลเดอร์จะเปลี่ยน แต่แท็บ `train.py` ที่เปิดค้างไว้ใน JupyterLab ยังแสดงเนื้อหาเดิม ให้ **ปิดแท็บ `train.py` ก่อนสลับ branch ทุกครั้ง** แล้วเปิดใหม่เมื่อจะแก้ ถ้า JupyterLab ขึ้นกล่อง **File Changed** ให้กด **Revert** ห้ามกด **Overwrite**
-
-### ขั้นที่ 1 ดู branch ที่มี แล้วสร้าง branch ใหม่
-
-![ภาพเคลื่อนไหว git branch เห็น main แล้ว git switch -c fix/scaling และ git branch อีกครั้ง](assets/lab1-a-branch-create.gif)
-
-*ภาพเคลื่อนไหวประกอบจากภาพหน้าจอจริงของ Terminal ใน JupyterLab ที่พิมพ์คำสั่งจริงใน `devtools` แถบคำแนะนำเพิ่มเข้าไปภายหลัง (12 วินาที วนซ้ำ)*
+ตอนจบ Week 02 บน `main` มีประวัติทั้งหมด 5 commit ล่าสุดคือรุ่นที่ได้ `accuracy = 0.880` และยังมีคำเตือน `ConvergenceWarning` จาก scikit-learn ค้างอยู่
 
 ```bash
-cd /workspace/complaint-urgency
+git log --oneline --graph --all
+cat result.txt
+```
+
+```text
+* 22fb8b1 (HEAD -> main, origin/main, origin/HEAD) Put days_late back: accuracy returns to 0.880
+* e8ca78a Experiment: train without days_late
+* 2f7fd4b Ignore data and model files, track result
+* c994c14 Add training script with fixed random_state
+* e4f237e Initial commit
+```
+
+```text
+accuracy = 0.880
+```
+
+*หมายเหตุ: รหัส commit ของแต่ละเครื่องต่างกัน เพราะเวลาและข้อมูลผู้สร้างต่างกัน ให้ยึดข้อความ commit และโครงสร้างกราฟเป็นหลัก*
+
+![พี่เลี้ยงตั้งคำถามถึงโมเดลรุ่น accuracy 0.880 ว่าปล่อยคำร้องเร่งด่วนหลุดไปกี่เรื่องและจะปรับปรุงอย่างไร](assets/w03-O-04.png)
+
+> หัวหน้าทีมบริการลูกค้าแจ้งว่า โมเดลรุ่น `accuracy = 0.880` ยังปล่อยคำร้องเร่งด่วนหลุดไปจำนวนมาก
+>
+> พี่เลี้ยงจึงถามคุณสามข้อ
+>
+> 1. รุ่น 0.880 พลาดคำร้องด่วนกี่เรื่อง
+> 2. จะลดจำนวนที่พลาดอย่างไรโดย `main` ไม่พัง และทีมต้องดูคำร้องเพิ่มเท่าไร
+> 3. ใครจะเป็นคนตรวจงานก่อนรับเข้า `main`
+
+![แผนผังบทบาทของคุณกับ Nida และกติกาว่าปลาย main เก็บเฉพาะ commit ที่ทีมยอมรับแล้ว](assets/w03-O-05.png)
+
+สัปดาห์นี้คุณ (นักศึกษาฝึกงาน) ทำงานร่วมกับเพื่อนร่วมทีมชื่อ **Nida** (`Nida Teammate`) ภายใต้กติกาเดียวของทีม คือ **ปลาย `main` เก็บเฉพาะ commit ที่ทีมยอมรับแล้วเท่านั้น** การแก้คำเตือน การเพิ่มตัววัด การเขียนเอกสาร และการทดลองปรับโมเดลทั้งหมดต้องแยกไปทำบน branch ของตนเอง เมื่อทดลองได้ผลและผ่านการตรวจแล้วจึงค่อยรวมกลับเข้า `main` (ทั้งนี้ประวัติของ repository ยังคงเก็บร่องรอยของข้อเสนอและการแก้ไขระหว่างทางไว้ตรวจสอบย้อนหลังได้)
+
+---
+
+## 2. `git config`: ใครเป็นผู้เขียน commit
+
+เมื่อหลายคนทำงานใน repository เดียวกัน ประวัติ commit ต้องบอกได้ว่าใครเป็นผู้สร้างการทดลองแต่ละรายการ Git ใช้ค่าตั้งจาก `git config` เพื่อระบุชื่อและอีเมลของผู้เขียน รวมถึงกำหนดพฤติกรรมพื้นฐานบางอย่างของ repository
+
+### 2.1 ค่าตั้งระดับ `--global` และ `--local`
+
+ค่าตั้งของ Git ที่ใช้งานบ่อยมี 2 ระดับ
+
+- **ระดับ `--global`** เก็บในไฟล์ `~/.gitconfig` มีผลกับทุก repository ของผู้ใช้คนนั้นบนเครื่อง
+- **ระดับ `--local`** เก็บในไฟล์ `.git/config` ของ repository ปัจจุบัน มีผลเฉพาะ repository นี้เท่านั้น และหากมีชื่อคีย์เดียวกันทั้งสองระดับ **ค่า `--local` จะทับค่า `--global`**
+
+![แผนภาพค่าตั้งระดับ global ใน ~/.gitconfig ที่มีผลกับทุก repository รวมถึง init.defaultBranch](assets/w03-A-01.png)
+
+เราสามารถตรวจดูค่าตั้งทั้งหมดที่มีผลใน repository ปัจจุบัน หรืออ่านทีละคีย์ รวมถึงอ่านเฉพาะระดับ `--global` (เช่น `git config --global user.name`) ได้ดังนี้
+
+```bash
+git config --list
+```
+
+```text
+user.name=Somchai Student
+user.email=student@example.com
+init.defaultbranch=main
+advice.detachedhead=false
+core.repositoryformatversion=0
+core.filemode=true
+core.bare=false
+core.logallrefupdates=true
+remote.origin.url=https://github.com/student/complaint-urgency.git
+remote.origin.fetch=+refs/heads/*:refs/remotes/origin/*
+branch.main.remote=origin
+branch.main.merge=refs/heads/main
+```
+
+*ผลของบทนี้รันกับ remote จำลองในเครื่อง บรรทัด `remote.origin.url`, `To ...` และ `From ...` แสดง URL ตามแบบ GitHub*
+
+```bash
+git config user.name
+git config user.email
+git config init.defaultBranch
+git config --global user.name
+```
+
+```text
+Somchai Student
+```
+
+```text
+student@example.com
+```
+
+```text
+main
+```
+
+```text
+Somchai Student
+```
+
+ใน LAB 2 ผู้เรียนหนึ่งคนจะจำลองบทบาทของ Nida เพื่อเขียนเอกสารอธิบายคอลัมน์ข้อมูล โดยตั้งค่าระดับ `--local` ชั่วคราวก่อน commit แล้วคืนค่ากลับเป็นชื่อเดิมของตนเอง
+
+![แผนภาพค่าตั้งระดับ local ใน .git/config ทับค่า global เฉพาะใน repository นี้เมื่อจำลองบทบาท Nida Teammate](assets/w03-A-02.png)
+
+```bash
+git config --local user.name "Nida Teammate"
+git config --local user.email nida@example.com
+git config user.name
+git config --global user.name
+```
+
+```text
+Nida Teammate
+Somchai Student
+```
+
+จะเห็นว่า `git config user.name` คืนค่า `Nida Teammate` ตามระดับ `--local` ขณะที่ค่า `--global` ยังเป็น `Somchai Student` เหมือนเดิม เมื่อสั่ง `git commit -m` ขณะใช้ค่านี้ ช่อง `Author` ของ commit จะบันทึกเป็น Nida ทันที
+
+```bash
+git log -1
+```
+
+```text
+commit 7c4bf400f0cf81df00893a6356d9aa888ddf4a6f (HEAD -> docs/data-columns)
+Author: Nida Teammate <nida@example.com>
+Date:   Wed Dec 9 10:08:00 2026 +0700
+
+    Describe data columns in README
+```
+
+เมื่อจบงานของ Nida แล้ว เราคืนค่า `--local` กลับเป็นชื่อและอีเมลเดิมของตนเอง
+
+```bash
+git config --local user.name "Somchai Student"
+git config --local user.email student@example.com
+git config user.name
+```
+
+```text
+Somchai Student
+```
+
+ข้อควรสังเกตคือ การคืนค่าด้วย `--local` ทำให้ชื่อและอีเมลของเรายังคงบันทึกอยู่ใน `.git/config` ของ repository นี้ แม้ค่าจะตรงกับ `--global` แล้วก็ตาม
+
+### 2.2 `init.defaultBranch` และ `pull.rebase false`
+
+ค่าตั้งอีกสองตัวที่ควรรู้จักเมื่อเริ่มทำงานร่วมกับทีมคือ
+
+1. **`init.defaultBranch`**: กำหนดชื่อ branch เริ่มต้นเมื่อสร้าง repository ใหม่ในเครื่อง เดิมสื่อและโปรเจกต์รุ่นเก่าใช้ชื่อ `master` แต่ปัจจุบัน GitHub และวิชานี้ใช้ชื่อ `main` การตั้งค่า `git config --global init.defaultBranch main` ทำให้ทุก repository ที่สร้างใหม่ในเครื่องใช้ชื่อ `main` ตรงกับ GitHub
+2. **`pull.rebase false`**: กำหนดวิธีรวมงานเมื่อสั่ง `git pull` ในกรณีที่ประวัติในเครื่องกับประวัติบน GitHub แตกแยกออกเป็นสองทาง
+
+![แผนภาพประวัติในเครื่องกับ GitHub แตกออกเป็นสองทาง และผลของการตั้งค่า pull.rebase false ให้รวมด้วยการ merge](assets/w03-A-03.png)
+
+```bash
+git config --global pull.rebase false
+git config pull.rebase
+```
+
+```text
+false
+```
+
+การตั้งค่าเป็น `false` บอก Git ว่าหากวันใดเครื่องของเราและ GitHub มี commit ใหม่พร้อมกัน ให้รวมงานด้วยการสร้าง merge commit ตามวิธีที่เรียนในบทนี้ แทนการหยุดแจ้งข้อผิดพลาดเมื่อยังไม่ได้เลือกวิธีรวม หรือการเรียงประวัติใหม่ ค่านี้เป็นค่าที่ตั้งกันไว้ล่วงหน้าสำหรับกรณีประวัติแตกทาง ไม่ใช่เงื่อนไขที่ทำให้ `git pull` แบบเลื่อนตรง (fast-forward) ใน LAB 3 ทำงานได้
+
+### 2.3 ตัวตนใน Git ไม่ใช่บัญชี GitHub
+
+![แผนภาพเปรียบเทียบ user.name และ user.email ที่เขียนลงช่อง Author ของ commit กับบัญชี GitHub และ PAT ที่ใช้ยืนยันตัวตนตอน push](assets/w03-A-04.png)
+
+ค่า `user.name` และ `user.email` ใน `git config` ใช้ระบุชื่อผู้เขียนและผู้บันทึกในประวัติ commit (เช่นช่อง `Author`) **ไม่ได้ใช้ยืนยันตัวตนหรือเปลี่ยนสิทธิ์การเข้าถึงบน GitHub** การ `git push` หรือ `git pull` ผ่าน HTTPS ยังคงยืนยันตัวตนด้วยบัญชี GitHub และ Personal Access Token (PAT) เดิมเสมอ ดังนั้นแม้เราจะเปลี่ยน `--local user.name` เป็น `Nida Teammate` ในเครื่อง สิทธิ์การส่งงานขึ้น GitHub ก็ยังคงเป็นของบัญชีเราเอง
+
+---
+
+## 3. branch และ HEAD
+
+หัวข้อนี้ปูพื้นทีละขั้นตามลำดับการทำงานจริงของ Git เริ่มจากสายประวัติ commit ไปสู่ป้าย branch, ตัวชี้ `HEAD`, คำสั่งสร้างและสลับ branch ตลอดจนการเปลี่ยนชื่อและลบ branch
+
+### 3.1 จากสาย commit สู่ป้าย branch
+
+ใน Week 02 ทุก commit เชื่อมต่อกันย้อนหลังเป็นสายเดียว เมื่อเริ่มต้น Week 03 เรามี 5 commit ตั้งแต่ `e4f237e` จนถึง `22fb8b1`
+
+![แผนภาพสายประวัติ 5 commit จาก Week 02 โดยป้าย main ชี้อยู่ที่ commit ล่าสุด 22fb8b1](assets/w03-B-01.png)
+
+**branch** ใน Git ไม่ใช่การคัดลอกโฟลเดอร์โปรเจกต์ทั้งชุด แต่เป็นเพียง **ป้ายชื่อ (reference/pointer)** ที่ชี้ไปยัง commit หนึ่งตัว ในภาพด้านบน `main` คือชื่อของ branch ที่ชี้อยู่ที่ `22fb8b1`
+
+เหตุผลที่งาน ML ต้องใช้ branch คือ **การทดลองหนึ่งแนว = หนึ่ง branch** ในงานโมเดลเราต้องลองแก้ข้อมูล ปรับสเกล เปลี่ยนตัววัด และปรับพารามิเตอร์หลายแบบ ซึ่งหลายการทดลองอาจได้ผลแย่กว่าเดิม การสร้าง branch ใหม่ทำได้ทันทีเพราะ Git สร้างเพียงป้ายชื่ออีกใบหนึ่งที่ชี้ commit เดียวกัน โดยไม่แตะต้อง `main`
+
+![แผนภาพสองป้าย branch ชี้ไปยัง commit เดียวกันที่ 22fb8b1 โดยไม่ได้คัดลอกไฟล์ในโฟลเดอร์](assets/w03-B-02.png)
+
+เพื่อให้อ่านวัตถุประสงค์ของแต่ละการทดลองออกได้ทันที วิชานี้ตั้งชื่อ branch ด้วยคำนำหน้าตามประเภทงาน ได้แก่
+
+- `fix/` สำหรับการแก้ปัญหา เช่น `fix/scaling`
+- `metric/` สำหรับการเพิ่มหรือปรับตัววัด เช่น `metric/recall`
+- `docs/` สำหรับเอกสาร เช่น `docs/data-columns`
+- `exp/` สำหรับการทดลองโมเดลหรือค่าตั้ง เช่น `exp/test-size-30`, `exp/oversample`
+
+### 3.2 `HEAD` บอกว่าเรากำลังทำงานอยู่บน branch ใด
+
+เมื่อมีมากกว่าหนึ่งป้าย branch Git ต้องรู้ว่าตอนนี้เรากำลังเปิดดูงานของป้ายใด (ในกรณีโฟลเดอร์งานสะอาด ไฟล์ที่ Git ติดตามจะตรงกับ commit ที่ `HEAD` ชี้อยู่) และถ้ามีงานใน staging area แล้วสร้าง commit ใหม่สำเร็จด้วย `git commit -m` ป้ายใดจะต้องขยับตามไปข้างหน้า ตัวชี้ที่ทำหน้าที่นี้คือ **`HEAD`**
+
+ในสภาวะปกติ `HEAD` จะชี้ไปที่ชื่อ branch หนึ่ง (เขียนว่า `HEAD -> main`) เราตรวจสอบตำแหน่งของ `HEAD` ได้ด้วยคำสั่ง `git branch` โดย branch ที่มีเครื่องหมาย `*` นำหน้าคือ branch ที่ `HEAD` ชี้อยู่
+
+```bash
 git branch
 ```
 
@@ -215,15 +234,60 @@ git branch
 * main
 ```
 
-มี branch เดียว และ `*` บอกว่าเราอยู่บน `main` (ถ้าหน้าจอค้างที่ `(END)` ให้กด `q`) จากนั้นสร้าง branch สำหรับการทดลอง
+### 3.3 สร้างและสลับ branch: `git branch`, `git switch` และ `git checkout`
+
+เริ่มจากการสร้าง branch ใหม่ด้วยคำสั่ง `git branch <ชื่อ>` คำสั่งนี้ **สร้างป้ายอย่างเดียวแต่ยังไม่ย้าย `HEAD`**
+
+![แผนภาพผลหลังสั่ง git branch fix/model เกิดป้าย fix/model ที่ 22fb8b1 แต่ HEAD และเครื่องหมาย * ยังอยู่ที่ main](assets/w03-C-01.png)
 
 ```bash
-git switch -c fix/scaling
+git branch fix/model
 git branch
 ```
 
 ```text
-Switched to a new branch 'fix/scaling'
+  fix/model
+* main
+```
+
+สังเกตว่าเครื่องหมาย `*` ยังคงอยู่ที่ `main` ถ้ามีงานใน staging area และสร้าง commit ใหม่สำเร็จด้วย `git commit -m` ขณะดอกจัน `*` อยู่ที่ `main` ป้าย `main` จะเลื่อนไปข้างหน้า ไม่ใช่ `fix/model`
+
+เมื่อต้องการย้ายไปทำงานบนกิ่งใหม่ ให้ใช้คำสั่ง `git switch <ชื่อ>`
+
+![แผนภาพ HEAD ชี้ที่ * fix/model บน 22fb8b1 พร้อมกรอบอธิบายทางลัด git switch -c สำหรับใช้ใน LAB 2–3 และคำสั่งรุ่นเก่า git checkout](assets/w03-C-02.png)
+
+```bash
+git switch fix/model
+git branch
+```
+
+```text
+* fix/model
+  main
+```
+
+ตอนนี้เครื่องหมาย `*` ย้ายมาที่ `fix/model` แล้ว
+
+> **ตัวอย่างทางลัดสำหรับ LAB 2–3 (`git switch -c <ชื่อ>` — ไม่ต้องรันแทรกในลำดับของ LAB 1):**
+> หากต้องการสร้าง branch ใหม่และย้าย `HEAD` เข้าไปทันทีในคำสั่งเดียว ใช้ทางลัด `git switch -c <ชื่อ>` ซึ่งให้ผลเหมือนสั่ง `git branch <ชื่อ>` ตามด้วย `git switch <ชื่อ>` ตัวอย่างการใช้งานจริงใน LAB 2 (หลังจากรวม `fix/scaling` เข้า `main` แล้ว):
+>
+> ```text
+> Switched to a new branch 'metric/recall'
+> ```
+>
+> *(จากคำสั่ง `git switch -c metric/recall` ใน LAB 2 ขั้นที่ 1)*
+
+*หมายเหตุเกี่ยวกับคำสั่งรุ่นเก่า:* ในเอกสารหรือบทเรียนรุ่นก่อนอาจพบคำสั่ง `git checkout <ชื่อ>` เพื่อสลับ branch ซึ่งทำหน้าที่ได้เช่นเดียวกัน แต่ `git checkout` มีหน้าที่ปะปนกับงานคืนไฟล์ Git รุ่นใหม่จึงแยกคำสั่ง `git switch` ออกมาเพื่อใช้สลับและสร้าง branch โดยเฉพาะ
+
+### 3.4 เปลี่ยนชื่อ ลบ branch และสิ่งที่เปลี่ยนในโฟลเดอร์เมื่อสลับ branch
+
+**เปลี่ยนชื่อ branch ด้วย `git branch -m <ชื่อใหม่>`**
+
+คำสั่ง `git branch -m <ชื่อใหม่>` จะเปลี่ยนชื่อของ **branch ที่ `HEAD` ชี้อยู่ในขณะนั้น** ดังนั้นก่อนสั่งเปลี่ยนชื่อต้องตรวจเครื่องหมาย `*` ด้วย `git branch` เสมอ เพื่อป้องกันการเผลอเปลี่ยนชื่อ `main` จากลำดับ LAB 1 ที่ตรวจสอบแล้วว่า `*` อยู่ที่ `fix/model` เราจึงเปลี่ยนชื่อเป็น `fix/scaling` ให้ตรงกับงานปรับสเกลข้อมูล
+
+```bash
+git branch -m fix/scaling
+git branch
 ```
 
 ```text
@@ -231,84 +295,42 @@ Switched to a new branch 'fix/scaling'
   main
 ```
 
-ชื่อ branch ควรบอกว่าทำอะไร วิชานี้ใช้คำนำหน้า `fix/` สำหรับการแก้ปัญหา `metric/` สำหรับตัววัด `docs/` สำหรับเอกสาร และ `exp/` สำหรับการทดลองโมเดล
+จากนั้นเมื่อแก้ `train.py` ให้ใช้ `make_pipeline(StandardScaler(), LogisticRegression())` แล้วรัน `python train.py` คำเตือน `ConvergenceWarning` จะหายไปและได้ `accuracy = 0.877` เมื่อสั่ง `git add` และ `git commit -m` ป้าย `fix/scaling` จะขยับไปที่ commit ใหม่ `0e566e0` ขณะที่ป้าย `main` ยังนิ่งอยู่ที่ `22fb8b1`
 
-### ขั้นที่ 2 สถานการณ์ ก: ปรับสเกลข้อมูลเพื่อแก้คำเตือน
-
-คำเตือนของ scikit-learn แนะนำเองว่า `You might also want to scale the data` สาเหตุคือ `order_value` มีค่าหลักพัน ขณะที่ `is_vip` มีค่า 0 หรือ 1
-
-เปิด `train.py` แก้ 2 จุด แล้วกด `Ctrl+S`
-
-เพิ่ม 2 บรรทัดต่อจากบรรทัด import เดิม
-
-```python
-from sklearn.pipeline import make_pipeline
-from sklearn.preprocessing import StandardScaler
-```
-
-เปลี่ยนบรรทัดสร้างโมเดล
-
-```python
-model = make_pipeline(StandardScaler(), LogisticRegression())
-```
-
-![ภาพเคลื่อนไหว python train.py ไม่มีคำเตือนแล้ว git add git commit และ git log --oneline --graph --all](assets/lab1-b-scaling-commit.gif)
-
-*ภาพเคลื่อนไหวประกอบจากภาพหน้าจอจริงของ Terminal ใน JupyterLab ครอบคลุมขั้นที่ 2 ถึง 4 (14 วินาที วนซ้ำ)*
+![แผนภาพเปลี่ยนชื่อป้ายเป็น fix/scaling และสร้าง commit 0e566e0 บน fix/scaling ขณะที่ป้าย main ยังอยู่ที่ 22fb8b1](assets/w03-D-01.png)
 
 ```bash
 python train.py
+git add train.py result.txt
+git commit -m "Scale features to fix ConvergenceWarning"
+git log --oneline --graph --all
 ```
 
 ```text
 accuracy = 0.877
 ```
 
-คำเตือนหายไป `StandardScaler` ปรับทุก feature ให้อยู่ในช่วงใกล้กันก่อนส่งให้โมเดล ส่วน `make_pipeline` ทำให้การปรับสเกลเรียนรู้จากชุด train เท่านั้น accuracy เปลี่ยนจาก 0.880 เป็น 0.877 ซึ่งต่างกันเพียง 1 เรื่องจาก 400 เรื่อง
-
-ไฟล์เต็มของขั้นนี้: [`starter/train_v3_scaling.py`](starter/train_v3_scaling.py)
-
-### ขั้นที่ 3 commit บน branch
-
-```bash
-git add train.py result.txt
-git commit -m "Scale features to fix ConvergenceWarning"
-```
-
 ```text
-[fix/scaling b37feed] Scale features to fix ConvergenceWarning
+[fix/scaling 0e566e0] Scale features to fix ConvergenceWarning
  2 files changed, 4 insertions(+), 2 deletions(-)
 ```
 
-ชื่อในวงเล็บเหลี่ยมคือ `fix/scaling` commit นี้อยู่บน branch ของเรา
-
-### ขั้นที่ 4 ดูประวัติของทุก branch
-
-```bash
-git log --oneline --graph --all
-```
-
 ```text
-* b37feed (HEAD -> fix/scaling) Scale features to fix ConvergenceWarning
-* f1f4b8a (origin/main, origin/HEAD, main) Put days_late back: accuracy returns to 0.880
-* b0a5430 Experiment: train without days_late
-* bfc8b3e Ignore data and model files, track result
-* ed212b4 Add training script with fixed random_state
-* af1c8f3 Initial commit
+* 0e566e0 (HEAD -> fix/scaling) Scale features to fix ConvergenceWarning
+* 22fb8b1 (origin/main, origin/HEAD, main) Put days_late back: accuracy returns to 0.880
+* e8ca78a Experiment: train without days_late
+* 2f7fd4b Ignore data and model files, track result
+* c994c14 Add training script with fixed random_state
+* e4f237e Initial commit
 ```
 
-| ตัวเลือก | ทำอะไร |
-|---|---|
-| `--graph` | วาดเส้นเชื่อม commit ด้วยเครื่องหมาย `*` |
-| `--all` | แสดงทุก branch ไม่ใช่เฉพาะ branch ที่เราอยู่ |
+ตัวเลือก `--graph` ใน `git log --oneline --graph --all` ช่วยวาดเส้นเชื่อมความสัมพันธ์ของ commit ส่วน `--all` แสดงประวัติของทุก branch ไม่ใช่เฉพาะ branch ที่ `HEAD` ชี้อยู่
 
-`fix/scaling` อยู่ข้างหน้า `main` หนึ่ง commit
+**เมื่อสลับกลับ `main`: แยกไฟล์ที่ติดตามออกจากไฟล์ที่ ignore**
 
-### ขั้นที่ 5 กลับไป `main` แล้วดูว่าไฟล์เปลี่ยนตาม
+เมื่อสั่ง `git switch main` ไฟล์ทั้งหมดที่ Git ติดตาม (เช่น `train.py` และ `result.txt`) จะถูกเปลี่ยนกลับเป็นรุ่นของ `main` ทันที
 
-![ภาพเคลื่อนไหว git switch main แล้ว cat result.txt ได้ 0.880 และ grep -c StandardScaler train.py ได้ 0](assets/lab1-c-switch-back.gif)
-
-*ภาพเคลื่อนไหวประกอบจากภาพหน้าจอจริงของ Terminal ใน JupyterLab (12 วินาที วนซ้ำ)*
+![แผนภาพเมื่อสลับกลับ main ไฟล์ที่ติดตามอย่าง train.py และ result.txt กลับเป็นรุ่น 0.880 แต่ไฟล์ที่ ignore อย่าง model.pkl ยังคงค้างในเครื่อง](assets/w03-D-02.png)
 
 ```bash
 git switch main
@@ -329,144 +351,139 @@ accuracy = 0.880
 0
 ```
 
-ไฟล์ในโฟลเดอร์กลับเป็นรุ่นของ `main`: ผลยังเป็น 0.880 และ `grep -c` นับคำว่า `StandardScaler` ได้ 0 บรรทัด งานบน `fix/scaling` ไม่ได้หายไป แค่อยู่บนอีก branch
+คำสั่ง `grep -c StandardScaler train.py` นับจำนวนบรรทัดที่มีคำว่า `StandardScaler` ได้ `0` ยืนยันว่าโค้ดบน `main` ยังไม่ถูกแตะต้อง ส่วนงานบน `fix/scaling` ไม่ได้หายไปไหน แต่เก็บอยู่ใน commit `0e566e0`
 
-### ขั้นที่ 6 merge แบบ fast-forward แล้วลบ branch
+ข้อควรระวังในงาน ML คือ ไฟล์ที่อยู่ใน `.gitignore` เช่น `model.pkl` **ไม่ได้เปลี่ยนตาม branch** โมเดลบนดิสก์จึงยังคงเป็นไฟล์ที่เทรนล่าสุดจากกิ่งก่อนหน้า หากต้องการใช้งาน `model.pkl` ที่ตรงกับโค้ดของกิ่งปัจจุบันต้องรัน `python train.py` ใหม่
 
-![ภาพเคลื่อนไหว git merge fix/scaling ขึ้น Fast-forward แล้ว git log และ git branch -d fix/scaling](assets/lab1-d-merge-ff.gif)
+**ลบ branch ด้วย `git branch -d`**
 
-*ภาพเคลื่อนไหวประกอบจากภาพหน้าจอจริงของ Terminal ใน JupyterLab (12 วินาที วนซ้ำ)*
+เมื่อต้องการลบป้าย branch ต้องย้าย `HEAD` ออกจาก branch นั้นก่อน (Git ไม่อนุญาตให้ลบ branch ที่กำลังเปิดใช้งานอยู่) แล้วใช้ `git branch -d <ชื่อ>`
 
-```bash
-git merge fix/scaling
-```
+หากลองสั่งลบ `fix/scaling` ขณะที่ยังไม่ได้รวมเข้า `main` Git จะปฏิเสธเพื่อป้องกันไม่ให้งานที่ยังไม่ได้รวมหลุดออกจากสายอ้างอิง
 
-```text
-Updating f1f4b8a..b37feed
-Fast-forward
- result.txt | 2 +-
- train.py   | 4 +++-
- 2 files changed, 4 insertions(+), 2 deletions(-)
-```
-
-คำว่า **Fast-forward** บอกว่า Git แค่เลื่อนป้าย `main` ไปที่ `b37feed` เพราะ `main` ไม่มี commit ใหม่หลังจากแยก branch จากนั้นลบ branch ที่รวมแล้ว
+![แผนภาพ git branch -d ปฏิเสธการลบกิ่ง fix/scaling ที่ยังไม่รวมเข้า main และกรอบอธิบายผลของคำสั่ง git branch -D](assets/w03-D-03.png)
 
 ```bash
 git branch -d fix/scaling
 ```
 
 ```text
-Deleted branch fix/scaling (was b37feed).
+error: the branch 'fix/scaling' is not fully merged
+hint: If you are sure you want to delete it, run 'git branch -D fix/scaling'
 ```
 
-สิ่งที่ถูกลบคือป้ายชื่อ commit `b37feed` ยังอยู่ใน `main`
+- **`git branch -d <ชื่อ>`** (ตัวพิมพ์เล็ก) เป็นวิธีลบที่ปลอดภัยกว่า Git จะตรวจว่ากิ่งนั้นถูกรวมเข้า branch ปัจจุบัน (หรือ upstream ที่ผูกไว้) แล้วหรือยัง การลบด้วย `-d` ลบเฉพาะป้ายชื่อเท่านั้น commit ยังคงอยู่ในประวัติครบถ้วน (อย่างไรก็ตาม หากกิ่งเคยผูก upstream ไว้ด้วย `-u` อย่างใน LAB 3 Git อาจยอมลบพร้อมคำเตือนแม้ยังไม่ได้รวมเข้า `main` จึงต้องตรวจผลและกราฟบน `main` ให้ครบก่อนลบเสมอ)
+- ส่วนบรรทัด hint ที่ Git กล่าวถึง **`-D`** (ตัวพิมพ์ใหญ่) เป็นคำเตือนเรื่องการบังคับลบ (อธิบายรายละเอียดในสไลด์ประกอบ) **ไม่ใช้คำสั่งบังคับลบ `-D` ในแบบฝึกปฏิบัติของบทนี้**
 
-### ขั้นที่ 7 สถานการณ์ ข: งานของคุณ เพิ่มการวัด recall
+---
+
+## 4. merge: fast-forward, 3-way และ conflict
+
+**merge** คือการนำงานจากอีก branch เข้ามารวมกับ branch ที่เรากำลังยืนอยู่ กฎสำคัญก่อนสั่ง `git merge` ทุกครั้งคือ **ต้องสลับไปอยู่บน branch ปลายทาง (กิ่งรับ เช่น `main`) ก่อนเสมอ**
+
+### 4.1 Fast-forward merge: กิ่งรับไม่มี commit ใหม่
+
+กรณีแรกคือหลังจากแยก `fix/scaling` ออกจาก `main` ที่ `22fb8b1` แล้ว `main` ไม่มี commit ใหม่เพิ่มเข้ามาเลย ขณะที่ `fix/scaling` เดินหน้าไป 1 commit ที่ `0e566e0`
+
+![แผนภาพก่อน merge แบบ fast-forward โดย HEAD ชี้ที่ main ตรง 22fb8b1 และ fix/scaling นำหน้าไปที่ 0e566e0](assets/w03-E-01.png)
+
+เมื่อเราอยู่บน `main` แล้วสั่ง `git merge fix/scaling` Git ไม่จำเป็นต้องสร้าง commit ใหม่ แต่เพียงเลื่อนป้าย `main` ไปข้างหน้าให้ชี้ที่ `0e566e0` เช่นเดียวกับ `fix/scaling` เรียกว่า **fast-forward merge** ประวัติจึงยังคงเป็นเส้นตรง
+
+![แผนภาพหลัง Fast-forward และลบป้าย fix/scaling ด้วย git branch -d โดย main และ HEAD อยู่ที่ 0e566e0 ครบทั้ง 6 commit](assets/w03-E-02.png)
 
 ```bash
-git switch -c metric/recall
-```
-
-เปิด `train.py` แก้ 2 จุด แล้วกด `Ctrl+S`
-
-เปลี่ยนบรรทัด import ของ `accuracy_score`
-
-```python
-from sklearn.metrics import accuracy_score, recall_score
-```
-
-แทนที่ส่วนท้ายของไฟล์ ตั้งแต่บรรทัด `accuracy = ...` ลงไป ด้วยโค้ดนี้
-
-```python
-pred = model.predict(X_test)
-accuracy = accuracy_score(y_test, pred)
-recall = recall_score(y_test, pred)
-
-joblib.dump(model, "model.pkl")
-with open("result.txt", "w") as f:
-    f.write(f"accuracy = {accuracy:.3f}\n")
-    f.write(f"recall = {recall:.3f}\n")
-
-print(f"accuracy = {accuracy:.3f}")
-print(f"recall = {recall:.3f}")
-```
-
-![ภาพเคลื่อนไหว บน branch metric/recall รัน python train.py ได้ accuracy และ recall แล้ว git add และ git commit](assets/lab1-e-recall-branch.gif)
-
-*ภาพเคลื่อนไหวประกอบจากภาพหน้าจอจริงของ Terminal ใน JupyterLab (10 วินาที วนซ้ำ)*
-
-```bash
-python train.py
-git add train.py result.txt
-git commit -m "Report recall next to accuracy"
+git merge fix/scaling
 ```
 
 ```text
-accuracy = 0.877
-recall = 0.625
+Updating 22fb8b1..0e566e0
+Fast-forward
+ result.txt | 2 +-
+ train.py   | 4 +++-
+ 2 files changed, 4 insertions(+), 2 deletions(-)
+```
+
+เมื่อรวมงานสำเร็จแล้ว เราสามารถลบป้าย `fix/scaling` ด้วย `git branch -d` และส่งงานขึ้น GitHub ได้ทันที
+
+```bash
+git branch -d fix/scaling
+git push
 ```
 
 ```text
-[metric/recall 1cf15f8] Report recall next to accuracy
- 2 files changed, 7 insertions(+), 2 deletions(-)
+Deleted branch fix/scaling (was 0e566e0).
 ```
 
-recall 0.625 ยืนยันสิ่งที่หัวหน้าทีมบริการลูกค้าแจ้ง: คำร้องเร่งด่วน 80 เรื่องในชุดทดสอบ โมเดลจับได้ 50 เรื่อง
+```text
+Enumerating objects: 7, done.
+Counting objects: 100% (7/7), done.
+Delta compression using up to 32 threads
+Compressing objects: 100% (3/3), done.
+Writing objects: 100% (4/4), 474 bytes | 474.00 KiB/s, done.
+Total 4 (delta 2), reused 0 (delta 0), pack-reused 0 (from 0)
+To https://github.com/student/complaint-urgency.git
+   22fb8b1..0e566e0  main -> main
+```
 
-ไฟล์เต็มของขั้นนี้: [`starter/train_v4_recall.py`](starter/train_v4_recall.py)
+สำหรับผลของ `git push` บรรทัดที่ต้องดูคือสองบรรทัดสุดท้าย (`To ...` และ `22fb8b1..0e566e0  main -> main`) เพื่อยืนยันว่าส่งขึ้น `main` สำเร็จ
 
-### ขั้นที่ 8 สถานการณ์ ข: งานของเพื่อน เขียนเอกสารข้อมูล
+### 4.2 3-way merge: สองสายแตกจากฐานเดียวกันแต่ไม่ชนกัน
 
-สลับไปเล่นบทเพื่อน (ปิดแท็บ `train.py` ก่อน) เพื่อนเริ่มงานจาก `main` เช่นกัน จึงยังไม่เห็นงาน recall ของคุณ
+ในงานทีมจริง สองคนมักเริ่มงานจาก `main` จุดเดียวกันพร้อมกัน ใน LAB 2 หลังจาก `main` อยู่ที่ `0e566e0` (รุ่นปรับสเกล) เกิดสองกิ่งพร้อมกันคือ
+
+- กิ่ง **`metric/recall`** (ของคุณ): แก้ `train.py` และ `result.txt` ให้รายงาน `recall` คู่กับ `accuracy` ได้ commit `bf3ee40` (`accuracy = 0.877`, `recall = 0.625`)
+- กิ่ง **`docs/data-columns`** (ของ Nida): เพิ่มตารางอธิบายคอลัมน์ข้อมูลใน `README.md` ได้ commit `7c4bf40`
+
+เมื่อดูกราฟประวัติจะเห็นเส้นแยกออกเป็นสองทางจากฐานร่วม `0e566e0`
+
+```bash
+git log --oneline --graph --all
+```
+
+```text
+* 7c4bf40 (HEAD -> docs/data-columns) Describe data columns in README
+| * bf3ee40 (metric/recall) Report recall next to accuracy
+|/
+* 0e566e0 (origin/main, origin/HEAD, main) Scale features to fix ConvergenceWarning
+* 22fb8b1 Put days_late back: accuracy returns to 0.880
+* e8ca78a Experiment: train without days_late
+* 2f7fd4b Ignore data and model files, track result
+* c994c14 Add training script with fixed random_state
+* e4f237e Initial commit
+```
+
+เมื่อสลับกลับ `main` แล้วรวมกิ่งแรก `metric/recall` จะยังเป็น **fast-forward** เพราะ `main` ยังอยู่ที่ฐาน `0e566e0` (ต้องสลับไป `main` และรอเห็นผล `Fast-forward` ก่อนจึงรวมกิ่งที่สอง)
 
 ```bash
 git switch main
-git switch -c docs/data-columns
-```
-
-เปิด `README.md` ของ repository คัดลอกข้อความนี้ไปวางต่อท้ายไฟล์ แล้วกด `Ctrl+S`
-
-```markdown
-
-ทำนายว่าคำร้องของลูกค้าเรื่องใดเร่งด่วน
-
-| คอลัมน์ | ความหมาย |
-|---|---|
-| order_value | มูลค่าคำสั่งซื้อ (บาท) |
-| days_late | จำนวนวันที่ส่งของช้า |
-| urgent | คำตอบ: 1 = เร่งด่วน |
-```
-
-```bash
-git add README.md
-git commit -m "Describe data columns in README"
-git switch main
-```
-
-```text
-[docs/data-columns 3023e05] Describe data columns in README
- 1 file changed, 8 insertions(+)
-```
-
-ตอนนี้มีสอง branch ที่แยกจาก `main` จุดเดียวกัน และแต่ละ branch มี commit ของตัวเอง
-
-### ขั้นที่ 9 รวมงานของสองคน
-
-![ภาพเคลื่อนไหว git merge metric/recall แบบ Fast-forward แล้ว git merge --no-edit docs/data-columns ได้ merge commit และ git log --graph](assets/lab1-f-three-way.gif)
-
-*ภาพเคลื่อนไหวประกอบจากภาพหน้าจอจริงของ Terminal ใน JupyterLab ครอบคลุมขั้นที่ 9 และ 10 (12 วินาที วนซ้ำ)*
-
-```bash
 git merge metric/recall
-git merge --no-edit docs/data-columns
 ```
 
 ```text
-Updating b37feed..1cf15f8
+Switched to branch 'main'
+Your branch is up to date with 'origin/main'.
+```
+
+```text
+Updating 0e566e0..bf3ee40
 Fast-forward
  result.txt | 1 +
  train.py   | 8 ++++++--
  2 files changed, 7 insertions(+), 2 deletions(-)
+```
+
+แต่เมื่อจะรวมกิ่งที่สอง `docs/data-columns` เข้า `main` จะไม่สามารถเลื่อนป้ายตรงได้แล้ว เพราะปลาย `main` (`bf3ee40`) กับปลาย `docs/data-columns` (`7c4bf40`) ต่างมี commit ใหม่ต่อจากฐานร่วม `0e566e0`
+
+![แผนภาพ 3-way merge ชี้จุดเปรียบเทียบ 3 จุด คือฐานร่วม 0e566e0 ปลาย main ที่ bf3ee40 และปลาย docs/data-columns ที่ 7c4bf40](assets/w03-F-01.png)
+
+Git จึงใช้ **3-way merge** โดยเปรียบเทียบ 3 จุด ได้แก่ ฐานร่วม (`0e566e0`), ปลายกิ่งรับ (`bf3ee40`) และปลายกิ่งที่นำเข้า (`7c4bf40`) เนื่องจากสองฝั่งแก้ไขคนละไฟล์ (`train.py`/`result.txt` กับ `README.md`) Git จึงรวมความเปลี่ยนแปลงให้โดยอัตโนมัติและสร้าง **merge commit** ตัวใหม่ที่มี parent สองตัว
+
+การใส่ `-m "<ข้อความ>"` ต่อท้าย `git merge` ใช้รูปแบบเดียวกับ `git commit -m` เพื่อกำหนดข้อความของ merge commit โดยตรงและป้องกันไม่ให้โปรแกรมแก้ข้อความเปิดค้างขึ้นมาบนหน้าจอ
+
+![แผนภาพผลลัพธ์ของ 3-way merge ที่เกิด merge commit e687f43 ซึ่งมี parent สองตัวคือ bf3ee40 และ 7c4bf40](assets/w03-F-02.png)
+
+```bash
+git merge docs/data-columns -m "Merge branch docs/data-columns"
 ```
 
 ```text
@@ -475,103 +492,38 @@ Merge made by the 'ort' strategy.
  1 file changed, 8 insertions(+)
 ```
 
-การ merge ครั้งแรกเป็น fast-forward ครั้งที่สองทำแบบนั้นไม่ได้ เพราะ `main` เลื่อนไปแล้ว Git จึงสร้าง merge commit สองฝั่งแก้คนละไฟล์ Git จึงรวมให้เองโดยไม่มี conflict
-
-`--no-edit` บอก Git ให้ใช้ข้อความ merge ที่ตั้งให้อัตโนมัติ ถ้าไม่ใส่ Git จะเปิดโปรแกรมแก้ข้อความขึ้นมา
-
-### ขั้นที่ 10 ดูประวัติที่แยกแล้วรวม
-
 ```bash
-git log --oneline --graph
-git branch -d metric/recall docs/data-columns
-git push
+git log --oneline --graph --all
 ```
 
 ```text
-*   37100a4 (HEAD -> main) Merge branch 'docs/data-columns'
-|\  
-| * 3023e05 (docs/data-columns) Describe data columns in README
-* | 1cf15f8 (metric/recall) Report recall next to accuracy
-|/  
-* b37feed Scale features to fix ConvergenceWarning
-* f1f4b8a (origin/main, origin/HEAD) Put days_late back: accuracy returns to 0.880
-* b0a5430 Experiment: train without days_late
-* bfc8b3e Ignore data and model files, track result
-* ed212b4 Add training script with fixed random_state
-* af1c8f3 Initial commit
+*   e687f43 (HEAD -> main) Merge branch docs/data-columns
+|\
+| * 7c4bf40 (docs/data-columns) Describe data columns in README
+* | bf3ee40 (metric/recall) Report recall next to accuracy
+|/
+* 0e566e0 (origin/main, origin/HEAD) Scale features to fix ConvergenceWarning
+* 22fb8b1 Put days_late back: accuracy returns to 0.880
+* e8ca78a Experiment: train without days_late
+* 2f7fd4b Ignore data and model files, track result
+* c994c14 Add training script with fixed random_state
+* e4f237e Initial commit
 ```
 
-เส้นแยกออกเป็นสองทางที่ `b37feed` แล้วกลับมารวมที่ merge commit `37100a4` ซึ่งตรงกับภาพในหัวข้อ 1.4 คำสั่ง `git push` ส่ง 4 commit ใหม่ขึ้น GitHub ต้องจบด้วยบรรทัดรูปแบบ `f1f4b8a..37100a4  main -> main`
+หลังรวมงานครบแล้วจึงลบป้ายทั้งสองกิ่งด้วย `git branch -d metric/recall` และ `git branch -d docs/data-columns` จากนั้น `git push` ขึ้น GitHub
 
-**ถ้าไม่ได้ผลตามนี้**
+### 4.3 Merge conflict: สองฝั่งแก้บรรทัดเดียวกัน
 
-| อาการ | สาเหตุและวิธีแก้ |
-|---|---|
-| `error: Your local changes to the following files would be overwritten by checkout` | มีไฟล์ที่แก้แล้วยังไม่ได้ commit ให้ commit ก่อนสลับ branch |
-| `fatal: a branch named 'fix/scaling' already exists` | เคยสร้างแล้ว ใช้ `git switch fix/scaling` (ไม่มี `-c`) |
-| `git merge` ขึ้น `Already up to date.` | อยู่ผิด branch ให้ `git switch main` ก่อน merge |
-| หลัง merge ครั้งที่สอง หน้าจอเปลี่ยนเป็นโปรแกรมแก้ข้อความ (`nano`) | ลืมใส่ `--no-edit` ให้กด `Ctrl+X` เพื่อออกและยอมรับข้อความเดิม |
-| `error: the branch 'metric/recall' is not fully merged` | ยังไม่ได้ merge branch นั้นเข้า `main` |
+หากสอง branch แก้ไข **บรรทัดเดียวกันของไฟล์เดียวกันเป็นคนละค่า** Git ไม่สามารถตัดสินแทนทีมได้ว่าควรเก็บค่าใด จึงหยุดกระบวนการ merge ไว้กลางทางและแจ้ง **conflict**
 
----
+เหตุการณ์ใน LAB 2 เกิดขึ้นหลัง `e687f43` เมื่อกิ่ง `exp/test-size-30` (`21b9e5f`) ทดลองเปลี่ยนสัดส่วนชุดทดสอบเป็น `test_size=0.3` (ได้ `accuracy = 0.882`, `recall = 0.636`) ขณะที่บน `main` (`f623d3b`) ทีมตกลงปรับมาตรฐานเป็น `test_size=0.25` (ได้ `accuracy = 0.882`, `recall = 0.627`)
 
-## LAB 2 · แก้ conflict และตรวจงานด้วย pull request
+เมื่ออยู่บน `main` แล้วสั่ง `git merge exp/test-size-30` จะเกิด conflict พร้อมกัน 2 ไฟล์คือ `result.txt` และ `train.py`
 
-**สถานการณ์ ก** คุณกับเพื่อนตั้ง `test_size` ในบรรทัดเดียวกันเป็นคนละค่า
-
-**สถานการณ์ ข** เพื่อนส่งงานที่ทำให้ recall ขึ้นจาก 0.627 เป็น 0.991 ต้องมีคนตรวจก่อนรวมเข้า `main`
-
-**ผลที่ต้องได้** `main` บน GitHub มี merge commit ของ pull request และ `result.txt` เป็น `accuracy = 0.854`, `recall = 0.843`
-
-### ขั้นที่ 1 สถานการณ์ ก: เพื่อนลอง `test_size=0.3` บน branch
-
-```bash
-git switch -c exp/test-size-30
-```
-
-เปิด `train.py` เปลี่ยน `test_size=0.2` เป็น `test_size=0.3` แล้วกด `Ctrl+S`
-
-```bash
-python train.py
-git add train.py result.txt
-git commit -m "Try test_size 0.3"
-```
-
-```text
-accuracy = 0.882
-recall = 0.636
-```
-
-### ขั้นที่ 2 สถานการณ์ ก: ทีมตกลงใช้ `test_size=0.25` บน `main`
-
-```bash
-git switch main
-```
-
-เปิด `train.py` (ตอนนี้กลับเป็น `test_size=0.2`) เปลี่ยนเป็น `test_size=0.25` แล้วกด `Ctrl+S`
-
-```bash
-python train.py
-git add train.py result.txt
-git commit -m "Use test_size 0.25 as agreed by the team"
-```
-
-```text
-accuracy = 0.882
-recall = 0.627
-```
-
-สอง branch แก้บรรทัดเดียวกันของ `train.py` เป็นคนละค่า และ `result.txt` ของสองฝั่งก็ต่างกัน
-
-### ขั้นที่ 3 merge แล้วเจอ conflict และอ่านเครื่องหมาย
-
-![ภาพเคลื่อนไหว git merge exp/test-size-30 ขึ้น CONFLICT สองไฟล์ แล้ว git status เห็น both modified](assets/lab2-a-conflict.gif)
-
-*ภาพเคลื่อนไหวประกอบจากภาพหน้าจอจริงของ Terminal ใน JupyterLab (8 วินาที วนซ้ำ)*
+![แผนภาพการถอยจาก conflict ระหว่าง main ที่ test_size=0.25 กับ exp/test-size-30 ที่ test_size=0.3 ด้วย git merge --abort จนกลับมา working tree clean](assets/w03-G-01.png)
 
 ```bash
 git merge exp/test-size-30
-git status
 ```
 
 ```text
@@ -582,34 +534,39 @@ CONFLICT (content): Merge conflict in train.py
 Automatic merge failed; fix conflicts and then commit the result.
 ```
 
-```text
-You have unmerged paths.
-  (fix conflicts and run "git commit")
-  (use "git merge --abort" to abort the merge)
+```bash
+git status
+```
 
+```text
 Unmerged paths:
   (use "git add <file>..." to mark resolution)
 	both modified:   result.txt
 	both modified:   train.py
 ```
 
-conflict ไม่ใช่ความผิดพลาดของ Git แต่เป็นการแจ้งว่ามีเรื่องที่คนต้องตัดสิน ถ้าต้องการยกเลิกการ merge ทั้งหมด ใช้ `git merge --abort` จากนั้นอ่านเครื่องหมาย conflict ในไฟล์
+*(แสดงเฉพาะส่วนรายการไฟล์ที่ชนจากผล `git status` — บนหน้าจอจริงจะมีคำแนะนำของ Git ให้ใช้ `git merge --abort` หรือปิดการรวมแบบไม่ระบุ `-m` ด้วย แต่ในวิชานี้ให้ปิดการรวมด้วย `git commit -m "<ข้อความ>"` เสมอ)*
 
-![ภาพเคลื่อนไหว grep หาเครื่องหมาย conflict ใน train.py และ cat result.txt ที่มีเครื่องหมาย conflict](assets/lab2-b-markers.gif)
+**อ่านเครื่องหมาย conflict marker**
 
-*ภาพเคลื่อนไหวประกอบจากภาพหน้าจอจริงของ Terminal ใน JupyterLab (8 วินาที วนซ้ำ)*
+Git จะใส่เครื่องหมาย 3 บรรทัดลงในไฟล์ที่ชนกันเพื่อให้เราเทียบทั้งสองฝั่ง
 
-```bash
-grep -n -A4 '<<<<<<<' train.py
-cat result.txt
+![แผนภาพโครงสร้าง conflict marker ใน train.py บรรทัด 16–20 แยกฝั่งบน HEAD (test_size=0.25) กับฝั่งล่าง exp/test-size-30 (test_size=0.3)](assets/w03-G-02.png)
+
+เนื้อหาช่วงที่ชนกันใน `train.py` เมื่อเปิดดูในตัวแก้ไฟล์ (บรรทัด 16–20) มีลักษณะดังนี้
+
+```python
+<<<<<<< HEAD
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.25, random_state=42)
+=======
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=42)
+>>>>>>> exp/test-size-30
 ```
 
-```text
-16:<<<<<<< HEAD
-17-X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.25, random_state=42)
-18-=======
-19-X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=42)
-20->>>>>>> exp/test-size-30
+และเมื่อเปิดดู `result.txt` ด้วย `cat result.txt`
+
+```bash
+cat result.txt
 ```
 
 ```text
@@ -621,22 +578,42 @@ recall = 0.636
 >>>>>>> exp/test-size-30
 ```
 
-บรรทัด 17 คือของ `main` และบรรทัด 19 คือของ `exp/test-size-30` ส่วน `result.txt` ขัดกันเฉพาะบรรทัด recall เพราะ accuracy ของสองฝั่งเท่ากันพอดี
+- ระหว่าง `<<<<<<< HEAD` ถึง `=======` คือเนื้อหาของ branch ที่เรายืนอยู่ (`main`)
+- ระหว่าง `=======` ถึง `>>>>>>> exp/test-size-30` คือเนื้อหาของ branch ที่กำลังรวมเข้ามา (`exp/test-size-30`)
+- ใน `result.txt` บรรทัด `accuracy = 0.882` ไม่ชนกันเพราะทั้งสองฝั่งได้ค่าเท่ากันพอดี จึงมี conflict เฉพาะบรรทัด `recall`
 
-### ขั้นที่ 4 แก้ conflict แล้วปิดการ merge
+**ถอยก่อนตัดสินใจด้วย `git merge --abort`**
 
-1. เปิด `train.py` ลบ 4 บรรทัด คือบรรทัด `<<<<<<< HEAD`, บรรทัด `=======`, บรรทัดที่มี `test_size=0.3` และบรรทัด `>>>>>>> exp/test-size-30` ให้เหลือบรรทัด `test_size=0.25` บรรทัดเดียวตามที่ทีมตกลง แล้วกด `Ctrl+S` (เลขบรรทัดดูได้จากผลของ `grep -n` ในขั้นที่ 3)
-2. ไม่ต้องแก้ `result.txt` ด้วยมือ ให้รันโค้ดใหม่ ไฟล์จะถูกเขียนทับ
+หากเกิด conflict แล้วยังไม่พร้อมตัดสินใจ หรือต้องการกลับไปตรวจสอบสถานะก่อนรวม ให้สั่ง `git merge --abort` Git จะล้างเครื่องหมาย conflict ทั้งหมดและคืนไฟล์กลับสู่สภาพก่อนเริ่ม merge (เมื่อเริ่มจากสถานะสะอาดจึงกลับมา `working tree clean` ตามเดิม)
 
-![ภาพเคลื่อนไหว python train.py สร้าง result.txt ใหม่ แล้ว git add git commit --no-edit และ git log --graph](assets/lab2-c-resolve.gif)
+```bash
+git merge --abort
+git status
+```
 
-*ภาพเคลื่อนไหวประกอบจากภาพหน้าจอจริงของ Terminal ใน JupyterLab (14 วินาที วนซ้ำ)*
+```text
+On branch main
+Your branch is ahead of 'origin/main' by 1 commit.
+  (use "git push" to publish your local commits)
+
+nothing to commit, working tree clean
+```
+
+**แก้ conflict และสร้างไฟล์ผลใหม่จากโค้ด**
+
+เมื่อพร้อมแก้ ให้สั่ง `git merge exp/test-size-30` อีกครั้งแล้วทำตาม 4 ขั้นตอน
+
+![แผนภาพขั้นตอนปิด conflict ตั้งแต่แก้ train.py รัน python train.py สร้าง result.txt ใหม่ ไปจนถึง git add และ git commit -m ได้ merge commit 1df5913](assets/w03-G-03.png)
+
+1. **แก้ไฟล์โค้ด (`train.py`)**: ลบเครื่องหมาย `<<<<<<< HEAD`, `=======`, `>>>>>>> exp/test-size-30` และบรรทัดของฝั่ง `test_size=0.3` ออก ให้เหลือเฉพาะบรรทัด `test_size=0.25, random_state=42` ตามที่ทีมตกลง (หากลบเครื่องหมายไม่ครบ Python จะแจ้ง `SyntaxError`)
+2. **ห้ามแก้ไฟล์ผล (`result.txt`) ด้วยมือ**: เพราะ `result.txt` เป็นไฟล์ผลลัพธ์ที่สร้างจากโค้ด ให้รัน `python train.py` ใหม่ เพื่อให้สคริปต์เขียนไฟล์ผลที่ตรงกับโค้ดจริงเสมอ
+3. **แจ้ง Git ว่าแก้แล้วด้วย `git add`**: เมื่อสั่ง `git add train.py result.txt` แล้วตรวจด้วย `git status` จะเห็นว่าไฟล์พร้อมปิดการรวมแล้ว
+4. **ปิดการ merge ด้วย `git commit -m`**: สร้าง merge commit และตรวจสอบด้วย `git log -1`
 
 ```bash
 python train.py
 git add train.py result.txt
-git commit --no-edit
-git log --oneline --graph -6
+git status
 ```
 
 ```text
@@ -645,231 +622,271 @@ recall = 0.627
 ```
 
 ```text
-[main 3e369df] Merge branch 'exp/test-size-30'
+On branch main
+Your branch is ahead of 'origin/main' by 1 commit.
+  (use "git push" to publish your local commits)
+
+All conflicts fixed but you are still merging.
+```
+
+*(บรรทัดถัดไปบนหน้าจอจริงเป็นคำแนะนำของ Git ให้ปิดการรวมแบบไม่ระบุ `-m` แต่ในวิชานี้ให้ปิดการรวมด้วย `git commit -m "<ข้อความ>"` เสมอ)*
+
+```bash
+git commit -m "Merge exp/test-size-30: keep test_size 0.25"
+git log -1
 ```
 
 ```text
-*   3e369df (HEAD -> main) Merge branch 'exp/test-size-30'
-|\  
-| * 73f155c (exp/test-size-30) Try test_size 0.3
-* | ed5424c Use test_size 0.25 as agreed by the team
-|/  
-*   37100a4 (origin/main, origin/HEAD) Merge branch 'docs/data-columns'
-|\  
-| * 3023e05 Describe data columns in README
-* | 1cf15f8 Report recall next to accuracy
-|/  
+[main 1df5913] Merge exp/test-size-30: keep test_size 0.25
 ```
 
-`git add` หลังแก้ไฟล์ คือการบอก Git ว่า conflict ของไฟล์นั้นแก้แล้ว ประวัติเก็บไว้ทั้งสองทาง จึงย้อนดูได้ว่าเคยมีคนลอง 0.3
+```text
+commit 1df59132d9b195fc088583a91ae4e2ec97a530ce (HEAD -> main)
+Merge: f623d3b 21b9e5f
+Author: Somchai Student <student@example.com>
+Date:   Wed Dec 9 10:12:00 2026 +0700
 
-### ขั้นที่ 5 ส่ง `main` ขึ้น GitHub
+    Merge exp/test-size-30: keep test_size 0.25
+```
+
+บรรทัด `Merge: f623d3b 21b9e5f` ยืนยันว่า `1df5913` เป็น merge commit ที่มี parent สองตัว แม้เนื้อหาสุดท้ายจะเลือกใช้ `0.25` แต่ประวัติยังเก็บบันทึกไว้ว่าทีมเคยทดลอง `0.3` จากนั้นจึงลบป้าย `exp/test-size-30` ด้วย `git branch -d` และ `git push` ขึ้น GitHub
+
+---
+
+## 5. remote branch, pull request และข้อควรระวังในงาน ML
+
+ในทีมจริง เราไม่รวมการทดลองปรับโมเดลเข้า `main` ด้วยตนเองทันที แต่ส่ง branch ขึ้น GitHub เพื่อเปิด **pull request** ให้เพื่อนร่วมทีมตรวจโค้ดและตัววัดก่อน
+
+### 5.1 remote branch และวงจร pull request
+
+branch ที่สร้างในเครื่อง (เช่น `exp/oversample`) ยังมีอยู่เฉพาะใน local repository เท่านั้น จนกว่าจะส่งขึ้น GitHub ด้วยคำสั่ง `git push -u origin <ชื่อ>`
+
+![แผนภาพเปิด Pull Request บน GitHub เปรียบเทียบกิ่งผู้รับ base: main กับกิ่งเสนอ compare: exp/oversample ที่มี commit a60c6b1](assets/w03-H-01.png)
 
 ```bash
-git branch -d exp/test-size-30
-git push
-```
-
-`git push` ต้องจบด้วยบรรทัดรูปแบบ `37100a4..3e369df  main -> main`
-
-### ขั้นที่ 6 สถานการณ์ ข: เพื่อนส่งงานเพิ่ม recall
-
-สลับไปเล่นบทเพื่อน เพื่อนอ่านเจอว่าข้อมูลไม่สมดุลแก้ได้ด้วยการเพิ่มจำนวนแถวของกลุ่มน้อย
-
-```bash
-git switch -c exp/oversample
-```
-
-ปิดแท็บ `train.py` แล้วดึงไฟล์ของเพื่อน [`train_v6_oversample_leak.py`](starter/train_v6_oversample_leak.py) มาแทนที่ `train.py`
-
-```bash
-curl -fo train.py https://raw.githubusercontent.com/Tuchsanai/MLOps/main/week03/starter/train_v6_oversample_leak.py
-```
-
-ส่วนที่ต่างจากเดิมคือ
-
-```python
-from sklearn.ensemble import RandomForestClassifier
-```
-
-```python
-df = pd.read_csv("complaints.csv")
-urgent_rows = df[df["urgent"] == 1]
-df = pd.concat([df, urgent_rows, urgent_rows, urgent_rows], ignore_index=True)
-```
-
-```python
-model = RandomForestClassifier(random_state=42)
-```
-
-```bash
-python train.py
-git add train.py result.txt
-git commit -m "Oversample urgent rows and use RandomForest"
 git push -u origin exp/oversample
 ```
 
 ```text
-accuracy = 0.937
-recall = 0.991
-```
-
-ผลของ `git push` มีบรรทัดรูปแบบนี้
-
-```text
+Enumerating objects: 7, done.
+Counting objects: 100% (7/7), done.
+Delta compression using up to 32 threads
+Compressing objects: 100% (3/3), done.
+Writing objects: 100% (4/4), 537 bytes | 537.00 KiB/s, done.
+Total 4 (delta 2), reused 0 (delta 0), pack-reused 0 (from 0)
+To https://github.com/student/complaint-urgency.git
  * [new branch]      exp/oversample -> exp/oversample
 branch 'exp/oversample' set up to track 'origin/exp/oversample'.
 ```
 
-recall 0.991 ดีกว่า `main` มาก เพื่อนจึงอยากรวมเข้า `main` ทันที
+สำหรับผลของ `git push` บรรทัดที่ต้องดูคือสองบรรทัดสุดท้าย (`* [new branch]      exp/oversample -> exp/oversample` และ `branch 'exp/oversample' set up to track 'origin/exp/oversample'.`) เพื่อยืนยันว่าสร้าง branch บน remote และผูกการติดตามแล้ว
 
-### ขั้นที่ 7 เปิด pull request
+ตัวเลือก `-u` ผูกกิ่ง `exp/oversample` ในเครื่องให้ติดตาม `origin/exp/oversample` บน GitHub เพื่อให้ครั้งถัดไปที่แก้โค้ดบนกิ่งนี้สามารถพิมพ์สั้น ๆ ว่า `git push` ได้ทันที
 
-![ภาพเคลื่อนไหว หน้า repository ขึ้นแถบ Compare and pull request กรอกชื่อและคำอธิบาย แล้วได้ pull request สถานะ Open](assets/lab2-d-open-pr.gif)
+**Pull request (PR)** บน GitHub คือคำขอรวม branch ทดลองเข้ากับ branch ฐาน (ระบุเป็น `base: main ← compare: exp/oversample`) โดยมีขั้นตอนหลัก 4 จังหวะ
 
-*ภาพเคลื่อนไหวประกอบจากภาพหน้าจอจริงของ GitHub 3 ภาพ กรอบแดงและแถบคำอธิบายเพิ่มเข้าไปภายหลัง (12 วินาที วนซ้ำ)*
+1. **เปิด PR**: กด **Compare & pull request** ระบุผลวัดก่อน–หลังและวิธีที่ใช้ เพื่อให้ผู้ตรวจเข้าใจบริบททันที
+2. **ตรวจโค้ดรายบรรทัด**: ผู้ตรวจเปิดแท็บ **Files changed** อ่าน diff ของ `train.py` และ `result.txt` แล้วเขียน **Comment** ที่บรรทัดที่มีปัญหา
+3. **แก้ใน branch เดิมแล้ว `git push`**: ผู้สร้าง PR แก้ไขโค้ดในเครื่อง รัน `python train.py` ทำ `git add`, `git commit -m` และ `git push` โดยไม่ต้องเปิด PR ใหม่ commit ที่แก้ (`1bafb1e`) จะต่อเข้าใน PR เดิมโดยอัตโนมัติ
 
-1. เปิดหน้า repository บน GitHub จะเห็นแถบสีเหลืองว่า `exp/oversample had recent pushes` กด **Compare & pull request**
-
-![หน้า repository มีแถบสีเหลืองและปุ่ม Compare and pull request](assets/lab2-pr-01-banner.png)
-
-2. ตรวจว่าด้านบนเป็น `base: main` ← `compare: exp/oversample` ตั้งชื่อ เขียนผลที่ได้และวิธีที่ใช้ แล้วกด **Create pull request**
-
-![ฟอร์มเปิด pull request มีชื่อ คำอธิบายผล และปุ่ม Create pull request](assets/lab2-pr-02-form.png)
-
-3. ได้ pull request หมายเลข 1 สถานะ **Open**
-
-![หน้า pull request สถานะ Open มีแท็บ Conversation Commits Checks และ Files changed](assets/lab2-pr-03-created.png)
-
-*ภาพชุดนี้มาจาก pull request ทดสอบสองรายการ เลขของ pull request ในภาพนี้จึงเป็น #2 ของผู้เรียนจะเป็น #1*
-
-คำอธิบายที่ดีของ pull request ในงาน ML มี 2 อย่าง: ผลวัดก่อนและหลัง และวิธีที่ทำให้ได้ผลนั้น
-
-### ขั้นที่ 8 ตรวจโค้ดในแท็บ Files changed
-
-สลับกลับมาเล่นบทของคุณ ซึ่งเป็นผู้ตรวจ
-
-![ภาพเคลื่อนไหว แท็บ Files changed แสดงบรรทัดที่เปลี่ยน เขียนความเห็นที่บรรทัดคัดลอกแถว แล้วความเห็นติดอยู่กับบรรทัดนั้น](assets/lab2-e-review.gif)
-
-*ภาพเคลื่อนไหวประกอบจากภาพหน้าจอจริงของ GitHub 3 ภาพ (12 วินาที วนซ้ำ)*
-
-1. คลิกแท็บ **Files changed** บรรทัดพื้นแดงคือของเดิมที่ถูกลบ บรรทัดพื้นเขียวคือของใหม่
-
-![แท็บ Files changed แสดงความต่างของ result.txt และ train.py มีกรอบที่สองบรรทัดที่คัดลอกแถวคำร้องเร่งด่วน](assets/lab2-pr-04-files.png)
-
-2. อ่านลำดับของโค้ด: บรรทัด 11–12 คัดลอกแถวคำร้องเร่งด่วน และบรรทัด 16 จึงแบ่ง train/test แถวที่คัดลอกจึงกระจายไปอยู่ทั้งสองฝั่ง นี่คือ data leakage ตามหัวข้อ 2.3
-3. ชี้เมาส์ที่บรรทัด 12 กดปุ่ม **+** สีน้ำเงินที่ขึ้นมา เขียนสิ่งที่พบ แล้วกด **Comment** (บางหน้าจอใช้ชื่อ **Add single comment**) อย่ากดปุ่มสีเขียว **Start a review** เพราะความเห็นจะค้างเป็น Pending ถ้าเผลอกด ให้กด **Submit review** ที่มุมขวาบนเพื่อส่ง
-
-![กล่องเขียนความเห็นที่บรรทัด 12 และปุ่ม Comment](assets/lab2-pr-05-comment.png)
-
-![ความเห็นที่ส่งแล้วแสดงอยู่ใต้บรรทัด 12 ของ train.py](assets/lab2-pr-06-posted.png)
-
-pull request ยังไม่ถูกรวม `main` จึงยังปลอดภัย ถ้าไม่มีขั้นตรวจนี้ ทีมจะรายงาน recall 0.991 ให้หัวหน้าทีมบริการลูกค้า แล้วพบภายหลังว่าใช้งานจริงไม่ได้ผลแบบนั้น
-
-### ขั้นที่ 9 แก้บน branch เดิม แล้ว push
-
-สลับไปเล่นบทเพื่อน เพื่อนอ่านความเห็นแล้วเปลี่ยนวิธี: ไม่คัดลอกแถว แต่ให้โมเดลให้น้ำหนักกับกลุ่มน้อยมากขึ้นด้วย `class_weight="balanced"`
-
-ตรวจก่อนว่ายังอยู่บน `exp/oversample` แล้วดึงไฟล์ [`train_v7_balanced.py`](starter/train_v7_balanced.py) มาแทนที่ `train.py`
+![แผนภาพหลังแก้โค้ดแล้ว git push commit 1bafb1e (class_weight="balanced") บน exp/oversample เข้า PR เดิมอัตโนมัติ พร้อมตรวจ diff ซ้ำว่าไม่มี pd.concat](assets/w03-H-02.png)
 
 ```bash
-git branch
-curl -fo train.py https://raw.githubusercontent.com/Tuchsanai/MLOps/main/week03/starter/train_v7_balanced.py
-```
-
-`git branch` ต้องมี `*` อยู่หน้า `exp/oversample` ไฟล์ใหม่นี้เหมือนรุ่นบน `main` ทุกบรรทัด ยกเว้นบรรทัดสร้างโมเดล
-
-```python
-model = make_pipeline(StandardScaler(), LogisticRegression(class_weight="balanced"))
-```
-
-```bash
-python train.py
-git add train.py result.txt
 git commit -m "Remove leakage: use class_weight balanced instead of oversampling"
 git push
 ```
 
 ```text
-accuracy = 0.854
-recall = 0.843
+[exp/oversample 1bafb1e] Remove leakage: use class_weight balanced instead of oversampling
+ 2 files changed, 6 insertions(+), 6 deletions(-)
 ```
 
-recall 0.843 ต่ำกว่า 0.991 แต่เป็นตัวเลขที่เชื่อได้ และยังดีกว่า `main` ที่ได้ 0.627 อย่างชัดเจน accuracy ลดจาก 0.882 เป็น 0.854 ซึ่งเป็นราคาที่ทีมยอมจ่ายเพื่อไม่ให้คำร้องเร่งด่วนหลุด
+```text
+Enumerating objects: 7, done.
+Counting objects: 100% (7/7), done.
+Delta compression using up to 32 threads
+Compressing objects: 100% (3/3), done.
+Writing objects: 100% (4/4), 544 bytes | 544.00 KiB/s, done.
+Total 4 (delta 2), reused 0 (delta 0), pack-reused 0 (from 0)
+To https://github.com/student/complaint-urgency.git
+   a60c6b1..1bafb1e  exp/oversample -> exp/oversample
+```
 
-ไม่ต้องเปิด pull request ใหม่ commit ที่ push เพิ่มบน branch เดิมจะเข้าไปใน pull request เดิมเอง
+สำหรับผลของ `git push` บรรทัดที่ต้องดูคือสองบรรทัดสุดท้าย (`To ...` และ `a60c6b1..1bafb1e  exp/oversample -> exp/oversample`) เพื่อยืนยันว่าส่ง commit แก้ไขขึ้น `exp/oversample` แล้ว
 
-### ขั้นที่ 10 merge pull request บน GitHub
+4. **รวมบน GitHub แล้ว `git pull` ลงเครื่อง**: เมื่อตรวจ `Files changed` ซ้ำจนมั่นใจแล้ว จึงกด **Create a merge commit → Confirm merge** เมื่อสถานะเป็น **Merged** แล้วกด **Delete branch** บนเว็บ (ปุ่มนี้ลบเฉพาะป้าย branch บน GitHub แต่ประวัติสอง commit `a60c6b1` และ `1bafb1e` ยังอยู่ครบ)
 
-![ภาพเคลื่อนไหว pull request มี commit ที่แก้แล้ว กด Merge pull request กด Confirm merge แล้วขึ้น successfully merged](assets/lab2-f-merge.gif)
+ข้อสำคัญคือการรวม PR เกิดขึ้นบน GitHub เท่านั้น ปลาย `main` ในเครื่องยังเป็นรุ่นก่อนรวม (`1df5913`, recall 0.627) ต้องสลับกลับ `main` แล้วสั่ง `git pull` และตรวจสอบผลลัพธ์กับกราฟให้เรียบร้อยก่อนลบป้าย branch ในเครื่องด้วย `git branch -d`
 
-*ภาพเคลื่อนไหวประกอบจากภาพหน้าจอจริงของ GitHub 3 ภาพ (12 วินาที วนซ้ำ)*
-
-1. กลับไปที่หน้า pull request แท็บ **Conversation** จะเห็น commit ใหม่ต่อท้าย และข้อความ **No conflicts with base branch** กด **Merge pull request** (ในภาพมี commit ที่แก้ 2 รายการ เพราะโค้ดกับไฟล์ผลถูกส่งแยกกัน ของผู้เรียนจะมี 1 รายการ)
-
-![หน้า pull request แสดง commit ที่แก้แล้ว และปุ่ม Merge pull request](assets/lab2-pr-07-updated.png)
-
-2. กด **Confirm merge**
-
-![กล่องยืนยันการ merge และปุ่ม Confirm merge](assets/lab2-pr-08-confirm.png)
-
-3. เมื่อขึ้น **Pull request successfully merged and closed** กด **Delete branch** เพื่อลบ `exp/oversample` บน GitHub
-
-![ข้อความ Pull request successfully merged and closed และปุ่ม Delete branch](assets/lab2-pr-09-merged.png)
-
-### ขั้นที่ 11 ดึงผลลงมาที่เครื่อง
-
-การ merge เกิดบน GitHub เครื่องของเรายังไม่มี merge commit นั้น
+![แผนภาพหลัง Merge PR บน GitHub ได้ merge commit 94261fb ที่มีสอง parent คือ 1df5913 กับ 1bafb1e (คงสาย a60c6b1 → 1bafb1e) แล้วกลับมาสั่ง git switch main และ git pull ก่อนลบป้าย exp/oversample](assets/w03-H-03.png)
 
 ```bash
 git switch main
 git pull
-git branch -d exp/oversample
 cat result.txt
 ```
 
-`git pull` ต้องขึ้นคำว่า `Fast-forward` และรายการไฟล์ `result.txt`, `train.py`
+```text
+remote: Enumerating objects: 1, done.
+remote: Counting objects: 100% (1/1), done.
+remote: Total 1 (delta 0), reused 0 (delta 0), pack-reused 0 (from 0)
+Unpacking objects: 100% (1/1), 261 bytes | 261.00 KiB/s, done.
+From https://github.com/student/complaint-urgency
+   1df5913..94261fb  main       -> origin/main
+Updating 1df5913..94261fb
+Fast-forward
+ result.txt | 4 ++--
+ train.py   | 2 +-
+ 2 files changed, 3 insertions(+), 3 deletions(-)
+```
+
+สำหรับผลของ `git pull` บรรทัดที่ต้องดูคือตั้งแต่ `From ...` ลงมา (`1df5913..94261fb  main -> origin/main` และ `Fast-forward`) เพื่อยืนยันว่าดึงอัปเดตลง `main` สำเร็จ แต่ `Fast-forward` เพียงอย่างเดียวยังไม่ยืนยันว่าได้ merge commit ของ PR ต้องตรวจทั้งค่าใน `result.txt` และกราฟ `git log --oneline --graph --all` ด้านล่างควบคู่กัน
 
 ```text
 accuracy = 0.854
 recall = 0.843
 ```
 
-`main` ทั้งบน GitHub และในเครื่องเป็นรุ่นที่ผ่านการตรวจแล้ว
+```bash
+git log --oneline --graph --all
+```
 
-**ถ้าไม่ได้ผลตามนี้**
+```text
+*   94261fb (HEAD -> main, origin/main, origin/HEAD) Merge pull request #1 from student/exp/oversample
+|\
+| * 1bafb1e (origin/exp/oversample, exp/oversample) Remove leakage: use class_weight balanced instead of oversampling
+| * a60c6b1 Oversample urgent rows and use RandomForest
+|/
+*   1df5913 Merge exp/test-size-30: keep test_size 0.25
+|\
+| * 21b9e5f Try test_size 0.3
+* | f623d3b Use test_size 0.25 as agreed by the team
+|/
+*   e687f43 Merge branch docs/data-columns
+|\
+| * 7c4bf40 Describe data columns in README
+* | bf3ee40 Report recall next to accuracy
+|/
+* 0e566e0 Scale features to fix ConvergenceWarning
+* 22fb8b1 Put days_late back: accuracy returns to 0.880
+* e8ca78a Experiment: train without days_late
+* 2f7fd4b Ignore data and model files, track result
+* c994c14 Add training script with fixed random_state
+* e4f237e Initial commit
+```
 
-| อาการ | สาเหตุและวิธีแก้ |
-|---|---|
-| ขั้นที่ 3 ไม่ขึ้น `CONFLICT` | ในขั้นที่ 1 หรือ 2 ลืมบันทึกไฟล์ก่อน commit สอง branch จึงไม่ได้แก้บรรทัดเดียวกัน |
-| `python train.py` ขึ้น `SyntaxError` ที่บรรทัด `<<<<<<<` | ยังลบเครื่องหมาย conflict ไม่ครบใน `train.py` |
-| `error: Committing is not possible because you have unmerged files` | ยังไม่ได้ `git add` ไฟล์ที่แก้ conflict แล้ว |
-| ไม่เห็นแถบ **Compare & pull request** | คลิกแท็บ **Pull requests** แล้วกด **New pull request** เลือก `compare: exp/oversample` |
-| `git push` ขึ้น 403 ตอนส่ง branch | token ไม่มีสิทธิ์ Contents แบบ Read and write ดูวิธีแก้ใน Week 02 LAB 2 |
-| `git pull` ขึ้น `Already up to date.` แต่ `result.txt` ยังเป็น 0.627 | ยังไม่ได้กด **Confirm merge** บน GitHub |
+ก่อนลบป้ายในเครื่อง ให้ตรวจให้ครบทุกจุด: (1) อยู่บน `main` และ `result.txt` แสดง `0.854 / 0.843` (2) กราฟมีจุดรวม PR (`94261fb` ที่มีสอง parent คือ `1df5913` และ `1bafb1e`) พร้อมประวัติสอง commit ของกิ่งทดลอง (`a60c6b1` และ `1bafb1e`) ครบถ้วน หากขาดจุดรวม PR หรือเผลอเลือก Squash บนเว็บ ให้เก็บกิ่งไว้และปรึกษาผู้สอนทันที (อย่ารีบสั่ง `git branch -d` เพราะกิ่งที่เคยผูก upstream ไว้ด้วย `-u` อาจยอมลบได้แม้ยังไม่รวมเป็น merge commit บน `main`) เมื่อตรวจครบแล้วจึงลบป้ายในเครื่อง
+
+```bash
+git branch -d exp/oversample
+```
+
+```text
+Deleted branch exp/oversample (was 1bafb1e).
+```
+
+### 5.2 ทำไม accuracy อย่างเดียวหลอกเราได้เมื่อข้อมูลไม่สมดุล
+
+ใน `complaints.csv` จำนวน 2,000 แถว มีคำร้องเร่งด่วนจริง 461 แถว (23.1%) ซึ่งจัดเป็น **ข้อมูลไม่สมดุล (imbalanced data)**
+
+![แผนภาพชุดทดสอบ 400 เรื่องที่มีคำร้องเร่งด่วน 80 เรื่อง เทียบรุ่น Week 02 กับโมเดลที่ตอบไม่เร่งด่วนทุกเรื่อง](assets/w03-I-01.png)
+
+เมื่อแบ่งชุดทดสอบ 20% (400 เรื่อง มีคำร้องเร่งด่วนจริง 80 เรื่อง)
+
+- โมเดลที่ตอบว่า "ไม่เร่งด่วน" ทุกเรื่องโดยไม่เรียนรู้อะไรเลย จะได้ **accuracy = 0.800** แต่ **recall = 0.000** เพราะพลาดคำร้องเร่งด่วนทั้ง 80 เรื่อง
+- โมเดลตอนจบ Week 02 ได้ **accuracy = 0.880** ดูสูง แต่เมื่อวัด **recall** (สัดส่วนคำร้องเร่งด่วนจริงที่โมเดลจับได้) จะได้เพียง **0.637** นั่นคือจับได้ 51 เรื่อง และ**พลาดคำร้องเร่งด่วนไปถึง 29 จาก 80 เรื่อง**
+- เมื่อปรับสเกลด้วย `StandardScaler` ใน `make_pipeline` เพื่อแก้ `ConvergenceWarning` โมเดลได้ **accuracy = 0.877**, **recall = 0.625** (จับได้ 50 พลาด 30 จาก 80 เรื่อง) ข้อดีของ `make_pipeline` คือ `StandardScaler` จะเรียนรู้ค่าเฉลี่ยและส่วนเบี่ยงเบนมาตรฐานจากชุด `train` เท่านั้น ไม่ดึงสถิติจากชุด `test` มาปน
+
+นอกจากนี้ **การเทียบผลโมเดลต้องเทียบกับชุดทดสอบเดียวกันเสมอ** เมื่อทีมเปลี่ยนข้อตกลงเป็น `test_size=0.25` ชุดทดสอบจะมี 500 เรื่อง (คำร้องเร่งด่วนจริง 102 เรื่อง) รุ่นปรับสเกลได้ `accuracy = 0.882`, `recall = 0.627` (จับได้ 64, พลาด 38, แจ้งเตือนเกิน 21) จึงไม่ควรนำตัวเลขจากชุด 20% (400 เรื่อง) หรือชุด 30% (600 เรื่อง, `0.882 / 0.636`) มาเปรียบเทียบตรง ๆ กับชุด 25%
+
+### 5.3 Data leakage และ trade-off ของ `class_weight="balanced"`
+
+**Data leakage** คือการที่ข้อมูลจากชุดทดสอบหลุดเข้าไปอยู่ในขั้นตอนการฝึก ทำให้ค่าที่วัดได้สูงเกินความเป็นจริง
+
+ใน LAB 3 กิ่ง `exp/oversample` มีการพยายามเพิ่ม recall โดยคัดลอกแถวคำร้องเร่งด่วนเพิ่มอีก 3 ชุดด้วย `pd.concat([df, urgent_rows, urgent_rows, urgent_rows])` (บรรทัด 11–12 ของ `train.py`) **ก่อน** สั่ง `train_test_split` (บรรทัด 16) แล้วใช้ `RandomForestClassifier` ผลคือ
+
+- ชุดทดสอบ 25% ขยายขนาดจาก 500 แถวเป็น **846 แถว** (มีแถวเร่งด่วน 447 แถว)
+- พบคำร้องต้นทางซ้ำข้ามชุดระหว่างฝั่งฝึกและฝั่งทดสอบ และชุดทดสอบเปลี่ยนจาก 500 เป็น 846 แถว พร้อมเปลี่ยนโมเดลเป็น `RandomForestClassifier` จึงใช้ **accuracy = 0.937** และ **recall = 0.991** ตัดสินว่าโมเดลดีขึ้นไม่ได้ ต้องวัดใหม่บนชุดทดสอบดิบ 25% (500 แถว) เดิม
+
+![แผนภาพวิธีแก้ data leakage โดยไม่คัดลอกแถวก่อนแบ่ง แบ่งข้อมูลดิบ 25% คงชุดทดสอบ 500 แถว แล้วถ่วงน้ำหนักด้วย class_weight="balanced" เฉพาะตอนฝึก ได้ 0.854 และ 0.843](assets/w03-I-02.png)
+
+วิธีแก้ที่ถูกต้องคือ **แบ่งข้อมูลดิบเป็น train/test ก่อนเสมอ** เพื่อไม่ให้ชุดทดสอบถูกแตะต้อง และใช้ `LogisticRegression(class_weight="balanced")` ใน `make_pipeline` เดิม เพื่อให้น้ำหนักความสำคัญกับคำร้องเร่งด่วนเพิ่มขึ้นเฉพาะตอนฝึกโมเดล
+
+ตารางต่อไปนี้สรุปผลวัดจริงของทุกรุ่นในบทนี้
+
+| รุ่นการทดลอง | ชุดทดสอบ (เร่งด่วนจริง) | accuracy | recall | จับได้ (TP) | พลาด (FN) | แจ้งเตือนเกิน (FP) | หมายเหตุ |
+|---|---|---:|---:|---:|---:|---:|---|
+| ตอบ "ไม่เร่งด่วน" ทุกเรื่อง | 20% · 400 แถว (80) | 0.800 | 0.000 | 0 | 80 | 0 | เกณฑ์อ้างอิงพื้นฐาน |
+| รุ่นจบ Week 02 (ยังไม่ปรับสเกล) | 20% · 400 แถว (80) | 0.880 | 0.637 | 51 | 29 | 19 | มี `ConvergenceWarning` |
+| ปรับสเกล (`fix/scaling` + `metric/recall`) | 20% · 400 แถว (80) | 0.877 | 0.625 | 50 | 30 | 19 | ไม่มีคำเตือน |
+| ทดลอง `test_size=0.3` (`exp/test-size-30`) | 30% · 600 แถว (129) | 0.882 | 0.636 | 82 | 47 | 24 | คนละขนาดชุดทดสอบ |
+| ฐานของทีม `test_size=0.25` (บน `main`) | 25% · 500 แถว (102) | 0.882 | 0.627 | 64 | 38 | 21 | ฐานเปรียบเทียบของ LAB 3 |
+| คัดลอกแถวก่อนแบ่ง + RandomForest (รั่ว) | 25% · 846 แถว (447) | 0.937 | 0.991 | 443 | 4 | 49 | **data leakage ใช้ตัดสินไม่ได้** |
+| ปรับสเกล + `class_weight="balanced"` | 25% · 500 แถว (102) | 0.854 | 0.843 | 86 | 16 | 57 | เทียบชุด 25% เดียวกับฐาน |
+
+**Trade-off ที่ทีมต้องพิจารณา:** เมื่อเทียบกับฐาน `test_size=0.25` บนชุดทดสอบ 500 เรื่องเดียวกัน รุ่น `class_weight="balanced"` ทำให้คำร้องเร่งด่วนที่พลาดลดลงจาก **38 เหลือ 16 เรื่อง** (จับเพิ่มได้ 22 เรื่อง) แต่แลกกับคำร้องไม่ด่วนที่ถูกแจ้งเตือนเกินเพิ่มจาก **21 เป็น 57 เรื่อง** (เพิ่มขึ้น 36 เรื่อง) ทำให้จำนวนคำร้องที่เข้าคิวเร่งด่วนทั้งหมดเพิ่มจาก 85 เป็น 143 เรื่อง (เพิ่มขึ้น 58 เรื่องต่อ 500 คำร้อง) และ accuracy ลดจาก 0.882 เป็น 0.854
+
+![แผนภาพถาดแจ้งเตือนเปรียบเทียบบนชุดทดสอบ 25% ระหว่างรุ่นฐานกับรุ่น balanced ที่ลดเรื่องพลาดจาก 38 เป็น 16 แต่เพิ่มแจ้งเตือนเกินจาก 21 เป็น 57](assets/w03-I-03.png)
+
+### 5.4 Git ช่วยงาน ML ตรงไหน — และไม่ได้ช่วยตรงไหน
+
+Git ช่วยให้ทีมทดลองได้หลายแนวโดยไม่กระทบ `main` ผ่าน **branch**, บันทึกผู้ทำการทดลองผ่าน **`git config`**, รวมงานที่ทำพร้อมกันผ่าน **3-way merge**, บังคับให้ทีมตกลงเมื่อค่าตั้งชนกันผ่าน **conflict** และเปิดพื้นที่ให้ตรวจโค้ดรายบรรทัดก่อนรับเข้าสายหลักผ่าน **pull request**
+
+แต่สิ่งที่ Git **ไม่ได้ช่วย** คือการตรวจสอบความถูกต้องทางสถิติและหลัก ML Git แสดงให้เห็นเพียงว่าบรรทัดใดเพิ่มหรือลบ แต่ไม่สามารถเตือนได้ว่า `pd.concat` ก่อน `train_test_split` ทำให้เกิด data leakage หรือการเพิ่มคิวแจ้งเตือนอีก 58 เรื่องคุ้มกับกำลังคนของทีมบริการลูกค้าหรือไม่ การตัดสินใจเหล่านี้ยังคงต้องอาศัยผู้ตรวจโค้ดและเจ้าของโจทย์
 
 ---
 
-## สรุปของสัปดาห์
+## 6. สรุป ตารางคำสั่ง คู่มือปฏิบัติ และอ้างอิง
 
-| ปัญหา | สิ่งที่ทำ | ผล |
+### 6.1 คำตอบสำหรับคำถามของพี่เลี้ยง
+
+1. **รุ่น 0.880 พลาดคำร้องด่วนกี่เรื่อง:** บนชุดทดสอบ 20% (400 เรื่อง มีคำร้องเร่งด่วนจริง 80 เรื่อง) รุ่นตอนจบ Week 02 ได้ `accuracy = 0.880` และ `recall = 0.637` จับได้ 51 เรื่อง และ**พลาดคำร้องเร่งด่วน 29 จาก 80 เรื่อง**
+2. **จะลดจำนวนที่พลาดอย่างไรโดย `main` ไม่พัง และทีมต้องดูคำร้องเพิ่มเท่าไร:** แยกงานแต่ละขั้นไปทำบน branch เพื่อไม่ให้ปลาย `main` เสียหาย บนชุดทดสอบ 25% เดียวกัน (500 เรื่อง มีคำร้องเร่งด่วนจริง 102 เรื่อง) การใช้ `class_weight="balanced"` ลดคำร้องเร่งด่วนที่พลาดจาก **38 เหลือ 16 เรื่อง** (`recall` เพิ่มจาก 0.627 เป็น 0.843) แต่แลกกับแจ้งเตือนเกินเพิ่มจาก **21 เป็น 57 เรื่อง** (`accuracy = 0.854`) ทำให้ทีมบริการลูกค้าต้องตรวจคิวเร่งด่วนเพิ่ม 58 เรื่องต่อคำร้อง 500 เรื่อง จึงควรประเมินกำลังคนก่อนนำขึ้นใช้งานจริง
+3. **ใครตรวจก่อนรับ:** ใช้ **pull request** บน GitHub ให้เพื่อนร่วมทีมตรวจ `Files changed` และแสดงความเห็นรายบรรทัดก่อนรวมเข้า `main` ซึ่งช่วยดักจับปัญหา data leakage (`recall = 0.991`) ได้ก่อนเข้าสู่รุ่นหลัก
+
+### 6.2 ตารางสรุปคำสั่ง Git ของสัปดาห์นี้
+
+| กลุ่ม | คำสั่ง | หน้าที่ |
 |---|---|---|
-| คำเตือน `ConvergenceWarning` | ปรับสเกลบน `fix/scaling` แล้ว merge แบบ fast-forward | คำเตือนหาย |
-| ไม่รู้ว่าคำร้องเร่งด่วนหลุดเท่าไร | เพิ่ม recall บน `metric/recall` | recall 0.625: หลุดราวหนึ่งในสาม |
-| สองคนทำงานพร้อมกัน | merge แบบ 3-way | งานทั้งสองอยู่ใน `main` |
-| ตั้ง `test_size` ไม่ตรงกัน | แก้ conflict และรันใหม่ | ใช้ 0.25 ตามที่ทีมตกลง |
-| recall 0.991 จากข้อมูลรั่ว | ตรวจใน pull request แล้วแก้ก่อน merge | recall 0.843 ที่เชื่อได้ |
+| ตั้งค่า | `git config --list` | แสดงรายการค่าตั้งทั้งหมดที่มีผลใน repository ปัจจุบัน |
+| ตั้งค่า | `git config <key>` / `git config --global <key>` | อ่านค่าตั้งที่มีผลจริง หรืออ่านเฉพาะระดับ `--global` เช่น `user.name`, `init.defaultBranch`, `pull.rebase` |
+| ตั้งค่า | `git config --local user.name "<ชื่อ>"` / `user.email "<อีเมล>"` | กำหนดชื่อและอีเมลผู้เขียน commit เฉพาะ repository ปัจจุบัน (ทับ `--global`) |
+| ตั้งค่า | `git config --global init.defaultBranch main` | กำหนดให้ repository ที่สร้างใหม่ในเครื่องใช้ชื่อ branch หลักว่า `main` |
+| ตั้งค่า | `git config --global pull.rebase false` | กำหนดให้ `git pull` รวมงานด้วย merge เมื่อประวัติในเครื่องกับ remote แตกทาง |
+| จัดการ branch | `git branch` | แสดงรายชื่อ branch ในเครื่อง (`*` คือ branch ที่ `HEAD` ชี้อยู่) |
+| จัดการ branch | `git branch <ชื่อ>` | สร้างป้าย branch ใหม่ที่ commit ปัจจุบันโดยยังไม่ย้าย `HEAD` |
+| จัดการ branch | `git switch <ชื่อ>` / `git switch -c <ชื่อ>` | สลับ `HEAD` ไปยัง branch ที่มีอยู่ / สร้าง branch ใหม่แล้วสลับทันที (คำสั่งรุ่นเก่าคือ `git checkout`) |
+| จัดการ branch | `git branch -m <ชื่อใหม่>` | เปลี่ยนชื่อของ branch ที่ `HEAD` ชี้อยู่ (ตรวจ `*` ก่อนสั่งเสมอ) |
+| จัดการ branch | `git branch -d <ชื่อ>` | ลบป้าย branch ที่รวมงานแล้ว (ปลอดภัย · ไม่ใช้การบังคับลบใน LAB) |
+| รวมงาน | `git merge <branch>` | รวมงานจาก `<branch>` เข้าสู่ branch ที่เรายืนอยู่ |
+| รวมงาน | `git merge <branch> -m "<ข้อความ>"` | รวมงานแบบ 3-way พร้อมระบุข้อความ merge commit โดยไม่เปิดโปรแกรมแก้ข้อความ |
+| รวมงาน | `git merge --abort` | ยกเลิกการ merge ที่ติด conflict และคืนไฟล์กลับสภาพก่อนเริ่ม merge |
+| ดูประวัติ | `git log --oneline --graph --all` | แสดงกราฟ commit แบบย่อของทุก branch |
+| ดูประวัติ | `git log -1` | แสดงรายละเอียดเต็มของ commit ล่าสุด รวม `Author` (และแสดงบรรทัด `Merge:` สอง parent เมื่อ commit ล่าสุดเป็น merge commit) |
+| ทำงานกับ remote | `git push -u origin <branch>` | ส่ง branch ขึ้น GitHub ครั้งแรกและผูกการติดตามไว้กับ `origin/<branch>` |
+| ทำงานกับ remote | `git pull` | ดึงและรวม commit ใหม่จาก GitHub ลงมาใน branch ปัจจุบัน |
 
-สิ่งที่จะทำใน Week 04: เมื่อรุ่นที่ผิดหลุดเข้า `main` ไปแล้ว เราจะย้อนกลับอย่างไรโดยไม่ทำลายประวัติของทีม
+### 6.3 คู่มือปฏิบัติ (LAB 1–3) และสิ่งที่ต้องส่ง
 
-## สิ่งที่ต้องส่ง
+แบบฝึกปฏิบัติของสัปดาห์นี้แยกเป็น 3 โฟลเดอร์ โดยใช้สองหน้าต่างคู่กันบนไฟล์ชุดเดียวกัน: พิมพ์คำสั่งทั้งหมดผ่าน **PowerShell (Windows) หรือ Terminal (macOS)** ที่ `ssh root@localhost -p 2222` และแก้ไขไฟล์โค้ดผ่าน **ตัวแก้ไฟล์ของ JupyterLab** (`localhost:8885/lab`) โดย**ปิดแท็บไฟล์ใน JupyterLab ก่อนสั่ง `git switch`, `git merge` หรือ `git pull` ทุกครั้ง** และใช้ **GitHub บนเว็บ** สำหรับขั้นตอน pull request ใน LAB 3
 
-1. ลิงก์ pull request ที่ merge แล้ว
-2. ภาพหน้าจอผลของ `git log --oneline --graph -10` บน `main`
-3. คำตอบสั้น ๆ 2 ข้อ: (ก) ทำไม recall 0.991 จึงเชื่อไม่ได้ (ข) ถ้า `result.txt` เกิด conflict ควรทำอย่างไร
+1. **[LAB 1 · ตั้งค่าและทดลองบน branch แล้ว merge แบบ fast-forward](01_LAB1/README.md)** — ตรวจจุดเริ่มต้น ตั้งค่า `pull.rebase false` สร้าง สลับ และเปลี่ยนชื่อ branch ปรับสเกลแก้คำเตือน และรวมแบบ fast-forward
+2. **[LAB 2 · สองคนทำพร้อมกัน: 3-way merge และ conflict](02_LAB2/README.md)** — จำลองบทบาท Nida ด้วย `--local` รวมสองกิ่งแบบ 3-way merge แล้วฝึกถอยและแก้ conflict ของ `test_size`
+3. **[LAB 3 · pull request ดักจับ data leakage](03_LAB3/README.md)** — ส่งกิ่ง `exp/oversample` ขึ้น GitHub เปิด pull request ตรวจหาจุดรั่วใน `Files changed` แก้เป็น `class_weight="balanced"` บนกิ่งเดิม แล้วรวมและ `git pull` ลงเครื่อง
+
+**สิ่งที่ต้องส่ง**
+
+1. ลิงก์ pull request ที่สถานะ **Merged** (ใน repository แบบ private ที่เชิญผู้สอนแล้วตาม Week 02) หรือภาพหน้าจอแท็บ **Conversation** และ **Files changed** (ทั้งก่อนแก้และหลังแก้) ที่ปิดข้อมูลส่วนตัวแล้ว
+2. ภาพกราฟประวัติสุดท้ายบน `main` (`git log --oneline --graph --all`) และผลลัพธ์จาก `cat result.txt`
+3. คำตอบสั้น 3 ข้อ ได้แก่ (ก) ค่า `--local` ต่างจาก `--global` อย่างไร และมีผลต่อช่อง `Author` ของ commit กับบัญชี/สิทธิ์บน GitHub อย่างไร (ข) เหตุใด `recall = 0.991` จึงใช้ตัดสินไม่ได้ และควรจัดการอย่างไรเมื่อ `result.txt` เกิด conflict (ค) คำแนะนำสั้น ๆ ให้พี่เลี้ยงโดยอ้างตัวเลขเรื่องด่วนที่พลาดและแจ้งเตือนเกินบนชุดทดสอบ 25%
+
+*ใน Week 04 เราจะต่อยอดสู่เรื่อง **ย้อนการเปลี่ยนแปลง และตั้งชื่อรุ่นของโมเดล** เพื่อรับมือเมื่อต้องย้อนงานบนประวัติร่วมกันและกำกับรุ่นโมเดลที่พร้อมใช้งานได้อย่างชัดเจน*
+
+---
 
 ## อ้างอิง
 
-- Git, [git-branch](https://git-scm.com/docs/git-branch), [git-switch](https://git-scm.com/docs/git-switch) และ [git-merge](https://git-scm.com/docs/git-merge)
+- Git, [git-branch](https://git-scm.com/docs/git-branch), [git-switch](https://git-scm.com/docs/git-switch), [git-merge](https://git-scm.com/docs/git-merge) และ [git-config](https://git-scm.com/docs/git-config)
 - GitHub Docs, [About pull requests](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/about-pull-requests)
-- scikit-learn, [Common pitfalls: data leakage](https://scikit-learn.org/stable/common_pitfalls.html#data-leakage) และ [recall_score](https://scikit-learn.org/stable/modules/generated/sklearn.metrics.recall_score.html)
+- scikit-learn, [LogisticRegression (`class_weight`)](https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.LogisticRegression.html), [StandardScaler](https://scikit-learn.org/stable/modules/generated/sklearn.preprocessing.StandardScaler.html) และ [recall_score](https://scikit-learn.org/stable/modules/generated/sklearn.metrics.recall_score.html)
+- scikit-learn, [Common pitfalls and recommended practices: Data leakage](https://scikit-learn.org/stable/common_pitfalls.html#data-leakage)
