@@ -1,3 +1,4 @@
+import lab_setup
 from git_motion import stage
 """A separate, reproducible Git demonstration. No student submission changes."""
 CSS="""
@@ -82,10 +83,8 @@ def basic_pages(group,page,pair,term,divider):
     graph('nodes','หนึ่งจุดแทนหนึ่ง commit ลูกศรชี้กลับไปหารุ่นก่อน','$ git log --oneline',['','HEAD → main'],
           'ประวัติสายเดียวอ่านคล้ายรายการที่เชื่อมกัน C2 มี C1 เป็น parent ส่วน C1 เป็นรุ่นแรกจึงไม่มี parent',
           'git log แสดงรุ่นใหม่สุดก่อน • ประวัติ Git เป็นกราฟที่แตกแขนงและรวมกันได้ บาง commit มี parent มากกว่าหนึ่งตัว')
-    term('main','git branch บอกว่าเรากำลังทำงานบนสาขาไหน','ดูสาขาในเครื่อง แล้วเทียบกับประวัติ',
-         ['$ git branch','* main','$ git log --oneline','424cc30 Raise threshold to 0.70','6db386c Set threshold to 0.50'],
-         'เครื่องหมาย * บอกสาขาปัจจุบัน • main เป็นชื่อที่ชี้ไปยัง C2 • HEAD บอกว่าเรากำลังอยู่ที่สาขาไหนในตัวอย่างนี้',
-         'git branch อย่างเดียวใช้ดูรายชื่อ • git branch -M main ใช้เปลี่ยนชื่อสาขาปัจจุบันแบบบังคับ จึงไม่ต้องรันในตัวอย่างนี้',a)
+    page('main','จาก PowerShell ถึง git branch เราอยู่สาขาไหน',lab_setup.branch_demo(),
+         'Terminal จำลอง • ฝึกพิมพ์เองได้ตั้งแต่ SSH โดยข้ามการใส่รหัสผ่าน • Space หยุดหรือเล่นต่อ • ↑ ↓ ทีละขั้น',a)
     term('remote','git remote -v ตรวจว่ารับและส่งงานที่ไหน','GitHub · git-practice ว่าง ไม่มี README, .gitignore หรือ license',
          ['$ git remote -v','$ git remote add origin https://github.com/student/git-practice.git','$ git remote -v','origin  file:///tmp/practice.git (fetch)','origin  file:///tmp/practice.git (push)'],
          'remote add ผูกชื่อ origin กับ URL • ในห้องทดลอง Git แปลง URL ตัวอย่างไปยัง repo จำลองบนเครื่อง',

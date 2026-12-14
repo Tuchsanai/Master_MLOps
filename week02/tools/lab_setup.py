@@ -140,6 +140,29 @@ def shell(step, jupyter=False):
         advice=['เทียบกับ SSH ควรได้ /workspace','ทั้งสองทางใช้ Git ใน devtools ตัวเดียวกัน'][step]
     return window(title,advice,''.join(rows),f'--chars:{len(cmd)};--time:{len(cmd)*105}ms')
 
+def branch_demo():
+    frames=[shell(i) for i in range(-len(SSH),len(CHECKS))]
+    repo='/workspace/git-practice'
+    def prompt(path):
+        return f'<i>root@devtools</i>:<b>{path}</b># '
+    workspace=prompt('/workspace')
+    project=prompt(repo)
+    history=[prompt('~')+'cd /workspace',workspace+'pwd','/workspace',workspace+'git --version','git version 2.56.1']
+    for prefix,cmd,output,title,advice in [
+        (workspace,'cd git-practice',[],'เข้าโปรเจกต์เดิม','เปิดโฟลเดอร์ที่สร้างด้วย git init ในหน้า 37'),
+        (project,'git branch',['* main'],'ดูสาขาปัจจุบัน','เครื่องหมาย * อยู่หน้าสาขาที่เรากำลังใช้'),
+        (project,'git log --oneline',['424cc30 Raise threshold to 0.70','6db386c Set threshold to 0.50'],
+         'อ่านประวัติบน main','บรรทัดแรกคือ C2 • รหัส commit ของแต่ละคนอาจต่างกัน')]:
+        past='\n'.join(history[-(8-len(output)):])+'\n'
+        reply=''.join(f'<span class="reply">{line}</span>\n' for line in output)
+        frames.append(f'<div class="shell-title">{title}<span>{advice}</span></div>'
+            '<div class="shell-window"><div class="shell-bar"><span>Windows PowerShell</span><span>SSH  /  localhost:2222</span></div>'
+            f'<div class="shell-screen" style="--chars:{len(cmd)};--time:{len(cmd)*105}ms">{past}{prefix}'
+            f'<span class="net-command typing">{cmd}</span><span class="caret key-caret"></span>'
+            f'<span class="result">\n{reply}{project}<span class="caret"></span></span></div></div>')
+        history.extend([prefix+cmd,*output])
+    return player(frames,practice=True,delay=3500)
+
 def jupyter(i):
     if i>=len(LAB):
         return shell(i-len(LAB)-1,jupyter=True)
@@ -175,13 +198,12 @@ def preview(ssh):
             body+=left(375,y+56+j*54,cmd or info,32 if cmd else 28,'white' if cmd else '#ffcc79')
     return '<div class="scene-stage">'+svg('<g transform="translate(0,40)">'+body+'</g>')+'</div>'
 
-def player(frames,practice=False):
+def player(frames,practice=False,delay=3500):
     body=''.join(f'<div class="net-frame" data-index-case="{i}"{"" if i==0 else " hidden"}>{f}</div>' for i,f in enumerate(frames))
     buttons=''.join(f'<button type="button" data-net="{k}">{s}</button>' for k,s in
                     [('reset','เริ่มใหม่'),('play','หยุดชั่วคราว'),('back','↑ ย้อนขั้น'),('next','↓ ขั้นถัดไป')])
     if practice:
         buttons+='<button type="button" data-net="practice">ฝึกพิมพ์เอง</button>'
-    delay=6400 if practice else 3500
     return (f'<div class="scene-stage devcases network-demo setup" data-delay="{delay}">'+body+
             '<div class="net-controls">'+buttons+'<span class="net-count" aria-live="polite"></span></div></div>')
 
@@ -229,16 +251,20 @@ VERIFY=[
     ('git config --global --get init.defaultBranch','main','ตรวจสาขาแรก','ควรเห็น main')]
 
 CSS+="""
-[data-id="S84"] .shell-screen{font-size:26px;line-height:36px;padding:14px 28px}
-[data-id="S84"] .net-controls button[data-net=practice]{background:#112948;color:white}
-[data-id="S84"] .shell-screen input{font:inherit;width:55ch;color:white;background:transparent;border:0;border-bottom:2px solid #ffcf78;outline:none;padding:0}
-[data-id="S84"] .shell-screen .reply{color:#ffcf78}
-[data-id="S84"] .retry{color:#a53714}
-[data-id="S84"].editing .net-controls button:not([data-net=practice],[data-net=reset]){display:none}
-[data-id="S84"].editing .shell-screen .typing,[data-id="S84"].editing .shell-screen .key-caret{display:none}
-[data-id="S84"].editing .shell-screen .result{animation:none;visibility:hidden}
-[data-id="S84"].editing .answered .result{visibility:visible}
-[data-id="S84"].editing .answered .typing{display:inline;animation:none}
+:is([data-id="S84"],[data-id="Gmain"]) .shell-screen{font-size:26px;line-height:36px;padding:14px 28px}
+:is([data-id="S84"],[data-id="Gmain"]) .net-controls button[data-net=practice]{background:#112948;color:white}
+:is([data-id="S84"],[data-id="Gmain"]) .shell-screen input{font:inherit;width:55ch;max-width:62%;color:white;background:transparent;border:0;border-bottom:2px solid #ffcf78;outline:none;padding:0}
+:is([data-id="S84"],[data-id="Gmain"]) .shell-screen .reply{color:#ffcf78}
+:is([data-id="S84"],[data-id="Gmain"]) .retry{color:#a53714}
+:is([data-id="S84"],[data-id="Gmain"]).editing .net-controls button:not([data-net=practice],[data-net=reset]){display:none}
+:is([data-id="S84"],[data-id="Gmain"]).editing .shell-screen .typing,:is([data-id="S84"],[data-id="Gmain"]).editing .shell-screen .key-caret{display:none}
+:is([data-id="S84"],[data-id="Gmain"]).editing .shell-screen .result{animation:none;visibility:hidden}
+:is([data-id="S84"],[data-id="Gmain"]).editing .answered .result{visibility:visible}
+:is([data-id="S84"],[data-id="Gmain"]).editing .answered .typing{display:inline;animation:none}
+"""
+
+CSS+="""
+[data-id="Gmain"] .shell-screen input{width:28ch}
 """
 
 def check_terminal():
@@ -254,7 +280,7 @@ def check_terminal():
             f'<span class="net-command typing">{cmd}</span><span class="caret key-caret"></span>'
             f'<span class="result">\n{reply}{prompt}<span class="caret"></span></span></div></div>')
         past.append(prompt+cmd+'\n'+reply)
-    return player(frames,practice=True)
+    return player(frames,practice=True,delay=6400)
 
 CHECK_NOTES=[
     ('ทำไมต้อง cd อีกครั้งเมื่อเปิดอีกหน้าต่าง','แต่ละเชลล์มีโฟลเดอร์ปัจจุบันของตัวเอง ให้ทุกคนทำงานใน /workspace จะได้หาไฟล์เจอง่าย'),
@@ -282,3 +308,8 @@ STEPS={
         ('ถ้าเห็นไฟล์เดิมแทน Launcher ต้องทำอย่างไร','กด + สีฟ้าเหนือรายการไฟล์ทางซ้ายเพื่อเปิดแท็บ Launcher ถ้ามีแท็บอยู่แล้วให้เลือกแท็บนั้น'),
         ('จะพิมพ์คำสั่งเชลล์ที่ไหน','ในหมวด Other ให้คลิก Terminal สังเกตว่าไอคอนอยู่คนละหมวดกับ Notebook และ Console'),
         ('ดูตรงไหนว่าเข้าเครื่องฝึกแล้ว','ชี้ root@devtools ที่ต้นบรรทัด ตำแหน่งเริ่มต้นขึ้นกับการตั้งค่า ในตัวอย่าง Week 01 เปิดที่ /workspace แล้ว')]+CHECK_NOTES[1:]}
+
+STEPS['Gmain']=STEPS['Gpath']+[
+    ('ทำไมต้องเข้า git-practice ก่อน','/workspace เป็นโฟลเดอร์รวมงาน ให้เข้า repo เดิมที่มี C1 และ C2 โดยไม่ต้อง git init ซ้ำ'),
+    ('ดาวหน้าชื่อ main บอกอะไร','git branch แสดงสาขาในเครื่อง ดาวระบุสาขาที่ใช้อยู่ ในตัวอย่างนี้ HEAD อยู่บน main และ main ชี้ไปที่ C2'),
+    ('จะรู้ได้อย่างไรว่า C2 เก็บค่าอะไร','อ่านประวัติล่าสุดก่อน ดูข้อความ Raise threshold to 0.70 เปรียบเทียบกับ C1 ที่ 0.50 โดยรหัส commit เป็นตัวอย่าง')]

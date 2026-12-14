@@ -524,7 +524,7 @@
     "id": "Gmain",
     "badge": "Git เบื้องต้น",
     "group": "07 · อ่านประวัติ สาขา และปลายทาง",
-    "title": "git branch บอกว่าเรากำลังทำงานบนสาขาไหน",
+    "title": "จาก PowerShell ถึง git branch เราอยู่สาขาไหน",
     "scene_step": "",
     "images": [],
     "l_ref": "LAB1 practice"

@@ -452,6 +452,16 @@ function checkDeliverLinks(deliverDir) {
     await input.press('Enter');
   }
   await exercise.locator('.answered .reply').last().waitFor({state:'visible'});
+  await gotoSelector('[data-id="Gmain"]');
+  const branch = page.locator('[data-id="Gmain"]');
+  await branch.locator('[data-net="practice"]').click();
+  for (const cmd of ["ssh root@localhost -p 2222","cd /workspace","pwd","git --version","cd git-practice","git branch","git log --oneline"]) {
+    const input = branch.locator('input');
+    await input.fill(cmd);
+    await input.press('Enter');
+  }
+  await branch.locator('.answered .reply').last().waitFor({state:'visible'});
+  if (!(await branch.locator('.answered').innerText()).includes('* main')) throw new Error('Missing branch output');
   // Both HUD arrows must advance the chat before crossing the slide boundary.
   await gotoSelector('#fileSwap');
   if (await page.locator('.slide.active .dev-frame[data-index-case="1"]').isVisible()) {

@@ -316,12 +316,14 @@ JS=r"""
        }
        input.remove();
        hint.classList.remove('retry');
-       if(at===last){
+       // A simulated login never needs a password from the learner.
+       const nextCommand=frames.findIndex((f,i)=>i>at&&f.querySelector('.typing'));
+       if(nextCommand===-1){
          frame.classList.add('answered');
-         hint.textContent='ครบแล้ว • ตรวจชื่อ อีเมล และ main';
+         hint.textContent=slide.dataset.id==='Gmain'?'ครบแล้ว • main ชี้ไปที่ C2':'ครบแล้ว • ตรวจชื่อ อีเมล และ main';
          practice.focus({preventScroll:true});
        }else{
-         show(at+1);
+         show(nextCommand);
          ask();
        }
      };
