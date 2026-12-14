@@ -198,9 +198,12 @@ python train.py
 **หน้า 27 เริ่มแบบฝึก Git** คำสั่งแรกเขียนทับ train.py ที่ใช้ฝึกเมื่อครู่ แล้วสร้างอีกสองไฟล์ในโฟลเดอร์เดิม
 
 ```bash
-echo 'print("Iris")' > train.py
-echo 'SEED = 42' > config.py
-echo '# Iris' > README.md
+echo 'dataset = "Iris"
+print(dataset)' > train.py
+echo 'SEED = 42
+MAX_DEPTH = 3' > config.py
+echo '# Iris
+Train a decision tree.' > README.md
 git status
 git add train.py
 git status
