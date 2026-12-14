@@ -4,7 +4,7 @@ from git_intro import divider,label,rect,line,svg,TEAL,NAVY,AMBER,MUTED,LIGHT
 ART='dev-cases'
 CASES=[
  ('เลือกรุ่นไม่ถูก','มีไฟล์ชื่อ final หลายชุด','จะเลือกรุ่นที่ใช้เมื่อวานอย่างไร',
-  'จะหารุ่นที่ให้คะแนน 80 ได้อย่างไร',
+  'รุ่นไหนกรองสแปมได้ 80 ฉบับ',
   ['มินเจอ train.py, train_final.py และ train_final2.py','ชื่อ final บอกไม่ได้ว่ารุ่นไหนใช้ทำรายงาน'],
   'คราวหน้าต้องจดอะไรคู่กับผลที่รายงาน',
   'commit  ·  บันทึกรุ่นพร้อมรหัส',
@@ -12,24 +12,24 @@ CASES=[
   'รู้ว่ารายงานนี้ใช้โค้ดรุ่นไหน','จดรหัส commit คู่กับผลที่รายงาน'),
  ('แก้ทับงานเพื่อน','สองคนแก้ไฟล์เดียวกัน','คนส่งทีหลังทับงานเพื่อน',
   'ทำไมโค้ดของพลอยหายไป',
-  ['พลอยเพิ่มการตรวจข้อมูล มินแก้สูตรในไฟล์เดียวกัน','มินส่งไฟล์ของตัวเองไปทับ ส่วนตรวจข้อมูลจึงหาย'],
+  ['พลอยเพิ่มการตรวจข้อมูล มินแก้เกณฑ์ในไฟล์เดียวกัน','มินส่งไฟล์ของตัวเองไปทับ ส่วนตรวจข้อมูลจึงหาย'],
   'จะเก็บงานของทั้งสองคนไว้ในไฟล์เดียวกันได้อย่างไร',
   'branch และ merge  ·  แยกงานแล้วรวมกัน',
   ['แต่ละคนทำงานในสาขาของตน แล้วนำการแก้มารวมกัน','ถ้าแก้ชนกัน Git จะแจ้งให้ทีมเลือกว่าจะเก็บส่วนไหน'],
   'รวมงานของคนสองคน','แยกสาขาแล้วตรวจส่วนที่แก้ชนกันตอนรวมงาน'),
  ('หาต้นเหตุไม่เจอ','ผลลัพธ์เปลี่ยนไป','ใครแก้บรรทัดไหน เมื่อไร',
-  'คะแนนเปลี่ยนทั้งที่ใช้ข้อมูลเดิม',
-  ['ทีมใช้ข้อมูลเดิม แต่คะแนนลดจาก 80 เหลือ 8','พลอยอยากรู้ว่าระหว่างสองรุ่น สูตรเปลี่ยนตรงไหน'],
+  'ใช้เมลชุดเดิม แต่กรองสแปมได้น้อยลง',
+  ['สแปม 100 ฉบับ เคยกรองได้ 80 ตอนนี้เหลือ 8','พลอยอยากรู้ว่าระหว่างสองรุ่น โค้ดเปลี่ยนตรงไหน'],
   'จะเริ่มตรวจตรงไหน ถ้าไม่อยากอ่านโค้ดใหม่ทั้งไฟล์',
   'log และ diff  ·  ดูประวัติแล้วเทียบโค้ด',
-  ['เปิดประวัติเพื่อดูผู้เขียนและเวลาของแต่ละรุ่น','พอเทียบสองรุ่นจึงเห็นว่าตัวหารเปลี่ยนจาก 10 เป็น 100'],
+  ['เปิดประวัติเพื่อดูผู้เขียนและเวลาของแต่ละรุ่น','มินเปลี่ยนเกณฑ์กรองสแปมจาก 0.50 เป็น 0.95'],
   'ตามหาจุดที่ทำให้ผลเปลี่ยน','ดูประวัติแล้วเปรียบเทียบบรรทัดที่แก้'),
  ('อยากย้อนแค่บางส่วน','รุ่นใหม่มีข้อผิดพลาด','จะย้อนเฉพาะส่วนที่ผิดได้ไหม',
   'จะแก้กลับโดยไม่ทิ้งงานเพื่อนได้ไหม',
-  ['มินเปลี่ยนตัวหารในรุ่น 2 พลอยเพิ่มรายงานในรุ่น 3','ถ้าเอาไฟล์เก่ามาทับทั้งไฟล์ งานของพลอยอาจหายไปด้วย'],
-  'ถ้าจะย้อนเฉพาะสูตรที่ผิด ควรเลือกย้อนรุ่นไหน',
+  ['มินปรับเกณฑ์ในรุ่น 2 พลอยเพิ่มรายงานในรุ่น 3','ถ้าเอาไฟล์เก่ามาทับทั้งไฟล์ งานของพลอยอาจหายไปด้วย'],
+  'ถ้าจะย้อนเฉพาะเกณฑ์ที่มินแก้ ควรเลือกย้อนรุ่นไหน',
   'revert  ·  ย้อนผลของการแก้ที่เลือก',
-  ['ใช้ revert ย้อนผลของรุ่น 2 ได้รุ่น 4 ที่ใช้สูตรเดิม','ตรวจว่างานรุ่น 3 ยังอยู่ แล้วทดสอบรายงานอีกครั้ง'],
+  ['ใช้ revert ย้อนผลของรุ่น 2 ได้รุ่น 4 ที่ใช้เกณฑ์เดิม','ตรวจว่างานรุ่น 3 ยังอยู่ แล้วทดสอบรายงานอีกครั้ง'],
   'ย้อนการแก้ที่ทำให้โปรแกรมพัง','สร้างรุ่นใหม่ที่ย้อนผลของ commit ที่เลือก')
 ]
 
@@ -43,7 +43,7 @@ def attachment_example():
     def txt(y,text,size=31,c=NAVY,b=True):
         return label(919,y,text,size,c,b,'start')
     return svg(art+line(883,68,883,580,'#dce7e9',2)
-        +txt(120,'เมื่อวานได้ 80 วันนี้ได้ 8',37,TEAL)
+        +txt(120,'กรองได้ 80 ฉบับ วันนี้เหลือ 8',37,TEAL)
         +txt(199,'มินกับพลอยส่งไฟล์ Python (.py)',29,NAVY,False)
         +txt(248,'ให้กันในแชต ทุกครั้งที่แก้โค้ด',29,NAVY,False)
         +txt(297,'ก็เปลี่ยนชื่อแล้วส่งไฟล์ใหม่',29,NAVY,False)
@@ -78,60 +78,73 @@ def story(i,reveal):
     return svg(body)
 
 VERSIONS = [
-    ('09:00', 'มิน', 'วัดความแม่นยำ', 'ทายถูก 8 จาก 10 ครั้ง คิดเป็นกี่เปอร์เซ็นต์'),
-    ('09:20', 'มิน', 'แก้ตัวหารเป็น 100', 'ทายถูกเท่าเดิม แต่คะแนนลดลงสิบเท่า เกิดอะไรขึ้นที่บรรทัด 2'),
-    ('09:45', 'พลอย', 'เพิ่มรายงานจำนวนที่ถูก', 'รายงานบอกว่าถูก 8 จาก 10 ถ้าทับด้วยรุ่น 1 เราจะเสียอะไรไป'),
-    ('10:00', 'มิน', 'ย้อนการแก้ของรุ่น 2', 'มินใช้ git revert ย้อนเฉพาะการแก้ในรุ่น 2 จึงได้สูตรเดิมและยังมีรายงานของพลอย'),
+    ('09:00', 'มิน', 'ตั้งเกณฑ์ไว้ที่ 0.50', 'ถ้าเพิ่มเกณฑ์เป็น 0.95 ตัวกรองจะจับสแปมได้มากขึ้นหรือน้อยลง'),
+    ('09:20', 'มิน', 'เพิ่มเกณฑ์เป็น 0.95', 'อีเมลที่ได้คะแนน 0.82 เคยถูกกรอง ตอนนี้หลุดเข้ากล่องรับแล้ว เพราะอะไร'),
+    ('09:45', 'พลอย', 'เพิ่มรายงานสแปมที่หลุด', 'ถ้าเอาไฟล์รุ่น 1 มาทับทั้งไฟล์ เราจะเสียโค้ดบรรทัดไหนของพลอย'),
+    ('10:00', 'มิน', 'ย้อนการแก้ของรุ่น 2', 'มินใช้ git revert ย้อนรุ่น 2 จึงกรองสแปมเพิ่มได้อีก 72 ฉบับ และยังมีรายงานของพลอย'),
 ]
+
+# Fixed simulated predict_proba output for the spam class, shared by all four commits.
+SPAM_SCORES = tuple(round(.985 - rank * .005, 3) if rank < 80 else .32
+                    for rank in ((i * 37 + 17) % 100 for i in range(100)))
 
 def summary(step):
     def left(x,y,t,n,c=NAVY,b=True):
         return label(x,y,t,n,c,b,'start')
-    body=line(188,102,1268,102,'#cddde3',6)
+    body=line(188,80,1268,80,'#cddde3',6)
     if step:
-        body+=line(188,102,188+360*step,102,TEAL,6)
+        body+=line(188,80,188+360*step,80,TEAL,6)
     for j,(time,author,action,_) in enumerate(VERSIONS):
         x=188+j*360
         active=j==step
         color=(AMBER if j in (1,2) else TEAL) if active else (NAVY if j<step else MUTED)
-        body+=label(x,48,time+'  ·  '+author,30,color)
+        body+=label(x,35,time+'  ·  '+author,27,color)
         if active:
-            body+=f'<circle cx="{x}" cy="102" r="38" fill="{color}" opacity=".15"/>'
-        body+=f'<circle cx="{x}" cy="102" r="28" fill="{color if j<=step else "#e4edf1"}"/>'
-        body+=label(x,112,str(j+1),27,'white' if j<=step else MUTED)
-        body+=label(x,182,action if j<=step else f'รุ่น {j+1}',27,color,active)
-    wrong=step in (1,2)
-    color=AMBER if wrong else TEAL
-    score=8 if wrong else 80
-    body+=rect(26,218,875,318,NAVY,21)
-    body+=left(62,269,'train.py',33,'white')+label(860,267,f'รุ่น {step+1}  /  4',25,'#95e8df',True,'end')
-    body+=line(58,292,866,292,'#395575',2)
-    code=['correct = (y_pred == y_test).sum()',
-          'accuracy = correct * 100 / '+('100' if wrong else '10'),
-          'print(f"Accuracy: {accuracy:.0f}%")']
+            body+=f'<circle cx="{x}" cy="80" r="34" fill="{color}" opacity=".15"/>'
+        body+=f'<circle cx="{x}" cy="80" r="25" fill="{color if j<=step else "#e4edf1"}"/>'
+        body+=label(x,89,str(j+1),26,'white' if j<=step else MUTED)
+        body+=label(x,148,action if j<=step else f'รุ่น {j+1}',27,color,active)
+
+    strict=step in (1,2)
+    limit=.95 if strict else .50
+    caught=sum(score>=limit for score in SPAM_SCORES)
+    mint,coral,ink='#55f1cd','#ff896e','#09192f'
+    accent=coral if strict else mint
+    body+=rect(14,178,1428,382,ink,23)
+    body+=line(750,207,750,531,'#284360',2)
+    body+=left(53,235,'train.py',34,'white')+label(702,233,f'รุ่น {step+1}  /  4',25,accent,True,'end')
+    body+=line(50,259,708,259,'#284360',2)
+    code=['p = model.predict_proba(X)[:, 1]',
+          f'threshold = {limit:.2f}',
+          'spam = p >= threshold',
+          'print("Blocked:", spam.sum())']
     if step>=2:
-        code.append('print(f"Correct: {correct}/{len(y_test)}")')
+        code.append('print("Missed:", (~spam).sum())')
     for k,t in enumerate(code):
-        y=347+52*k
-        hot=k==(3 if step==2 else 1)
+        y=312+52*k
+        hot=k==(4 if step==2 else 1)
         if hot:
-            body+=rect(44,y-34,838,47,'#663b24' if step==1 else '#0c5256',7)
-        body+=left(63,y,str(k+1),23,'#aec5dc',False)
-        body+='<g font-family="Consolas, monospace">'+left(111,y,t,28,'#ffcb84' if hot and step==1 else '#83f9e2' if hot else '#f6faff',hot)+'</g>'
-    body+=rect(925,218,505,318,'#fff3e2' if wrong else '#e1f7f2',21)
-    body+=label(1178,269,'ผลทำนายเดิมทั้ง 10 ตัวอย่าง',27)
-    for k,status in enumerate([1,1,0,1,1,1,1,0,1,1]):
-        x=989+k*42
-        body+=f'<circle cx="{x}" cy="316" r="16" fill="{TEAL if status else AMBER}"/>'
-        if status:
-            body+=line(x-7,316,x-2,321,'white',3)+line(x-2,321,x+7,311,'white',3)
-        else:
-            body+=line(x-5,311,x+5,321,'white',3)+line(x+5,311,x-5,321,'white',3)
-    body+=label(1178,378,'โปรแกรมแสดงผล',24,MUTED,False)
-    body+=label(1178,444,f'Accuracy: {score}%',49,color)
+            body+=rect(40,y-35,677,48,'#532c34' if step==1 else '#104552',8)
+            body+=rect(40,y-35,6,48,coral if step==1 else mint,3)
+        body+=left(64,y,str(k+1),23,'#9eb8d3',False)
+        body+='<g font-family="Consolas, monospace">'+left(110,y,t,29,coral if hot and step==1 else mint if hot else '#f6faff',hot)+'</g>'
+    body+=left(802,232,'ชุดทดสอบจำลอง  ·  สแปม 100 ฉบับ',28,'white')
+    for i,score in enumerate(SPAM_SCORES):
+        x,y=802+i%20*30,262+i//20*29
+        blocked=score>=limit
+        fill=mint if blocked else coral
+        changed=.50<=score<.95 and step in (1,3)
+        cls=f' class="mail-flip" style="animation-delay:{(i%20)*22}ms"' if changed else ''
+        body+=f'<g transform="translate({x} {y})"><g{cls}>'+rect(0,0,24,18,fill,3)
+        body+='<path d="M1 2L12 10L23 2" fill="none" stroke="#09192f" stroke-width="2"/>'
+        if blocked:
+            body+=line(5,14,19,14,ink,2)
+        body+='</g></g>'
+    body+=left(800,446,'กรองได้',25,mint)+left(1098,446,'หลุดเข้ากล่องรับ',25,coral)
+    body+=left(798,527,str(caught),78,mint)+left(1096,527,str(100-caught),78,coral)
     if step>=2:
-        body+=label(1178,498,'Correct: 8/10',32,NAVY)
-    body+=label(728,605,VERSIONS[step][3],30,NAVY)
+        body+=left(1201,513,f'Missed: {100-caught}',24,'white')
+    body+=label(728,623,VERSIONS[step][3],30,NAVY)
     return svg(body)
 
 def opening(reg,content,group):
@@ -149,11 +162,11 @@ def opening(reg,content,group):
     frames=''.join(f'<div class="dev-frame" data-index-case="{j}"{"" if j==0 else " hidden"}>'+story(j//2,j%2)+'</div>' for j in range(8))
     buttons='<div class="dev-controls"><button data-case-action="reset">เริ่มใหม่</button><button data-case-action="back" disabled>← ย้อนกลับ</button><button data-case-action="next">ดูว่า Git ช่วยอย่างไร →</button><span aria-live="polite">ปัญหา 1 / 4</span></div>'
     return [
-      slide('Iproblems','สามไฟล์ในแชต รุ่นไหนให้คะแนน 80 เมื่อวาน',opening_frames,
+      slide('Iproblems','สามไฟล์ในแชต รุ่นไหนกรองสแปมได้ 80 ฉบับ',opening_frames,
         '<button type="button" id="fileSwap">ดู 4 ปัญหา →</button> <span id="fileCue" aria-live="polite">กด → เพื่อดูปัญหาที่ตามมา เมื่อทีมเก็บไฟล์หลายรุ่นไว้ในแชต</span>',['git-chat-files.png',path]),
       slide('Icases','Git ช่วยมินกับพลอยตามหาสาเหตุและแก้งานได้อย่างไร',frames+buttons,
         'กด → เพื่อดูคำตอบ แล้วกดอีกครั้งเพื่อไปปัญหาถัดไป • กด ← เพื่อย้อนดูทีละจังหวะ',[path]),
-      slide('Ivcs','ไฟล์ train.py ไฟล์เดียว เก็บประวัติใน Git ได้ทั้ง 4 รุ่น',
+      slide('Ivcs','แก้โค้ดบรรทัดเดียว สแปมหลุดเพิ่มกี่ฉบับ',
         ''.join(f'<div class="dev-frame" data-index-case="{j}"{"" if j==0 else " hidden"}>'+summary(j)+'</div>' for j in range(4))
         +'<div class="dev-frame intro-break" data-index-case="4" hidden>'+divider()+'</div>',
         '<span id="sectionCue">แต่ละจุดคือรุ่นที่ทีมบันทึกไว้ใน Git (commit) • กด → ดูรุ่นถัดไป หรือ ← ย้อนดูโค้ด</span>', ['git-divider-intro.png'])]
@@ -165,6 +178,8 @@ CSS="""
 .intro-break svg {display:block}
 @media (prefers-reduced-motion:no-preference){
   [data-id="Ivcs"] .dev-frame:not([hidden]) {animation:historyReveal .25s ease-out}
+  .mail-flip {transform-box:fill-box;transform-origin:center;animation:mailFlip .32s ease-out backwards}
+  @keyframes mailFlip {from{transform:scaleY(.05);opacity:.25}to{transform:scaleY(1);opacity:1}}
   @keyframes historyReveal {from{opacity:.45;transform:translateX(9px)}to{opacity:1;transform:none}}
 }
 
