@@ -2242,7 +2242,16 @@ body.notes-on #notesToggle{display:none}
 .git-how .git-line{margin-top:14px;display:flex;align-items:center;justify-content:space-between;background:#102642;color:#fff;padding:10px 22px;min-height:64px;border-radius:12px;font:24px var(--font)}
 .git-how .git-line code{font:600 24px var(--mono);color:#94f5df}
 .git-how .git-line span{color:#ffdfa1}
-.trackgit .readme-label{position:absolute;top:101px;left:15px;font:700 23px var(--mono);color:#b32721}
+.trackgit .readme-flow{grid-template-columns:1fr 155px 1fr 265px 1.08fr;gap:12px}
+.trackgit .readme-flow .tg-head img{width:46px;height:46px}
+.trackgit .readme-flow .tg-head b{font-size:22px}
+.trackgit .readme-flow .tg-head span{font-size:19px}
+.trackgit .readme-flow .tg-id{font-size:16px;margin-top:5px}
+.trackgit .flow-step{position:relative;text-align:center;padding-top:84px}
+.trackgit .flow-step code{font:700 19px/1.4 var(--mono);color:#bb211e}
+.trackgit .flow-step .tg-arrow{top:176px;left:0;width:100%;font-size:0}
+.trackgit .flow-step .tg-arrow::before{content:'';position:absolute;left:0;right:14px;top:4px;height:5px;background:currentColor}
+.trackgit .flow-step .tg-arrow::after{content:'';position:absolute;right:-12px;top:-5px;border:12px solid transparent;border-left:18px solid currentColor}
 .trackgit:not(.echo-live){padding-bottom:5px}
 .echo-intro{background:white;color:#102642;padding:18px 36px;font:26px var(--font)}
 .echo-intro .how-intro{font-weight:600;margin-bottom:18px}
@@ -3322,7 +3331,7 @@ nothing to commit, working tree clean</pre></div></div></div>
       </header>
 
       <div class="stage-wrap no-zoom">
-        <div class="scene-stage trackgit tg-step-7"><div class="tg-top"><b>git-local/　·　main</b><span>ขั้นที่ 8 / 11　 <button data-play="auto">▶ พิมพ์อัตโนมัติ</button> <button data-play="full">แสดงทั้งหมด</button> <button data-play="again">↻ เล่นซ้ำ</button></span></div><div class="tg-board"><div class="tg-part"><div class="tg-head"><img data-asset="gitStations" style="object-position:left" alt=""><div><b>Working Directory</b><span>ไฟล์ในโฟลเดอร์งาน</span></div></div><div class="tg-row "><small>บันทึกแล้ว</small>train.py</div><div class="tg-row "><small>บันทึกแล้ว</small>config.py</div><div class="tg-row "><small>บันทึกแล้ว</small>README.md</div></div><div class="tg-part"><div class="tg-head"><img data-asset="gitStations" style="object-position:center" alt=""><div><b>Staging Area</b><span>การเปลี่ยนแปลงที่เลือกไว้</span></div></div><div class="tg-empty">ไม่มีการเปลี่ยนแปลงรอบันทึก</div></div><div class="tg-part"><div class="tg-head"><img data-asset="gitStations" style="object-position:right" alt=""><div><b>Local Repository</b><span>ไฟล์ในรุ่นล่าสุด</span></div></div><div class="tg-row saved">train.py</div><div class="tg-row saved">config.py</div><div class="tg-row saved">README.md<span class="tg-arrow commit" style="right:auto;left:-80px">→</span></div><div class="tg-id">c713f68 · Add run instructions</div></div></div><div class="tg-bottom"><div class="tg-console"><div class="tg-label">คำสั่ง · รันตามลำดับ</div><div class="tg-line"><code>$ echo &#x27;Run python train.py&#x27; &gt;&gt; README.md</code><button class="copy-btn" type="button" data-copy="echo &#x27;Run python train.py&#x27; &gt;&gt; README.md">คัดลอก</button></div><div class="tg-line"><code>$ git add README.md</code><button class="copy-btn" type="button" data-copy="git add README.md">คัดลอก</button></div><div class="tg-line"><code>$ git commit -m &quot;Add run instructions&quot;</code><button class="copy-btn" type="button" data-copy="git commit -m &quot;Add run instructions&quot;">คัดลอก</button></div><div class="tg-line"><code>$ git status</code><button class="copy-btn" type="button" data-copy="git status">คัดลอก</button></div><p></p></div><div class="tg-console tg-terminal"><small>$ echo &#x27;Run python train.py&#x27; &gt;&gt; README.md</small><small>$ git add README.md</small><small>$ git commit -m &quot;Add run instructions&quot;</small><pre>[main c713f68] Add run instructions
+        <div class="scene-stage trackgit tg-step-7"><div class="tg-top"><b>git-local/　·　main</b><span>ขั้นที่ 8 / 11　 <button data-play="auto">▶ พิมพ์อัตโนมัติ</button> <button data-play="full">แสดงทั้งหมด</button> <button data-play="again">↻ เล่นซ้ำ</button></span></div><div class="tg-board static-board readme-flow"><div class="tg-part"><div class="tg-head"><img data-asset="gitStations" style="object-position:left" alt=""><div><b>Working Directory</b><span>ไฟล์ในโฟลเดอร์งาน</span></div></div><div class="tg-row ">train.py</div><div class="tg-row ">config.py</div><div class="tg-row "><small>แก้ไข</small>README.md</div></div><div class="flow-step"><code>git add<br>README.md</code><span class="tg-arrow">→</span></div><div class="tg-part"><div class="tg-head"><img data-asset="gitStations" style="object-position:center" alt=""><div><b>Staging Area</b><span>ก่อน commit</span></div></div><div class="tg-row blank"></div><div class="tg-row blank"></div><div class="tg-row staged">README.md</div></div><div class="flow-step"><code>git commit -m<br>"Add run instructions"</code><span class="tg-arrow commit">→</span></div><div class="tg-part"><div class="tg-head"><img data-asset="gitStations" style="object-position:right" alt=""><div><b>Local Repository</b><span>หลัง commit</span></div></div><div class="tg-row saved">train.py</div><div class="tg-row saved">config.py</div><div class="tg-row saved">README.md</div><div class="tg-id">c713f68 · Add run instructions</div></div></div><div class="tg-bottom"><div class="tg-console"><div class="tg-label">คำสั่ง · รันตามลำดับ</div><div class="tg-line"><code>$ echo &#x27;Run python train.py&#x27; &gt;&gt; README.md</code><button class="copy-btn" type="button" data-copy="echo &#x27;Run python train.py&#x27; &gt;&gt; README.md">คัดลอก</button></div><div class="tg-line"><code>$ git add README.md</code><button class="copy-btn" type="button" data-copy="git add README.md">คัดลอก</button></div><div class="tg-line"><code>$ git commit -m &quot;Add run instructions&quot;</code><button class="copy-btn" type="button" data-copy="git commit -m &quot;Add run instructions&quot;">คัดลอก</button></div><div class="tg-line"><code>$ git status</code><button class="copy-btn" type="button" data-copy="git status">คัดลอก</button></div><p></p></div><div class="tg-console tg-terminal"><small>$ echo &#x27;Run python train.py&#x27; &gt;&gt; README.md</small><small>$ git add README.md</small><small>$ git commit -m &quot;Add run instructions&quot;</small><pre>[main c713f68] Add run instructions
  1 file changed, 1 insertion(+)</pre><small>$ git status</small><pre>On branch main
 nothing to commit, working tree clean</pre></div></div></div>
       </div>
@@ -10972,13 +10981,6 @@ const IMG_ASSETS = {
     const tick=Math.max(42,(7600-pause*prompts.length)/prompts.reduce((total,item)=>total+item.text.length,0));
     const files=box.querySelectorAll('.tg-step-2 .tg-new');
     const staticBoard=box.querySelector('.static-board');
-    const last=box.matches('.tg-step-7')?box.querySelector('.tg-board'):null;
-    const index=last?.children[1];
-    if(index){
-      index.insertAdjacentHTML('beforeend','<code class="readme-label">git add README.md</code>');
-      last.querySelector('.tg-part:first-child .tg-row:last-child').insertAdjacentHTML('beforeend','<span class="tg-arrow readme-arrow">→</span>');
-      index.insertAdjacentHTML('beforeend','<div class="tg-row blank"></div><div class="tg-row blank"></div><div class="tg-row staged">README.md</div>');
-    }
     const addStep=prompts.findIndex(p=>p.text.startsWith('$ git add '))+1;
     const commitStep=prompts.findIndex(p=>p.text.startsWith('$ git commit '))+1;
     const timeline=box.querySelector('.tg-history[data-tip]');
@@ -11009,16 +11011,6 @@ const IMG_ASSETS = {
           : done>=addStep ? 'เลือก train.py แล้ว · ยังมี '+count+' commit'
           : done>0 ? 'แก้ไข train.py ในเครื่อง · ยังมี '+count+' commit'
           : 'เริ่มจาก '+count+' commit · ต่อท้าย train.py ครั้งเดียว';
-      }
-      if(last){
-        const selected=done>=addStep && done<commitStep;
-        last.querySelector('.tg-id').textContent=done<commitStep?'2972deb · Add config and README':'c713f68 · Add run instructions';
-        last.querySelector('.tg-arrow.commit').hidden=done<commitStep;
-        last.querySelector('.readme-arrow').hidden=!selected;
-        index.querySelector('.readme-label').hidden=!selected;
-        last.querySelector('.tg-part:first-child .tg-row:last-child small').textContent=selected?'เลือกแล้ว':done>0 && done<addStep?'แก้ไขแล้ว':'บันทึกแล้ว';
-        index.querySelector('.tg-empty').hidden=selected;
-        index.querySelectorAll('.tg-row').forEach(el=>el.hidden=!selected);
       }
       files.forEach((el,i)=>{if(el.hidden!==(i>=done))el.hidden=i>=done;});
     }
