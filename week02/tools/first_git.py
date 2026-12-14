@@ -74,9 +74,7 @@ def sequence(slides,reg,content,split):
         'Terminal จำลอง • หากตั้ง main ไว้แล้วจะเห็น main ตั้งแต่แรก • เมื่อใช้จริงให้เปลี่ยนชื่อและอีเมลเป็นของตัวเอง',
         no_zoom=True,l_ref='Week02 setup'))
     group('02 · เริ่มใช้ Git ในเครื่อง')
-    out.append(content('Goffline',current,'Week 02',current,'เริ่มใช้ Git ในเครื่องด้วย 3 คำสั่ง',lab_setup.git_guide.render(reg),
-        'เลือกหัวข้อด้านบนหรือกด ↑ ↓ เพื่อดูตัวอย่าง • กด → ไปลองพิมพ์ทั้งสามคำสั่งใน Terminal',
-        no_zoom=True,images=['git-commands.png'],l_ref='Week02 offline'))
+    lab_setup.git_guide.add_pages(out,content,current,reg)
     local_git.add_pages(out,content,current,reg)
     group('03 · LAB 1 ก สร้างที่เก็บโค้ดบน GitHub')
     divider('GlabStart','LAB 1 เริ่มทำงานกับ GitHub','w02_div_labs','WEEK 02    /    LAB 1',

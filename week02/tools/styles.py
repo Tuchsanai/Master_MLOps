@@ -1936,7 +1936,7 @@ APP_JS = r"""
 
   // Copy button with truthful fallback
   function selectCmdText(btn) {
-    if(btn.closest('.network-demo,.branch-probe')){
+    if(btn.closest('.network-demo,.branch-probe,.git-basics')){
       const field=document.createElement('textarea');
       field.value=btn.dataset.copy;
       field.readOnly=true;
@@ -2201,7 +2201,6 @@ APP_JS = r"""
       if(!e.repeat)demo.togglePlay();
       return;
     }
-    if (k===' ' && e.target.closest?.('.git-guide button')) return;
     if (e.target.closest?.('.copy-btn,.dev-controls button,.net-controls button,.local-console button,.git-settings button,#fileSwap') && (k === 'Enter' || k === ' ')) return;
     if (e.repeat && slides[cur].querySelector('.dev-frame')) return;
     if (lb.classList.contains('on')) {

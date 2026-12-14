@@ -466,6 +466,7 @@ function checkDeliverLinks(deliverDir) {
   await branch.locator('.answered .reply').last().waitFor({state:'visible'});
   if (!(await branch.locator('.answered').innerText()).includes('* main')) throw new Error('Missing branch output');
   for (const [id,expected] of [
+    ['Goffline','git init'], ['GfileStatus','Untracked files'], ['GlocalBranches','git branch --show-current'],
     ['LocalInit','No commits yet'], ['LocalCompare','On branch master'],
     ['LocalEditor','Path('], ['LocalFiles','test.py'], ['LocalFlow','Staging Area'], ['LocalAdd','Changes to be committed'], ['LocalIgnored','Ignored files:'], ['LocalBranch','* main']
   ]) {
