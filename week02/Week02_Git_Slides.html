@@ -1871,7 +1871,7 @@ body.ov #ov { display: block; }
 .trackgit .tg-console .copy-btn{flex:none}
 .trackgit .tg-top button{font:600 20px var(--font);cursor:pointer;background:white;color:#006b61;border:1px solid #09786c;border-radius:9px;padding:1px 15px}
 .trackgit .tg-top button[aria-pressed=true]{background:#006b61;color:white}
-.trackgit .tg-terminal{padding:10px 14px;display:flex;flex-direction:column;justify-content:center;align-items:stretch}
+.trackgit .tg-terminal{padding:10px 14px;display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch}
 .trackgit .tg-terminal :is(pre,small){display:block;background:none;margin:0;padding:0;color:white;font:20px/23px var(--mono);white-space:pre-wrap;border:none;overflow:visible}
 .trackgit .tg-terminal small{min-height:1.16em;color:#94f5df;font-weight:600}
 .trackgit:is(.tg-step-2,.tg-step-3,.tg-step-4) .tg-terminal :is(pre,small){font-size:18px;line-height:21px}
@@ -2240,11 +2240,25 @@ body.notes-on #notesToggle{display:none}
 .how-transfer strong{font:84px Arial;color:#007467}
 .trackgit .tg-action{color:#bb211e}
 .trackgit .tg-board[hidden]{display:none!important}
-.trackgit .tg-terminal .tg-enter:after{content:' ↵ Enter';font:600 18px var(--mono);background:#ffdfa1;color:#633712;border-radius:5px;padding:0 6px}
+.trackgit .tg-terminal .tg-enter:after,.echo-live .tg-enter:after,.git-how .tg-enter:after{content:' ↵ Enter';display:inline-block;margin-left:10px;animation:tap-key .6s ease-out;font:600 18px var(--mono);background:#ffdfa1;color:#633712;border-radius:5px;padding:0 6px}
 .trackgit:not(.tg-full) .tg-add .tg-arrow:before{animation:drawAdd .38s ease-out both;transform-origin:left}
 .trackgit:not(.tg-full) .tg-add .tg-action{animation:addPop .48s ease-out}
 @keyframes drawAdd{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 @keyframes addPop{0%{opacity:0;transform:scale(.75)}65%{transform:scale(1.04)}100%{opacity:1;transform:none}}
+
+@keyframes tap-key{0%{transform:translateY(-4px)}40%{transform:translateY(2px);background:white}100%{transform:translateY(0)}}
+@keyframes show-result{from{background:#265473}to{background:transparent}}
+.trackgit .tg-terminal .result-reveal{animation:show-result .65s ease-out}
+.git-how .try-command{cursor:pointer;color:#153451;background:transparent;border:0;padding:0;text-align:left}
+.git-how .try-command code{text-decoration:underline;text-decoration-color:#9eb2c6;text-underline-offset:6px}
+.git-how .try-command:hover code,.git-how tr.selected code{color:#007567}
+.git-how tr.selected td,.git-how tr.selected th{background:#def6ef}
+.git-how .how-parts[role=button]{cursor:pointer}
+.git-how .git-line{margin-top:14px;display:flex;align-items:center;justify-content:space-between;background:#102642;color:#fff;padding:10px 22px;min-height:64px;border-radius:12px;font:24px var(--font)}
+.git-how .git-line code{font:600 24px var(--mono);color:#94f5df}
+.git-how .git-line span{color:#ffdfa1}
+.trackgit .readme-label{position:absolute;top:101px;left:15px;font:700 23px var(--mono);color:#b32721}
+.trackgit:not(.echo-live){padding-bottom:5px}
 </style>
 </head>
 <body>
@@ -2904,14 +2918,14 @@ nothing to commit (create/copy files and use &quot;git add&quot; to track)</pre>
     <section class="slide scene-slide" data-id="HowAdd" data-index="22" data-title="Week 02 · Tutorial · วิธีใช้ git add และ git commit" data-group="02 · เริ่มใช้ Git ในเครื่อง">
 <header class="hd"><div class="hd-top"><span class="kicker">02 · เริ่มใช้ Git ในเครื่อง</span><span class="hd-badges"><span class="frame-pill">Week 02 · หน้า 23 / 152</span></span></div>
 <h2>Tutorial · วิธีใช้ git add และ git commit</h2></header>
-<div class="stage-wrap no-zoom"><div class="scene-stage git-how"><div class="how-intro">สมมติว่ามีไฟล์ใหม่ 3 ไฟล์ในโฟลเดอร์เดียวกัน ลองเลือกวิธีเตรียมงานและวิธีบันทึก</div>
+<div class="stage-wrap no-zoom"><div class="scene-stage git-how"><div class="how-intro">สมมติว่ามีไฟล์ใหม่ 3 ไฟล์ในโฟลเดอร์เดียวกัน กดคำสั่งในคอลัมน์แรกเพื่อดูตัวอย่าง</div>
 <table class="git-ref"><thead><tr><th>รูปแบบคำสั่ง</th><th>ความหมาย</th><th>ตัวอย่างและผลที่ได้</th></tr></thead>
 <tbody>
-<tr><th><code>git add <em>&lt;ชื่อไฟล์&gt;</em></code></th><td>เลือกเนื้อหาปัจจุบันของไฟล์ที่ระบุ<br>เข้า Staging Area</td><td><code>git add train.py</code>เลือกเฉพาะ train.py</td></tr>
-<tr><th><code>git add <em>.</em></code></th><td>จุด (.) หมายถึงโฟลเดอร์ปัจจุบัน เลือกการเปลี่ยนแปลงรวมถึงในโฟลเดอร์ย่อย</td><td><code>git add .</code>เลือกไฟล์ใหม่ทั้ง 3 ไฟล์ในตัวอย่าง</td></tr>
-<tr><th><code>git commit</code></th><td>บันทึกสิ่งที่เลือกไว้เป็นรุ่นใหม่ในเครื่อง</td><td><code>git commit</code>เปิดโปรแกรมแก้ไขให้พิมพ์ข้อความก่อนบันทึก</td></tr>
-<tr><th><code>git commit <em>-m "ข้อความ"</em></code></th><td>ใช้ -m เพื่อระบุข้อความอธิบายการเปลี่ยนแปลงในคำสั่งเดียว</td><td><code>git commit -m "Add Iris script"</code>บันทึกงานที่เลือกไว้พร้อมข้อความนี้</td></tr>
-</tbody></table></div></div>
+<tr><th><button class="try-command"><code>git add <em>&lt;ชื่อไฟล์&gt;</em></code></button></th><td>เลือกเนื้อหาปัจจุบันของไฟล์ที่ระบุ<br>เข้า Staging Area</td><td><code>git add train.py</code>เลือกเฉพาะ train.py</td></tr>
+<tr><th><button class="try-command"><code>git add <em>.</em></code></button></th><td>จุด (.) หมายถึงโฟลเดอร์ปัจจุบัน เลือกการเปลี่ยนแปลงรวมถึงในโฟลเดอร์ย่อย</td><td><code>git add .</code>เลือกไฟล์ใหม่ทั้ง 3 ไฟล์ในตัวอย่าง</td></tr>
+<tr><th><button class="try-command"><code>git commit</code></button></th><td>บันทึกสิ่งที่เลือกไว้เป็นรุ่นใหม่ในเครื่อง</td><td><code>git commit</code>เปิดโปรแกรมแก้ไขให้พิมพ์ข้อความก่อนบันทึก</td></tr>
+<tr><th><button class="try-command"><code>git commit <em>-m "ข้อความ"</em></code></button></th><td>ใช้ -m เพื่อระบุข้อความอธิบายการเปลี่ยนแปลงในคำสั่งเดียว</td><td><code>git commit -m "Add Iris script"</code>บันทึกงานที่เลือกไว้พร้อมข้อความนี้</td></tr>
+</tbody></table><div class="git-line"><code>เลือกคำสั่งเพื่อเริ่ม</code><span>แต่ละแถวเป็นตัวอย่างแยกกัน</span></div></div></div>
 <div class="caption-box no-cmd" data-anchor="caption"><p class="caption">เลือกใช้ตามเป้าหมาย ไม่ต้องรันครบทุกแถว • แทน &lt;ชื่อไฟล์&gt; ด้วยชื่อจริงโดยไม่พิมพ์วงเล็บ และตรวจด้วย git status ก่อน commit</p></div></section>
 <section class="slide scene-slide" data-id="TrackOne" data-index="23"
              data-title="Week 02 · Tutorial · ตัวอย่างการใช้ echo แสดงข้อความและเขียนลงไฟล์" data-group="02 · เริ่มใช้ Git ในเครื่อง">
@@ -3019,9 +3033,9 @@ Untracked files:
     <section class="slide scene-slide" data-id="HowCommit" data-index="26" data-title="Week 02 · Tutorial · git commit บันทึกสิ่งที่เลือกไว้เป็นหนึ่งรุ่น" data-group="02 · เริ่มใช้ Git ในเครื่อง">
 <header class="hd"><div class="hd-top"><span class="kicker">02 · เริ่มใช้ Git ในเครื่อง</span><span class="hd-badges"><span class="frame-pill">Week 02 · หน้า 27 / 152</span></span></div>
 <h2>Tutorial · git commit บันทึกสิ่งที่เลือกไว้เป็นหนึ่งรุ่น</h2></header>
-<div class="stage-wrap no-zoom"><div class="scene-stage git-how"><div class="how-intro">เราเลือก train.py ไว้แล้ว ลองอ่านคำสั่งนี้ทีละส่วนก่อนบันทึกรุ่นแรกบน main</div><div class="how-parts"><div><code>git commit</code>บันทึกสิ่งที่เลือกไว้</div><div><code>-m</code>ระบุข้อความ</div><div><code>"Add Iris script"</code>อธิบายว่าเปลี่ยนอะไรในรุ่นนี้</div></div>
+<div class="stage-wrap no-zoom"><div class="scene-stage git-how"><div class="how-intro">เราเลือก train.py ไว้แล้ว ลองอ่านคำสั่งนี้ทีละส่วนก่อนบันทึกรุ่นแรกบน main</div><div class="how-parts" role="button" tabindex="0" title="เล่นตัวอย่าง git commit"><div><code>git commit</code>บันทึกสิ่งที่เลือกไว้</div><div><code>-m</code>ระบุข้อความ</div><div><code>"Add Iris script"</code>อธิบายว่าเปลี่ยนอะไรในรุ่นนี้</div></div>
 <div class="how-transfer"><div><b>Staging Area</b><code>train.py</code><p>เลือกไว้ 1 ไฟล์</p></div><strong>→</strong><div><b>Local Repository · main</b><code>282e99b　Add Iris script</code><p>Git สร้างรหัส commit ให้เอง</p></div></div>
-<div class="how-tip">config.py และ README.md ยังไม่ได้เลือก จึงยังไม่อยู่ใน commit แรก</div></div></div>
+<div class="git-line"><code>กดแถบคำสั่งด้านบนเพื่อเล่น</code><span>config.py และ README.md ยังไม่ได้เลือก</span></div></div></div>
 <div class="caption-box no-cmd" data-anchor="caption"><p class="caption">หลัง -m ให้ใส่ข้อความในเครื่องหมายคำพูด เช่น "Add Iris script" แล้วใช้ git status ตรวจงานที่เหลือ</p></div></section>
 
 <section class="slide scene-slide" data-id="TrackFirst" data-index="27"
@@ -10563,6 +10577,43 @@ const IMG_ASSETS = {
 
 (() => {
   let mode = document.documentElement.classList.contains('no-anim') || matchMedia('(prefers-reduced-motion: reduce)').matches ? 'full' : 'auto';
+  for(const lesson of document.querySelectorAll('#deck .git-how')){
+    const area=lesson.querySelector('.git-line');
+    const output=area.querySelector('code'), note=area.querySelector('span');
+    const intro=output.textContent, hint=note.textContent;
+    const slide=lesson.closest('.slide');
+    let frame;
+    function clear(){
+      cancelAnimationFrame(frame);
+      output.classList.remove('tg-enter');
+      output.textContent=intro;
+      note.textContent=hint;
+      lesson.querySelectorAll('tr.selected').forEach(el=>el.classList.remove('selected'));
+    }
+    const results=['เลือก train.py ไว้ใน Staging Area','เลือกไฟล์ใหม่ทั้ง 3 ไฟล์ในตัวอย่างนี้','เปิดโปรแกรมแก้ไขเพื่อเขียนข้อความ commit','บันทึกสิ่งที่เลือกไว้พร้อมข้อความ Add Iris script'];
+    lesson.querySelectorAll('.try-command,.how-parts').forEach((btn,i)=>{
+      const row=btn.closest('tr');
+      function play(){
+        clear();
+        row?.classList.add('selected');
+        const command='$ '+(row?row.querySelector('td:last-child code').textContent:'git commit -m "Add Iris script"');
+        note.textContent='';
+        const start=performance.now();
+        function type(now){
+          const time=now-start;
+          output.textContent=command.slice(0,Math.max(0,Math.floor(time/65)));
+          const delta=time-command.length*65;
+          output.classList.toggle('tg-enter',delta>=0 && delta<680);
+          if(delta<680)frame=requestAnimationFrame(type);
+          else note.textContent=row?results[i]:'บันทึก train.py เป็น commit แรกบน main';
+        }
+        if(mode==='full')type(start+10000);else frame=requestAnimationFrame(type);
+      }
+      btn.addEventListener('click',play);
+      if(!row)btn.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();e.stopPropagation();play();}});
+    });
+    new MutationObserver(()=>{if(!slide.classList.contains('active'))clear();}).observe(slide,{attributes:true,attributeFilter:['class']});
+  }
   for (const box of document.querySelectorAll('#deck .trackgit')) {
     const slide=box.closest('.slide');
     if(box.classList.contains('echo-live')){
@@ -10578,12 +10629,13 @@ const IMG_ASSETS = {
       ];
       let frame;
       function draw(i,progress,all){
-        const complete=progress>=1;
+        const complete=progress>=1.5;
         const done=complete?i:i-1;
         steps.forEach((b,k)=>{
           b.setAttribute('aria-pressed',String(!all && k===i));
           rows[k].hidden=k>i;
-          rows[k].textContent=k===i && !complete?commands[k].slice(0,Math.floor(progress*commands[k].length))+'▏':commands[k];
+          rows[k].classList.toggle('tg-enter',k===i && progress>=1 && !complete);
+          rows[k].textContent=k===i && progress<1?commands[k].slice(0,Math.floor(progress*commands[k].length))+'▏':commands[k];
         });
         box.querySelector('.echo-lines strong').hidden=done<0;
         box.querySelector('.echo-lines span').hidden=!complete;
@@ -10625,8 +10677,8 @@ const IMG_ASSETS = {
     const lines=Array.from(terminal.children);
     const entries=lines.map(el=>({el,cmd:el.tagName==='SMALL',text:el.textContent}));
     const prompts=entries.filter(item=>item.cmd);
-    const tick=6200/prompts.reduce((total,item)=>total+item.text.length,0);
-    const pause=1400/prompts.length;
+    const pause=680;
+    const tick=Math.max(42,(7600-pause*prompts.length)/prompts.reduce((total,item)=>total+item.text.length,0));
     const files=box.querySelectorAll('.tg-step-2 .tg-new');
     const added=box.querySelectorAll('.tg-add .tg-new,.tg-add .tg-arrow,.tg-add .tg-action');
     const tags=box.querySelectorAll('.tg-add .tg-row:has(.tg-arrow) small');
@@ -10643,7 +10695,27 @@ const IMG_ASSETS = {
       beforeCommit.classList.remove('tg-add');
       afterCommit.before(beforeCommit);
     }
+    const last=box.matches('.tg-step-7')?box.querySelector('.tg-board'):null;
+    const index=last?.children[1];
+    if(index){
+      index.insertAdjacentHTML('beforeend','<code class="readme-label">git add README.md</code>');
+      last.querySelector('.tg-part:first-child .tg-row:last-child').insertAdjacentHTML('beforeend','<span class="tg-arrow readme-arrow">→</span>');
+      index.insertAdjacentHTML('beforeend','<div class="tg-row blank"></div><div class="tg-row blank"></div><div class="tg-row staged">README.md</div>');
+    }
+    let previous=-1;
     function syncDiagram(done){
+      if(done===previous)return;
+      previous=done;
+      if(last){
+        const selected=done>=3 && done<5;
+        last.querySelector('.tg-id').textContent=done<5?'278ecc0 · Add config and README':'d57811c · Add run instructions';
+        last.querySelector('.tg-arrow.commit').hidden=done<5;
+        last.querySelector('.readme-arrow').hidden=!selected;
+        index.querySelector('.readme-label').hidden=!selected;
+        last.querySelector('.tg-part:first-child .tg-row:last-child small').textContent=selected?'เลือกแล้ว':done>0 && done<3?'แก้ไขแล้ว':'บันทึกแล้ว';
+        index.querySelector('.tg-empty').hidden=selected;
+        index.querySelectorAll('.tg-row').forEach(el=>el.hidden=!selected);
+      }
       if(afterCommit){
         beforeCommit.hidden=Boolean(done);
         afterCommit.hidden=!done;
@@ -10661,7 +10733,7 @@ const IMG_ASSETS = {
       box.querySelectorAll('[data-play]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.play===mode)));
       entries.forEach(({el,cmd,text})=>{
         el.style.visibility=play?'hidden':'';
-        el.classList.remove('typing-now','tg-enter');
+        el.classList.remove('typing-now','tg-enter','result-reveal');
         if(cmd)el.textContent=text;
       });
       syncDiagram(play?0:Infinity);
@@ -10671,13 +10743,14 @@ const IMG_ASSETS = {
         let elapsed=now-start,done=0;
         for(const {el,cmd,text} of entries){
           if(elapsed<0)break;
+          if(!cmd && el.style.visibility==='hidden')el.classList.add('result-reveal');
           el.style.visibility='';
           if(!cmd)continue;
           const duration=tick*text.length;
           const count=Math.min(text.length,Math.floor(elapsed/tick));
           if(el.textContent.length!==count)el.textContent=text.slice(0,count);
           el.classList.toggle('typing-now',elapsed<duration);
-          el.classList.toggle('tg-enter',(text.startsWith('$ git add ')||text.startsWith('$ git commit ')) && elapsed>=duration && elapsed<duration+pause);
+          el.classList.toggle('tg-enter',elapsed>=duration && elapsed<duration+pause);
           elapsed-=duration+pause;
           if(elapsed>=0)done++;
         }
