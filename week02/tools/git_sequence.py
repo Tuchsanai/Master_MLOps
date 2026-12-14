@@ -12,12 +12,12 @@ STEPS=[
  ('Start','หลัง git init ตรวจว่าอยู่บน main และยังไม่มี commit',['git init'],
   'ภาพนี้แสดงการเริ่มครั้งแรกใน git-local ว่าง ถ้าทำ git init ในหน้า 21 แล้ว ให้เริ่มที่ git status',
   'ทั้งสามส่วนอยู่ที่ไหน','ทั้งหมดอยู่ในเครื่องเดียวกัน ฝั่งซ้ายคือโฟลเดอร์ที่เราแก้ไฟล์ ตรงกลางคือเนื้อหาที่จะใช้สร้างรุ่นถัดไป ด้านขวาคือประวัติที่บันทึกแล้วใน .git ตัวอย่างนี้เริ่มจาก repo ว่างบน main'),
- ('One','สร้าง train.py แล้ว Git เก็บประวัติให้เลยหรือยัง',["echo 'print(\"Iris\")' > train.py"],
-  'echo แสดงข้อความ ส่วน > เขียนข้อความลงไฟล์ • ใช้ในโฟลเดอร์ฝึกที่ยังไม่มี train.py เพราะ > เขียนทับไฟล์เดิม',
-  'ทำไมจึงเห็น Untracked files','ไฟล์มีอยู่ใน Working Directory แล้ว แต่ Git ยังไม่ติดตามไฟล์นี้ เนื้อหาคือ print("Iris") และยังไม่มี commit'),
- ('Three','เพิ่มอีกสองไฟล์ แล้วตรวจรายชื่อก่อนเลือก',["echo 'SEED = 42' > config.py","echo '# Iris' > README.md"],
-  'ตอนนี้มีสคริปต์ ไฟล์ตั้งค่า และเอกสาร • ทั้งสามไฟล์ยังอยู่ในกลุ่ม Untracked files',
-  'ถ้าจะบันทึกเฉพาะสคริปต์ควรเลือกอะไร','ชี้รายชื่อทั้งสามก่อน ให้ผู้เรียนทายว่า git add train.py จะเปลี่ยนสถานะไฟล์อื่นหรือไม่ ตัวอย่างใช้ไฟล์ใหม่ในโฟลเดอร์ฝึกเท่านั้น'),
+ ('One','สร้างไฟล์ทั้งสามใน git-local ด้วย echo ชุดเดียว',['echo \'print("Iris")\' > train.py\necho \'SEED = 42\' > config.py\necho \'# Iris\' > README.md'],
+  'คัดลอกทั้งสามบรรทัดไปวางใน Terminal ครั้งเดียว • ใช้ในโฟลเดอร์ฝึกที่ว่าง เพราะ > เขียนทับไฟล์ชื่อเดิม',
+  'ทำไมมีสามบรรทัด','echo แต่ละบรรทัดเขียนข้อความลงไฟล์หนึ่งไฟล์ บรรทัดแรกสร้างสคริปต์ บรรทัดถัดไปสร้างไฟล์ตั้งค่าและคำอธิบายโครงการ เมื่อทำสำเร็จ echo จะไม่แสดงข้อความ เพราะส่งผลไปที่ไฟล์แล้ว ให้ตรวจรายชื่อด้วย git status'),
+ ('Three','ทำไมทั้งสามไฟล์จึงอยู่ในกลุ่ม Untracked files',[],
+  'ไฟล์อยู่ใน Working Directory แล้ว แต่ Git ยังไม่ได้ติดตามไฟล์เหล่านี้ • ถ้าต้องการบันทึกแค่ train.py จะเลือกอย่างไร',
+  'ไฟล์ใดพร้อมเข้า commit แรกแล้วบ้าง','ยังไม่มีไฟล์ที่เลือกไว้ ลองชี้ชื่อทั้งสามในผล git status แล้วเทียบกับ Staging Area ที่ยังว่าง จากนั้นให้ทายว่า git add train.py จะเปลี่ยนสถานะของอีกสองไฟล์หรือไม่'),
  ('Select','git add train.py เลือกไฟล์เดียวเพื่อเตรียมบันทึก',['git add train.py'],
   'git add เก็บเนื้อหา ณ เวลาที่เลือกไว้ใน Staging Area • ถ้าแก้อีกครั้ง ให้ add ใหม่เพื่อรวมส่วนที่เพิ่งแก้',
   'ไฟล์ถูกย้ายออกจากโฟลเดอร์หรือไม่','ไฟล์ต้นฉบับยังอยู่ที่เดิม Git จดเนื้อหาตอนที่สั่ง add ตอนนี้ train.py พร้อมบันทึก ส่วน README.md และ config.py ยังไม่ถูกติดตาม'),
@@ -95,7 +95,8 @@ CSS="""
 
 def command(s):
     s=escape(s)
-    return f'<div class="tg-line"><code>$ {s}</code><button class="copy-btn" type="button" data-copy="{s}">คัดลอก</button></div>'
+    prefix='' if '\n' in s else '$ '
+    return f'<div class="tg-line"><code>{prefix}{s}</code><button class="copy-btn" type="button" data-copy="{s}">คัดลอก</button></div>'
 
 def board(n):
     if n==8:
@@ -105,7 +106,7 @@ def board(n):
             nodes.append(f'<div class="tg-node"><b aria-label="Commit {i}">{i}</b>{label}<code>Hash ID · {h}</code><code>{msg}</code><code>Parent · {parent}</code></div>')
         return '<div class="tg-history">'+''.join(nodes)+'</div>'
     parts=[]
-    present=set(range(min(3,0 if n==0 else 1 if n==1 else 3)))
+    present=set(range(3)) if n else set()
     staged={3:{0},5:{1,2}}.get(n,set())
     saved={0,1,2} if n>=6 else {0} if n>=4 else set()
     for j,(name,desc,position,ids,css) in enumerate([
@@ -127,7 +128,7 @@ def board(n):
                     tag='<small>'+('เลือกแล้ว' if i in staged else 'บันทึกแล้ว' if i in saved else 'ไฟล์ใหม่')+'</small>'
                 move=j==0 and i in staged
                 arrow='<span class="tg-arrow">→</span>' if move else ''
-                fresh=(j==1 or (j==0 and ((n==1 and i==0) or (n==2 and i>0))))
+                fresh=(j==1 or (j==0 and n==1))
                 if j==2 and ((n==4 and i==0) or (n==6 and i>0) or (n==7 and i==2)):
                     arrow='<span class="tg-arrow commit" style="right:auto;left:-80px">→</span>'
                     fresh=True
@@ -143,8 +144,8 @@ def console(n,commands):
     assert lines==[cmd for cmd,result in recorded]
     left=''.join(command(c) for c in lines)
     notes=['git init สร้างโฟลเดอร์ .git เพื่อเก็บประวัติในเครื่อง',
-           'echo เขียนไฟล์สำเร็จโดยไม่มีข้อความตอบกลับ',
-           'ดูรายชื่อไฟล์ใหม่ทั้งสามใต้ Untracked files',
+           'หลังวางคำสั่ง กด Enter แล้วตรวจด้วย git status',
+           'No commits yet หมายถึงยังไม่มีรุ่นที่บันทึกไว้ ส่วน Untracked files แสดงรายชื่อไฟล์ใหม่ที่ Git ยังไม่ได้ติดตาม',
            'train.py พร้อมบันทึก อีกสองไฟล์ยังไม่ได้เลือก',
            'รหัสหลัง root-commit ระบุ commit แรก',
            'ตรวจรายชื่อไฟล์ก่อนบันทึกทั้งสองไฟล์',
@@ -157,6 +158,10 @@ def console(n,commands):
         output=escape(result).expandtabs(3).replace('\n\n','\n')
         for h in (H1,H2,H3):
             output=output.replace(h,f'<strong>{h}</strong>')
+        if n==2:
+            output=output.replace('Untracked files:', '<strong>Untracked files:</strong>')
+            for file in FILES:
+                output=output.replace(file,f'<strong>{file}</strong>')
         right.append(f'<div class="tg-result"><small>{escape(cmd.split(" -m ")[0])}</small><pre>{output}</pre></div>')
     return f'<div class="tg-bottom"><div class="tg-console"><div class="tg-label">คำสั่ง · รันตามลำดับ</div>{left}<p>{notes[n]}</p></div><div class="tg-console tg-output">{"".join(right)}</div></div>'
 

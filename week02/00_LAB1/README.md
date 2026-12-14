@@ -174,7 +174,6 @@ git branch --show-current
 git init
 git status
 echo 'print("Iris")' > train.py
-git status
 echo 'SEED = 42' > config.py
 echo '# Iris' > README.md
 git status
