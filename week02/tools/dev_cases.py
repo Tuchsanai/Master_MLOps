@@ -1,4 +1,5 @@
 """Two developers, one file, four questions. The teacher chooses when to reveal each answer."""
+import team_sim
 from git_intro import divider,label,rect,line,svg,TEAL,NAVY,AMBER,MUTED,LIGHT
 
 ART='dev-cases'
@@ -171,21 +172,7 @@ def opening(reg,content,group):
         +'<div class="dev-frame intro-break" data-index-case="4" hidden>'+divider()+'</div>',
         '<span id="sectionCue">แต่ละจุดคือรุ่นที่ทีมบันทึกไว้ใน Git (commit) • กด → ดูรุ่นถัดไป หรือ ← ย้อนดูโค้ด</span>', ['git-divider-intro.png'])]
 
-CSS="""
-.net-frame[hidden]{display:none}
-.net-controls{position:absolute;inset:auto 0 2px;display:flex;align-items:center;justify-content:center;gap:18px}
-.net-controls button{border:1px solid #006c63;color:#006c63;background:white;font:600 22px var(--font);border-radius:9px;padding:4px 22px;cursor:pointer}
-.net-controls button[data-net=play]{width:210px;background:#006c63;color:white}
-.net-controls button:disabled{opacity:.42;cursor:default}
-.net-count{font:600 22px var(--font);color:#112948}
-@media(prefers-reduced-motion:no-preference){
-.network-demo .packet{animation:transfer 1.55s ease-in-out both}
-.network-demo .to-left{--dx:-108px}
-.network-demo .to-right{--dx:108px}
-.network-demo.paused .packet{animation-play-state:paused}
-@keyframes transfer{0%{transform:translateX(calc(-1 * var(--dx)))}100%{transform:translateX(var(--dx))}}
-}
-
+CSS=team_sim.CSS+"""
 [data-id="Ivcs"].break-open .stage-wrap {inset:0;width:1600px;height:900px;z-index:9}
 [data-id="Ivcs"].break-open .devcases {width:1600px;height:900px;border-radius:0}
 [data-id="Ivcs"].break-open .hd,[data-id="Ivcs"].break-open .caption-box{visibility:hidden}
@@ -208,70 +195,7 @@ CSS="""
 .dev-controls button:disabled{opacity:.4;cursor:default}
 .dev-controls span{margin-left:auto;color:#345069;font-size:24px;font-weight:600}
 """
-JS="""
-(() => {
- for(const stage of document.querySelectorAll('.network-demo')){
-   const slide=stage.closest('.slide');
-   const frames=Array.from(stage.querySelectorAll('.net-frame'));
-   const btn=k=>stage.querySelector('[data-net="'+k+'"]');
-   const count=stage.querySelector('.net-count');
-   let at=0,timer=null,active=false,done=false,remaining=2000,due=0;
-   function render(){
-     frames.forEach((f,i)=>f.hidden=i!==at);
-     btn('back').disabled=at===0;
-     btn('next').disabled=at===4;
-     btn('play').textContent=timer!==null?'หยุดชั่วคราว':done?'เล่นซ้ำ':'เล่นต่อ';
-     count.textContent=(at+1)+' / 5';
-   }
-   function stop(){
-     if(timer!==null)remaining=Math.max(0,due-performance.now());
-     clearTimeout(timer);timer=null;
-     stage.classList.add('paused');
-   }
-   function schedule(){
-     due=performance.now()+remaining;
-     timer=setTimeout(()=>{
-       timer=null;
-       remaining=2000;
-       if(at===4){done=true;stop()}
-       else{at++;schedule()}
-       render();
-     },remaining);
-   }
-   function play(reset=false){
-     stop();
-     if(done||reset){at=0;remaining=2000;done=false}
-     stage.classList.remove('paused');
-     schedule();
-     render();
-   }
-   function sync(){
-     const on=slide.classList.contains('active');
-     if(on!==active){
-       active=on;stop();at=0;done=false;remaining=2000;
-       if(on&&!matchMedia('(prefers-reduced-motion: reduce)').matches)play();
-       else render();
-     }
-     if(on&&(document.hidden||document.body.classList.contains('ov'))){stop();render()}
-   }
-   const observer=new MutationObserver(sync);
-   observer.observe(slide,{attributes:true,attributeFilter:['class']});
-   observer.observe(document.body,{attributes:true,attributeFilter:['class']});
-   document.addEventListener('visibilitychange',sync);
-   stage.advanceCase=delta=>{
-     stop();
-     const n=at+delta;
-     if(n<0||n>4){render();return false}
-     at=n;done=false;remaining=2000;render();return true;
-   };
-   btn('back').onclick=()=>stage.advanceCase(-1);
-   btn('next').onclick=()=>stage.advanceCase(1);
-   btn('play').onclick=()=>{if(timer===null)play();else{stop();render()}};
-   btn('reset').onclick=()=>play(true);
-   render();sync();
- }
-})();
-
+JS=team_sim.JS+"""
 (() => {
  document.querySelectorAll('.scene-stage image[data-asset]').forEach(el => el.setAttribute('href',IMG_ASSETS[el.dataset.asset]));
  const bridge=document.querySelector('[data-id="Ivcs"]');
