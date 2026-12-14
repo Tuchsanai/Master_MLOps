@@ -423,7 +423,21 @@ function checkDeliverLinks(deliverDir) {
   }
   for (const id of ['Gpath', 'Gversion']) {
     const commands = await page.locator('[data-id="' + id + '"] .shell-screen .typing').allTextContents();
-    if (commands.join('|') !== 'cd /workspace|pwd|git --version') throw new Error('Unexpected Terminal sequence in ' + id);
+    const prefix = id === 'Gpath' ? 'ssh root@localhost -p 2222|' : '';
+    if (commands.join('|') !== prefix + 'cd /workspace|pwd|git --version') throw new Error('Unexpected Terminal sequence in ' + id);
+    const selector = '.slide[data-id="' + id + '"]';
+    await gotoSelector(selector);
+    const guide = page.locator(selector + ' [data-guide]');
+    const summary = guide.locator('.net-frame[data-index-case="0"]');
+    if (!(await summary.isVisible()) || !(await summary.textContent()).includes('git --version')) {
+      throw new Error('Missing command preview in ' + id);
+    }
+    await guide.locator('[data-net="practice"]').click();
+    const input = guide.locator('input');
+    await input.fill(commands[0]);
+    await input.press('Enter');
+    if (!(await guide.locator('.answered').isVisible())) throw new Error('Practice failed in ' + id);
+    await guide.locator('[data-net="reset"]').click();
   }
   // Both HUD arrows must advance the chat before crossing the slide boundary.
   await gotoSelector('#fileSwap');

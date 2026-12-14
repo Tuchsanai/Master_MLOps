@@ -48,6 +48,8 @@ CHECKS=[
  ('cd /workspace','เข้าโฟลเดอร์ฝึก','เก็บงานแล็บไว้ที่เดียวกัน',''),
  ('pwd','ตรวจตำแหน่ง','ผลต้องเป็น /workspace','/workspace'),
  ('git --version','ตรวจว่าเรียก Git ได้','เลขรุ่นอาจต่างกันได้','git version 2.56.1')]
+PS = 'PS C:\\Users\\Student&gt; '
+PASSWORD = "root@localhost's password:"
 SSH=[
  ('ssh root@localhost -p 2222','เปิด PowerShell','macOS / Linux ใช้ Terminal',''),
  ('Password:','รหัสฝึกคือ passwd','พิมพ์แล้วกด Enter',''),
@@ -58,6 +60,14 @@ LAB=[
  ('Launcher   /   Other   /   Terminal','คลิก Terminal','เลื่อนลงไปที่หมวด Other','เลือกไอคอน >_ เพื่อใช้เชลล์')]
 
 CSS+="""
+[data-id="Gpath"] .shell-screen{font-size:30px;line-height:43px}
+.setup .net-controls button[hidden]{display:none}
+.setup .net-controls button[data-net=practice]{background:#112948;color:white;border-color:#112948}
+.setup .shell-screen input{font:inherit;color:inherit;background:transparent;border:0;border-bottom:2px solid #e59a30;outline:0;width:33ch;padding:0}
+.setup .shell-screen .awaiting{visibility:hidden;animation:none}
+.setup .shell-screen .answered{visibility:visible;animation:none}
+.setup .shell-title span.retry{color:#a13b10}
+
 .jp-window{background:white;color:#15263c;border:2px solid #b7c6d5}
 .jp-window .shell-bar{background:#edf2f7;color:#15263c;border-top:5px solid #e77120}
 .jp-window .shell-screen i{color:#006d61}
@@ -90,16 +100,28 @@ def shell(step, jupyter=False):
         return f'<i>root@devtools</i>:<b>{path}</b># '
     def window(title,advice,content,style=''):
         theme=' jp-window' if jupyter else ''
-        source='JupyterLab  /  Terminal' if jupyter else 'SSH'
-        tab='root@devtools: /workspace' if jupyter else 'bash'
+        source='JupyterLab  /  Terminal' if jupyter else 'Windows PowerShell'
+        tab='root@devtools: /workspace' if jupyter else 'SSH  /  localhost:2222'
         return (f'<div class="shell-title">{title}<span>{advice}</span></div>'
                 f'<div class="shell-window{theme}"><div class="shell-bar"><span>{source}</span><span>{tab}</span></div>'
                 f'<div class="shell-screen" style="{style}">{content}</div></div>')
+    if not jupyter:
+        history=PS+SSH[0][0]+'\n'+PASSWORD
+        if step<0:
+            cmd,title,hint,_=SSH[step+len(SSH)]
+            if step==-3:
+                return window(title,'เริ่มจากเครื่องของเรา แล้วกด Enter',
+                    PS+f'<span class="net-command typing">{cmd}</span><span class="caret key-caret"></span>'
+                    +'<span class="result">\n'+PASSWORD+'<span class="caret"></span></span>',
+                    f'--chars:{len(cmd)};--time:{len(cmd)*85}ms')
+            if step==-2:
+                return window(title,'พิมพ์ในเครื่องฝึกเท่านั้น • หน้าจอจะไม่แสดงรหัส',history+'<span class="caret"></span>')
+            return window(title,hint,history+'\n'+prompt('~')+'<span class="caret"></span>')
     if step<0:
         return window('รอให้แท็บ Terminal เปิดขึ้น','เห็น root@devtools แล้ว พิมพ์คำสั่งได้ทันที',
                       prompt('/workspace')+'<span class="caret"></span>')
     cmd,title,_,_=CHECKS[step]
-    rows=[]
+    rows=[] if jupyter else [history+'\n']
     for j,(command,_,_,result) in enumerate(CHECKS[:step+1]):
         prefix=prompt('~' if j==0 and not jupyter else '/workspace')
         if j<step:
@@ -128,27 +150,30 @@ def jupyter(i):
     body+=left(900,280,title,36)+left(900,345,hint,28,MUTED,False)
     return svg(body+line(900,395,1400,395,'#d2f4ec',4)+left(900,460,tip,28,TEAL))
 
-def ssh(i):
-    if i>=len(SSH):
-        return shell(i-len(SSH))
-    cmd,title,hint,_=SSH[i]
-    body=rect(28,24,1400,86,NAVY)+f'<g class="net-command">{left(60,80,cmd,35,"#87f4de")}</g>'
-    body+=rect(28,132,838,425,'#102239')
-    body+=left(59,180,'PowerShell   /   SSH',25,'#a6c7ea')
-    body+=line(59,202,832,202,'#365373',2)
-    lines=[('PS > '+SSH[0][0],'white'),('Password:','#ffca79'),('root@devtools:~#','#8fe9c9')][:i+1]
-    for j,(s,c) in enumerate(lines):
-        body+=('<g class="typed">' if j==len(lines)-1 else '<g>')+left(60,248+40*j,s,28,c)+'</g>'
-    body+=left(910,198,'วิธีที่ 1   /   SSH',30,TEAL)
-    body+=left(910,280,title,36)+left(910,345,hint,28,MUTED,False)
-    explain=['พิมพ์คำสั่งด้านบนแล้วกด Enter','ขณะพิมพ์จะไม่เห็นตัวอักษร','ต่อไปใช้คำสั่งในเครื่องฝึก']
-    return svg(body+line(910,395,1400,395,'#d2f4ec',4)+left(910,460,explain[i],28,TEAL))
+def preview(ssh):
+    first=SSH[0][0] if ssh else LAB[0][0]
+    details='ครั้งแรก ตรวจลายนิ้วมือก่อนตอบ yes  •  รหัสฝึก passwd' if ssh else 'กด + เปิด Launcher แล้วเลือก Other → Terminal'
+    body=''
+    for y,h,name,rows in [
+        (16,152,'1   '+('PowerShell' if ssh else 'เบราว์เซอร์'),[(first,''),('',details)]),
+        (184,191,'2   เข้าโฟลเดอร์',[('cd /workspace',''),('pwd',''),('','/workspace')]),
+        (391,146,'3   ตรวจ Git',[('git --version',''),('','git version 2.56.1')])]:
+        body+=left(35,y+64,name,32,TEAL)+rect(335,y,1090,h,NAVY)
+        for j,(cmd,info) in enumerate(rows):
+            body+=left(375,y+56+j*54,cmd or info,32 if cmd else 28,'white' if cmd else '#ffcc79')
+    return svg(body)
 
-def player(frames):
+def player(frames,guide=None):
+    if guide:
+        frames=[preview(guide=='ssh')]+frames
     body=''.join(f'<div class="net-frame" data-index-case="{i}"{"" if i==0 else " hidden"}>{f}</div>' for i,f in enumerate(frames))
     buttons=''.join(f'<button type="button" data-net="{k}">{s}</button>' for k,s in
                     [('reset','เริ่มใหม่'),('play','หยุดชั่วคราว'),('back','↑ ย้อนขั้น'),('next','↓ ขั้นถัดไป')])
-    return ('<div class="scene-stage devcases network-demo setup" data-delay="3500">'+body+
+    attr=''
+    if guide:
+        attr=f' data-guide="{guide}"'
+        buttons+='<button type="button" data-net="practice">ฝึกพิมพ์เอง</button>'
+    return ('<div class="scene-stage devcases network-demo setup" data-delay="3500"'+attr+'>'+body+
             '<div class="net-controls">'+buttons+'<span class="net-count" aria-live="polite"></span></div></div>')
 
 def setup(out,reg,content,group):
@@ -160,8 +185,8 @@ def setup(out,reg,content,group):
     for sid,title,body,cap,files in [
         ('S80','ลงมือใช้ Git ใน devtools',cover(),'เตรียมเครื่องฝึกสำหรับ LAB 1',['git-lab-intro.png']),
         ('S81','ก่อนเริ่มงาน ให้ตรวจว่า devtools กำลังรันอยู่',player([docker(i) for i in range(3)]),'ตรวจพอร์ต SSH 2222:22 และ JupyterLab 8885:8888  •  Space หยุดหรือเล่นต่อ  •  ↑ ↓ ย้อนหรือเดินทีละขั้น',['setup-docker.png']),
-        ('Gpath','วิธีที่ 1   สาธิต Terminal ผ่าน SSH แล้วตรวจ Git',player([ssh(i) for i in range(len(SSH+CHECKS))]),'ครั้งแรกให้ตรวจลายนิ้วมือเครื่องก่อนตอบ yes  •  รหัส passwd ใช้กับเครื่องฝึก Week 01  •  Space หยุด  •  ↑ ↓ ทีละขั้น',[]),
-        ('Gversion','วิธีที่ 2   จากหน้าเว็บ JupyterLab สู่ Terminal ใน devtools',player([jupyter(i) for i in range(len(LAB)+1+len(CHECKS))]),'ลองทั้งสองทางแล้วเลือกใช้หน้าต่างเดียวต่อได้ ทั้งคู่เข้าถึง /workspace เดียวกัน  •  Space หยุด  •  ↑ ↓ ทีละขั้น',['setup-address.png','setup-launcher.png'])]:
+        ('Gpath','วิธีที่ 1   สาธิต Terminal ผ่าน SSH แล้วตรวจ Git',player([shell(i) for i in range(-len(SSH),len(CHECKS))],'ssh'),'สีขาวคือคำสั่ง สีเหลืองคือคำอธิบายหรือผลตัวอย่าง • ฝึกในสไลด์จำลองโดยไม่ใส่รหัสจริง  •  Space หยุด  •  ↑ ↓ ทีละขั้น',[]),
+        ('Gversion','วิธีที่ 2   จากหน้าเว็บ JupyterLab สู่ Terminal ใน devtools',player([jupyter(i) for i in range(len(LAB)+1+len(CHECKS))],'lab'),'เปิด URL ในเบราว์เซอร์ แล้วพิมพ์คำสั่งใน Terminal • ทั้งสองวิธีใช้ /workspace เดียวกัน  •  Space หยุด  •  ↑ ↓ ทีละขั้น',['setup-address.png','setup-launcher.png'])]:
         out.append(content(sid,group,'LAB 1',group,title,body,cap,no_zoom=True,images=files,
             lab_link=('00_LAB1/README.md#setup','LAB 1'),l_ref='LAB1 setup'))
 
@@ -188,10 +213,12 @@ STEPS={
         ('จะรู้ได้อย่างไรว่าเครื่องฝึกพร้อม','ดูจุดสีเขียวข้างชื่อ ถ้าเป็น Stopped ให้กด Start ถ้าไม่พบให้ล้างตัวกรองก่อนกลับไปตรวจ Week 01'),
         ('สองวิธีนี้ใช้พอร์ตใด','ตรวจ Engine running และสถานะ devtools แล้วชี้พอร์ตฝั่งเครื่องเรา 2222 สำหรับ SSH และ 8885 สำหรับ JupyterLab')],
     'Gpath':[
+        ('เริ่มพิมพ์ที่ไหน','อ่านคำสั่งทั้งหมดก่อน กดดูเดโมเพื่อเล่นต่อเนื่อง หรือฝึกพิมพ์เองแล้วกด Enter ขั้นรหัสผ่านให้กดขั้นถัดไปโดยไม่พิมพ์รหัสจริง'),
         ('ต้องพิมพ์ที่ไหน','เริ่มที่ PowerShell หรือ Terminal ของเครื่องเรา localhost คือเครื่องนี้ และ -p 2222 เลือกพอร์ตที่ Docker เปิดไว้'),
         ('พิมพ์แล้วไม่เห็นอะไร ผิดปกติไหม','ตรวจลายนิ้วมือก่อนตอบ yes ในครั้งแรก เมื่อถามรหัสผ่านให้พิมพ์ passwd แล้วกด Enter หน้าจอจะไม่แสดงรหัส'),
         ('รู้ได้อย่างไรว่าอยู่ในเครื่องฝึกแล้ว','ดู prompt ที่มี root@devtools พิมพ์เฉพาะคำสั่งหลัง #')]+CHECK_NOTES,
     'Gversion':[
+        ('คำสั่งใดเหมือนวิธีแรก','เปิด URL ในเบราว์เซอร์แทน SSH จากนั้นใช้ cd, pwd และ git --version เหมือนกัน โหมดฝึกพิมพ์เริ่มที่ Terminal หลังเปิด Launcher แล้ว'),
         ('ต้อง SSH ก่อนเปิดเว็บไหม','เข้าได้โดยตรงเมื่อ devtools รันอยู่ ลองเปิด http://localhost:8885/lab ในเบราว์เซอร์ของเครื่องที่รัน Docker'),
         ('ถ้าเห็นไฟล์เดิมแทน Launcher ต้องทำอย่างไร','กด + สีฟ้าเหนือรายการไฟล์ทางซ้ายเพื่อเปิดแท็บ Launcher ถ้ามีแท็บอยู่แล้วให้เลือกแท็บนั้น'),
         ('จะพิมพ์คำสั่งเชลล์ที่ไหน','ในหมวด Other ให้คลิก Terminal สังเกตว่าไอคอนอยู่คนละหมวดกับ Notebook และ Console'),

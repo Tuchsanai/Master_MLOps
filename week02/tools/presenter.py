@@ -120,7 +120,7 @@ JS="""
  toggle.onclick=()=>show(true);
  el('notesHide').onclick=()=>show(false);
  document.addEventListener('keydown',e=>{
-   if(e.ctrlKey||e.metaKey||e.altKey||document.body.classList.contains('ov')||document.querySelector('#lb.on'))return;
+   if(e.target.tagName==='INPUT'||e.ctrlKey||e.metaKey||e.altKey||document.body.classList.contains('ov')||document.querySelector('#lb.on'))return;
    if(e.code==='KeyN'||e.key.toLowerCase()==='n'||(e.key==='Escape'&&!pane.hidden)){
      e.preventDefault();e.stopImmediatePropagation();if(!e.repeat)show(pane.hidden);
    }else if((e.key==='Enter'||e.key===' ')&&e.target.matches?.('#notesHide,#notesToggle')){
