@@ -2196,11 +2196,12 @@ APP_JS = r"""
     if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA' || e.ctrlKey || e.metaKey || e.altKey) return;
     const k = e.key;
     const demo=slides[cur].querySelector('.network-demo');
-    if(demo && k===' ' && !document.body.classList.contains('ov') && !lb.classList.contains('on')){
+    if(demo?.togglePlay && k===' ' && !document.body.classList.contains('ov') && !lb.classList.contains('on')){
       e.preventDefault();
       if(!e.repeat)demo.togglePlay();
       return;
     }
+    if (k===' ' && e.target.closest?.('.git-guide button')) return;
     if (e.target.closest?.('.copy-btn,.dev-controls button,.net-controls button,.local-console button,.git-settings button,#fileSwap') && (k === 'Enter' || k === ' ')) return;
     if (e.repeat && slides[cur].querySelector('.dev-frame')) return;
     if (lb.classList.contains('on')) {

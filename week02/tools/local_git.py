@@ -28,14 +28,14 @@ CSS += """
 .pair-demo .local-take strong{font-size:29px}
 .pair-demo .local-console,.pair-demo .shell-window{position:absolute;top:130px;width:698px;height:426px;margin:0}
 .pair-demo .local-console{left:20px;padding:16px 22px}
-.pair-demo .local-list{font:24px/34px var(--mono)}
+.pair-demo .local-list{font:24px/32px var(--mono)}
 .pair-demo .local-list strong{display:block;color:#ffd294;font:600 23px/34px var(--font);margin-top:10px}
 .pair-demo .local-console header{font-size:22px;padding-bottom:12px}
 .pair-demo .shell-window{right:20px;border:2px solid #00786e}
 .pair-demo .shell-title{height:65px;background:#006c63;color:#fff;font-size:22px;padding:0 18px}
 .pair-demo .shell-title span{font-size:21px;color:#fff}
 .pair-demo .shell-title .retry{color:#fff3a8}
-.pair-demo .shell-screen{font:22px/35px var(--mono);padding:16px 20px}
+.pair-demo .shell-screen{font:22px/34px var(--mono);padding:16px 20px}
 .pair-demo .shell-screen .reply{color:#ffda91}
 .pair-demo .shell-screen input{width:29ch;font:inherit;color:white;border:none;border-bottom:2px solid #ffda91;background:transparent}
 .editing .pair-demo .net-controls button:not([data-net=practice],[data-net=reset]),
@@ -49,7 +49,7 @@ CASES=[
  ('Init','สร้าง repo ในเครื่อง แล้วตรวจไฟล์และสาขาแรก','devtools',
   ['$ cd /workspace','$ mkdir git-local','$ cd git-local','$ git init',
    'Initialized empty Git repository in','/workspace/git-local/.git/',
-   '$ ls -la','drwxr-xr-x 6 root root 4096 Dec 14 13:52 .git','$ git status','On branch main','No commits yet','$ git branch --show-current','main'],
+   '$ ls -la','drwxr-xr-x 6 root root 4096 Dec 14 13:52 .git','$ git status','On branch main','No commits yet','$ git branch','$ git branch --show-current','main'],
   'git init สร้างที่เก็บประวัติในโฟลเดอร์งาน  •  git status ตรวจสถานะและสาขา',
   'ใช้ cd เข้าโฟลเดอร์และ mkdir สร้างโฟลเดอร์ใหม่ จากนั้นใช้ ls -la ดูรายละเอียด (-l) รวมชื่อที่ซ่อนอยู่ (-a) เช่น .git',
   'ผลย่อ • ถ้ามี git-local อยู่แล้วให้ใช้ชื่อใหม่ • No commits yet คือยังไม่มีรุ่นที่บันทึก • ↑ ↓ เลื่อนทีละคำสั่ง',
@@ -140,7 +140,7 @@ def paired_terminal(lines,lesson,explain):
     frames=[]
     history=''
     path='~'
-    hints=['เข้าโฟลเดอร์รวมงาน','สร้างโฟลเดอร์ใหม่','เข้าโฟลเดอร์งาน','สร้างที่เก็บประวัติ','ดูรายการที่ซ่อนอยู่','อ่านสถานะของงาน','ดูชื่อสาขาปัจจุบัน']
+    hints=['เข้าโฟลเดอร์รวมงาน','สร้างโฟลเดอร์ใหม่','เข้าโฟลเดอร์งาน','สร้างที่เก็บประวัติ','ดูรายการที่ซ่อนอยู่','อ่านสถานะของงาน','ยังไม่มี commit รายการจึงว่าง','ดูชื่อสาขาปัจจุบัน']
     for step,((cmd,output),hint) in enumerate(zip(chunks,hints,strict=True)):
         if step==4:
             history=''  # Start the status section at the current prompt.
@@ -157,7 +157,7 @@ def paired_terminal(lines,lesson,explain):
     rows=''.join(('<strong>1　สร้าง repo</strong>' if j==0 else '<strong>2　ตรวจไฟล์และสาขา</strong>' if j==4 else '')+
                  f'<div><span class="prompt">$ </span>{escape(cmd)}</div>' for j,(cmd,_) in enumerate(chunks))
     reference=('<div class="local-console"><header>Terminal · devtools'
-               f'<button class="copy-btn" data-copy="{escape(commands)}" type="button">คัดลอกทั้ง 7 คำสั่ง</button></header>'
+               f'<button class="copy-btn" data-copy="{escape(commands)}" type="button">คัดลอกทั้ง 8 คำสั่ง</button></header>'
                f'<div class="local-list">{rows}</div></div>')
     header=f'<div class="local-take"><strong>{lesson}</strong>{explain}</div>'
     demo=lab_setup.player(frames,practice=True,delay=3950)

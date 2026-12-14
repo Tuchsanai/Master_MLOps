@@ -200,10 +200,10 @@
     "id": "Goffline",
     "badge": "Week 02",
     "group": "02 · เริ่มใช้ Git ในเครื่อง",
-    "title": "เริ่มใช้ Git ในเครื่อง",
+    "title": "เริ่มใช้ Git ในเครื่องด้วย 3 คำสั่ง",
     "scene_step": "",
     "images": [
-      "git-local-start.png"
+      "git-commands.png"
     ],
     "l_ref": "Week02 offline"
   },

@@ -218,6 +218,20 @@ JS=r"""
    const btn=k=>stage.querySelector('[data-net="'+k+'"]');
    const last=frames.length-1;
    const slide=stage.closest('.slide');
+   if(stage.classList.contains('git-guide')){
+     const tabs=Array.from(stage.querySelectorAll('[data-guide]'));
+     let current=0;
+     function selectTopic(index){
+       current=Math.max(0,Math.min(last,index));
+       frames.forEach((f,i)=>{f.hidden=i!==current});
+       tabs.forEach((b,i)=>b.setAttribute('aria-pressed',String(current===i)));
+       stage.querySelector('.net-count').textContent=(current+1)+' / '+frames.length;
+     }
+     tabs.forEach((b,i)=>b.onclick=()=>selectTopic(i));
+     stage.stepFrame=delta=>selectTopic(current+delta);
+     selectTopic(0);
+     continue;
+   }
    // Allow more reading time for two-version transfers, feature code and integration.
    const focusSteps=new Set([2,3,5,8,10,11,12,13,15]);
    const duration=n=>Number(frames[n].dataset.ms)||(focusSteps.has(n+1)?2000:1500);

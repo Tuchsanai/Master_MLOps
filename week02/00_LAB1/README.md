@@ -158,6 +158,7 @@ git init
 ```bash
 ls -la
 git status
+git branch
 git branch --show-current
 ```
 

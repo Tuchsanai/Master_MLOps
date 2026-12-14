@@ -1,11 +1,12 @@
 """Week 01 walkthrough using the slide 7 player."""
 from html import escape
 import iris_demo
+import git_guide
 from git_intro import label, rect, line, svg, NAVY, TEAL, MUTED
 
-CSS = """
-:is([data-id="S80"],[data-id="Gconfig"],[data-id="GlocalReview"],[data-id="GlabStart"],[data-id="Goffline"]) .stage-wrap,:is([data-id="S80"],[data-id="Gconfig"],[data-id="GlocalReview"],[data-id="GlabStart"],[data-id="Goffline"]) .scene-stage{inset:0;width:1600px;height:900px;border-radius:0;z-index:9}
-:is([data-id="S80"],[data-id="Gconfig"],[data-id="GlocalReview"],[data-id="GlabStart"],[data-id="Goffline"]) .hd,:is([data-id="S80"],[data-id="Gconfig"],[data-id="GlocalReview"],[data-id="GlabStart"],[data-id="Goffline"]) .caption-box{visibility:hidden}
+CSS = git_guide.CSS + """
+:is([data-id="S80"],[data-id="Gconfig"],[data-id="GlocalReview"],[data-id="GlabStart"]) .stage-wrap,:is([data-id="S80"],[data-id="Gconfig"],[data-id="GlocalReview"],[data-id="GlabStart"]) .scene-stage{inset:0;width:1600px;height:900px;border-radius:0;z-index:9}
+:is([data-id="S80"],[data-id="Gconfig"],[data-id="GlocalReview"],[data-id="GlabStart"]) .hd,:is([data-id="S80"],[data-id="Gconfig"],[data-id="GlocalReview"],[data-id="GlabStart"]) .caption-box{visibility:hidden}
 @media(prefers-reduced-motion:no-preference){
 .setup .net-frame:not([hidden]) .pointer{animation:aim .7s ease-out both}
 @keyframes aim{from{transform:translate(68px,40px)}to{transform:translate(0,0)}}
@@ -320,6 +321,7 @@ STEPS={
         ('user.email ใช้อีเมลไหน','ใช้ที่อยู่ที่ต้องการให้ปรากฏใน commit เช่นอีเมล noreply ของ GitHub'),
         ('ชื่อที่บันทึกตรงไหม','--get อ่านค่ากลับโดยไม่เปลี่ยนค่า ลองเทียบกับชื่อที่เพิ่งพิมพ์'),
         ('ตั้งค่าครบหรือยัง','ตรวจว่ามี main ชื่อ และอีเมลครบแล้ว --global มีผลกับผู้ใช้ในคอนเทนเนอร์นี้ โดยแต่ละ repo อาจมีค่าของตัวเอง')],
+    'Goffline':git_guide.NOTES,
     'LocalInit':[
         ('ตอนนี้อยู่ที่ไหน','cd /workspace เข้าโฟลเดอร์รวมงานใน devtools'),
         ('mkdir ทำอะไร','สร้างโฟลเดอร์ git-local หากเคยสร้างแล้วให้ใช้ชื่อใหม่ตลอดแบบฝึก'),
@@ -327,6 +329,7 @@ STEPS={
         ('git init สร้างอะไร','สร้างโฟลเดอร์ซ่อน .git ภายใน git-local สำหรับเก็บประวัติในเครื่อง'),
         ('ทำไมใช้ ls -la','-l ดูรายละเอียด -a รวมชื่อที่ขึ้นต้นด้วยจุด ในภาพยกเฉพาะบรรทัด .git'),
         ('git status บอกอะไร','ดูชื่อสาขาและตรวจว่ายังไม่มี commit แรก'),
+        ('git branch แสดงอะไร','แสดงรายชื่อสาขาในเครื่อง แต่ตอนนี้ยังไม่มี commit จึงยังไม่มีรายชื่อ'),
         ('ก่อน commit แรกดูชื่อสาขาได้ไหม','ได้ด้วย git branch --show-current ส่วน git branch อย่างเดียวอาจยังไม่แสดงรายการ')],
     'LocalLaunch':list(iris_demo.STEPS),
     'S81':[
