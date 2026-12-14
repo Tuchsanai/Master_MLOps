@@ -2315,18 +2315,13 @@ body.notes-on #notesToggle{display:none}
 .trackgit.tg-ml:not(.tg-full) .new-commit{animation:popCommit .58s ease-out}
 @keyframes popCommit{from{opacity:0;transform:translateX(-22px) scale(.86)}to{opacity:1;transform:none}}
 }
-.pair-path{height:250px;margin:4px 0 10px;display:grid;grid-template-columns:1fr 130px 1fr;align-items:center}
-.pair-card{display:flex;align-items:center;gap:24px;border-radius:18px;padding:28px;background:#edf2ff;--pair:#415aab}
-.pair-card:last-child{background:#fff1df;--pair:#ae500d}
-.pair-card b{background:var(--pair);border-radius:50%;display:grid;place-items:center;width:76px;height:76px;font:700 38px var(--mono);color:white}
-.pair-card strong{font-size:30px}
-.pair-card em{font:700 24px var(--mono);color:#006457;background:#d3f6ea;padding:3px 16px;border-radius:8px}
-.pair-card code{display:block;color:var(--pair);font:600 26px/1.8 var(--mono);white-space:pre}
-.pair-card span{font-size:25px}
-.pair-next{font:86px Arial;text-align:center;color:#415aab}
+.trackgit.commit-pair .tg-history{justify-content:center;align-items:center}
+.trackgit.commit-pair .tg-node{flex:0 0 29%;padding-top:10px}
+.trackgit.commit-pair .tg-node:nth-child(2){--ink:#ae500d}
 @media(prefers-reduced-motion:no-preference){
-html:not(.no-anim) .active .pair-next{animation:tgReveal .35s .35s both}
-html:not(.no-anim) .active .pair-card:last-child{animation:tgReveal .45s .65s both}
+html:not(.no-anim) .active .commit-pair .tg-node:first-child::before,
+html:not(.no-anim) .active .commit-pair .tg-node:first-child::after{animation:tgReveal .35s .35s both}
+html:not(.no-anim) .active .commit-pair .tg-node:last-child{animation:tgReveal .45s .65s both}
 }
 </style>
 </head>
@@ -3258,11 +3253,7 @@ nothing to commit, working tree clean</pre></div></div></div>
       <div class="stage-wrap no-zoom">
         <div class="scene-stage trackgit commit-pair">
 <div class="tg-top"><b>git-local/　·　main</b><span>ผลจากหน้า 31　·　ไม่ต้องรันคำสั่งซ้ำ</span></div>
-<div class="pair-path">
-<div class="pair-card"><b>1</b><div><strong>Commit แรก</strong><code>4dfab2d　Add Iris script</code><span>สร้าง train.py</span></div></div>
-<div class="pair-next">→</div>
-<div class="pair-card"><b>2</b><div><strong>Commit ที่ 2　<em>main</em></strong><code>2972deb　Add config and README</code><span>เพิ่ม config.py และ README.md</span></div></div>
-</div><div class="tg-bottom"><div class="tg-console"><div class="tg-label">คำสั่ง · รันตามลำดับ</div><div class="tg-line"><code>$ git commit -m &quot;Add config and README&quot;</code><button class="copy-btn" type="button" data-copy="git commit -m &quot;Add config and README&quot;">คัดลอก</button></div><div class="tg-line"><code>$ git status</code><button class="copy-btn" type="button" data-copy="git status">คัดลอก</button></div><p>main ชี้ไปที่ 2972deb และไม่มีงานค้าง</p></div><div class="tg-console tg-terminal"><small>$ git commit -m &quot;Add config and README&quot;</small><pre>[main 2972deb] Add config and README
+<div class="tg-history"><div class="tg-node"><b aria-label="Commit 1">1</b><code>4dfab2d</code><code>Add Iris script</code><code>Parent · ไม่มี</code></div><div class="tg-node"><b aria-label="Commit 2">2</b><span>main</span><code>2972deb</code><code>Add config and README</code><code>Parent · 4dfab2d</code></div></div><div class="tg-bottom"><div class="tg-console"><div class="tg-label">คำสั่ง · รันตามลำดับ</div><div class="tg-line"><code>$ git commit -m &quot;Add config and README&quot;</code><button class="copy-btn" type="button" data-copy="git commit -m &quot;Add config and README&quot;">คัดลอก</button></div><div class="tg-line"><code>$ git status</code><button class="copy-btn" type="button" data-copy="git status">คัดลอก</button></div><p>main ชี้ไปที่ 2972deb และไม่มีงานค้าง</p></div><div class="tg-console tg-terminal"><small>$ git commit -m &quot;Add config and README&quot;</small><pre>[main 2972deb] Add config and README
  2 files changed, 4 insertions(+)
  create mode 100644 README.md
  create mode 100644 config.py</pre><small>$ git status</small><pre>On branch main
