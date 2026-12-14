@@ -1,7 +1,8 @@
 """Week 02 teaching order. Keep original scene IDs for cross-references."""
 from html import escape
+import lab_setup
 
-CSS = """
+CSS = lab_setup.CSS + """
 [data-id="S01"] .dark-scrim{background:none}
 [data-id="S01"] .dark-content{top:196px;width:735px;gap:28px}
 [data-id="S01"] .dark-title{font-size:78px;line-height:1.22}
@@ -54,30 +55,29 @@ def sequence(slides,reg,content,split):
     from git_intro import intro
     out.extend(intro(slides,reg,content))
     group('02 · LAB 1 เริ่มใช้ Git ครั้งแรก')
-    take(81)
-    term('path','เริ่มจากดูว่าเราพิมพ์คำสั่งอยู่ที่ไหน','หลังเข้า SSH แล้ว ให้พิมพ์ทีละบรรทัด',['$ cd /workspace','$ pwd','/workspace'],
-         'cd พาเราเข้าโฟลเดอร์ที่ต้องการ ส่วน pwd บอกตำแหน่งปัจจุบัน','พิมพ์เฉพาะข้อความหลัง $ แล้วกด Enter • บรรทัดสีเหลืองคือผลที่ควรเห็น')
-    term('version','ใน devtools มี Git พร้อมใช้หรือยัง','ถาม Git ว่าเป็นรุ่นไหน',['$ git --version','git version 2.56.1'],
-         'ถ้าเห็นเลขรุ่น แสดงว่าเรียก Git ได้แล้ว เลขรุ่นของคุณอาจต่างจากตัวอย่าง',
-         'ถ้าเห็น command not found ให้ตรวจว่าเข้า devtools ของ Week 01 แล้ว ก่อนทำขั้นต่อไป',cmd='git --version')
+    lab_setup.setup(out,reg,content,current)
     pair('config','git config คืออะไร','ก่อนบันทึกงาน Git ต้องรู้ว่าใครเป็นผู้เขียน',
          ('git config','ใช้ตั้งค่าหรืออ่านค่าของ Git เช่น ชื่อผู้เขียน (user.name) และอีเมล (user.email) ที่จะติดไปกับ commit'),
          ('--global','ตั้งค่าเริ่มต้นให้ผู้ใช้คนนี้ใน devtools ใช้ได้กับทุก repo ที่ไม่ได้ตั้งค่าทับไว้เฉพาะโปรเจกต์'),
          'ตั้งครั้งเดียวใน devtools ส่วนตัว • ถ้าสร้าง container ใหม่ ให้ตรวจค่าอีกครั้ง • ยังไม่ต้องเข้าสู่ระบบ GitHub')
-    for k,label,v,reason,cap in [
-        ('name','ชื่อผู้เขียน','Somchai Student','ชื่อที่อยู่ในเครื่องหมายคำพูดจะปรากฏในประวัติงาน ใช้ชื่อที่ทีมรู้จักได้','ชื่อนี้ต่างจาก Username ที่ใช้เข้า GitHub และมีเว้นวรรคได้'),
-        ('email','อีเมลผู้เขียน','student@example.com','เมื่อ push คนที่อ่านประวัติได้จะเห็นอีเมลนี้ หากต้องการความเป็นส่วนตัว ให้ใช้ noreply จาก GitHub → Settings → Emails','หากต้องการให้ GitHub เชื่อม commit กับโปรไฟล์ ให้ใช้อีเมลที่ผูกกับบัญชีหรือ noreply ของคุณ')]:
-        term(k,'ตั้ง'+label+' แล้วอ่านค่ากลับมาตรวจ','เปลี่ยน '+v+' เป็นข้อมูลของคุณก่อนกด Enter',
-             [f'$ git config --global user.{k} "{v}"',f'$ git config --global --get user.{k}',v],
-             reason,'บรรทัดแรกมักไม่มีข้อความตอบกลับ • --get อ่านค่าที่ตั้งไว้ • '+cap)
+    page('name','ตั้งชื่อและอีเมลผู้เขียน แล้วตรวจทั้งสองค่า',lab_setup.author(),
+         'แทนข้อมูลตัวอย่างด้วยชื่อและอีเมลของคุณ พิมพ์เฉพาะคำสั่งหลัง $ แล้วตรวจผลสีเหลืองให้ตรงกัน')
     term('branch','ทำไมจึงเห็นชื่อ main','branch คือสายงานที่มีประวัติของตัวเอง',['$ git config --global init.defaultBranch main','$ git config --global --get init.defaultBranch','main'],
          'ค่านี้ใช้เมื่อเริ่ม repo ใหม่ด้วย git init ในเครื่อง ส่วน git clone จะตามสาขาเริ่มต้นของ repo บน GitHub',
          'สำหรับ LAB นี้ เราจะสร้าง repo บน GitHub พร้อม README.md แล้วใช้ git clone')
-    term('cache','ให้ Git จำข้อมูลยืนยันตัวตนได้นานแค่ไหน','ตั้งล่วงหน้าใน devtools ส่วนตัว',['$ git config --global credential.helper "cache --timeout=14400"','$ git config --global --get credential.helper','cache --timeout=14400'],
-         'helper เป็นตัวช่วยจำข้อมูลในหน่วยความจำหลังยืนยันสำเร็จ 14,400 วินาทีเท่ากับ 4 ชั่วโมง',
+    pair('email','ชื่อในประวัติงานกับสิทธิ์บน GitHub ต่างกันอย่างไร','เมื่อตั้งชื่อและอีเมลแล้ว เราเข้า repo ส่วนตัวได้เลยไหม',
+         ('ใครเขียนงาน','Git ใช้ user.name และ user.email ระบุผู้เขียนใน commit ผู้ที่อ่านประวัติจะเห็นอีเมลนี้ด้วย'),
+         ('ใครเข้าถึงงานได้','GitHub ตรวจบัญชีและสิทธิ์เข้าถึง repo ในแล็บนี้เราจะใช้ Personal Access Token (PAT) เมื่อเชื่อมต่อผ่าน HTTPS'),
+         'หากต้องการเก็บอีเมลส่วนตัวไว้ ให้ใช้ที่อยู่ noreply จาก GitHub → Settings → Emails')
+    term('cache','ทางเลือกสำหรับเครื่องส่วนตัว ให้ Git จำข้อมูลชั่วคราว','ใช้เฉพาะ devtools ส่วนตัว ถ้าบรรทัดแรกแสดงตัวช่วยเดิม ให้ข้ามการตั้งค่า',['$ git config --show-origin --get-all credential.helper','$ git config --global credential.helper "cache --timeout=14400"','$ git config --global --get credential.helper','cache --timeout=14400'],
+         'cache จำข้อมูลในหน่วยความจำ 4 ชั่วโมงหลังยืนยันสำเร็จ เวลานี้มีผลเฉพาะ cache',
          'ขั้นนี้ยังไม่ใส่ token • หมดเวลาแล้ว Git อาจถามอีกครั้ง • อายุของ PAT บน GitHub แยกจากเวลาใน cache','setup')
-    slides[83].update(badge='LAB 1 · เตรียม',lab_link=('00_LAB1/README.md#setup','LAB 1 · ตั้งค่า Git'))
-    take(84)
+    out.append(content('S84',current,'LAB 1',current,'พร้อมเริ่มงานบน GitHub หรือยัง',
+        '<div class="scene-stage first"><div class="question">ลองสลับจาก SSH ไปที่ Terminal ใน JupyterLab แล้วตรวจอีกครั้ง</div>'
+        '<div class="term"><b>$</b> cd /workspace\n<b>$</b> pwd\n<b>$</b> git --version\n<b>$</b> git config --global --get user.name\n<b>$</b> git config --global --get user.email</div>'
+        '<div class="why">ควรได้ /workspace เลขรุ่น Git และข้อมูลผู้เขียนชุดเดียวกันทั้งสองทาง</div></div>',
+        'ถ้าค่าต่างกัน ให้ตรวจว่าทั้งสองหน้าต่างใช้ผู้ใช้เดียวกันใน devtools ตัวเดียวกัน',no_zoom=True,
+        lab_link=('00_LAB1/README.md#setup','LAB 1'),l_ref='LAB1 setup'))
     group('03 · LAB 1 ก สร้างที่เก็บโค้ดบน GitHub')
     pair('access','ใครควรเห็นโค้ดคัดแยกคำร้องลูกค้า','เปรียบเทียบการอ่าน repo บน GitHub ผ่าน HTTPS',
          ('Public','ทุกคนอ่านโค้ดได้ โดยทั่วไป clone ได้ทันทีโดยไม่ต้องใช้ token เหมาะกับตัวอย่างที่ตั้งใจเผยแพร่'),
@@ -119,7 +119,8 @@ def sequence(slides,reg,content,split):
     take(*range(67,77))
     group('13 · สรุปหลักฐานจากทั้งสาม LAB')
     take(99,100,101)
-    assert all(out.count(s)==1 for s in slides if s['id'] not in {'S05','S06','S07','S08','S09','S10','S14'})
+    ids=[s["id"] for s in out]
+    assert all(ids.count(s["id"])==1 for s in slides if s['id'] not in {'S05','S06','S07','S08','S09','S10','S14'})
     for s in out:
         if s['id'] in {'Gstatus','Gtest','Gremote','Gpush','Gpeer','Gfetch','Gpull','GanimateRemote','Grecap'}:
             s['demo_tag']='จำลอง GitHub ด้วย bare repo'

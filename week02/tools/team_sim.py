@@ -220,7 +220,7 @@ JS="""
    const slide=stage.closest('.slide');
    // Allow more reading time for two-version transfers, feature code and integration.
    const focusSteps=new Set([2,3,5,8,10,11,12,13,15]);
-   const duration=n=>focusSteps.has(n+1)?2000:1500;
+   const duration=n=>Number(stage.dataset.delay)||(focusSteps.has(n+1)?2000:1500);
    let at=0, timer=null, due=0, remaining=duration(0), active=false;
    function controls(){
      btn('back').disabled=at===0;
@@ -262,13 +262,20 @@ JS="""
    btn('back').onclick=()=>stage.stepFrame(-1);
    btn('next').onclick=()=>stage.stepFrame(1);
    btn('reset').onclick=()=>show(0,timer!==null);
-   btn('merge').onclick=()=>show(10);
-   btn('summary').onclick=()=>show(last);
+   if(btn('merge'))btn('merge').onclick=()=>show(10);
+   if(btn('summary'))btn('summary').onclick=()=>show(last);
+   let suspended=false;
    function sync(){
      const on=slide.classList.contains('active');
-     if(on&&!active)show(0,true);
-     active=on;
-     if(!on||document.hidden||document.body.classList.contains('ov'))pause();
+     if(!on){active=false;suspended=false;pause();return}
+     if(document.hidden||document.body.classList.contains('ov')){
+       if(timer!==null){suspended=true;pause()}
+       return;
+     }
+     if(!active)show(0,true);
+     else if(suspended)play();
+     active=true;
+     suspended=false;
    }
    const observer=new MutationObserver(sync);
    observer.observe(slide,{attributes:true,attributeFilter:['class']});

@@ -1,0 +1,132 @@
+"""Week 01 walkthrough using the slide 7 player."""
+from git_intro import label, rect, line, svg, NAVY, TEAL, MUTED
+
+CSS = """
+[data-id="S80"] .stage-wrap,[data-id="S80"] .scene-stage{inset:0;width:1600px;height:900px;border-radius:0;z-index:9}
+[data-id="S80"] .hd,[data-id="S80"] .caption-box{visibility:hidden}
+@media(prefers-reduced-motion:no-preference){
+.setup .net-frame:not([hidden]) .pointer{animation:aim .7s ease-out both}
+@keyframes aim{from{transform:translate(68px,40px)}to{transform:translate(0,0)}}
+.setup .net-frame:not([hidden]) .typed{animation:historyReveal .45s ease-out both}
+.setup.paused .net-frame:not([hidden]) :is(.typed,.pointer){animation-play-state:paused}
+}
+"""
+
+def left(x,y,s,size=30,c=NAVY,b=True):
+    return label(x,y,s,size,c,b,'start')
+
+def cover():
+    return ('<div class="scene-stage"><svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" font-family="Leelawadee UI, Tahoma, sans-serif">'
+            '<image data-asset="labIntro" width="1600" height="900" preserveAspectRatio="xMidYMid slice"/>'
+            +line(95,205,185,205,'#62eed8',7)
+            +left(94,277,'WEEK 02    /    LAB 1',32,'#7ff4df')
+            +left(88,410,'ลงมือใช้ Git',92,'white')
+            +left(90,518,'ใน devtools',80,'#7ff4df')
+            +left(95,638,'เข้าเครื่องฝึก  •  ตรวจ Git',36,'white',False)
+            +left(95,702,'ตั้งชื่อและอีเมลก่อนบันทึกงาน',36,'white',False)
+            +'</svg></div>')
+
+def screen(key,x,y,w,h,px,py):
+    return (f'<image data-asset="{key}" x="{x}" y="{y}" width="{w}" height="{h}" preserveAspectRatio="none"/>'
+            f'<g transform="translate({px} {py})"><g class="pointer"><circle r="22" fill="#ffb128" opacity=".55"/>'
+            '<path d="M0 0 L10 45 L18 31 L30 48 L39 42 L27 25 L44 24 Z" fill="#10253e" stroke="white" stroke-width="3"/></g></g>')
+
+def docker(i):
+    x,y=[(108,137),(320,287),(81,434)][i]
+    body=screen('setupDocker',30,62,1088,386,x,y)
+    for j,(a,b) in enumerate([('Containers','เปิด Docker Desktop'),('devtools','จุดเขียว = รันอยู่'),('Engine running','ระบบพร้อมใช้งาน')]):
+        top=65+j*134
+        body+=rect(1130,top,305,117,TEAL if i==j else '#edf5f6')
+        body+=left(1148,top+45,str(j+1)+'  '+a,26,'white' if i==j else NAVY)
+        body+=left(1148,top+90,b,24,'white' if i==j else MUTED,False)
+    return svg(body+rect(28,468,1400,94,NAVY)+label(728,527,[
+        'ค้นหา devtools ในรายการ Containers แล้วดูสถานะข้างชื่อ',
+        'ถ้าเป็น Stopped ให้กด ▶ Start   •   ถ้าไม่พบ ให้กลับไปสร้างตาม Week 01',
+        'เมื่อ devtools รันแล้ว ลองเข้าได้สองทาง     SSH หน้า 10     หรือ     JupyterLab หน้า 11'][i],30,'white'))
+
+CHECKS=[
+ ('cd /workspace','เข้าโฟลเดอร์ฝึก','เก็บงานแล็บไว้ที่เดียวกัน',''),
+ ('pwd','ตรวจตำแหน่ง','ผลต้องเป็น /workspace','/workspace'),
+ ('git --version','ตรวจว่าเรียก Git ได้','เลขรุ่นอาจต่างกันได้','git version 2.56.1')]
+SSH=[
+ ('ssh root@localhost -p 2222','เปิด PowerShell','macOS / Linux ใช้ Terminal',''),
+ ('Password:','รหัสฝึกคือ passwd','พิมพ์แล้วกด Enter',''),
+ ('root@devtools:~#','เข้ามาใน devtools แล้ว','ดูชื่อหลังเครื่องหมาย @','')]
+LAB=[
+ ('http://localhost:8885/lab','เปิดเบราว์เซอร์','ถ้าไม่เห็น Launcher ให้กด +',''),
+ ('Launcher   /   Other   /   Terminal','คลิก Terminal','เลือกในหมวด Other','')]
+
+def route(ssh,i):
+    start=SSH if ssh else LAB
+    cmd,title,hint,_=(start+CHECKS)[i]
+    body=rect(28,24,1400,86,NAVY)+f'<g class="net-command">{left(60,80,cmd,35,"#87f4de")}</g>'
+    if not ssh and i<2:
+        body+='<svg x="45" y="125" width="795" height="437" viewBox="'+('12 0 414 228' if i==0 else '93 142 414 228')+'" overflow="hidden">'
+        body+=screen('setupLauncher' if i else 'setupAddress',0,0,640,424,*[(115,36),(226,311)][i])+'</svg>'
+    else:
+        body+=rect(28,132,838,425,'#102239')
+        body+=left(59,180,'PowerShell   /   SSH' if ssh else 'JupyterLab   /   Terminal',25,'#a6c7ea')
+        body+=line(59,202,832,202,'#365373',2)
+        lines=[('PS > '+SSH[0][0],'white'),('Password:','#ffca79'),('root@devtools:~#','#8fe9c9')][:i+1] if ssh else [('root@devtools','#8fe9c9')]
+        for command,_,_,result in CHECKS[:max(0,i-len(start)+1)]:
+            lines.append(('# '+command,'white'))
+            if result:
+                lines.append((result,'#ffca79'))
+        for j,(s,c) in enumerate(lines):
+            body+=('<g class="typed">' if j==len(lines)-1 else '<g>')+left(60,248+40*j,s,28,c)+'</g>'
+    body+=left(910,198,'วิธีที่ 1   /   SSH' if ssh else 'วิธีที่ 2   /   JupyterLab',30,TEAL)
+    body+=left(910,280,title,36)+left(910,345,hint,28,MUTED,False)
+    explain=['พิมพ์คำสั่งด้านบนแล้วกด Enter','ขณะพิมพ์จะไม่เห็นตัวอักษร','ต่อไปใช้คำสั่งในเครื่องฝึก'] if ssh else ['ใช้พอร์ต 8885 ของ Week 01','จะได้เชลล์ใน devtools']
+    explain+=['cd ใช้เปลี่ยนโฟลเดอร์','pwd แสดงโฟลเดอร์ปัจจุบัน','เห็น git version แล้วไปต่อได้']
+    return svg(body+line(910,395,1400,395,'#d2f4ec',4)+left(910,460,explain[i],28,TEAL))
+
+def player(frames):
+    body=''.join(f'<div class="net-frame" data-index-case="{i}"{"" if i==0 else " hidden"}>{f}</div>' for i,f in enumerate(frames))
+    buttons=''.join(f'<button type="button" data-net="{k}">{s}</button>' for k,s in
+                    [('reset','เริ่มใหม่'),('play','หยุดชั่วคราว'),('back','↑ ย้อนขั้น'),('next','↓ ขั้นถัดไป')])
+    return ('<div class="scene-stage devcases network-demo setup" data-delay="3500">'+body+
+            '<div class="net-controls">'+buttons+'<span class="net-count" aria-live="polite"></span></div></div>')
+
+def setup(out,reg,content,group):
+    for key,file,ai in [('labIntro','git-lab-intro.png',True),('setupDocker','setup-docker.png',False),('setupLauncher','setup-launcher.png',False),('setupAddress','setup-address.png',False)]:
+        reg.register(key,file,max_width=1800,is_ai=ai)
+        reg.mark_used(key)
+    for key in ['w02_div_labs','lab1_ssh_gif','lab1_e_gif']:
+        reg.used_keys.discard(key)
+    for sid,title,body,cap,files in [
+        ('S80','ลงมือใช้ Git ใน devtools',cover(),'เตรียมเครื่องฝึกสำหรับ LAB 1',['git-lab-intro.png']),
+        ('S81','ก่อนเริ่มงาน ให้ตรวจว่า devtools กำลังรันอยู่',player([docker(i) for i in range(3)]),'ตรวจพอร์ต SSH 2222:22 และ JupyterLab 8885:8888  •  Space หยุดหรือเล่นต่อ  •  ↑ ↓ ย้อนหรือเดินทีละขั้น',['setup-docker.png']),
+        ('Gpath','วิธีที่ 1   เข้า devtools ด้วย SSH แล้วตรวจ Git',player([route(True,i) for i in range(len(SSH+CHECKS))]),'ครั้งแรกให้ตรวจลายนิ้วมือเครื่องก่อนตอบ yes  •  รหัส passwd ใช้กับเครื่องฝึก Week 01  •  Space หยุด  •  ↑ ↓ ทีละขั้น',[]),
+        ('Gversion','วิธีที่ 2   เปิด Terminal ใน JupyterLab แล้วตรวจ Git',player([route(False,i) for i in range(len(LAB+CHECKS))]),'ลองทั้งสองทางแล้วเลือกใช้หน้าต่างเดียวต่อได้ ทั้งคู่เข้าถึง /workspace เดียวกัน  •  Space หยุด  •  ↑ ↓ ทีละขั้น',['setup-address.png','setup-launcher.png'])]:
+        out.append(content(sid,group,'LAB 1',group,title,body,cap,no_zoom=True,images=files,
+            lab_link=('00_LAB1/README.md#setup','LAB 1'),l_ref='LAB1 setup'))
+
+def author():
+    body=''
+    for y,h,title,rows in [
+        (20,143,'1   ชื่อผู้เขียน',['git config --global user.name "Somchai Student"']),
+        (181,143,'2   อีเมล',['git config --global user.email "student@example.com"']),
+        (342,280,'3   ตรวจทั้งสองค่า',['git config --global --get user.name','Somchai Student','git config --global --get user.email','student@example.com'])]:
+        body+=left(35,y+73,title,32,TEAL)+rect(335,y,1090,h,NAVY)
+        for i,s in enumerate(rows):
+            command=s.startswith('git ')
+            body+=left(372,y+(84 if len(rows)==1 else 58+58*i),('$ ' if command else '')+s,30,'white' if command else '#ffcc79')
+    return '<div class="scene-stage">'+svg(body+left(35,475,'ผลสีเหลืองต้องตรง',26,MUTED)+left(35,519,'กับค่าที่คุณพิมพ์',26,MUTED))+'</div>'
+
+
+CHECK_NOTES=[
+    ('ทำไมต้อง cd อีกครั้งเมื่อเปิดอีกหน้าต่าง','แต่ละเชลล์มีโฟลเดอร์ปัจจุบันของตัวเอง ให้ทุกคนทำงานใน /workspace จะได้หาไฟล์เจอง่าย'),
+    ('ผลที่ควรเห็นคืออะไร','ให้ผู้เรียนอ่านผล pwd ถ้าไม่ใช่ /workspace ให้ลอง cd /workspace แล้วตรวจซ้ำ'),
+    ('เลขรุ่นต้องตรงกับสไลด์ไหม','ขอให้เห็น git version ตามด้วยเลขรุ่น หากไม่พบคำสั่ง ให้ตรวจว่าอยู่ใน devtools ของ Week 01')]
+STEPS={
+    'S81':[
+        ('เปิด Docker Desktop แล้วเริ่มพิมพ์ Git ได้เลยไหม','เปิด Containers เพื่อดูรายการเครื่องฝึกของเรา ลองค้นหา devtools'),
+        ('จะรู้ได้อย่างไรว่าเครื่องฝึกพร้อม','ดูจุดสีเขียวข้างชื่อ ถ้าเป็น Stopped ให้กด Start ถ้าไม่พบให้ล้างตัวกรองก่อนกลับไปตรวจ Week 01'),
+        ('สองวิธีนี้ใช้พอร์ตใด','ตรวจ Engine running และสถานะ devtools แล้วชี้พอร์ตฝั่งเครื่องเรา 2222 สำหรับ SSH และ 8885 สำหรับ JupyterLab')],
+    'Gpath':[
+        ('ต้องพิมพ์ที่ไหน','เริ่มที่ PowerShell หรือ Terminal ของเครื่องเรา localhost คือเครื่องนี้ และ -p 2222 เลือกพอร์ตที่ Docker เปิดไว้'),
+        ('พิมพ์แล้วไม่เห็นอะไร ผิดปกติไหม','ตรวจลายนิ้วมือก่อนตอบ yes ในครั้งแรก เมื่อถามรหัสผ่านให้พิมพ์ passwd แล้วกด Enter หน้าจอจะไม่แสดงรหัส'),
+        ('รู้ได้อย่างไรว่าอยู่ในเครื่องฝึกแล้ว','ดู prompt ที่มี root@devtools พิมพ์เฉพาะคำสั่งหลัง #')]+CHECK_NOTES,
+    'Gversion':[
+        ('ต้อง SSH ก่อนเปิดเว็บไหม','เปิด JupyterLab ผ่านพอร์ต 8885 ได้โดยตรงเมื่อ devtools รันแล้ว ถ้าอยู่ในหน้าไฟล์ให้กด +'),
+        ('จะพิมพ์คำสั่งเชลล์ในช่องไหน','ใน Launcher ให้ดูหมวด Other แล้วเลือก Terminal เพื่อเปิดเชลล์ใน devtools')]+CHECK_NOTES}

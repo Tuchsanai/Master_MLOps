@@ -84,8 +84,6 @@ def intro(slides,reg,content):
          team_sim.demo(),'Space หยุด / เล่นต่อ  •  ↑ ↓ คุมทีละขั้น  •  ← → เปลี่ยนสไลด์  •  N คำอธิบาย')]:
         result.append(content(sid,group,'พื้นฐาน Git',group,title,body,caption,
             no_zoom=True,images=['git-team-intro.png'],l_ref='Intro'))
-    group='01 · เตรียมลงมือทำ LAB'
-    reuse(80)
     for k in ['git_01','w02_three_problems','w02_div_basics','git_05','git_06','git_07']:
         reg.used_keys.discard(k)
     return result

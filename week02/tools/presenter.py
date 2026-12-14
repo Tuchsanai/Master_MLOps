@@ -1,8 +1,10 @@
 from team_sim import NOTES
+from lab_setup import STEPS as SETUP_STEPS
 import json
 from pathlib import Path
 
 STEPS={
+**SETUP_STEPS,
 'Idist':NOTES,
 'Ivcs':[
 ('เกณฑ์ 0.50 หมายความว่าอะไร','เราลองกรองอีเมลที่รู้ว่าเป็นสแปม 100 ฉบับ สมมติว่าโมเดลที่ฝึกแล้วให้คะแนนสแปมในคอลัมน์ที่สอง คะแนนตั้งแต่ 0.50 ขึ้นไปจะถูกกรอง สีเขียวคือกรองได้ สีส้มคือหลุด จุดบนเส้นเวลาเป็น commit ของไฟล์เดิม ลองให้ห้องทายผลก่อนกดต่อ'),

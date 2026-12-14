@@ -87,33 +87,33 @@
   {
     "page": 8,
     "id": "S80",
-    "badge": "LAB 1–3",
-    "group": "01 · เตรียมลงมือทำ LAB",
-    "title": "เส้นทางลงมือทำ: LAB 1 → LAB 2 → LAB 3",
+    "badge": "LAB 1",
+    "group": "02 · LAB 1 เริ่มใช้ Git ครั้งแรก",
+    "title": "ลงมือใช้ Git ใน devtools",
     "scene_step": "",
     "images": [
-      "w02-div-labs.jpg"
+      "git-lab-intro.png"
     ],
-    "l_ref": "LAB1–3"
+    "l_ref": "LAB1 setup"
   },
   {
     "page": 9,
     "id": "S81",
-    "badge": "เข้า LAB (SSH)",
+    "badge": "LAB 1",
     "group": "02 · LAB 1 เริ่มใช้ Git ครั้งแรก",
-    "title": "เข้า devtools ด้วย ssh root@localhost -p 2222 — รหัสผ่าน passwd (ไม่ขึ้นบนจอ)",
+    "title": "ก่อนเริ่มงาน ให้ตรวจว่า devtools กำลังรันอยู่",
     "scene_step": "",
     "images": [
-      "lab1-ssh-login.gif"
+      "setup-docker.png"
     ],
-    "l_ref": "LAB1 SSH"
+    "l_ref": "LAB1 setup"
   },
   {
     "page": 10,
     "id": "Gpath",
-    "badge": "Git เบื้องต้น",
+    "badge": "LAB 1",
     "group": "02 · LAB 1 เริ่มใช้ Git ครั้งแรก",
-    "title": "เริ่มจากดูว่าเราพิมพ์คำสั่งอยู่ที่ไหน",
+    "title": "วิธีที่ 1   เข้า devtools ด้วย SSH แล้วตรวจ Git",
     "scene_step": "",
     "images": [],
     "l_ref": "LAB1 setup"
@@ -121,11 +121,14 @@
   {
     "page": 11,
     "id": "Gversion",
-    "badge": "Git เบื้องต้น",
+    "badge": "LAB 1",
     "group": "02 · LAB 1 เริ่มใช้ Git ครั้งแรก",
-    "title": "ใน devtools มี Git พร้อมใช้หรือยัง",
+    "title": "วิธีที่ 2   เปิด Terminal ใน JupyterLab แล้วตรวจ Git",
     "scene_step": "",
-    "images": [],
+    "images": [
+      "setup-address.png",
+      "setup-launcher.png"
+    ],
     "l_ref": "LAB1 setup"
   },
   {
@@ -143,23 +146,13 @@
     "id": "Gname",
     "badge": "Git เบื้องต้น",
     "group": "02 · LAB 1 เริ่มใช้ Git ครั้งแรก",
-    "title": "ตั้งชื่อผู้เขียน แล้วอ่านค่ากลับมาตรวจ",
+    "title": "ตั้งชื่อและอีเมลผู้เขียน แล้วตรวจทั้งสองค่า",
     "scene_step": "",
     "images": [],
     "l_ref": "LAB1 setup"
   },
   {
     "page": 14,
-    "id": "Gemail",
-    "badge": "Git เบื้องต้น",
-    "group": "02 · LAB 1 เริ่มใช้ Git ครั้งแรก",
-    "title": "ตั้งอีเมลผู้เขียน แล้วอ่านค่ากลับมาตรวจ",
-    "scene_step": "",
-    "images": [],
-    "l_ref": "LAB1 setup"
-  },
-  {
-    "page": 15,
     "id": "Gbranch",
     "badge": "Git เบื้องต้น",
     "group": "02 · LAB 1 เริ่มใช้ Git ครั้งแรก",
@@ -169,11 +162,21 @@
     "l_ref": "LAB1 setup"
   },
   {
+    "page": 15,
+    "id": "Gemail",
+    "badge": "Git เบื้องต้น",
+    "group": "02 · LAB 1 เริ่มใช้ Git ครั้งแรก",
+    "title": "ชื่อในประวัติงานกับสิทธิ์บน GitHub ต่างกันอย่างไร",
+    "scene_step": "",
+    "images": [],
+    "l_ref": "LAB1 setup"
+  },
+  {
     "page": 16,
     "id": "Gcache",
     "badge": "Git เบื้องต้น",
     "group": "02 · LAB 1 เริ่มใช้ Git ครั้งแรก",
-    "title": "ให้ Git จำข้อมูลยืนยันตัวตนได้นานแค่ไหน",
+    "title": "ทางเลือกสำหรับเครื่องส่วนตัว ให้ Git จำข้อมูลชั่วคราว",
     "scene_step": "",
     "images": [],
     "l_ref": "LAB1 setup"
@@ -181,14 +184,12 @@
   {
     "page": 17,
     "id": "S84",
-    "badge": "LAB 1 · เตรียม",
+    "badge": "LAB 1",
     "group": "02 · LAB 1 เริ่มใช้ Git ครั้งแรก",
-    "title": "ทบทวนการตั้งค่า Git และตรวจ credential.helper ก่อน clone",
+    "title": "พร้อมเริ่มงานบน GitHub หรือยัง",
     "scene_step": "",
-    "images": [
-      "lab1-e-git-config-ssh.gif"
-    ],
-    "l_ref": "LAB1 SSH"
+    "images": [],
+    "l_ref": "LAB1 setup"
   },
   {
     "page": 18,
