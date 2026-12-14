@@ -58,7 +58,7 @@ def svg(body):
 def intro(slides,reg,content):
     group='01 · จากปัญหาไฟล์หลายรุ่นสู่ Git และ GitHub'
     result=[]
-    for key,name in [('introHistory','history'),('introNetwork','network'),('introDivider','divider')]:
+    for key,name in [('introHistory','history'),('teamArt','team'),('introDivider','divider')]:
         reg.register(key,'git-'+name+'-intro.png',max_width=1800,is_ai=True)
         reg.mark_used(key)
     def reuse(n,title=None,caption=None):
@@ -70,20 +70,21 @@ def intro(slides,reg,content):
     def frame(key,title,caption,body):
         result.append(content('I'+key,group,'พื้นฐาน Git',group,title,
             '<div class="scene-stage">'+svg(body)+'</div>',caption,
-            images=['git-history-intro.png' if key=='history' else 'git-network-intro.png'],l_ref='Intro'))
+            images=['git-history-intro.png' if key=='history' else 'git-team-intro.png'],l_ref='Intro'))
     reuse(1)
     from dev_cases import opening
     result.extend(opening(reg,content,group))
     group='01 · จุดกำเนิดของ Git และการทำงานร่วมกัน'
     frame('history','จากทีม Linux สู่ Git และ GitHub','Git เป็นเครื่องมือเก็บประวัติที่เกิดขึ้นในปี 2005 ส่วน GitHub เป็นบริการที่เปิดตัวในอีกสามปีต่อมา',timeline())
     import team_sim
-    result.append(content('Ihash',group,'พื้นฐาน Git',group,'Git ระบุแต่ละรุ่นด้วยรหัส commit ที่เรียกว่า hash',
-        '<div class="scene-stage">'+team_sim.primer()+'</div>',
-        'Git เก็บประวัติในโฟลเดอร์ .git ของเครื่องเรา • เมื่อเพื่อนรับ commit เดียวกันไป รหัสจะยังเหมือนเดิม',
-        no_zoom=True,images=['git-network-intro.png'],l_ref='Intro'))
-    result.append(content('Idist',group,'พื้นฐาน Git',group,'Distributed Git  ·  ตามรอย train.py ในทีม 3 คน',
-        team_sim.demo(),'กด → ทีละขั้น หรือเล่นอัตโนมัติจนถึงจุดที่ต้องเลือก • สีเข้มคือรุ่นที่ใช้อยู่ในแต่ละที่ • V1–V6 เป็นชื่อสมมติ รหัสข้าง ๆ มาจาก Git จริง',
-        no_zoom=True,images=[],l_ref='Intro'))
+    for sid,title,body,caption in [
+        ('Ilocal','Git ในเครื่องกับ GitHub ทำงานร่วมกันอย่างไร',
+         '<div class="scene-stage">'+team_sim.primer()+'</div>',
+         'Git ช่วยเก็บประวัติงานในเครื่อง ส่วน GitHub เป็นที่ที่ทีมใช้แลกเปลี่ยนงานกัน'),
+        ('Idist','มินส่งงานขึ้น GitHub แล้วพลอยกับก้องจะได้ไฟล์เมื่อไร',
+         team_sim.demo(),'V1 และ V2 คือรุ่นของ train.py ที่แต่ละคนใช้อยู่ • กด ← หรือ → เพื่อดูทีละขั้น')]:
+        result.append(content(sid,group,'พื้นฐาน Git',group,title,body,caption,
+            no_zoom=True,images=['git-team-intro.png'],l_ref='Intro'))
     group='01 · เตรียมลงมือทำ LAB'
     reuse(80)
     for k in ['git_01','w02_three_problems','w02_div_basics','git_05','git_06','git_07']:

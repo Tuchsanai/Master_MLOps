@@ -62,13 +62,13 @@
   },
   {
     "page": 6,
-    "id": "Ihash",
+    "id": "Ilocal",
     "badge": "พื้นฐาน Git",
     "group": "01 · จุดกำเนิดของ Git และการทำงานร่วมกัน",
-    "title": "Git ระบุแต่ละรุ่นด้วยรหัส commit ที่เรียกว่า hash",
+    "title": "Git ในเครื่องกับ GitHub ทำงานร่วมกันอย่างไร",
     "scene_step": "",
     "images": [
-      "git-network-intro.png"
+      "git-team-intro.png"
     ],
     "l_ref": "Intro"
   },
@@ -77,9 +77,11 @@
     "id": "Idist",
     "badge": "พื้นฐาน Git",
     "group": "01 · จุดกำเนิดของ Git และการทำงานร่วมกัน",
-    "title": "Distributed Git  ·  ตามรอย train.py ในทีม 3 คน",
+    "title": "มินส่งงานขึ้น GitHub แล้วพลอยกับก้องจะได้ไฟล์เมื่อไร",
     "scene_step": "",
-    "images": [],
+    "images": [
+      "git-team-intro.png"
+    ],
     "l_ref": "Intro"
   },
   {
