@@ -246,7 +246,7 @@
     "id": "TrackStart",
     "badge": "Week 02",
     "group": "02 · เริ่มใช้ Git ในเครื่อง",
-    "title": "หลัง git init งานในเครื่องแบ่งออกเป็น 3 ส่วน",
+    "title": "หลัง git init ตรวจว่าอยู่บน main และยังไม่มี commit",
     "scene_step": "",
     "images": [
       "git-local-stations.png"
@@ -330,9 +330,11 @@
     "id": "TrackNodes",
     "badge": "Week 02",
     "group": "02 · เริ่มใช้ Git ในเครื่อง",
-    "title": "หนึ่ง commit คือหนึ่งจุดในประวัติของโปรเจกต์",
+    "title": "แก้ README.md แล้วบันทึกเป็น commit ที่สาม",
     "scene_step": "",
-    "images": [],
+    "images": [
+      "git-local-stations.png"
+    ],
     "l_ref": "Week02 local workflow"
   },
   {
@@ -340,7 +342,7 @@
     "id": "TrackLog",
     "badge": "Week 02",
     "group": "02 · เริ่มใช้ Git ในเครื่อง",
-    "title": "git log --oneline อ่านประวัติจากใหม่ไปเก่า",
+    "title": "อ่านประวัติของ main จากรหัส commit และข้อความ",
     "scene_step": "",
     "images": [],
     "l_ref": "Week02 local workflow"

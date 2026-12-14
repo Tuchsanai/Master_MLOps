@@ -19,7 +19,7 @@
 | 8–13 | [ตรวจ devtools และเข้าเครื่องฝึก](00_LAB1/README.md#setup) | ตรวจ Docker Desktop แล้วลอง SSH และ Terminal ใน JupyterLab ทั้งสองทางต้องได้ `/workspace` และเลขรุ่น Git |
 | 14–17 | เตรียม Git สำหรับ Week 02 | หน้า 15 ตั้งชื่อ อีเมล และสาขาเริ่มต้น หน้า 16 เทียบ master กับ main หน้า 17 ตั้ง main ชื่อ และอีเมล แล้วตรวจผล |
 | 18–21 | [เริ่มใช้ Git ในเครื่อง](00_LAB1/README.md#offline) | สร้าง repo ในเครื่อง ตรวจโฟลเดอร์ .git อ่าน git status และดูชื่อสาขาปัจจุบัน |
-| 22–30 | [จากสามไฟล์สู่สอง commit](00_LAB1/README.md#local-sequence) | เลือกทีละไฟล์และเลือกพร้อมกัน ตรวจ git status ทุกขั้น แล้วอ่าน git log --oneline บน main |
+| 22–30 | [จากสามไฟล์สู่สาม commit](00_LAB1/README.md#local-sequence) | เลือกทีละไฟล์และเลือกพร้อมกัน ตรวจ git status ทุกขั้น แล้วอ่าน git log --oneline บน main |
 | 31–44 | [เลือก Private](00_LAB1/README.md#repo) แล้ว [สร้าง PAT](00_LAB1/README.md#pat) | อธิบายได้ว่าใคร clone ได้ และจะวาง token ที่ไหน |
 | 45–48 | [clone และทดลองอ่านสถานะ](00_LAB1/README.md#clone) | เห็น Initial commit และกลับมาที่ working tree clean |
 | 49–67 | [สาธิต Git ด้วยไฟล์เดียว](00_LAB1/README.md#practice) | ดูแอนิเมชันหน้า 58 และ 66 กด → ทีละขั้น หรือกด ← ย้อนกลับ |

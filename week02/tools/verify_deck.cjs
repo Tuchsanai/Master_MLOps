@@ -468,7 +468,7 @@ function checkDeliverLinks(deliverDir) {
   for (const [id,expected] of [
     ['Goffline','git init'], ['GfileStatus','Untracked files'], ['GlocalBranches','git branch --show-current'],
     ['TrackSelect','git add train.py'], ['TrackFirst','282e99b'], ['TrackAll','git add .'],
-    ['TrackSecond','278ecc0'], ['TrackLog','git log --oneline'],
+    ['TrackSecond','278ecc0'], ['TrackNodes','d57811c'], ['TrackLog','git log --oneline'],
     ['LocalInit','No commits yet'], ['LocalCompare','On branch master'],
   ]) {
     const text=await page.locator('[data-id="' + id + '"]').textContent();

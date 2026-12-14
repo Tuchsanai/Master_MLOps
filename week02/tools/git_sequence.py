@@ -1,13 +1,16 @@
 """Local Git sequence. One operation per slide, using the same three files."""
 from html import escape
+import json
+from pathlib import Path
 
 FILES = ('train.py','config.py','README.md')
 # Abbreviated IDs from the devtools example. Learners' identities and times differ.
 H1,H2='282e99b','278ecc0'
 M1,M2='Add Iris script','Add config and README'
+H3,M3='d57811c','Add run instructions'
 STEPS=[
- ('Start','หลัง git init งานในเครื่องแบ่งออกเป็น 3 ส่วน',[],
-  'เริ่มจาก git-local ที่สร้างไว้หน้า 21 • git status บอกสาขาและสถานะของงาน โดยไม่เปลี่ยนไฟล์',
+ ('Start','หลัง git init ตรวจว่าอยู่บน main และยังไม่มี commit',['git init'],
+  'ภาพนี้แสดงการเริ่มครั้งแรกใน git-local ว่าง ถ้าทำ git init ในหน้า 21 แล้ว ให้เริ่มที่ git status',
   'ทั้งสามส่วนอยู่ที่ไหน','ทั้งหมดอยู่ในเครื่องเดียวกัน ฝั่งซ้ายคือโฟลเดอร์ที่เราแก้ไฟล์ ตรงกลางคือเนื้อหาที่จะใช้สร้างรุ่นถัดไป ด้านขวาคือประวัติที่บันทึกแล้วใน .git ตัวอย่างนี้เริ่มจาก repo ว่างบน main'),
  ('One','สร้าง train.py แล้ว Git เก็บประวัติให้เลยหรือยัง',["echo 'print(\"Iris\")' > train.py"],
   'echo แสดงข้อความ ส่วน > เขียนข้อความลงไฟล์ • ใช้ในโฟลเดอร์ฝึกที่ยังไม่มี train.py เพราะ > เขียนทับไฟล์เดิม',
@@ -27,49 +30,59 @@ STEPS=[
  ('Second','commit ที่สองบันทึกสองไฟล์พร้อมกัน',[f'git commit -m "{M2}"'],
   'รุ่นที่สองมีครบสามไฟล์ เพราะยังมี train.py จากรุ่นแรก • working tree clean หมายถึงไม่มีงานค้างที่ Git รายงาน',
   'commit ที่สองเก็บสองหรือสามไฟล์','มีไฟล์เพิ่มสองไฟล์ แต่ภาพรวมของโปรเจกต์ในรุ่นนี้มีสามไฟล์ Git สร้างรหัสใหม่ให้ commit และ main ชี้มาที่รุ่นนี้ ทั้งหมดยังอยู่ในเครื่อง'),
- ('Nodes','หนึ่ง commit คือหนึ่งจุดในประวัติของโปรเจกต์',[],
-  'แต่ละจุดมีรหัสย่อและข้อความกำกับ • commit ที่สองอ้างถึง commit แรก ส่วน main ชี้ไปยัง commit ล่าสุดในตัวอย่างนี้',
-  'รหัสของทุกคนต้องเหมือนกันไหม','ไม่ต้องเหมือนกัน รหัสคำนวณจากข้อมูลของ commit รวมทั้งเนื้อหา รุ่นก่อนหน้า ผู้เขียน เวลา และข้อความ ตัวอย่างแสดงรหัสย่อ 7 ตัวอักษร ใช้ระบุ commit ไม่ใช่ชื่อสาขาหรือรหัสของไฟล์'),
- ('Log','git log --oneline อ่านประวัติจากใหม่ไปเก่า',['git log --oneline'],
-  'git status ดูงานปัจจุบัน • git log ดูรุ่นที่บันทึกแล้ว • เมื่อต้องการแบ่งปันบน GitHub จึงเชื่อมต่อ remote แล้วใช้ git push',
-  'บรรทัดไหนคือรุ่นล่าสุด','บรรทัดบนสุดตรงกับจุดที่ main ชี้อยู่ ใน Terminal อาจเห็น (HEAD -> main) ด้วย ถ้าเปิดตัวอ่านประวัติให้กด q เพื่อออก ทั้งสอง commit ยังอยู่ในเครื่อง กลับไป /workspace ก่อนเริ่ม LAB 1')
+ ('Nodes','แก้ README.md แล้วบันทึกเป็น commit ที่สาม',["echo 'Run python train.py' >> README.md",'git status --short','git add README.md','git status --short','git commit -m "Add run instructions"'],
+  '>> ต่อท้ายไฟล์เดิม • M ในคอลัมน์ขวาคือแก้แล้วแต่ยังไม่เลือก เมื่อ git add แล้ว M จะอยู่คอลัมน์ซ้าย',
+  'ทำไมรหัสจึงเปลี่ยนทั้งที่ชื่อไฟล์เหมือนเดิม','เราเพิ่มวิธีรันโปรแกรมลงท้าย README.md แล้วเลือกไฟล์นี้อีกครั้ง ในผลแบบย่อ ช่องแรกแสดงความต่างระหว่าง staging กับ commit ล่าสุด ช่องที่สองเปรียบเทียบไฟล์ในโฟลเดอร์กับ staging เมื่อบันทึกแล้ว main ชี้ไปยัง commit ที่สาม'),
+ ('Log','อ่านประวัติของ main จากรหัส commit และข้อความ',['git log --oneline'],
+  'ลูกศรชี้จาก commit ใหม่ไปยังรุ่นก่อนหน้า (parent) • git log --oneline แสดงรุ่นล่าสุดก่อน ลองจับคู่รหัสกับภาพด้านบน',
+  'รหัสบนเครื่องของทุกคนต้องตรงกันไหม','แต่ละโหนดแทนหนึ่ง commit มีข้อความและรหัสย่อจาก hash ของข้อมูล commit ซึ่งรวมถึงภาพรวมไฟล์ รหัสรุ่นก่อน ผู้เขียนและเวลา รหัสจึงอาจต่างกัน ใน Terminal อาจเห็น (HEAD -> main) ข้างรุ่นล่าสุด กด q เพื่อออกจากตัวอ่านประวัติแล้วกลับไป /workspace ก่อนเริ่ม LAB 1')
 ]
+RUN=json.loads(Path(__file__).with_name('git_sequence_run.json').read_text())
 NOTES=[('Track'+k,q,a) for k,_,_,_,q,a in STEPS]
 
 CSS="""
 .trackgit{background:#fff;color:#112948;padding:16px 26px;font:25px/1.38 var(--font)}
 .trackgit .tg-top{display:flex;align-items:center;justify-content:space-between;height:43px;font-weight:700;color:#006b61}
 .trackgit .tg-top b{color:#112948;font:600 24px var(--mono)}
-.trackgit .tg-board{display:grid;grid-template-columns:repeat(3,1fr);gap:68px;height:334px;margin:9px 0 14px}
+.trackgit .tg-board{display:grid;grid-template-columns:repeat(3,1fr);gap:68px;height:250px;margin:4px 0 10px}
 .trackgit .tg-part{position:relative;border:2px solid #dbe8ec;border-radius:14px;padding:8px 14px}
-.trackgit .tg-head{display:flex;align-items:center;gap:12px;height:97px;margin-bottom:8px}
-.trackgit .tg-head img{width:96px;height:96px;object-fit:cover}
+.trackgit .tg-head{display:flex;align-items:center;gap:12px;height:65px;margin-bottom:4px}
+.trackgit .tg-head img{width:66px;height:66px;object-fit:cover}
 .trackgit .tg-head b{display:block;font:700 26px var(--font)}
 .trackgit .tg-head span{font-size:21px;color:#456078}
-.trackgit .tg-row{position:relative;height:50px;margin:7px 0;padding:8px 14px;background:#ecf3fa;border-radius:9px;font:600 24px/34px var(--mono)}
+.trackgit .tg-row{position:relative;height:37px;margin:4px 0;padding:2px 14px;background:#ecf3fa;border-radius:9px;font:600 24px/34px var(--mono)}
 .trackgit .tg-row.staged{background:#ffedcc;color:#86400a}
 .trackgit .tg-row.saved{background:#ddf6f1;color:#045e55}
 .trackgit .tg-row small{float:right;font:600 20px/34px var(--font)}
 .trackgit .tg-row.blank{background:transparent}
-.trackgit .tg-arrow{position:absolute;right:-80px;top:4px;width:64px;font:700 44px/42px Arial;text-align:center;color:#ae510f}
+.trackgit .tg-arrow{position:absolute;right:-80px;top:-3px;width:64px;font:700 44px/42px Arial;text-align:center;color:#ae510f}
 .trackgit .tg-arrow.commit{color:#00776c}
 .trackgit .tg-empty{text-align:center;padding:43px 0 0;color:#536b80;font-size:24px}
 .trackgit .tg-id{margin-top:8px;text-align:center;font:600 20px var(--mono);color:#006c63}
-.trackgit .tg-bottom{height:210px;display:grid;grid-template-columns:1fr 1fr;gap:2px;background:#405671;border-radius:14px;overflow:hidden}
-.trackgit .tg-console{background:#102642;color:#fff;padding:15px 21px;font:23px/1.4 var(--mono);min-width:0}
+.trackgit .tg-bottom{height:318px;display:grid;grid-template-columns:44% 1fr;gap:2px;background:#405671;border-radius:14px;overflow:hidden}
+.trackgit .tg-console{background:#102642;color:#fff;padding:10px 17px;font:21px/1.25 var(--mono);min-width:0}
 .trackgit .tg-line{display:flex;align-items:center;justify-content:space-between;margin-bottom:7px}
-.trackgit .tg-line code{color:#94f5df;font:600 22px var(--mono);white-space:pre}
+.trackgit .tg-line code{color:#94f5df;font:600 20px var(--mono);white-space:pre-wrap}
 .trackgit .tg-console .copy-btn{font-size:18px;padding:1px 10px}
 .trackgit .tg-console strong{color:#ffdb8b;font-weight:500}
-.trackgit .tg-console p{margin:6px 0;font:24px/1.4 var(--font)}
-.trackgit .tg-history{height:334px;margin:9px 0 14px;display:grid;grid-template-columns:1fr 175px 1fr;align-items:center}
-.trackgit .tg-node{padding:20px 26px;background:#f1f6fb;border-left:8px solid #547397;border-radius:13px}
-.trackgit .tg-node.latest{border-color:#007467;background:#e4f7f2}
+.trackgit .tg-console p{margin:6px 0;color:#c5d8e9;font:21px/1.3 var(--font)}
+.trackgit .tg-history{height:250px;margin:4px 0 10px;display:grid;grid-template-columns:1fr 85px 1fr 85px 1fr;align-items:center}
+.trackgit .tg-node{padding:18px 20px;background:#f1f6fb;border-left:8px solid #547397;border-radius:13px}
+.trackgit .tg-node:last-child{border-color:#007467;background:#e4f7f2}
 .trackgit .tg-node b{display:block;font-size:26px}
-.trackgit .tg-node code{display:block;font:600 25px/1.8 var(--mono)}
+.trackgit .tg-node code{white-space:pre;display:block;font:600 24px/1.75 var(--mono)}
 .trackgit .tg-node em{font:700 30px var(--mono);color:#a94f11}
 .trackgit .tg-link{text-align:center;color:#006b61;font-size:21px}
 .trackgit .tg-link b{display:block;font:52px/1 Arial}
+.trackgit .tg-label{color:#b3cce4;font:600 21px var(--font);margin:0 0 6px}
+.trackgit .tg-console .copy-btn{flex:none}
+.trackgit .tg-output{display:flex;flex-direction:column;justify-content:center;gap:5px}
+.trackgit .tg-result small{display:block;color:#91ebdc;font:600 18px/22px var(--mono)}
+.trackgit .tg-result pre{border:0;background:none;margin:0;padding:0;color:white;font:20px/23px var(--mono);white-space:pre-wrap;overflow:visible}
+.trackgit .tg-result+.tg-result{border-top:1px solid #42617c;padding-top:3px}
+.trackgit .tg-output:has(.tg-result:nth-child(4)) .tg-result{display:grid;grid-template-columns:225px 1fr}
+.trackgit .tg-output:has(.tg-result:nth-child(4)) pre{font:19px/23px var(--mono)}
+.trackgit .tg-node:nth-child(3){border-color:#bb631f;background:#fff4e7}
 @media(prefers-reduced-motion:no-preference){
 .active .tg-arrow{animation:tgReveal .65s ease-out both}
 .active .tg-new{animation:tgReveal .5s .48s ease-out both}
@@ -82,11 +95,14 @@ def command(s):
     return f'<div class="tg-line"><code>$ {s}</code><button class="copy-btn" type="button" data-copy="{s}">คัดลอก</button></div>'
 
 def board(n):
-    if n>=7:
-        return f"""<div class="tg-history">
-        <div class="tg-node"><b>รุ่นแรก · 1 ไฟล์</b><em>{H1}</em><code>{M1}</code><code>train.py</code></div>
-        <div class="tg-link"><b>⟵</b>อ้างถึงรุ่นก่อน</div>
-        <div class="tg-node latest"><b>รุ่นที่สอง · 3 ไฟล์　← main</b><em>{H2}</em><code>{M2}</code><code>train.py · config.py · README.md</code></div></div>"""
+    if n==8:
+        nodes=[]
+        for i,(h,msg,parent) in enumerate([(H1,M1,'ไม่มี'),(H2,M2,H1),(H3,M3,H2)],1):
+            if i>1:
+                nodes.append('<div class="tg-link"><b>←</b>parent</div>')
+            label=' · HEAD → main' if i==3 else ''
+            nodes.append(f'<div class="tg-node"><b>Commit {i}{label}</b><code>Hash ID   <em>{h}</em></code><code>Parent    {parent}</code><code>{msg}</code></div>')
+        return '<div class="tg-history">'+''.join(nodes)+'</div>'
     parts=[]
     present=set(range(min(3,0 if n==0 else 1 if n==1 else 3)))
     staged={3:{0},5:{1,2}}.get(n,set())
@@ -98,7 +114,7 @@ def board(n):
         head=f'<div class="tg-head"><img data-asset="gitStations" style="object-position:{position}" alt=""><div><b>{name}</b><span>{desc}</span></div></div>'
         rows=''
         if not ids:
-            text=['ยังไม่มีไฟล์งาน','ยังไม่มีรายการที่เลือกไว้','ยังไม่มี commit'][j]
+            text=['ยังไม่มีไฟล์งาน','ไม่มีการเปลี่ยนแปลงรอบันทึก','ยังไม่มี commit'][j]
             rows=f'<div class="tg-empty">{text}</div>'
         else:
             for i,file in enumerate(FILES):
@@ -111,42 +127,44 @@ def board(n):
                 move=j==0 and i in staged
                 arrow='<span class="tg-arrow">→</span>' if move else ''
                 fresh=(j==1 or (j==0 and ((n==1 and i==0) or (n==2 and i>0))))
-                if j==2 and ((n==4 and i==0) or (n==6 and i>0)):
+                if j==2 and ((n==4 and i==0) or (n==6 and i>0) or (n==7 and i==2)):
                     arrow='<span class="tg-arrow commit" style="right:auto;left:-80px">→</span>'
                     fresh=True
                 rows+=f'<div class="tg-row {css}{" tg-new" if fresh else ""}">{tag}{file}{arrow}</div>'
         if j==2 and saved:
-            rows+=f'<div class="tg-id">{H1+" · "+M1 if n==4 or n==5 else H2+" · "+M2}</div>'
+            rows+=f'<div class="tg-id">{H1+" · "+M1 if n==4 or n==5 else H2+" · "+M2 if n==6 else H3+" · "+M3}</div>'
         parts.append(f'<div class="tg-part">{head}{rows}</div>')
     return '<div class="tg-board">'+''.join(parts)+'</div>'
 
 def console(n,commands):
-    left=''.join(command(c) for c in commands)
-    left+=[
-        '<p>ทำต่อใน /workspace/git-local หลัง git init</p><p>แก้ไฟล์ → เลือกเนื้อหา → บันทึกเป็นรุ่น</p>',
-        '<p>สร้างไฟล์ Python หนึ่งไฟล์ในโฟลเดอร์งาน</p>',
-        '<p>พิมพ์ทีละบรรทัด แล้วตรวจครบทั้ง 3 ไฟล์</p>',
-        '<p>เลือกเฉพาะ train.py ไว้สำหรับ commit แรก</p>',
-        f'<strong>[main (root-commit) {H1}] {M1}</strong>',
-        '<p>ตรวจแล้วว่าเหลือเพียง README.md และ config.py</p>',
-        f'<strong>[main {H2}] {M2}</strong>',
-        '<p>รหัสย่อ (Hash ID) ใช้อ้างถึง commit</p><p>ข้อความ (Message) อธิบายสิ่งที่เปลี่ยนไป</p><p>รหัสบนเครื่องของแต่ละคนอาจต่างกัน</p>',
-        f'<strong>{H2}</strong> {M2}<br><strong>{H1}</strong> {M1}'
-    ][n]
-    status=['On branch main','No commits yet'] if n<4 else ['On branch main']
-    if n==3:status=['Changes to be committed: train.py','Untracked files: README.md, config.py']
-    elif n in (1,2,4):status+=['Untracked files:',('train.py' if n==1 else 'README.md, config.py'+(', train.py' if n==2 else ''))]
-    elif n==5:status+=['Changes to be committed:','README.md, config.py']
-    elif n>=6:status+=['nothing to commit, working tree clean']
-    right=command('git status')+'<br>'.join(escape(s) for s in status)
-    return f'<div class="tg-bottom"><div class="tg-console">{left}</div><div class="tg-console">{right}</div></div>'
+    lines=commands+['git status']
+    recorded=RUN[n]
+    assert lines==[cmd for cmd,result in recorded]
+    left=''.join(command(c) for c in lines)
+    notes=['git init สร้างโฟลเดอร์ .git เพื่อเก็บประวัติในเครื่อง',
+           'echo เขียนไฟล์สำเร็จโดยไม่มีข้อความตอบกลับ',
+           'ดูรายชื่อไฟล์ใหม่ทั้งสามใต้ Untracked files',
+           'train.py พร้อมบันทึก อีกสองไฟล์ยังไม่ได้เลือก',
+           'รหัสหลัง root-commit ระบุ commit แรก',
+           'ตรวจรายชื่อไฟล์ก่อนบันทึกทั้งสองไฟล์',
+           'main ชี้ไปที่ '+H2+' และไม่มีงานค้าง',
+           '',
+           'ทุกครั้งที่ commit จะได้โหนดใหม่พร้อมรหัส hash และข้อความ รหัสย่อในเครื่องของคุณอาจต่างจากภาพ']
+    right=[]
+    for cmd,result in recorded:
+        if not result: continue
+        output=escape(result).expandtabs(3).replace('\n\n','\n')
+        for h in (H1,H2,H3):
+            output=output.replace(h,f'<strong>{h}</strong>')
+        right.append(f'<div class="tg-result"><small>{escape(cmd.split(" -m ")[0])}</small><pre>{output}</pre></div>')
+    return f'<div class="tg-bottom"><div class="tg-console"><div class="tg-label">คำสั่ง · รันตามลำดับ</div>{left}<p>{notes[n]}</p></div><div class="tg-console tg-output">{"".join(right)}</div></div>'
 
 def add_pages(out,content,group,reg):
     file='git-local-stations.png'
     reg.register('gitStations',file,max_width=1800,is_ai=True)
     reg.mark_used('gitStations')
     for n,(key,title,commands,caption,*_) in enumerate(STEPS):
-        lead=f'<div class="tg-top"><b>git-local/　·　main</b><span>ขั้นที่ {n+1} / {len(STEPS)}　·　แสดงผล Git แบบย่อ</span></div>'
+        lead=f'<div class="tg-top"><b>git-local/　·　main</b><span>ขั้นที่ {n+1} / {len(STEPS)}　·　ผลจาก Git ใน devtools</span></div>'
         body='<div class="scene-stage trackgit">'+lead+board(n)+console(n,commands)+'</div>'
         out.append(content('Track'+key,group,'Week 02',group,title,body,caption,no_zoom=True,
-            images=[file] if n<7 else [],l_ref='Week02 local workflow'))
+            images=[file] if n<8 else [],l_ref='Week02 local workflow'))
