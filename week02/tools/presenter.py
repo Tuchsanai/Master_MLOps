@@ -2,6 +2,19 @@ import json
 from pathlib import Path
 
 STEPS={
+'Icentral':[
+('รุ่นก่อน ๆ อยู่ที่ไหน','SVN 1.0 เปิดตัวในปี 2004 เป็นตัวอย่างระบบรวมศูนย์ที่มีมาก่อน Git ปีนี้เป็นปีของ SVN 1.0 เท่านั้น มินและพลอยใช้ svn checkout รับสำเนาสำหรับแก้ไข ส่วนเซิร์ฟเวอร์เก็บคลังประวัติ V1 และ V2'),
+('ถ้าติดต่อเซิร์ฟเวอร์ไม่ได้ ยังทำงานอะไรได้','มินแก้ train.py และกด Save ได้ ในโฟลเดอร์ .svn มีข้อมูลกำกับและสำเนาฐานไว้เทียบการแก้ไข จึงดูความต่างกับฐานได้แม้ออฟไลน์ แต่ไม่มีประวัติครบทั้งคลัง'),
+('กด Save แล้วทำไมยังไม่มี V3','svn commit ต้องติดต่อคลังกลาง เมื่อขาดการเชื่อมต่อจึงส่งไม่สำเร็จ งานที่แก้ยังอยู่ในเครื่องมิน ให้ชี้ว่าจุด V3 ยังไม่เกิดขึ้นที่ใด'),
+('ต่อเน็ตแล้ว V3 เกิดเองไหม','มินต้องสั่ง svn commit ใหม่ เมื่อเซิร์ฟเวอร์รับการเปลี่ยนแปลงสำเร็จจึงเกิดรุ่นใหม่ในคลังกลาง เรียก V3 เพื่อสอน ใน SVN ใช้เลข revision เช่น r3'),
+('พลอยได้ไฟล์ใหม่พร้อมมินหรือยัง','พลอยต้องใช้ svn update เพื่อรับการเปลี่ยนแปลงจากคลังกลาง ในตัวอย่างนี้พลอยไม่มีงานที่แก้ค้างไว้ ลองถามว่าถ้าอยากสร้างรุ่นตอนออฟไลน์จะทำอย่างไร')],
+'Idist':[
+('git clone ให้อะไรเพิ่มจากไฟล์งาน','Git ออกแบบให้กระจายตั้งแต่ปี 2005 ตัวอย่างนี้ทั้งคู่ใช้ git clone แบบปกติจาก GitHub จึงได้ไฟล์งานและประวัติในโฟลเดอร์ซ่อน .git ของตัวเอง GitHub เป็นจุดแลกงานที่ทีมเลือกใช้ การโคลนแบบตื้นอาจมีประวัติจำกัด'),
+('เมื่อออฟไลน์ ประวัติหายไปไหม','ทั้งสองคนยังเปิดดูประวัติเดิมได้ มินแก้ train.py แล้วกด Save จากนั้นใช้ git add train.py เลือกเนื้อหาที่จะบันทึก ประวัติยังจบที่ V2'),
+('ใครเห็น V3 ก่อน','มินสั่ง git commit -m "Adjust spam threshold" ทำให้เกิด commit ใหม่ใน .git ของมินเท่านั้น เทียบกับ SVN ที่ต้องส่งถึงคลังกลางก่อน V1 ถึง V3 เป็นชื่อสมมติแทนรหัส commit'),
+('เชื่อมต่ออีกครั้งแล้วเพื่อนเห็น V3 ทันทีไหม','มินใช้ git push ส่งสิ่งที่ปลายทางยังไม่มีไปอัปเดตสาขาบน GitHub เมื่อสำเร็จผู้มีสิทธิ์เปิดดู V3 บนเว็บได้ ส่วนพลอยยังมี V2 ในเครื่อง'),
+('พลอยต้อง clone ซ้ำไหม','ใช้ git pull เพื่อดึงและรวมงานเข้ากับสาขาที่กำลังใช้ สมมติว่าพลอยไม่มีการแก้แยก จึงเลื่อนไป V3 ได้เลย หน้าถัดไปจะย้อนกลับไปดูช่วงก่อน push ทีละภาพ')],
+
 'Ivcs':[
 ('เกณฑ์ 0.50 หมายความว่าอะไร','เราลองกรองอีเมลที่รู้ว่าเป็นสแปม 100 ฉบับ สมมติว่าโมเดลที่ฝึกแล้วให้คะแนนสแปมในคอลัมน์ที่สอง คะแนนตั้งแต่ 0.50 ขึ้นไปจะถูกกรอง สีเขียวคือกรองได้ สีส้มคือหลุด จุดบนเส้นเวลาเป็น commit ของไฟล์เดิม ลองให้ห้องทายผลก่อนกดต่อ'),
 ('ทำไมเปลี่ยนเลขเดียวแล้วสแปมหลุดเพิ่ม 72 ฉบับ','ลองเทียบ 0.82 กับเกณฑ์ทั้งสอง ในข้อมูลจำลองนี้มี 72 ฉบับที่ได้คะแนนตั้งแต่ 0.50 แต่ต่ำกว่า 0.95 จึงเปลี่ยนกลุ่มเมื่อมินแก้บรรทัด 2 ทั้งโมเดลและชุดทดสอบยังเหมือนเดิม'),
@@ -92,7 +105,7 @@ JS="""
    const slide=document.querySelector('.slide.active');
    if(!slide)return;
    const id=slide.dataset.id;
-   const n=(id==='Icases'||id==='Iproblems'||id==='Ivcs')?Number(slide.querySelector('.dev-frame:not([hidden])').dataset.indexCase):slide.querySelectorAll('.motion .track .done').length-1;
+   const n=slide.querySelector('.network-demo')?Number(slide.querySelector('.net-frame:not([hidden])').dataset.indexCase):(id==='Icases'||id==='Iproblems'||id==='Ivcs')?Number(slide.querySelector('.dev-frame:not([hidden])').dataset.indexCase):slide.querySelectorAll('.motion .track .done').length-1;
    const [q,a]=steps[id]?.[n]||notes[id];
    const step=steps[id]?'  ·  จังหวะ '+(n+1)+' / '+steps[id].length:'';
    el('notesPos').textContent='หน้า '+el('count').textContent+step;
@@ -124,6 +137,6 @@ JS="""
    }
  },true);
  const observer=new MutationObserver(refresh);
- for(const item of document.querySelectorAll('#count,#sectionCue,#fileCue,.motion .topline span,.dev-controls span'))observer.observe(item,{subtree:true,childList:true,characterData:true});
+ for(const item of document.querySelectorAll('#count,#sectionCue,#fileCue,.motion .topline span,.dev-controls span,.net-count'))observer.observe(item,{subtree:true,childList:true,characterData:true});
 })();
 """

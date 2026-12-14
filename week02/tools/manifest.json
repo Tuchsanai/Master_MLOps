@@ -65,7 +65,7 @@
     "id": "Icentral",
     "badge": "พื้นฐาน Git",
     "group": "01 · จุดกำเนิดของ Git และการทำงานร่วมกัน",
-    "title": "Centralized VCS  ·  ถ้าติดต่อเซิร์ฟเวอร์กลางไม่ได้ มินยังทำอะไรได้บ้าง",
+    "title": "Centralized VCS  ·  SVN เก็บประวัติไว้ที่เซิร์ฟเวอร์กลาง",
     "scene_step": "",
     "images": [
       "git-network-intro.png"
@@ -77,7 +77,7 @@
     "id": "Idist",
     "badge": "พื้นฐาน Git",
     "group": "01 · จุดกำเนิดของ Git และการทำงานร่วมกัน",
-    "title": "Distributed VCS  ·  ถ้าใช้ Git มินบันทึกรุ่นใหม่ตอนออฟไลน์ได้ไหม",
+    "title": "Distributed VCS  ·  Git เก็บประวัติไว้ในเครื่องของแต่ละคน",
     "scene_step": "",
     "images": [
       "git-network-intro.png"
@@ -89,7 +89,7 @@
     "id": "Icloud",
     "badge": "พื้นฐาน Git",
     "group": "01 · จุดกำเนิดของ Git และการทำงานร่วมกัน",
-    "title": "Git ในเครื่องกับ GitHub บนคลาวด์เก็บรุ่นเดียวกันเสมอไหม",
+    "title": "ย้อนดูช่วงก่อน push  ·  ใครมี V3 อยู่ในเครื่องบ้าง",
     "scene_step": "",
     "images": [
       "git-network-intro.png"

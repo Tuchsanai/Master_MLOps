@@ -2172,7 +2172,7 @@ APP_JS = r"""
   document.addEventListener('keydown', e => {
     if (e.target.tagName === 'INPUT' || e.ctrlKey || e.metaKey || e.altKey) return;
     const k = e.key;
-    if (e.target.closest?.('.dev-controls button,#fileSwap') && (k === 'Enter' || k === ' ')) return;
+    if (e.target.closest?.('.dev-controls button,.net-controls button,#fileSwap') && (k === 'Enter' || k === ' ')) return;
     if (e.repeat && slides[cur].querySelector('.dev-frame')) return;
     if (lb.classList.contains('on')) {
       if (k === 'Escape' || k === 'Enter' || k === ' ') { e.preventDefault(); closeLightbox(); }
