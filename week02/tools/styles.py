@@ -2178,6 +2178,12 @@ APP_JS = r"""
       if (k === 'Escape' || k === 'Enter' || k === ' ') { e.preventDefault(); closeLightbox(); }
       return;
     }
+    const demo=slides[cur].querySelector('.network-demo');
+    if (demo && !document.body.classList.contains('ov') && ['ArrowUp','ArrowDown'].includes(k)) {
+      e.preventDefault();
+      if(!e.repeat)demo.stepFrame(k==='ArrowDown'?1:-1);
+      return;
+    }
     if (['ArrowRight', 'PageDown', ' ', 'Enter'].includes(k)) { e.preventDefault(); next(); }
     else if (['ArrowLeft', 'PageUp', 'Backspace'].includes(k)) { e.preventDefault(); prev(); }
     else if (k === 'Home') go(0);

@@ -78,11 +78,10 @@ def intro(slides,reg,content):
     frame('history','จากทีม Linux สู่ Git และ GitHub','Git เป็นเครื่องมือเก็บประวัติที่เกิดขึ้นในปี 2005 ส่วน GitHub เป็นบริการที่เปิดตัวในอีกสามปีต่อมา',timeline())
     import team_sim
     for sid,title,body,caption in [
-        ('Ilocal','Git ในเครื่องกับ GitHub ทำงานร่วมกันอย่างไร',
-         '<div class="scene-stage">'+team_sim.primer()+'</div>',
-         'Git ช่วยเก็บประวัติงานในเครื่อง ส่วน GitHub เป็นที่ที่ทีมใช้แลกเปลี่ยนงานกัน'),
-        ('Idist','มินส่งงานขึ้น GitHub แล้วพลอยกับก้องจะได้ไฟล์เมื่อไร',
-         team_sim.demo(),'V1 และ V2 คือรุ่นของ train.py ที่แต่ละคนใช้อยู่ • กด ← หรือ → เพื่อดูทีละขั้น')]:
+        ('Ilocal','มินเขียน train.py ไฟล์เดียว บันทึกไว้ 2 รุ่นในเครื่อง',
+         team_sim.demo(local=True),'↓ ดู V2   ↑ ย้อนดู V1   •   ← → เปลี่ยนสไลด์   •   การบันทึกรุ่นใน Git เรียกว่า commit'),
+        ('Idist','ทีมแบ่งกันทำฟีเจอร์ใหม่โดยไม่กระทบงานหลักได้อย่างไร',
+         team_sim.demo(),'↓ ขั้นถัดไป   ↑ ย้อนขั้น   •   ← → เปลี่ยนสไลด์   •   N คำอธิบายผู้สอน')]:
         result.append(content(sid,group,'พื้นฐาน Git',group,title,body,caption,
             no_zoom=True,images=['git-team-intro.png'],l_ref='Intro'))
     group='01 · เตรียมลงมือทำ LAB'
