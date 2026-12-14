@@ -33,9 +33,9 @@ STEPS=[
  ('Nodes','แก้ README.md แล้วบันทึกเป็น commit ที่สาม',["echo 'Run python train.py' >> README.md",'git status --short','git add README.md','git status --short','git commit -m "Add run instructions"'],
   '>> ต่อท้ายไฟล์เดิม • M ในคอลัมน์ขวาคือแก้แล้วแต่ยังไม่เลือก เมื่อ git add แล้ว M จะอยู่คอลัมน์ซ้าย',
   'ทำไมรหัสจึงเปลี่ยนทั้งที่ชื่อไฟล์เหมือนเดิม','เราเพิ่มวิธีรันโปรแกรมลงท้าย README.md แล้วเลือกไฟล์นี้อีกครั้ง ในผลแบบย่อ ช่องแรกแสดงความต่างระหว่าง staging กับ commit ล่าสุด ช่องที่สองเปรียบเทียบไฟล์ในโฟลเดอร์กับ staging เมื่อบันทึกแล้ว main ชี้ไปยัง commit ที่สาม'),
- ('Log','อ่านประวัติของ main จากรหัส commit และข้อความ',['git log --oneline'],
-  'ลูกศรชี้จาก commit ใหม่ไปยังรุ่นก่อนหน้า (parent) • git log --oneline แสดงรุ่นล่าสุดก่อน ลองจับคู่รหัสกับภาพด้านบน',
-  'รหัสบนเครื่องของทุกคนต้องตรงกันไหม','แต่ละโหนดแทนหนึ่ง commit มีข้อความและรหัสย่อจาก hash ของข้อมูล commit ซึ่งรวมถึงภาพรวมไฟล์ รหัสรุ่นก่อน ผู้เขียนและเวลา รหัสจึงอาจต่างกัน ใน Terminal อาจเห็น (HEAD -> main) ข้างรุ่นล่าสุด กด q เพื่อออกจากตัวอ่านประวัติแล้วกลับไป /workspace ก่อนเริ่ม LAB 1')
+ ('Log','บน main แต่ละ commit เชื่อมกันเป็นลำดับอย่างไร',['git log --oneline'],
+  'อ่านตามลูกศรจากรุ่นแรกไปรุ่นล่าสุด • Parent ระบุรหัสของรุ่นก่อนหน้า • git log --oneline แสดงรุ่นล่าสุดก่อน',
+  'ทำไมจึงอ่านประวัติย้อนกลับได้','ลองเริ่มที่จุด 3 แล้วจับคู่ Parent กับ Hash ID ของจุด 2 จากนั้นย้อนถึงจุด 1 ซึ่งไม่มี Parent ประวัติที่แตกสาขาและรวมกันอาจมีหลายเส้นทาง แต่ละโหนดมีข้อความและรหัสย่อจาก hash ของข้อมูล commit ซึ่งรวมถึงภาพรวมไฟล์ รหัสรุ่นก่อน ผู้เขียนและเวลา รหัสจึงอาจต่างกัน ใน Terminal อาจเห็น (HEAD -> main) ข้างรุ่นล่าสุด กด q เพื่อออกจากตัวอ่านประวัติแล้วกลับไป /workspace ก่อนเริ่ม LAB 1')
 ]
 RUN=json.loads(Path(__file__).with_name('git_sequence_run.json').read_text())
 NOTES=[('Track'+k,q,a) for k,_,_,_,q,a in STEPS]
@@ -66,14 +66,17 @@ CSS="""
 .trackgit .tg-console .copy-btn{font-size:18px;padding:1px 10px}
 .trackgit .tg-console strong{color:#ffdb8b;font-weight:500}
 .trackgit .tg-console p{margin:6px 0;color:#c5d8e9;font:21px/1.3 var(--font)}
-.trackgit .tg-history{height:250px;margin:4px 0 10px;display:grid;grid-template-columns:1fr 85px 1fr 85px 1fr;align-items:center}
-.trackgit .tg-node{padding:18px 20px;background:#f1f6fb;border-left:8px solid #547397;border-radius:13px}
-.trackgit .tg-node:last-child{border-color:#007467;background:#e4f7f2}
-.trackgit .tg-node b{display:block;font-size:26px}
-.trackgit .tg-node code{white-space:pre;display:block;font:600 24px/1.75 var(--mono)}
-.trackgit .tg-node em{font:700 30px var(--mono);color:#a94f11}
-.trackgit .tg-link{text-align:center;color:#006b61;font-size:21px}
-.trackgit .tg-link b{display:block;font:52px/1 Arial}
+.trackgit .tg-history{height:250px;margin:4px 0 10px;display:flex;align-items:start}
+.trackgit .tg-node{--ink:#415aab;position:relative;flex:1;text-align:center;padding-top:10px}
+.trackgit .tg-node:nth-child(2){--ink:#ae500d}
+.trackgit .tg-node:last-child{--ink:#007467}
+.trackgit .tg-node b{display:grid;place-items:center;width:70px;height:70px;border-radius:50%;background:var(--ink);color:white;margin:0 auto 12px;font:700 36px var(--mono);box-shadow:0 0 0 7px color-mix(in srgb,var(--ink) 13%,white)}
+.trackgit .tg-node:not(:last-child)::before,.trackgit .tg-node:not(:last-child)::after{content:'';position:absolute;top:42px;left:calc(50% + 53px);width:calc(100% - 116px);height:6px;background:var(--ink)}
+.trackgit .tg-node:not(:last-child)::after{top:30px;left:calc(150% - 72px);width:0;height:0;background:none;border:15px solid transparent;border-left:22px solid var(--ink)}
+.trackgit .tg-node code{display:block;font:600 25px/1.42 var(--mono)}
+.trackgit .tg-node code:first-of-type{color:var(--ink);font-size:28px}
+.trackgit .tg-node code:last-child{color:#48617a;font-size:22px}
+.trackgit .tg-node span{position:absolute;left:calc(50% + 52px);top:24px;background:#dbf5eb;color:#005f56;border-radius:9px;padding:6px 9px;font:700 19px var(--mono)}
 .trackgit .tg-label{color:#b3cce4;font:600 21px var(--font);margin:0 0 6px}
 .trackgit .tg-console .copy-btn{flex:none}
 .trackgit .tg-output{display:flex;flex-direction:column;justify-content:center;gap:5px}
@@ -82,7 +85,7 @@ CSS="""
 .trackgit .tg-result+.tg-result{border-top:1px solid #42617c;padding-top:3px}
 .trackgit .tg-output:has(.tg-result:nth-child(4)) .tg-result{display:grid;grid-template-columns:225px 1fr}
 .trackgit .tg-output:has(.tg-result:nth-child(4)) pre{font:19px/23px var(--mono)}
-.trackgit .tg-node:nth-child(3){border-color:#bb631f;background:#fff4e7}
+
 @media(prefers-reduced-motion:no-preference){
 .active .tg-arrow{animation:tgReveal .65s ease-out both}
 .active .tg-new{animation:tgReveal .5s .48s ease-out both}
@@ -98,10 +101,8 @@ def board(n):
     if n==8:
         nodes=[]
         for i,(h,msg,parent) in enumerate([(H1,M1,'ไม่มี'),(H2,M2,H1),(H3,M3,H2)],1):
-            if i>1:
-                nodes.append('<div class="tg-link"><b>←</b>parent</div>')
-            label=' · HEAD → main' if i==3 else ''
-            nodes.append(f'<div class="tg-node"><b>Commit {i}{label}</b><code>Hash ID   <em>{h}</em></code><code>Parent    {parent}</code><code>{msg}</code></div>')
+            label='<span>HEAD → main</span>' if i==3 else ''
+            nodes.append(f'<div class="tg-node"><b aria-label="Commit {i}">{i}</b>{label}<code>Hash ID · {h}</code><code>{msg}</code><code>Parent · {parent}</code></div>')
         return '<div class="tg-history">'+''.join(nodes)+'</div>'
     parts=[]
     present=set(range(min(3,0 if n==0 else 1 if n==1 else 3)))
@@ -149,7 +150,7 @@ def console(n,commands):
            'ตรวจรายชื่อไฟล์ก่อนบันทึกทั้งสองไฟล์',
            'main ชี้ไปที่ '+H2+' และไม่มีงานค้าง',
            '',
-           'ทุกครั้งที่ commit จะได้โหนดใหม่พร้อมรหัส hash และข้อความ รหัสย่อในเครื่องของคุณอาจต่างจากภาพ']
+           'แต่ละจุดแทนหนึ่ง commit เมื่อบันทึกครั้งใหม่ Git จะเก็บรหัสของรุ่นก่อนหน้าไว้ในช่อง Parent ตัวอย่างนี้จึงต่อกันเป็นรายการเดียว เพราะยังไม่มีการแยกสาขา']
     right=[]
     for cmd,result in recorded:
         if not result: continue

@@ -342,7 +342,7 @@
     "id": "TrackLog",
     "badge": "Week 02",
     "group": "02 · เริ่มใช้ Git ในเครื่อง",
-    "title": "อ่านประวัติของ main จากรหัส commit และข้อความ",
+    "title": "บน main แต่ละ commit เชื่อมกันเป็นลำดับอย่างไร",
     "scene_step": "",
     "images": [],
     "l_ref": "Week02 local workflow"
