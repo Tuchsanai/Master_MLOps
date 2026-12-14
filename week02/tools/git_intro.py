@@ -79,9 +79,9 @@ def intro(slides,reg,content):
     import team_sim
     for sid,title,body,caption in [
         ('Ilocal','มินเขียน train.py ไฟล์เดียว บันทึกไว้ 2 รุ่นในเครื่อง',
-         team_sim.demo(local=True),'↓ ดู V2   ↑ ย้อนดู V1   •   ← → เปลี่ยนสไลด์   •   การบันทึกรุ่นใน Git เรียกว่า commit'),
+         team_sim.local_history(),'ทั้งสองรุ่นยังอยู่ในเครื่องมิน มินยังไม่ได้ส่งงานขึ้น GitHub'),
         ('Idist','ทีมแบ่งกันทำฟีเจอร์ใหม่โดยไม่กระทบงานหลักได้อย่างไร',
-         team_sim.demo(),'↓ ขั้นถัดไป   ↑ ย้อนขั้น   •   ← → เปลี่ยนสไลด์   •   N คำอธิบายผู้สอน')]:
+         team_sim.demo(),'↓ ↑ เปลี่ยนขั้น  •  ← → เปลี่ยนสไลด์  •  R1 คือรุ่นแรกของ report และ C1 คือรุ่นแรกของ chart  •  N คำอธิบาย')]:
         result.append(content(sid,group,'พื้นฐาน Git',group,title,body,caption,
             no_zoom=True,images=['git-team-intro.png'],l_ref='Intro'))
     group='01 · เตรียมลงมือทำ LAB'
