@@ -211,53 +211,13 @@ CSS="""
 @keyframes popVersion{0%{opacity:.3;transform:scale(.78)}65%{transform:scale(1.12)}100%{transform:scale(1)}}
 }
 """
-JS=r"""
+JS="""
 (() => {
  for(const stage of document.querySelectorAll('.network-demo')){
    const frames=Array.from(stage.querySelectorAll('.net-frame'));
    const btn=k=>stage.querySelector('[data-net="'+k+'"]');
    const last=frames.length-1;
    const slide=stage.closest('.slide');
-   const guide=stage.dataset.guide;
-   let practice=false, restore=null;
-   function exercise(){
-     const frame=frames[at], command=frame.querySelector('.typing');
-     if(!command)return;
-     const result=frame.querySelector('.result'), caret=frame.querySelector('.key-caret');
-     const hint=frame.querySelector('.shell-title span'), original=hint.textContent;
-     const expected=command.textContent;
-     const input=document.createElement('input');
-     input.setAttribute('aria-label','ฝึกพิมพ์ '+expected);
-     input.autocomplete='off';
-     input.spellcheck=false;
-     hint.textContent='พิมพ์ '+expected+' แล้วกด Enter';
-     command.style.display=caret.style.display='none';
-     command.after(input);
-     result.classList.add('awaiting');
-     input.focus({preventScroll:true});
-     restore=()=>{
-       input.remove();
-       command.style.display=caret.style.display='';
-       result.classList.remove('awaiting','answered');
-       hint.classList.remove('retry');
-       hint.textContent=original;
-     };
-     input.onkeydown=e=>{
-       if(e.key!=='Enter'||e.isComposing)return;
-       e.preventDefault();
-       if(input.value.trim().split(/\s+/).join(' ')!==expected){
-         hint.textContent='ลองอีกครั้ง  •  '+expected;
-         hint.classList.add('retry');
-         return;
-       }
-       input.remove();
-       command.style.display='inline';
-       result.classList.replace('awaiting','answered');
-       hint.classList.remove('retry');
-       hint.textContent=at===last?'ตรวจ Git สำเร็จแล้ว':'ถูกต้อง  •  กดขั้นถัดไปเพื่อทำต่อ';
-       btn(at===last?'reset':'next').focus({preventScroll:true});
-     };
-   }
    // Allow more reading time for two-version transfers, feature code and integration.
    const focusSteps=new Set([2,3,5,8,10,11,12,13,15]);
    const duration=n=>Number(stage.dataset.delay)||(focusSteps.has(n+1)?2000:1500);
@@ -266,12 +226,6 @@ JS=r"""
      btn('back').disabled=at===0;
      btn('next').disabled=at===last;
      btn('play').textContent=timer!==null?'หยุดชั่วคราว':at===last&&(!typing()||remaining===0)?'เล่นซ้ำ':'เล่นต่อ';
-     if(guide){
-       btn('reset').hidden=btn('back').hidden=btn('next').hidden=at===0;
-       btn('reset').textContent='สรุปคำสั่ง';
-       btn('practice').hidden=at!==0;
-       if(at===0||practice)btn('play').textContent='ดูเดโม';
-     }
    }
    function cancel(){
      clearTimeout(timer);
@@ -279,7 +233,7 @@ JS=r"""
    }
    const typing=()=>!!frames[at].querySelector('.typing');
    function play(){
-     if(at===last&&(!typing()||remaining===0)){show(guide?1:0,true);return}
+     if(at===last&&(!typing()||remaining===0)){show(0,true);return}
      stage.classList.remove('paused');
      due=performance.now()+remaining;
      timer=setTimeout(()=>{
@@ -298,8 +252,6 @@ JS=r"""
    function show(n,auto=false){
      if(n<0||n>last){pause();return}
      cancel();
-     if(restore){restore();restore=null}
-     if(n===0)practice=false;
      if(n===at&&typing()){
        // Reset restarts the current command even when already on step one.
        frames[at].querySelectorAll('.shell-screen *').forEach(el=>{
@@ -310,25 +262,17 @@ JS=r"""
      remaining=duration(at);
      stage.classList.remove('paused');
      frames.forEach((f,i)=>f.hidden=i!==at);
-     stage.querySelector('.net-count').textContent=guide?(at===0?'เลือกวิธีเรียน':(practice?'ฝึกพิมพ์  ':'')+at+' / '+last):(at+1)+' / '+frames.length;
-     if(practice)exercise();
+     stage.querySelector('.net-count').textContent=(at+1)+' / '+frames.length;
      if(!auto&&at===last)remaining=0;
      if(auto&&(at<last||typing()))play();
      else controls();
    }
    stage.stepFrame=delta=>show(at+delta);
-   stage.togglePlay=()=>{
-     if(guide&&(at===0||practice)){practice=false;show(1,true);return}
-     timer===null?play():pause();
-   };
+   stage.togglePlay=()=>timer===null?play():pause();
    btn('play').onclick=stage.togglePlay;
    btn('back').onclick=()=>stage.stepFrame(-1);
    btn('next').onclick=()=>stage.stepFrame(1);
-   btn('reset').onclick=()=>show(0,!guide&&timer!==null);
-   if(guide)btn('practice').onclick=()=>{
-     practice=true;
-     show(frames.findIndex(frame=>frame.querySelector('.typing')));
-   };
+   btn('reset').onclick=()=>show(0,timer!==null);
    if(btn('merge'))btn('merge').onclick=()=>show(10);
    if(btn('summary'))btn('summary').onclick=()=>show(last);
    let suspended=false;
@@ -339,7 +283,7 @@ JS=r"""
        if(timer!==null){suspended=true;pause()}
        return;
      }
-     if(!active)show(0,!guide);
+     if(!active)show(0,true);
      else if(suspended)play();
      active=true;
      suspended=false;

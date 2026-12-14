@@ -421,23 +421,16 @@ function checkDeliverLinks(deliverDir) {
   if (await page.locator('[data-id="Ivcs"] .shell-window, #shellToggle').count()) {
     throw new Error('The Git history slide must not include the Terminal demo');
   }
-  for (const id of ['Gpath', 'Gversion']) {
-    const commands = await page.locator('[data-id="' + id + '"] .shell-screen .typing').allTextContents();
-    const prefix = id === 'Gpath' ? 'ssh root@localhost -p 2222|' : '';
-    if (commands.join('|') !== prefix + 'cd /workspace|pwd|git --version') throw new Error('Unexpected Terminal sequence in ' + id);
-    const selector = '.slide[data-id="' + id + '"]';
-    await gotoSelector(selector);
-    const guide = page.locator(selector + ' [data-guide]');
-    const summary = guide.locator('.net-frame[data-index-case="0"]');
-    if (!(await summary.isVisible()) || !(await summary.textContent()).includes('git --version')) {
-      throw new Error('Missing command preview in ' + id);
+  for (const [plan, demo, expected] of [
+    ['GsshPlan', 'Gpath', 'ssh root@localhost -p 2222|cd /workspace|pwd|git --version'],
+    ['GlabPlan', 'Gversion', 'pwd|git --version'],
+  ]) {
+    const summary = page.locator('[data-id="' + plan + '"]');
+    if (await summary.locator('.net-controls').count() || !(await summary.textContent()).includes('git --version')) {
+      throw new Error('Expected static summary in ' + plan);
     }
-    await guide.locator('[data-net="practice"]').click();
-    const input = guide.locator('input');
-    await input.fill(commands[0]);
-    await input.press('Enter');
-    if (!(await guide.locator('.answered').isVisible())) throw new Error('Practice failed in ' + id);
-    await guide.locator('[data-net="reset"]').click();
+    const commands = await page.locator('[data-id="' + demo + '"] .shell-screen .typing').allTextContents();
+    if (commands.join('|') !== expected) throw new Error('Unexpected Terminal sequence in ' + demo);
   }
   // Both HUD arrows must advance the chat before crossing the slide boundary.
   await gotoSelector('#fileSwap');

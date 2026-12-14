@@ -74,7 +74,7 @@ def sequence(slides,reg,content,split):
          'ขั้นนี้ยังไม่ใส่ token • หมดเวลาแล้ว Git อาจถามอีกครั้ง • อายุของ PAT บน GitHub แยกจากเวลาใน cache','setup')
     out.append(content('S84',current,'LAB 1',current,'พร้อมเริ่มงานบน GitHub หรือยัง',
         '<div class="scene-stage first"><div class="question">ลองสลับจาก SSH ไปที่ Terminal ใน JupyterLab แล้วตรวจอีกครั้ง</div>'
-        '<div class="term"><b>$</b> cd /workspace\n<b>$</b> pwd\n<b>$</b> git --version\n<b>$</b> git config --global --get user.name\n<b>$</b> git config --global --get user.email</div>'
+        '<div class="term"><b>$</b> pwd\n<b>$</b> git --version\n<b>$</b> git config --global --get user.name\n<b>$</b> git config --global --get user.email</div>'
         '<div class="why">ควรได้ /workspace เลขรุ่น Git และข้อมูลผู้เขียนชุดเดียวกันทั้งสองทาง</div></div>',
         'ถ้าค่าต่างกัน ให้ตรวจว่าทั้งสองหน้าต่างใช้ผู้ใช้เดียวกันใน devtools ตัวเดียวกัน',no_zoom=True,
         lab_link=('00_LAB1/README.md#setup','LAB 1'),l_ref='LAB1 setup'))
