@@ -19,10 +19,10 @@ def cover():
     return ('<div class="scene-stage"><svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" font-family="Leelawadee UI, Tahoma, sans-serif">'
             '<image data-asset="labIntro" width="1600" height="900" preserveAspectRatio="xMidYMid slice"/>'
             +line(95,205,185,205,'#62eed8',7)
-            +left(94,277,'WEEK 02    /    LAB 1',32,'#7ff4df')
-            +left(88,410,'ลงมือใช้ Git',92,'white')
-            +left(90,518,'ใน devtools',80,'#7ff4df')
-            +left(95,638,'เข้าเครื่องฝึก  •  ตรวจ Git',36,'white',False)
+            +left(94,277,'WEEK 02    /    GIT SETUP',32,'#7ff4df')
+            +left(88,410,'ตรวจความพร้อม',74,'white')
+            +left(90,518,'ของ Git',84,'#7ff4df')
+            +left(95,638,'ตรวจรุ่น Git ใน devtools',36,'white',False)
             +left(95,702,'ตั้งชื่อและอีเมลก่อนบันทึกงาน',36,'white',False)
             +'</svg></div>')
 
@@ -164,11 +164,14 @@ def preview(ssh):
             body+=left(375,y+56+j*54,cmd or info,32 if cmd else 28,'white' if cmd else '#ffcc79')
     return '<div class="scene-stage">'+svg('<g transform="translate(0,40)">'+body+'</g>')+'</div>'
 
-def player(frames):
+def player(frames,practice=False):
     body=''.join(f'<div class="net-frame" data-index-case="{i}"{"" if i==0 else " hidden"}>{f}</div>' for i,f in enumerate(frames))
     buttons=''.join(f'<button type="button" data-net="{k}">{s}</button>' for k,s in
                     [('reset','เริ่มใหม่'),('play','หยุดชั่วคราว'),('back','↑ ย้อนขั้น'),('next','↓ ขั้นถัดไป')])
-    return ('<div class="scene-stage devcases network-demo setup" data-delay="3500">'+body+
+    if practice:
+        buttons+='<button type="button" data-net="practice">ฝึกพิมพ์เอง</button>'
+    delay=5200 if practice else 3500
+    return (f'<div class="scene-stage devcases network-demo setup" data-delay="{delay}">'+body+
             '<div class="net-controls">'+buttons+'<span class="net-count" aria-live="polite"></span></div></div>')
 
 def setup(out,reg,content,group):
@@ -178,33 +181,69 @@ def setup(out,reg,content,group):
     for key in ['w02_div_labs','lab1_ssh_gif','lab1_e_gif']:
         reg.used_keys.discard(key)
     for sid,title,body,cap,files in [
-        ('S80','ลงมือใช้ Git ใน devtools',cover(),'เตรียมเครื่องฝึกสำหรับ LAB 1',['git-lab-intro.png']),
+        ('S80','ตรวจความพร้อมของ Git ใน devtools',cover(),'Week 02 เตรียมเครื่องมือและตั้งค่า Git',['git-lab-intro.png']),
         ('S81','ก่อนเริ่มงาน ให้ตรวจว่า devtools กำลังรันอยู่',player([docker(i) for i in range(3)]),'ตรวจพอร์ต SSH 2222:22 และ JupyterLab 8885:8888  •  Space หยุดหรือเล่นต่อ  •  ↑ ↓ ย้อนหรือเดินทีละขั้น',['setup-docker.png']),
         ('GsshPlan','วิธีที่ 1   เข้า devtools ผ่าน SSH ใน PowerShell',preview(True),'พิมพ์คำสั่งสีขาวทีละบรรทัด • สีเหลืองคือคำแนะนำและผลตัวอย่าง • กด → ดูตัวอย่างใน PowerShell',[]),
         ('Gpath','ตัวอย่างที่ 1   จาก PowerShell ไปยัง /workspace ผ่าน SSH',player([shell(i) for i in range(-len(SSH),len(CHECKS))]),'SSH เริ่มที่ ~ เมื่อใช้ cd สำเร็จ ให้สังเกตตำแหน่งที่เปลี่ยนไปหลังชื่อเครื่อง • Space หยุดหรือเล่นต่อ • ↑ ↓ ทีละขั้น',[]),
         ('GlabPlan','วิธีที่ 2   เปิด Terminal ในโฟลเดอร์ workspace ผ่าน JupyterLab',preview(False),'เปิดโฟลเดอร์ก่อนสร้าง Terminal แล้วตรวจด้วย pwd ถ้าได้ /workspace เริ่มใช้ Git ได้เลย • กด → ดูตัวอย่าง',[]),
         ('Gversion','ตัวอย่างที่ 2   เปิด workspace แล้วตรวจ Git ใน JupyterLab',player([jupyter(i) for i in range(len(LAB)+len(CHECKS))]),'ตรวจตำแหน่งใน Terminal ที่เพิ่งเปิดด้วย pwd • Space หยุดหรือเล่นต่อ • ↑ ↓ ทีละขั้น',['setup-address.png','setup-launcher.png'])]:
-        out.append(content(sid,group,'LAB 1',group,title,body,cap,no_zoom=True,images=files,
-            lab_link=('00_LAB1/README.md#setup','LAB 1'),l_ref='LAB1 setup'))
+        out.append(content(sid,group,'Week 02',group,title,body,cap,no_zoom=True,images=files,l_ref='Week02 setup'))
+
+AUTHOR_NAME='Somchai Student'
+AUTHOR_EMAIL='student@example.com'
 
 def author():
-    body=''
-    for y,h,title,rows in [
-        (20,143,'1   ชื่อผู้เขียน',['git config --global user.name "Somchai Student"']),
-        (181,143,'2   อีเมล',['git config --global user.email "student@example.com"']),
-        (342,280,'3   ตรวจทั้งสองค่า',['git config --global --get user.name','Somchai Student','git config --global --get user.email','student@example.com'])]:
-        body+=left(35,y+73,title,32,TEAL)+rect(335,y,1090,h,NAVY)
-        for i,s in enumerate(rows):
-            command=s.startswith('git ')
-            body+=left(372,y+(84 if len(rows)==1 else 58+58*i),('$ ' if command else '')+s,30,'white' if command else '#ffcc79')
-    return '<div class="scene-stage">'+svg(body+left(35,475,'ผลสีเหลืองต้องตรง',26,MUTED)+left(35,519,'กับค่าที่คุณพิมพ์',26,MUTED))+'</div>'
+    body=(left(68,105,'Git จะบันทึกสองค่านี้ไว้ใน commit ที่คุณสร้าง',38,NAVY)
+          +rect(65,161,1326,241,NAVY)
+          +left(113,254,f'git config --global user.name "{AUTHOR_NAME}"',36,'white')
+          +left(113,337,f'git config --global user.email "{AUTHOR_EMAIL}"',36,'white')
+          +left(68,497,'user.name คือชื่อที่ทีมเห็นในประวัติงาน',32,TEAL)
+          +left(68,563,'user.email คืออีเมลที่ผู้อ่านประวัติจะเห็น ใช้อีเมล noreply ของ GitHub ได้',30,MUTED,False))
+    return '<div class="scene-stage">'+svg(body)+'</div>'
 
+VERIFY=[
+    ('pwd','/workspace','ตรวจโฟลเดอร์','ถ้าอยู่ที่อื่น ให้ใช้ cd /workspace ก่อน'),
+    ('git --version','git version 2.56.1','ตรวจว่าเรียก Git ได้','เลขรุ่นของคุณอาจต่างจากตัวอย่าง'),
+    ('git config --global --get user.name',AUTHOR_NAME,'ตรวจชื่อผู้เขียน','เทียบชื่อกับที่ตั้งไว้ในหน้า 15'),
+    ('git config --global --get user.email',AUTHOR_EMAIL,'ตรวจอีเมลผู้เขียน','เทียบอีเมลกับที่ตั้งไว้ในหน้า 15')]
+
+CSS+="""
+[data-id="S84"] .shell-screen{font-size:28px;line-height:39px;padding:17px 32px}
+[data-id="S84"] .net-controls button[data-net=practice]{background:#112948;color:white}
+[data-id="S84"] .shell-screen input{font:inherit;width:39ch;color:white;background:transparent;border:0;border-bottom:2px solid #ffcf78;outline:none;padding:0}
+[data-id="S84"] .shell-screen .reply{color:#ffcf78}
+[data-id="S84"] .retry{color:#a53714}
+[data-id="S84"].editing .net-controls button:not([data-net=practice],[data-net=reset]){display:none}
+[data-id="S84"].editing .shell-screen .typing,[data-id="S84"].editing .shell-screen .key-caret{display:none}
+[data-id="S84"].editing .shell-screen .result{animation:none;visibility:hidden}
+[data-id="S84"].editing .answered .result{visibility:visible}
+[data-id="S84"].editing .answered .typing{display:inline;animation:none}
+"""
+
+def check_terminal():
+    prompt='<i>root@devtools</i>:<b>/workspace</b># '
+    frames=[]
+    past=''
+    for cmd,result,title,hint in VERIFY:
+        reply=f'<span class="reply">{result}</span>\n'
+        frames.append(f'<div class="shell-title">{title}<span>{hint}</span></div>'
+            '<div class="shell-window"><div class="shell-bar"><span>devtools  /  bash</span><span>Git setup</span></div>'
+            f'<div class="shell-screen" style="--chars:{len(cmd)};--time:{len(cmd)*85}ms">{past}{prompt}'
+            f'<span class="net-command typing">{cmd}</span><span class="caret key-caret"></span>'
+            f'<span class="result">\n{reply}{prompt}<span class="caret"></span></span></div></div>')
+        past+=prompt+cmd+'\n'+reply
+    return player(frames,practice=True)
 
 CHECK_NOTES=[
     ('ทำไมต้อง cd อีกครั้งเมื่อเปิดอีกหน้าต่าง','แต่ละเชลล์มีโฟลเดอร์ปัจจุบันของตัวเอง ให้ทุกคนทำงานใน /workspace จะได้หาไฟล์เจอง่าย'),
     ('ผลที่ควรเห็นคืออะไร','ให้ผู้เรียนอ่านผล pwd ถ้าไม่ใช่ /workspace ให้ลอง cd /workspace แล้วตรวจซ้ำ'),
     ('เลขรุ่นต้องตรงกับสไลด์ไหม','ขอให้เห็น git version ตามด้วยเลขรุ่น หากไม่พบคำสั่ง ให้ตรวจว่าอยู่ใน devtools ของ Week 01')]
 STEPS={
+    'S84':[
+        ('อยู่ในโฟลเดอร์ฝึกหรือยัง','ให้ดูผล pwd ถ้าเป็น /workspace ก็พร้อมไปต่อ'),
+        ('ต้องเห็นเลขรุ่นเดียวกับตัวอย่างไหม','ขอให้เห็น git version ตามด้วยเลขรุ่น ถ้าคำสั่งไม่ทำงานให้ตรวจว่าอยู่ใน devtools'),
+        ('เจ้าของ commit จะใช้ชื่ออะไร','เทียบผลกับ user.name ที่ตั้งไว้ ถ้าผิดหรือไม่มีผลลัพธ์ ให้ตั้งชื่อใหม่ตามหน้า 15'),
+        ('อีเมลตรงกับที่ตั้งไว้ไหม','อ่าน user.email แล้วเทียบกับหน้า 15 ตรวจในเครื่องส่วนตัวโดยไม่ฉายข้อมูลจริง ตัวอย่างนี้อ่านค่า global และแต่ละ repo อาจตั้งทับได้')],
     'S81':[
         ('เปิด Docker Desktop แล้วเริ่มพิมพ์ Git ได้เลยไหม','เปิด Containers เพื่อดูรายการเครื่องฝึกของเรา ลองค้นหา devtools'),
         ('จะรู้ได้อย่างไรว่าเครื่องฝึกพร้อม','ดูจุดสีเขียวข้างชื่อ ถ้าเป็น Stopped ให้กด Start ถ้าไม่พบให้ล้างตัวกรองก่อนกลับไปตรวจ Week 01'),

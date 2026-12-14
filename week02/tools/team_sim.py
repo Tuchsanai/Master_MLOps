@@ -211,7 +211,7 @@ CSS="""
 @keyframes popVersion{0%{opacity:.3;transform:scale(.78)}65%{transform:scale(1.12)}100%{transform:scale(1)}}
 }
 """
-JS="""
+JS=r"""
 (() => {
  for(const stage of document.querySelectorAll('.network-demo')){
    const frames=Array.from(stage.querySelectorAll('.net-frame'));
@@ -275,10 +275,70 @@ JS="""
    btn('reset').onclick=()=>show(0,timer!==null);
    if(btn('merge'))btn('merge').onclick=()=>show(10);
    if(btn('summary'))btn('summary').onclick=()=>show(last);
+   const practice=btn('practice');
+   let editing=false;
+   const hints=practice?frames.map(f=>f.querySelector('.shell-title span').textContent):[];
+   function setExercise(on){
+     editing=on;
+     slide.classList.toggle('editing',on);
+     practice.textContent=on?'กลับไปดูเดโม':'ฝึกพิมพ์เอง';
+     frames.forEach((frame,i)=>{
+       frame.classList.remove('answered');
+       frame.querySelector('input')?.remove();
+       const hint=frame.querySelector('.shell-title span');
+       hint.textContent=hints[i];
+       hint.classList.remove('retry');
+     });
+     if(!on)return;
+     show(0);
+     ask();
+   }
+   function ask(){
+     const frame=frames[at];
+     const code=frame.querySelector('.typing');
+     const expected=code.textContent;
+     const hint=frame.querySelector('.shell-title span');
+     hint.textContent='พิมพ์ '+expected+' แล้วกด Enter';
+     const input=document.createElement('input');
+     input.autocomplete='off';
+     input.spellcheck=false;
+     input.setAttribute('aria-label',hint.textContent);
+     code.after(input);
+     input.focus({preventScroll:true});
+     input.onkeydown=e=>{
+       if(e.key==='Escape'){e.preventDefault();practice.click();return}
+       if(e.key!=='Enter'||e.isComposing||e.repeat)return;
+       e.preventDefault();
+       if(input.value.trim().split(/\s+/).join(' ')!==expected){
+         hint.classList.add('retry');
+         hint.textContent='ลองอีกครั้ง  •  '+expected;
+         return;
+       }
+       input.remove();
+       hint.classList.remove('retry');
+       if(at===last){
+         frame.classList.add('answered');
+         hint.textContent='ครบแล้ว • เทียบชื่อและอีเมลกับหน้า 15';
+         practice.focus({preventScroll:true});
+       }else{
+         show(at+1);
+         ask();
+       }
+     };
+   }
+   if(practice){
+     practice.onclick=()=>{
+       setExercise(!editing);
+       if(!editing)show(0,true);
+     };
+     btn('reset').onclick=()=>editing?setExercise(true):show(0,timer!==null);
+     stage.stepFrame=delta=>{if(!editing)show(at+delta)};
+     stage.togglePlay=()=>editing?practice.click():timer===null?play():pause();
+   }
    let suspended=false;
    function sync(){
      const on=slide.classList.contains('active')&&!stage.hidden;
-     if(!on){active=false;suspended=false;pause();return}
+     if(!on){active=false;suspended=false;pause();if(editing)setExercise(false);return}
      if(document.hidden||document.body.classList.contains('ov')){
        if(timer!==null){suspended=true;pause()}
        return;

@@ -432,6 +432,19 @@ function checkDeliverLinks(deliverDir) {
     const commands = await page.locator('[data-id="' + demo + '"] .shell-screen .typing').allTextContents();
     if (commands.join('|') !== expected) throw new Error('Unexpected Terminal sequence in ' + demo);
   }
+  const author = page.locator('[data-id="Gname"]');
+  if (await author.locator('svg rect[fill="#112948"]').count() !== 1 || (await author.textContent()).includes('--get')) {
+    throw new Error('Keep author setup in one block and verification on the later terminal slide');
+  }
+  await gotoSelector('[data-id="S84"]');
+  const exercise = page.locator('[data-id="S84"]');
+  await exercise.locator('[data-net="practice"]').click();
+  for (const cmd of ['pwd','git --version','git config --global --get user.name','git config --global --get user.email']) {
+    const input = exercise.locator('input');
+    await input.fill(cmd);
+    await input.press('Enter');
+  }
+  await exercise.locator('.answered .reply').last().waitFor({state:'visible'});
   // Both HUD arrows must advance the chat before crossing the slide boundary.
   await gotoSelector('#fileSwap');
   if (await page.locator('.slide.active .dev-frame[data-index-case="1"]').isVisible()) {

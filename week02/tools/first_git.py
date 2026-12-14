@@ -37,7 +37,7 @@ def sequence(slides,reg,content,split):
         href='00_LAB1/README.md#'+anchor
         out.append(content('G'+key,current,'Git เบื้องต้น',current,title,
             body if body.startswith('<div class="scene-stage') else '<div class="scene-stage first">'+body+'</div>',caption,cmd=cmd,
-            lab_link=(href,'สาธิต Git' if anchor=='practice' else 'LAB 1'),no_zoom=True,l_ref='LAB1 '+anchor))
+            lab_link=None if anchor=='setup' else (href,'สาธิต Git' if anchor=='practice' else 'LAB 1'),no_zoom=True,l_ref='Week02 setup' if anchor=='setup' else 'LAB1 '+anchor))
     def term(key,title,q,lines,why,caption,anchor='setup',cmd=None):
         code='\n'.join('<b>$</b> '+escape(x[2:]) if x.startswith('$ ') else '<em>'+escape(x)+'</em>' for x in lines)
         page(key,title,f'<div class="question">{q}</div><div class="term">{code}</div><div class="why">{why}</div>',caption,anchor,cmd)
@@ -54,30 +54,25 @@ def sequence(slides,reg,content,split):
             lab_link=('00_LAB1/README.md#'+anchor,'LAB 1 · สร้าง PAT'),images=[f+'.png' for f in files],l_ref='LAB1 PAT'))
     from git_intro import intro
     out.extend(intro(slides,reg,content))
-    group('02 · LAB 1 เริ่มใช้ Git ครั้งแรก')
+    group('02 · Week 02 เตรียมเครื่องมือและตั้งค่า Git')
     lab_setup.setup(out,reg,content,current)
     pair('config','git config คืออะไร','ก่อนบันทึกงาน Git ต้องรู้ว่าใครเป็นผู้เขียน',
          ('git config','ใช้ตั้งค่าหรืออ่านค่าของ Git เช่น ชื่อผู้เขียน (user.name) และอีเมล (user.email) ที่จะติดไปกับ commit'),
          ('--global','ตั้งค่าเริ่มต้นให้ผู้ใช้คนนี้ใน devtools ใช้ได้กับทุก repo ที่ไม่ได้ตั้งค่าทับไว้เฉพาะโปรเจกต์'),
          'ตั้งครั้งเดียวใน devtools ส่วนตัว • ถ้าสร้าง container ใหม่ ให้ตรวจค่าอีกครั้ง • ยังไม่ต้องเข้าสู่ระบบ GitHub')
-    page('name','ตั้งชื่อและอีเมลผู้เขียน แล้วตรวจทั้งสองค่า',lab_setup.author(),
-         'แทนข้อมูลตัวอย่างด้วยชื่อและอีเมลของคุณ พิมพ์เฉพาะคำสั่งหลัง $ แล้วตรวจผลสีเหลืองให้ตรงกัน')
-    term('branch','ทำไมจึงเห็นชื่อ main','branch คือสายงานที่มีประวัติของตัวเอง',['$ git config --global init.defaultBranch main','$ git config --global --get init.defaultBranch','main'],
+    page('name','ตั้งชื่อและอีเมลผู้เขียน commit',lab_setup.author(),
+         'ใช้ข้อมูลของคุณแทนตัวอย่างในเครื่องหมายคำพูด พิมพ์ทีละบรรทัดแล้วกด Enter')
+    term('branch','ตั้งสาขาเริ่มต้นเป็น main สำหรับ git init','branch คือสายงานที่มีประวัติของตัวเอง',['$ git config --global init.defaultBranch main','$ git config --global --get init.defaultBranch','main'],
          'ค่านี้ใช้เมื่อเริ่ม repo ใหม่ด้วย git init ในเครื่อง ส่วน git clone จะตามสาขาเริ่มต้นของ repo บน GitHub',
-         'สำหรับ LAB นี้ เราจะสร้าง repo บน GitHub พร้อม README.md แล้วใช้ git clone')
+         'ถ้าเริ่มงานด้วย git clone ให้ดูสาขาเริ่มต้นจากโปรเจกต์ต้นทาง')
     pair('email','ชื่อในประวัติงานกับสิทธิ์บน GitHub ต่างกันอย่างไร','เมื่อตั้งชื่อและอีเมลแล้ว เราเข้า repo ส่วนตัวได้เลยไหม',
          ('ใครเขียนงาน','Git ใช้ user.name และ user.email ระบุผู้เขียนใน commit ผู้ที่อ่านประวัติจะเห็นอีเมลนี้ด้วย'),
          ('ใครเข้าถึงงานได้','GitHub ตรวจบัญชีและสิทธิ์เข้าถึง repo ในแล็บนี้เราจะใช้ Personal Access Token (PAT) เมื่อเชื่อมต่อผ่าน HTTPS'),
          'หากต้องการเก็บอีเมลส่วนตัวไว้ ให้ใช้ที่อยู่ noreply จาก GitHub → Settings → Emails')
-    term('cache','ทางเลือกสำหรับเครื่องส่วนตัว ให้ Git จำข้อมูลชั่วคราว','ใช้เฉพาะ devtools ส่วนตัว ถ้าบรรทัดแรกแสดงตัวช่วยเดิม ให้ข้ามการตั้งค่า',['$ git config --show-origin --get-all credential.helper','$ git config --global credential.helper "cache --timeout=14400"','$ git config --global --get credential.helper','cache --timeout=14400'],
-         'cache จำข้อมูลในหน่วยความจำ 4 ชั่วโมงหลังยืนยันสำเร็จ เวลานี้มีผลเฉพาะ cache',
-         'ขั้นนี้ยังไม่ใส่ token • หมดเวลาแล้ว Git อาจถามอีกครั้ง • อายุของ PAT บน GitHub แยกจากเวลาใน cache','setup')
-    out.append(content('S84',current,'LAB 1',current,'พร้อมเริ่มงานบน GitHub หรือยัง',
-        '<div class="scene-stage first"><div class="question">ลองสลับจาก SSH ไปที่ Terminal ใน JupyterLab แล้วตรวจอีกครั้ง</div>'
-        '<div class="term"><b>$</b> pwd\n<b>$</b> git --version\n<b>$</b> git config --global --get user.name\n<b>$</b> git config --global --get user.email</div>'
-        '<div class="why">ควรได้ /workspace เลขรุ่น Git และข้อมูลผู้เขียนชุดเดียวกันทั้งสองทาง</div></div>',
-        'ถ้าค่าต่างกัน ให้ตรวจว่าทั้งสองหน้าต่างใช้ผู้ใช้เดียวกันใน devtools ตัวเดียวกัน',no_zoom=True,
-        lab_link=('00_LAB1/README.md#setup','LAB 1'),l_ref='LAB1 setup'))
+    out.append(content('S84',current,'Week 02',current,'ตรวจความพร้อมของ Git และข้อมูลผู้เขียน',
+        lab_setup.check_terminal(),
+        'Terminal จำลอง • กด “ฝึกพิมพ์เอง” แล้วพิมพ์คำสั่งตามตัวอย่าง กด Enter ดูผล • กด Esc กลับไปดูเดโม',
+        no_zoom=True,l_ref='Week02 setup'))
     group('03 · LAB 1 ก สร้างที่เก็บโค้ดบน GitHub')
     pair('access','ใครควรเห็นโค้ดคัดแยกคำร้องลูกค้า','เปรียบเทียบการอ่าน repo บน GitHub ผ่าน HTTPS',
          ('Public','ทุกคนอ่านโค้ดได้ โดยทั่วไป clone ได้ทันทีโดยไม่ต้องใช้ token เหมาะกับตัวอย่างที่ตั้งใจเผยแพร่'),
