@@ -3,8 +3,8 @@ from html import escape
 from git_intro import label, rect, line, svg, NAVY, TEAL, MUTED
 
 CSS = """
-:is([data-id="S80"],[data-id="Gconfig"],[data-id="GlocalReview"],[data-id="GlabStart"]) .stage-wrap,:is([data-id="S80"],[data-id="Gconfig"],[data-id="GlocalReview"],[data-id="GlabStart"]) .scene-stage{inset:0;width:1600px;height:900px;border-radius:0;z-index:9}
-:is([data-id="S80"],[data-id="Gconfig"],[data-id="GlocalReview"],[data-id="GlabStart"]) .hd,:is([data-id="S80"],[data-id="Gconfig"],[data-id="GlocalReview"],[data-id="GlabStart"]) .caption-box{visibility:hidden}
+:is([data-id="S80"],[data-id="Gconfig"],[data-id="GlocalReview"],[data-id="GlabStart"],[data-id="Goffline"]) .stage-wrap,:is([data-id="S80"],[data-id="Gconfig"],[data-id="GlocalReview"],[data-id="GlabStart"],[data-id="Goffline"]) .scene-stage{inset:0;width:1600px;height:900px;border-radius:0;z-index:9}
+:is([data-id="S80"],[data-id="Gconfig"],[data-id="GlocalReview"],[data-id="GlabStart"],[data-id="Goffline"]) .hd,:is([data-id="S80"],[data-id="Gconfig"],[data-id="GlocalReview"],[data-id="GlabStart"],[data-id="Goffline"]) .caption-box{visibility:hidden}
 @media(prefers-reduced-motion:no-preference){
 .setup .net-frame:not([hidden]) .pointer{animation:aim .7s ease-out both}
 @keyframes aim{from{transform:translate(68px,40px)}to{transform:translate(0,0)}}
@@ -32,8 +32,8 @@ def cover():
             '<image data-asset="labIntro" width="1600" height="900" preserveAspectRatio="xMidYMid slice"/>'
             +line(95,205,185,205,'#62eed8',7)
             +left(94,277,'WEEK 02    /    GIT SETUP',32,'#7ff4df')
-            +left(88,410,'ตรวจความพร้อม',74,'white')
-            +left(90,518,'ของ Git',84,'#7ff4df')
+            +left(88,410,'เริ่มต้นใช้ Git',79,'white')
+            +left(90,518,'ใน devtools',80,'#7ff4df')
             +left(95,638,'ตรวจรุ่น Git ใน devtools',36,'white',False)
             +left(95,702,'ตั้งชื่อและอีเมลก่อนบันทึกงาน',36,'white',False)
             +'</svg></div>')
@@ -150,7 +150,7 @@ def branch_demo():
     project=prompt(repo)
     history=[prompt('~')+'cd /workspace',workspace+'pwd','/workspace',workspace+'git --version','git version 2.56.1']
     for prefix,cmd,output,title,advice in [
-        (workspace,'cd git-practice',[],'เข้าโปรเจกต์เดิม','เปิดโฟลเดอร์ที่สร้างด้วย git init ในหน้า 37'),
+        (workspace,'cd git-practice',[],'เข้าโปรเจกต์เดิม','เปิดโฟลเดอร์ที่สร้างด้วย git init ในหน้า 44'),
         (project,'git branch',['* main'],'ดูสาขาปัจจุบัน','เครื่องหมาย * อยู่หน้าสาขาที่เรากำลังใช้'),
         (project,'git log --oneline',['424cc30 Raise threshold to 0.70','6db386c Set threshold to 0.50'],
          'อ่านประวัติบน main','บรรทัดแรกคือ C2 • รหัส commit ของแต่ละคนอาจต่างกัน')]:
@@ -215,7 +215,7 @@ def setup(out,reg,content,group):
     for key in ['w02_div_labs','lab1_ssh_gif','lab1_e_gif']:
         reg.used_keys.discard(key)
     for sid,title,body,cap,files in [
-        ('S80','ตรวจความพร้อมของ Git ใน devtools',cover(),'Week 02 เตรียมเครื่องมือและตั้งค่า Git',['git-lab-intro.png']),
+        ('S80','เริ่มต้นใช้ Git ใน devtools',cover(),'Week 02 เตรียมเครื่องมือและตั้งค่า Git',['git-lab-intro.png']),
         ('S81','ก่อนเริ่มงาน ให้ตรวจว่า devtools กำลังรันอยู่',player([docker(i) for i in range(3)]),'ตรวจพอร์ต SSH 2222:22 และ JupyterLab 8885:8888  •  Space หยุดหรือเล่นต่อ  •  ↑ ↓ ย้อนหรือเดินทีละขั้น',['setup-docker.png']),
         ('GsshPlan','วิธีที่ 1   เข้า devtools ผ่าน SSH ใน PowerShell',preview(True),'พิมพ์คำสั่งสีขาวทีละบรรทัด • สีเหลืองคือคำแนะนำและผลตัวอย่าง • กด → ดูตัวอย่างใน PowerShell',[]),
         ('Gpath','ตัวอย่างที่ 1   จาก PowerShell ไปยัง /workspace ผ่าน SSH',player([shell(i) for i in range(-len(SSH),len(CHECKS))]),'SSH เริ่มที่ ~ เมื่อใช้ cd สำเร็จ ให้สังเกตตำแหน่งที่เปลี่ยนไปหลังชื่อเครื่อง • Space หยุดหรือเล่นต่อ • ↑ ↓ ทีละขั้น',[]),
@@ -260,10 +260,8 @@ def settings():
 VERIFY=[
     (f'git config --global user.name "{AUTHOR_NAME}"','','ตั้งชื่อผู้เขียน','ใส่ชื่อที่ทีมรู้จักไว้ในเครื่องหมายคำพูด'),
     (f'git config --global user.email "{AUTHOR_EMAIL}"','','ตั้งอีเมล','ใช้ที่อยู่ที่ต้องการให้ปรากฏในประวัติ'),
-    ('git config --global init.defaultBranch main','','ตั้งสาขาแรก','กำหนด main สำหรับ git init ครั้งต่อไป'),
-    ('git config --global --get user.name',AUTHOR_NAME,'ตรวจชื่อ','เทียบชื่อกับที่พิมพ์ในขั้นแรก'),
-    ('git config --global --get user.email',AUTHOR_EMAIL,'ตรวจอีเมล','ตรวจตัวสะกดและชื่อโดเมน'),
-    ('git config --global --get init.defaultBranch','main','ตรวจสาขาแรก','ควรเห็น main')]
+    ('git config --global init.defaultBranch main','','2   ตั้งสาขาแรก','กำหนด main สำหรับ git init ครั้งต่อไป')]
+
 
 CSS+="""
 :is([data-id="S84"],[data-id="Gmain"]) .shell-screen{font-size:26px;line-height:36px;padding:14px 28px}
@@ -284,12 +282,13 @@ CSS+="""
 
 def check_terminal():
     prompt='<i>root@devtools</i>:<b>/workspace</b># '
-    frames=[shell(i) for i in range(-len(SSH),len(CHECKS))]
-    lead_in=len(frames)
-    past=[PS+SSH[0][0], PASSWORD, '<i>root@devtools</i>:<b>~</b># '+CHECKS[0][0]]
-    for command,_,_,result in CHECKS[1:]:
-        past.extend([prompt+command,result])
-    for cmd,result,title,hint in VERIFY:
+    frames=[]
+    past=[]
+    probe='git var GIT_DEFAULT_BRANCH'
+    for cmd,result,title,hint in [
+        (probe,'master','1   ตรวจชื่อสาขาเริ่มต้น','ดูค่าที่ git init จะใช้ใน devtools ก่อนตั้งค่า'),
+        VERIFY[2],
+        (probe,'main','3   ตรวจอีกครั้ง','ตอนนี้ repo ใหม่จะเริ่มที่ main')]:
         reply=f'<span class="reply">{result}</span>\n' if result else ''
         # Keep the command, its output and the next prompt inside the ten-line viewport.
         previous='\n'.join(past[-7 if result else -8:])+'\n'
@@ -301,7 +300,7 @@ def check_terminal():
         past.append(prompt+cmd)
         if result:
             past.append(reply.rstrip('\n'))
-    return player(frames,practice=True,delay=6400,lead_in=lead_in)
+    return player(frames,practice=True,delay=5200)
 
 CHECK_NOTES=[
     ('ทำไมต้อง cd อีกครั้งเมื่อเปิดอีกหน้าต่าง','แต่ละเชลล์มีโฟลเดอร์ปัจจุบันของตัวเอง ให้ทุกคนทำงานใน /workspace จะได้หาไฟล์เจอง่าย'),
@@ -309,12 +308,14 @@ CHECK_NOTES=[
     ('เลขรุ่นต้องตรงกับสไลด์ไหม','ขอให้เห็น git version ตามด้วยเลขรุ่น หากไม่พบคำสั่ง ให้ตรวจว่าอยู่ใน devtools ของ Week 01')]
 STEPS={
     'S84':[
-        ('ใครเป็นผู้เขียน commit','ใช้ชื่อสมมติสำหรับฝึกในสไลด์ ชื่อมีช่องว่างจึงใส่เครื่องหมายคำพูด'),
-        ('อีเมลนี้จะปรากฏที่ไหน','อีเมลจะปรากฏในประวัติ commit แนะนำ noreply เมื่อต้องการความเป็นส่วนตัว'),
-        ('ทำไมหน้าจอจึงเงียบ','การตั้งค่าสำเร็จมักไม่แสดงผล ต่อไปจะอ่านค่าด้วย --get'),
-        ('ชื่อที่อ่านได้ตรงหรือไม่','เทียบกับชื่อในคำสั่งแรก ถ้าไม่ตรงให้ตั้งค่าใหม่'),
-        ('อีเมลถูกต้องไหม','เปรียบเทียบกับค่าจากคำสั่งที่สอง ใช้ข้อมูลสมมติในการฉายหน้าจอ'),
-        ('main มีผลตอนไหน','ใช้เป็นชื่อสาขาเริ่มต้นตอน git init โดยไม่มีการระบุชื่ออื่น และไม่เปลี่ยนชื่อสาขาที่มีอยู่แล้ว')],
+        ('ทำไมไม่ใช้ git branch','เราต้องการดูค่าเริ่มต้นสำหรับ repo ใหม่ ก่อนตั้งค่าใน devtools ชุดนี้ได้ master ถ้าเคยตั้งแล้วอาจเห็น main ทันที'),
+        ('ทำไมไม่มีข้อความตอบกลับ','การตั้งค่าที่สำเร็จมักไม่แสดงผล ลองใช้คำสั่งเดิมตรวจซ้ำ'),
+        ('สาขาเดิมเปลี่ยนชื่อด้วยไหม','ไม่เปลี่ยน ค่า main ใช้ตอนเริ่ม repo ใหม่ด้วย git init')],
+    'LocalLaunch':[
+        ('จะเปิด JupyterLab ได้อย่างไร','เปิด Chrome พิมพ์ http://localhost:8885/lab แล้วกด Enter ตรวจว่า devtools กำลังทำงาน'),
+        ('ต้องเปิด workspace ทุกครั้งไหม','หากแถบซ้ายอยู่ใน /workspace อยู่แล้ว ให้เปิด git-local ได้เลย'),
+        ('ทำไมไม่ต้องพิมพ์ cd','การเปิดโฟลเดอร์ในแถบซ้ายระบุตำแหน่งไฟล์ใหม่ แต่ไม่เปลี่ยนตำแหน่ง Terminal ที่เปิดอยู่ก่อน'),
+        ('สร้างไฟล์แบบไหน','เลือก Python File หรือคลิกขวา New Python File จากนั้น Rename เป็น test.py')],
     'S81':[
         ('เปิด Docker Desktop แล้วเริ่มพิมพ์ Git ได้เลยไหม','เปิด Containers เพื่อดูรายการเครื่องฝึกของเรา ลองค้นหา devtools'),
         ('จะรู้ได้อย่างไรว่าเครื่องฝึกพร้อม','ดูจุดสีเขียวข้างชื่อ ถ้าเป็น Stopped ให้กด Start ถ้าไม่พบให้ล้างตัวกรองก่อนกลับไปตรวจ Week 01'),
@@ -330,7 +331,7 @@ STEPS={
         ('จะพิมพ์คำสั่งเชลล์ที่ไหน','ในหมวด Other ให้คลิก Terminal สังเกตว่าไอคอนอยู่คนละหมวดกับ Notebook และ Console'),
         ('ดูตรงไหนว่าเข้าเครื่องฝึกแล้ว','ชี้ root@devtools ที่ต้นบรรทัด ตำแหน่งเริ่มต้นขึ้นกับการตั้งค่า ในตัวอย่าง Week 01 เปิดที่ /workspace แล้ว')]+CHECK_NOTES[1:]}
 
-STEPS['S84']=STEPS['Gpath']+STEPS['S84']
+
 STEPS['Gmain']=STEPS['Gpath']+[
     ('ทำไมต้องเข้า git-practice ก่อน','/workspace เป็นโฟลเดอร์รวมงาน ให้เข้า repo เดิมที่มี C1 และ C2 โดยไม่ต้อง git init ซ้ำ'),
     ('ดาวหน้าชื่อ main บอกอะไร','git branch แสดงสาขาในเครื่อง ดาวระบุสาขาที่ใช้อยู่ ในตัวอย่างนี้ HEAD อยู่บน main และ main ชี้ไปที่ C2'),

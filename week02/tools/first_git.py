@@ -1,8 +1,8 @@
 """Week 02 teaching order. Keep original scene IDs for cross-references."""
 from html import escape
-import lab_setup
+import lab_setup, local_git
 
-CSS = lab_setup.CSS + """
+CSS = lab_setup.CSS + local_git.CSS + """
 [data-id="S01"] .dark-scrim{background:none}
 [data-id="S01"] .dark-content{top:145px;width:760px;gap:28px}
 [data-id="S01"] .dark-title{font-size:78px;line-height:1.22}
@@ -67,15 +67,19 @@ def sequence(slides,reg,content,split):
     divider('Gconfig','ตั้งค่า Git ก่อนเริ่มงาน','w02_div_basics','WEEK 02    /    GIT CONFIG',
             ('ตั้งค่า Git','ก่อนเริ่มงาน','ใครเป็นผู้เขียน commit','สาขาแรกของโปรเจกต์จะชื่ออะไร'))
     page('name','ตั้งค่า Git ด้วย --global สำหรับผู้ใช้คนนี้',lab_setup.settings(),
-         'กดคัดลอกทีละคำสั่ง แล้ววางใน Terminal ของ devtools • แก้ชื่อและอีเมลตัวอย่างก่อนกด Enter • กด → ดูเดโมรวม')
-    out.append(content('S84',current,'Week 02',current,'จาก PowerShell เข้า devtools แล้วตั้งค่า Git',
+         'กดคัดลอกทีละคำสั่ง แล้ววางใน Terminal ของ devtools • แก้ชื่อและอีเมลตัวอย่างก่อนกด Enter • กด → เปรียบเทียบชื่อสาขาแรก')
+    local_git.branch_setup(out,content,current,reg)
+    out.append(content('S84',current,'Week 02',current,'ตรวจชื่อสาขาเริ่มต้นก่อนและหลังตั้งค่า main',
         lab_setup.check_terminal(),
-        'Terminal จำลอง • ฝึกพิมพ์ตั้งแต่ SSH โดยข้ามรหัสผ่าน • กด Enter หลังแต่ละคำสั่ง • กด Esc กลับไปดูเดโม',
+        'Terminal จำลองใน devtools • ถ้าตั้ง main ตามหน้า 15 แล้ว จะเห็น main ตั้งแต่ครั้งแรก • กดฝึกพิมพ์เองเพื่อทดลอง',
         no_zoom=True,l_ref='Week02 setup'))
-    pair('email','ชื่อในประวัติงานกับสิทธิ์บน GitHub ต่างกันอย่างไร','เมื่อตั้งชื่อและอีเมลแล้ว เราเข้า repo ส่วนตัวได้เลยไหม',
-         ('ใครเขียนงาน','Git ใช้ user.name และ user.email ระบุผู้เขียนใน commit ผู้ที่อ่านประวัติจะเห็นอีเมลนี้ด้วย'),
-         ('ใครเข้าถึงงานได้','GitHub ตรวจบัญชีและสิทธิ์เข้าถึง repo ในแล็บนี้เราจะใช้ Personal Access Token (PAT) เมื่อเชื่อมต่อผ่าน HTTPS'),
-         'หากต้องการเก็บอีเมลส่วนตัวไว้ ให้ใช้ที่อยู่ noreply จาก GitHub → Settings → Emails')
+    group('02 · เริ่มใช้ Git ในเครื่อง')
+    reg.register('localStart','git-local-start.png',max_width=1800,is_ai=True)
+    reg.mark_used('localStart')
+    out.append(content('Goffline',current,'Week 02',current,'เริ่มใช้ Git ในเครื่อง',
+        lab_setup.section('localStart','WEEK 02    /    LOCAL GIT','เริ่มใช้ Git','ในเครื่อง','สร้าง repo ได้แม้ออฟไลน์','ลอง git init และ git status'),
+        'เริ่มจากโฟลเดอร์ในเครื่องก่อนเชื่อมต่อ GitHub',no_zoom=True,images=['git-local-start.png'],l_ref='Week02 offline'))
+    local_git.add_pages(out,content,current,reg)
     group('03 · LAB 1 ก สร้างที่เก็บโค้ดบน GitHub')
     divider('GlabStart','LAB 1 เริ่มทำงานกับ GitHub','w02_div_labs','WEEK 02    /    LAB 1',
             ('เริ่มทำงาน','กับ GitHub','สร้าง repo และกำหนดสิทธิ์','รับโค้ดลงเครื่องด้วย git clone'))

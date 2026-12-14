@@ -1936,6 +1936,18 @@ APP_JS = r"""
 
   // Copy button with truthful fallback
   function selectCmdText(btn) {
+    const consoleBox=btn.closest('.local-console');
+    if(consoleBox){
+      const field=document.createElement('textarea');
+      field.value=btn.dataset.copy;
+      field.readOnly=true;
+      field.style.cssText='width:100%;height:92px;font:21px var(--mono)';
+      consoleBox.querySelector('header').after(field);
+      field.onblur=()=>field.remove();
+      field.focus();
+      field.select();
+      return;
+    }
     const bar = btn.closest('.cmd-bar,.setup-code');
     const codeEl = bar && bar.querySelector('.cmd-text,code');
     if (codeEl && window.getSelection) {
@@ -2170,7 +2182,7 @@ APP_JS = r"""
 
   // Keyboard & HUD
   document.addEventListener('keydown', e => {
-    if (e.target.tagName === 'INPUT' || e.ctrlKey || e.metaKey || e.altKey) return;
+    if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA' || e.ctrlKey || e.metaKey || e.altKey) return;
     const k = e.key;
     const demo=slides[cur].querySelector('.network-demo');
     if(demo && k===' ' && !document.body.classList.contains('ov') && !lb.classList.contains('on')){
@@ -2178,7 +2190,7 @@ APP_JS = r"""
       if(!e.repeat)demo.togglePlay();
       return;
     }
-    if (e.target.closest?.('.dev-controls button,.net-controls button,.git-settings button,#fileSwap') && (k === 'Enter' || k === ' ')) return;
+    if (e.target.closest?.('.dev-controls button,.net-controls button,.local-console button,.git-settings button,#fileSwap') && (k === 'Enter' || k === ' ')) return;
     if (e.repeat && slides[cur].querySelector('.dev-frame')) return;
     if (lb.classList.contains('on')) {
       if (k === 'Escape' || k === 'Enter' || k === ' ') { e.preventDefault(); closeLightbox(); }

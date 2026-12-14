@@ -442,16 +442,9 @@ function checkDeliverLinks(deliverDir) {
   const exercise = page.locator('[data-id="S84"]');
   await exercise.locator('[data-net="practice"]').click();
   for (const cmd of [
-    'ssh root@localhost -p 2222',
-    'cd /workspace',
-    'pwd',
-    'git --version',
-    'git config --global user.name "Somchai Student"',
-    'git config --global user.email "student@example.com"',
+    'git var GIT_DEFAULT_BRANCH',
     'git config --global init.defaultBranch main',
-    'git config --global --get user.name',
-    'git config --global --get user.email',
-    'git config --global --get init.defaultBranch'
+    'git var GIT_DEFAULT_BRANCH'
   ]) {
     const input = exercise.locator('input');
     await input.fill(cmd);
@@ -468,6 +461,13 @@ function checkDeliverLinks(deliverDir) {
   }
   await branch.locator('.answered .reply').last().waitFor({state:'visible'});
   if (!(await branch.locator('.answered').innerText()).includes('* main')) throw new Error('Missing branch output');
+  for (const [id,expected] of [
+    ['LocalStatus','No commits yet'], ['LocalCompare','On branch master'],
+    ['LocalEditor','Path('], ['LocalFiles','test.py'], ['LocalFlow','Staging Area'], ['LocalAdd','Changes to be committed'], ['LocalIgnored','Ignored files:'], ['LocalBranch','* main']
+  ]) {
+    const text=await page.locator('[data-id="' + id + '"]').textContent();
+    if (!text.includes(expected) || (id==='LocalFiles' && text.includes('train.log'))) throw new Error('Offline lesson: '+id);
+  }
   // Both HUD arrows must advance the chat before crossing the slide boundary.
   await gotoSelector('#fileSwap');
   if (await page.locator('.slide.active .dev-frame[data-index-case="1"]').isVisible()) {

@@ -134,6 +134,86 @@ git config --global --get init.defaultBranch
 
 ควรเห็น `main` ค่านี้ใช้เมื่อเริ่ม repo ใหม่ด้วย `git init` ในเครื่อง เมื่อรับสำเนาด้วย `git clone` สาขาเริ่มต้นจะอิงตาม GitHub
 
+<a id="offline"></a>
+
+## สาธิตก่อน LAB 1 · เริ่มใช้ Git ในเครื่องโดยไม่ต้องต่ออินเทอร์เน็ต
+
+ทำตามหน้า 18–30 ใน devtools หลังตั้งค่าตามหน้า 15–17 ใช้โฟลเดอร์ใหม่ ถ้ามี git-local อยู่แล้ว ให้ใช้ชื่อใหม่ตลอดตัวอย่าง
+
+หน้า 17 ใช้ `git var GIT_DEFAULT_BRANCH` ดูค่าเริ่มต้น แล้วใช้ `git config --global init.defaultBranch main` และตรวจอีกครั้ง ถ้าเคยตั้งแล้วจะได้ main ตั้งแต่ครั้งแรก
+
+### 1. เริ่มจากโฟลเดอร์ว่าง
+
+`cd` เข้าโฟลเดอร์ ส่วน `mkdir` สร้างโฟลเดอร์ใหม่ จากนั้น `git init` สร้างที่เก็บประวัติในโฟลเดอร์ปัจจุบันได้แม้ออฟไลน์
+
+```bash
+cd /workspace
+mkdir git-local
+cd git-local
+git init
+```
+
+`ls -la` แสดงรายการแบบละเอียด รวมชื่อที่ขึ้นต้นด้วยจุด เช่นโฟลเดอร์ `.git` ส่วน `git status` บอกสาขาและสถานะงาน
+
+```bash
+ls -la
+git status
+git branch --show-current
+```
+
+อ่าน `On branch main` และ `No commits yet` ใน devtools ที่ตั้งค่าแล้ว ถ้ายังไม่ตั้งค่า Git 2.56.1 ที่ทดลองเริ่มที่ master ก่อน commit แรก git branch อาจยังว่าง ให้เติม --show-current เพื่อดูชื่อสาขา
+
+### 2. สร้างไฟล์ใน JupyterLab
+
+เปิด Chrome เข้า http://localhost:8885/lab เปิด workspace → git-local (ถ้าอยู่ใน workspace แล้วเปิด git-local ได้เลย) กด + เลือก Python File คลิกขวาที่ untitled.py แล้ว Rename เป็น `test.py` เปิดไฟล์ วางโค้ดแล้วกด Ctrl+S
+
+```python
+from pathlib import Path
+epochs = 5
+log = Path("train.log")
+log.write_text(f"epochs={epochs}\n")
+print(log.read_text().strip())
+```
+
+ใน Terminal เดิมใช้ pwd ตรวจว่าอยู่ใน /workspace/git-local แล้วเปรียบเทียบสถานะก่อนและหลังรัน
+
+```bash
+pwd
+git status
+python test.py
+git status
+```
+
+ครั้งแรกพบ test.py ใต้ Untracked files เมื่อรันแล้วจะมี train.log เพิ่มขึ้น บันทึกนี้จำลองจำนวนรอบฝึก
+
+### 3. ข้ามผลลัพธ์ที่สร้างซ้ำได้
+
+สร้างไฟล์ `.gitignore` ใน JupyterLab โดยคลิกขวาเลือก New File แล้ว Rename ใส่ `train.log` และ `.ipynb_checkpoints/` คนละบรรทัดเพื่อข้าม log และสำเนาที่ JupyterLab อาจสร้างแล้วกด Ctrl+S ถ้ามีไฟล์อยู่แล้วให้เพิ่มกฎต่อท้าย ใช้ View → Show Hidden Files เพื่อดูไฟล์ที่ซ่อน
+
+```bash
+git status
+git status --ignored
+```
+
+ตอนนี้ test.py กับ .gitignore อยู่ใน Untracked files ส่วน train.log อยู่ใน Ignored files และยังเปิดได้ กฎนี้ไม่หยุดติดตามไฟล์ที่ติดตามอยู่แล้ว
+
+### 4. เลือกเนื้อหาก่อนบันทึกรุ่น
+
+`git add` เลือกเนื้อหาปัจจุบัน ตรวจ Changes to be committed ให้ครบสองไฟล์แล้วใช้ `git commit` บันทึกรุ่นแรกในเครื่อง
+
+```bash
+git add test.py .gitignore
+git status
+git commit -m "Log training epochs"
+git branch
+git status
+cd /workspace
+```
+
+ดาวหน้า main บอกสาขาปัจจุบัน ส่วน working tree clean หมายถึงไม่มีการเปลี่ยนแปลงค้างที่ Git รายงาน ประวัติชุดนี้ยังอยู่ในเครื่อง
+
+## เตรียมเชื่อมต่อ GitHub
+
 ### ตั้งตัวช่วยจำข้อมูลยืนยันตัวตน
 
 เมื่อเข้าถึงโปรเจกต์ส่วนตัวผ่าน HTTPS ในช่วง ค เราจะใช้รหัสที่เรียกว่า Personal Access Token (PAT) แทนรหัสผ่านบัญชี บนเครื่องส่วนตัวเลือกตั้ง `credential.helper` ล่วงหน้าได้ (ข้ามขั้นนี้เมื่อใช้เครื่องร่วมกัน)เพื่อให้ Git จำข้อมูลชั่วคราวหลังยืนยันสำเร็จ

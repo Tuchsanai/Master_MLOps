@@ -1,3 +1,4 @@
+import local_git
 from team_sim import NOTES
 from lab_setup import STEPS as SETUP_STEPS
 import json
@@ -40,6 +41,7 @@ STEPS={
 ('ต้องสั่ง pull กี่ครั้ง','สั่งครั้งเดียว ภาพแบ่งให้เห็นสองช่วง เมื่อรวมแบบ fast-forward แล้วไฟล์จึงเปลี่ยนเป็น 0.80')]}
 def data(slides):
     rows=[x.split('|') for x in Path(__file__).with_name('speaker_notes.txt').read_text('utf8').splitlines() if x.strip()]
+    rows.extend(('Local'+case[0],case[-2],case[-1]) for case in local_git.CASES)
     notes={i:[q,a] for i,q,a in rows}
     assert len(rows)==len(notes)==len(slides) and set(notes)=={s['id'] for s in slides}
     return json.dumps([notes,STEPS],ensure_ascii=False).replace('<','\\u003c')
