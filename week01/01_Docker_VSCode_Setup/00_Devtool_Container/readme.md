@@ -5,11 +5,27 @@ build image เองจาก `Dockerfile` ในโฟลเดอร์นี
 
 > ผู้เรียนที่ต้องการแค่ใช้งาน ไม่ต้อง build เอง ให้ทำตาม [คู่มือหลักของบท](../README.md) ซึ่งดึง image สำเร็จรูป `tuchsanai/devtools:2569_2` จาก Docker Hub โฟลเดอร์นี้สำหรับผู้ที่อยากเห็นว่า image สร้างอย่างไร หรือต้องการแก้สูตรเอง
 
+## ใช้อิมเมจที่ติดตั้งไลบรารี ML แล้ว
+
+แท็กประจำวิชา `tuchsanai/devtools:2569_2` รองรับ Linux AMD64 และ ARM64 ถ้าต้องการเจาะจงรุ่นนี้ใช้ `tuchsanai/devtools:2569_2-ml-20261214` ทั้ง JupyterLab และ Terminal ใช้ Python ของระบบเดียวกัน
+
+สำหรับผู้ที่ใช้ Compose จากโฟลเดอร์นี้ ให้บันทึกงานและสำรองไฟล์ที่อยู่นอก `/workspace` ก่อนเปลี่ยนคอนเทนเนอร์ แล้วรัน
+
+```bash
+docker compose pull devtools
+docker compose up -d --no-build devtools
+docker compose exec devtools python -m pip check
+docker compose exec devtools python -c "import numpy, pandas, scipy, sklearn, joblib, matplotlib, seaborn, openpyxl"
+```
+
+ตรวจรายการเวอร์ชันได้ใน `/opt/devtools/requirements.txt` ภายในคอนเทนเนอร์ เมื่อแก้รายการในโฟลเดอร์นี้ให้ build ใหม่ แพ็กเกจจะติดตั้งครั้งเดียวตอนสร้างอิมเมจ
+
 | หมวด | รายละเอียด |
 |------|------------|
 | **Base** | Ubuntu 24.04, timezone `Asia/Bangkok`, locale UTF-8 |
 | **Docker-in-Docker** | docker-ce, containerd, buildx & compose plugins |
 | **Python / Node.js** | python3, pip, venv — Node.js 22 LTS + npm/npx |
+| **Python สำหรับ ML** | NumPy, pandas, SciPy, scikit-learn, joblib, Matplotlib, Seaborn และ openpyxl ตาม [requirements.txt](requirements.txt) |
 | **Git** | เวอร์ชันล่าสุดจาก `ppa:git-core/ppa` (รองรับ `git worktree` ครบทุกคำสั่ง) |
 | **MLflow** | Experiment Tracking + Model Registry — เปิดด้วย `mlflow server --host 0.0.0.0 --port 5000` |
 | **JupyterLab 4** | jupytext, jupyterlab-git, jupyterlab-lsp, code-formatter (black/isort), execute-time, resource-usage, ipywidgets, bash_kernel |
@@ -26,6 +42,7 @@ build image เองจาก `Dockerfile` ในโฟลเดอร์นี
 ```text
 00_Devtool_Container/
 ├── Dockerfile               ← สูตร build image
+├── requirements.txt         ← ไลบรารี Python ที่ติดตั้งตอน build
 ├── start.sh                 ← entrypoint: sshd + dockerd + jupyter lab
 ├── jupyter_overrides.json   ← ค่า default ของ JupyterLab UI (hidden files, copy/paste ใน terminal)
 ├── docker-compose.yml       ← ทางเลือก: build + run ด้วยคำสั่งเดียว (ขั้นที่ 6)

@@ -163,6 +163,12 @@ RUN echo 'root:passwd' | chpasswd \
 COPY start.sh /usr/local/bin/start.sh
 RUN chmod +x /usr/local/bin/start.sh
 
+# Declare lab packages explicitly, even when MLflow also depends on them.
+COPY requirements.txt /opt/devtools/requirements.txt
+RUN python -m pip install --only-binary=:all: -r /opt/devtools/requirements.txt \
+ && python -m pip check \
+ && python -c "import numpy, pandas, scipy, sklearn, joblib, matplotlib, seaborn, openpyxl, mlflow"
+
 VOLUME /var/lib/docker
 
 # 22=ssh, 8888=jupyterlab, 5000=mlflow, 3000=web frontend, 8000=REST API
