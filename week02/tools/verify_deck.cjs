@@ -468,10 +468,12 @@ function checkDeliverLinks(deliverDir) {
   for (const [id,expected] of [
     ['Goffline','git init'], ['GfileStatus','Untracked files'], ['GlocalBranches','git branch --show-current'],
     ['LocalInit','No commits yet'], ['LocalCompare','On branch master'],
-    ['LocalEditor','Path('], ['LocalFiles','test.py'], ['LocalFlow','Staging Area'], ['LocalAdd','Changes to be committed'], ['LocalIgnored','Ignored files:'], ['LocalBranch','* main']
   ]) {
     const text=await page.locator('[data-id="' + id + '"]').textContent();
-    if (!text.includes(expected) || (id==='LocalFiles' && text.includes('train.log'))) throw new Error('Offline lesson: '+id);
+    if (!text.includes(expected)) throw new Error('Offline lesson: '+id);
+  }
+  if (await page.locator('[data-id="LocalInit"] + [data-id="GlabStart"]').count() !== 1) {
+    throw new Error('Expected LAB 1 immediately after the local Git exercise');
   }
   // Both HUD arrows must advance the chat before crossing the slide boundary.
   await gotoSelector('#fileSwap');

@@ -45,6 +45,7 @@ CSS += """
 .editing .pair-demo .answered .typing{display:inline;animation:none}
 """
 # Lines beginning with "$ " are shell input. Outputs are abbreviated for projection.
+INCLUDE_IRIS = False
 CASES=[
  ('Init','สร้าง repo ในเครื่อง แล้วตรวจไฟล์และสาขาแรก','devtools',
   ['$ cd /workspace','$ mkdir git-local','$ cd git-local','$ git init',
@@ -54,6 +55,10 @@ CASES=[
   'ใช้ cd เข้าโฟลเดอร์และ mkdir สร้างโฟลเดอร์ใหม่ จากนั้นใช้ ls -la ดูรายละเอียด (-l) รวมชื่อที่ซ่อนอยู่ (-a) เช่น .git',
   'ผลย่อ • ถ้ามี git-local อยู่แล้วให้ใช้ชื่อใหม่ • No commits yet คือยังไม่มีรุ่นที่บันทึก • ↑ ↓ เลื่อนทีละคำสั่ง',
   'เริ่มงานแบบออฟไลน์ได้ไหม','ได้ ใช้ git init สร้าง repo ในเครื่อง แล้วตรวจ .git ด้วย ls -la และอ่านสาขาจาก git status'),
+]
+
+# Keep the optional Iris exercise available for the next lesson revision.
+IRIS_CASES=[
  ('Editor','วางโค้ดใน test.py แล้วบันทึกก่อนรัน','test.py',
   iris_demo.CODE.splitlines(),
   'เปิด workspace → git-local ในแถบไฟล์ด้านซ้ายของ JupyterLab',
@@ -103,6 +108,9 @@ CASES=[
   'จบตัวอย่างแล้วพิมพ์ cd /workspace ก่อนเริ่ม LAB 1 • ตอนนี้ประวัติทั้งหมดยังอยู่ในเครื่อง',
   'ทำไมตอนนี้ git branch จึงแสดงชื่อ','หลังสร้าง commit แรกแล้ว สาขามี commit ให้อ้างถึง ลองทบทวนว่า git status ยังบอกชื่อสาขาได้ทั้งก่อนและหลัง commit')
 ]
+
+if INCLUDE_IRIS:
+    CASES.extend(IRIS_CASES)
 
 def stage(index,folder,lines):
     editor=folder in ('test.py','.gitignore')

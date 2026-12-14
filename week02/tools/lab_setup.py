@@ -1,6 +1,5 @@
 """Week 01 walkthrough using the slide 7 player."""
 from html import escape
-import iris_demo
 import git_guide
 from git_intro import label, rect, line, svg, NAVY, TEAL, MUTED
 
@@ -330,7 +329,6 @@ STEPS={
         ('git status บอกอะไร','ดูชื่อสาขาและตรวจว่ายังไม่มี commit แรก'),
         ('git branch แสดงอะไร','แสดงรายชื่อสาขาในเครื่อง แต่ตอนนี้ยังไม่มี commit จึงยังไม่มีรายชื่อ'),
         ('ก่อน commit แรกดูชื่อสาขาได้ไหม','ได้ด้วย git branch --show-current ส่วน git branch อย่างเดียวอาจยังไม่แสดงรายการ')],
-    'LocalLaunch':list(iris_demo.STEPS),
     'S81':[
         ('เปิด Docker Desktop แล้วเริ่มพิมพ์ Git ได้เลยไหม','เปิด Containers เพื่อดูรายการเครื่องฝึกของเรา ลองค้นหา devtools'),
         ('จะรู้ได้อย่างไรว่าเครื่องฝึกพร้อม','ดูจุดสีเขียวข้างชื่อ ถ้าเป็น Stopped ให้กด Start ถ้าไม่พบให้ล้างตัวกรองก่อนกลับไปตรวจ Week 01'),

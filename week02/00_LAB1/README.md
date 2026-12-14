@@ -138,7 +138,7 @@ git config --global --get init.defaultBranch
 
 ## สาธิตก่อน LAB 1 · เริ่มใช้ Git ในเครื่องโดยไม่ต้องต่ออินเทอร์เน็ต
 
-ทำตามหน้า 18–31 ใน devtools หลังตั้งค่าตามหน้า 15–17 ใช้โฟลเดอร์ใหม่ ถ้ามี git-local อยู่แล้ว ให้ใช้ชื่อใหม่ตลอดตัวอย่าง
+ทำตามหน้า 18–21 ใน devtools หลังตั้งค่าตามหน้า 15–17 ใช้โฟลเดอร์ใหม่ ถ้ามี git-local อยู่แล้ว ให้ใช้ชื่อใหม่ตลอดตัวอย่าง
 
 หน้า 17 ใช้ `git var GIT_DEFAULT_BRANCH` ดูค่าเริ่มต้น แล้วใช้ `git config --global init.defaultBranch main` และตรวจอีกครั้ง ถ้าเคยตั้งแล้วจะได้ main ตั้งแต่ครั้งแรก จากนั้นตั้ง user.name และ user.email ตามหน้า 15 แล้วใช้ `git config --global --get user.name` และ `git config --global --get user.email` ตรวจทั้งสองค่า
 
@@ -163,6 +163,8 @@ git branch --show-current
 ```
 
 อ่าน `On branch main` และ `No commits yet` ใน devtools ที่ตั้งค่าแล้ว ถ้ายังไม่ตั้งค่า Git 2.56.1 ที่ทดลองเริ่มที่ master ก่อน commit แรก git branch อาจยังว่าง ให้เติม --show-current เพื่อดูชื่อสาขา
+
+ถ้าเรียนตามสไลด์ ให้กลับไปที่ `/workspace` ด้วย `cd /workspace` แล้วไปที่หัวข้อ [เตรียมเชื่อมต่อ GitHub](#เตรียมเชื่อมต่อ-github) ส่วนข้อ 2–4 เป็นแบบฝึกเสริมในคู่มือนี้
 
 ### 2. สร้างไฟล์ใน JupyterLab
 

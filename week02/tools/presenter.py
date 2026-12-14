@@ -42,9 +42,14 @@ STEPS={
 def data(slides):
     rows=[x.split('|') for x in Path(__file__).with_name('speaker_notes.txt').read_text('utf8').splitlines() if x.strip()]
     rows.extend(('Local'+case[0],case[-2],case[-1]) for case in local_git.CASES)
+    if not local_git.INCLUDE_IRIS:
+        rows=[row for row in rows if row[0] not in ('LocalLaunch','LocalFlow')]
     notes={i:[q,a] for i,q,a in rows}
     assert len(rows)==len(notes)==len(slides) and set(notes)=={s['id'] for s in slides}
-    return json.dumps([notes,STEPS],ensure_ascii=False).replace('<','\\u003c')
+    steps=dict(STEPS)
+    if local_git.INCLUDE_IRIS:
+        steps['LocalLaunch']=list(local_git.iris_demo.STEPS)
+    return json.dumps([notes,steps],ensure_ascii=False).replace('<','\\u003c')
 
 BUTTON='<button id="notesToggle" aria-controls="teacher" aria-expanded="false" aria-keyshortcuts="N" title="เปิดหรือซ่อนคำอธิบาย (N)">คำอธิบาย <kbd>N</kbd></button>'
 PANEL="""<aside id="teacher" aria-label="คำอธิบายสำหรับผู้สอน" hidden>
