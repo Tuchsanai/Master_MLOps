@@ -22,7 +22,7 @@
 1. **PowerShell (Windows) / Terminal (macOS/Linux)** ที่ SSH เข้า `devtools` (`ssh root@localhost -p 2222`, รหัสผ่าน SSH `passwd` คนละชุดกับ GitHub PAT) สำหรับรันคำสั่งทั้งหมด
 2. **JupyterLab** (`http://localhost:8885/lab`) สำหรับแก้โค้ด `train.py` (**กด `Ctrl+S` ทุกครั้งก่อนกลับไปรันใน PowerShell**)
 
-ย้ายเข้าโฟลเดอร์เดิมจาก LAB 2 และตรวจสถานะในหน้าต่าง PowerShell SSH (ดูวิธีเข้า SSH ใน [LAB 1 ช่วง ค](../00_LAB1/README.md#clone))
+ย้ายเข้าโฟลเดอร์เดิมจาก LAB 2 และตรวจสถานะในหน้าต่าง PowerShell SSH (ดูวิธีเข้า SSH ใน [LAB 1 ขั้นเตรียม Git](../00_LAB1/README.md#setup))
 
 ```bash
 cd /workspace/complaint-urgency

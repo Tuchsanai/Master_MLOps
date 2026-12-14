@@ -366,6 +366,11 @@ def load_font_bytes(path, unicodes):
 
 
 def build_font_css():
+    bundled = os.path.join(SITE_ASSETS_DIR, "git-fonts.css")
+    if os.path.isfile(bundled):
+        with open(bundled, encoding="utf8") as file:
+            css = file.read()
+        return css, sum(len(base64.b64decode(data)) for data in re.findall("base64,([^\"]+)", css))
     faces = []
     total = 0
     for family, weight, path, unicodes in FONT_FILES:

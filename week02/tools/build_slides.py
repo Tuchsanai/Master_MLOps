@@ -27,6 +27,8 @@ from assets_loader import (
     ImageRegistry,
     verify_final_html_i6,
 )
+import presenter
+import first_git, git_basics, git_motion, dev_cases
 from styles import BASE_CSS, APP_JS
 from scenes_fb import (
     render_stage_badges,
@@ -61,7 +63,7 @@ def register_all_images():
     reg = ImageRegistry()
     # ภาพใหม่จาก image gen ใน site/assets/ (รวม w02-story-problem และ w02-three-problems ที่สร้างแทนภาพตัวเลขเก่า)
     ai_imgs = [
-        ("w02_cover",            "w02-cover.jpg"),
+        ("w02_cover",            "git-flow.png"),
         ("w02_div_basics",       "w02-div-basics.jpg"),
         ("w02_div_repro",        "w02-div-repro.jpg"),
         ("w02_div_flow",         "w02-div-flow.jpg"),
@@ -293,10 +295,10 @@ def build_all_slides(reg):
     slides.append(dark_slide(
         reg, "S01", g_open, "ปก", "w02_cover",
         "06048208 MLOps · Week 02 (Git สัปดาห์ที่ 1 จาก 3)",
-        "พรุ่งนี้เปลี่ยนเครื่องแล้วจะเทรนได้ผลเดิมไหม?",
-        "เริ่มใช้ Git กับ GitHub ในงาน ML ผ่านกรณีศึกษาคัดแยกคำร้องเร่งด่วน (<code>complaint-urgency</code>)",
-        chips=[("ผศ. ดร.ทัศนัย พลอยสุวรรณ", False), ("ทฤษฎีต้น · LAB 1–3 ท้าย", False), ("devtools:2569_2 · Git 2.56.1", False)],
-        is_ai=True, l_ref="L4–21",
+        "Git และ GitHub<br>สำหรับงาน ML",
+        "จากการเก็บประวัติโค้ดในเครื่อง<br>สู่การส่งงานให้ทีมบน GitHub",
+        chips=[("ผศ. ดร.ทัศนัย พลอยสุวรรณ", False)],
+        is_ai=False, l_ref="L4–21",
     ))
 
     # S02: โจทย์ทีม ML
@@ -418,7 +420,7 @@ def build_all_slides(reg):
 
     pat_slides = [
         ("S13", "PAT 1", "git_13", "assets/git-13-pat-why.jpg",
-         "GitHub ไม่รับรหัสผ่านบัญชีผ่าน HTTPS จึงต้องใช้ Personal Access Token แทน",
+         "ใน LAB นี้ เราใช้ PAT แทนรหัสผ่านบัญชีเมื่อ Git ถาม Password ผ่าน HTTPS",
          "หาก token หลุด เราเพิกถอนเฉพาะใบนั้นได้ทันทีโดยไม่ต้องเปลี่ยนรหัสผ่านหลักของบัญชี GitHub"),
         ("S14", "PAT 2", "git_14", "assets/git-14-pat-fine-grained.jpg",
          "PAT กำหนดขอบเขตความเสี่ยงได้: Fine-grained สำหรับงานจริง vs Classic ใน LAB 1",
@@ -817,7 +819,7 @@ def build_all_slides(reg):
     # ==============================================================
     g_ign = "10 · คัดแยกไฟล์และ .gitignore ในงาน ML"
     slides.append(content_slide(
-        "S77", g_ign, "คัดไฟล์", "ตอนที่ 6 (ต่อ) · แนวทางเลือกไฟล์เข้า Git ในงาน ML",
+        "S77", g_ign, "คัดไฟล์", "LAB 3 · แนวทางเลือกไฟล์เข้า Git ในงาน ML",
         "อะไรควรอยู่ใน Git, อะไรไม่ควร และอะไรห้ามเข้าเด็ดขาด",
         full_img_stage(reg, "story_02", "คัดแยกไฟล์ที่ควร ไม่ควร และห้ามอยู่ใน Git", is_ai=True),
         "<b>ควรเก็บ:</b> โค้ด, กฎ <code>.gitignore</code>, <code>result.txt</code> · <b>ไม่ควร:</b> ข้อมูลใหญ่/โมเดล · <b>ห้ามเด็ดขาด:</b> token / <code>.env</code>",
@@ -835,7 +837,7 @@ def build_all_slides(reg):
         '<div class="ov-chip red" style="left:46px;bottom:52px">คำเตือนแยก: ความลับ (<code>.env</code> / PAT) ห้ามอยู่ใน repo — กฎ 4 บรรทัดนี้ไม่ได้กัน <code>.env</code></div>'
     )
     slides.append(content_slide(
-        "S78", g_ign, ".gitignore", "ตอนที่ 6 (ต่อ) · ขอบเขตของ .gitignore และ DVC",
+        "S78", g_ign, ".gitignore", "LAB 3 · ขอบเขตของ .gitignore และ DVC",
         "<code>.gitignore</code> กรองเฉพาะไฟล์ที่ยังไม่ถูกติดตาม — ส่วนข้อมูลใหญ่เก็บด้วย DVC ท้ายเทอม",
         full_img_stage(reg, "w02_gitignore_filter", "ตะแกรง .gitignore กรองข้อมูลและโมเดล", overlays_html=ov_ign, is_ai=True, clean_white=True),
         "หากไฟล์เคยถูก <code>git add</code>/<code>commit</code> ไปแล้ว <code>.gitignore</code> จะไม่หยุดการติดตามไฟล์นั้น",
@@ -857,7 +859,7 @@ def build_all_slides(reg):
     g_lab = "11 · ลงมือปฏิบัติ LAB 1 → LAB 2 → LAB 3 (PowerShell SSH + JupyterLab)"
     slides.append(dark_slide(
         reg, "S80", g_lab, "LAB 1–3", "w02_div_labs",
-        "ตอนที่ 7 · ลงมือปฏิบัติจริงด้วยสองหน้าต่างคู่กัน",
+        "เตรียมเครื่องมือสำหรับ LAB 1–3",
         "เส้นทางลงมือทำ: LAB 1 → LAB 2 → LAB 3",
         "<b>PowerShell / Terminal (SSH)</b> สำหรับพิมพ์คำสั่งทั้งหมด · <b>JupyterLab</b> (<code>http://localhost:8885/lab</code>) สำหรับสร้างและแก้โค้ด <code>train.py</code>",
         chips=[
@@ -946,7 +948,7 @@ def build_all_slides(reg):
     """
     slides.append(content_slide(
         "S84", g_lab, "LAB 1 ค1", "LAB 1 · ตั้งค่า Git และ credential.helper ในหน้าต่าง PowerShell SSH",
-        "LAB 1 ค: ตั้ง <code>user.name</code>, <code>user.email</code>, <code>init.defaultBranch main</code> และ <code>credential.helper</code>",
+        "ทบทวนการตั้งค่า Git และตรวจ <code>credential.helper</code> ก่อน clone",
         media_plus_panel_stage(
             reg, "lab1_e_gif", "ภาพจริงจาก PowerShell (SSH) · git config", "คลิกภาพเพื่อขยายเดี่ยว", cfg_panel,
         ),
@@ -1222,7 +1224,8 @@ def build_all_slides(reg):
         is_ai=True, l_ref="L678–687",
     ))
 
-    return slides
+    reg.used_keys.discard("git_14")
+    return first_git.sequence(slides,reg,content_slide,split_media_stage)
 
 
 # ------------------------------------------------------------------ 4. Render HTML
@@ -1305,6 +1308,11 @@ def main():
 {font_css}
 {sprite_css}
 {BASE_CSS}
+{first_git.CSS}
+{git_basics.CSS}
+{git_motion.CSS}
+{dev_cases.CSS}
+{presenter.CSS}
 </style>
 </head>
 <body>
@@ -1312,7 +1320,9 @@ def main():
 {slides_html}
 </div></div>
 <div id="bar"></div>
+{presenter.PANEL}
 <div id="hud">
+  {presenter.BUTTON}
   <button id="bo" title="สารบัญ (O)">☰</button>
   <button id="bp" title="ก่อนหน้า (←)">‹</button>
   <span id="count">1 / {len(slides)}</span>
@@ -1324,11 +1334,16 @@ def main():
 <script>
 {img_js_map}
 {APP_JS}
+{git_motion.JS}
+{dev_cases.JS}
+const teacherNotes={presenter.data(slides)};
+{presenter.JS}
 </script>
 </body>
 </html>
 """
 
+    page = "\n".join(line.rstrip(" \t") for line in page.split("\n"))
     i6_res = verify_final_html_i6(page, embedded_sp_vars, reg)
 
     with open(OUT_HTML, "w", encoding="utf-8", newline="\n") as f:

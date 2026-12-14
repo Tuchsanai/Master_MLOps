@@ -19,7 +19,7 @@
 
 **ก่อนเริ่ม — เปิดสองหน้าต่างคู่กัน**
 
-1. **หน้าต่าง PowerShell (Windows) หรือ Terminal (macOS/Linux)** — เชื่อมต่อ SSH เข้า `devtools` ด้วย `ssh root@localhost -p 2222` (รหัสผ่าน `passwd` ซึ่ง**คนละชุดกับ GitHub PAT**) แล้วย้ายเข้าโฟลเดอร์งานด้วย `cd /workspace/complaint-urgency` (ดูวิธีเข้า SSH ใน [LAB 1 ช่วง ค](../00_LAB1/README.md#clone)) ใช้หน้าต่างนี้สำหรับพิมพ์คำสั่งทั้งหมด
+1. **หน้าต่าง PowerShell (Windows) หรือ Terminal (macOS/Linux)** — เชื่อมต่อ SSH เข้า `devtools` ด้วย `ssh root@localhost -p 2222` (รหัสผ่าน `passwd` ซึ่ง**คนละชุดกับ GitHub PAT**) แล้วย้ายเข้าโฟลเดอร์งานด้วย `cd /workspace/complaint-urgency` (ดูวิธีเข้า SSH ใน [LAB 1 ขั้นเตรียม Git](../00_LAB1/README.md#setup)) ใช้หน้าต่างนี้สำหรับพิมพ์คำสั่งทั้งหมด
 2. **หน้าต่างเบราว์เซอร์เปิด JupyterLab** (`http://localhost:8885/lab`) — ใช้สร้างและแก้ไขไฟล์โค้ด `train.py` เท่านั้น ทั้งสองหน้าต่างมองเห็นไฟล์ชุดเดียวกันใน container `devtools` (**กด `Ctrl+S` บันทึกไฟล์ใน JupyterLab ทุกครั้งก่อนสลับกลับไปรันคำสั่งใน PowerShell**)
 
 <a id="train"></a>
@@ -331,7 +331,7 @@ Your branch is up to date with 'origin/main'.
 | `Connection refused` / `Permission denied` / `REMOTE HOST IDENTIFICATION HAS CHANGED` ตอน SSH | ตรวจว่า `devtools` กำลังรันและเปิดพอร์ต `2222:22` ใช้รหัสผ่าน SSH `passwd` (คนละชุดกับ PAT) หาก host key เปลี่ยนให้หยุดและสอบถามผู้สอนตามคู่มือ Week 01 ดูรายละเอียดใน [LAB 1 แก้ปัญหา](../00_LAB1/README.md#help) |
 | `FileNotFoundError: complaints.csv` | ยังไม่ได้รัน `python make_data.py` หรืออยู่ผิดโฟลเดอร์ (ตรวจด้วย `pwd` ต้องได้ `/workspace/complaint-urgency`) |
 | รันสองครั้งแล้วผลยังไม่เท่ากัน | ยังไม่ได้กด **Ctrl+S** (macOS: **Cmd+S**) บันทึกไฟล์ `train.py` ใน JupyterLab หลังเพิ่ม `random_state=42` (ตรวจว่าไม่มีจุดสีเทาบนแท็บ `train.py` และตรวจโค้ดใน PowerShell ด้วย `cat train.py`) |
-| `Author identity unknown` ตอน commit | ยังไม่ได้ตั้ง `user.name` และ `user.email` ใน LAB 1 ขั้นที่ 8 |
+| `Author identity unknown` ตอน commit | ยังไม่ได้ตั้ง `user.name` และ `user.email` ตาม [ขั้นเตรียม Git ใน LAB 1](../00_LAB1/README.md#setup) |
 | `nothing added to commit` | ยังไม่ได้ `git add` |
 | `git push` ขึ้น 403 | ตรวจสิทธิ์เขียนของบัญชี และดูว่า Classic token ยังไม่หมดอายุและเลือก `repo` ตาม [LAB 1 ขั้นที่ 4–7](../00_LAB1/README.md#pat) หาก Git จำข้อมูลเก่า ให้ใช้ `git credential-cache exit` แล้วลองใหม่ |
 

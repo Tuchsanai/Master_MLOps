@@ -1803,7 +1803,8 @@ APP_JS = r"""
   let cur = 0;
 
   function fit() {
-    const s = Math.min(window.innerWidth / 1600, window.innerHeight / 900);
+    const viewport = document.getElementById('viewport');
+    const s = Math.min((viewport.clientWidth || window.innerWidth) / 1600, (viewport.clientHeight || window.innerHeight) / 900);
     deck.style.transform = 'scale(' + s + ')';
     fitLightbox();
   }
@@ -1819,8 +1820,14 @@ APP_JS = r"""
     document.querySelectorAll('#ov .th').forEach((t, k) => t.classList.toggle('cur', k === cur));
   }
 
-  const next = () => go(cur + 1);
-  const prev = () => go(cur - 1);
+  function stepSlide(delta) {
+    const cases = slides[cur].querySelector('.devcases');
+    if (cases?.advanceCase?.(delta)) return;
+    slides[cur+delta]?.setDivider?.(delta<0);
+    go(cur + delta);
+  }
+  const next = () => stepSlide(1);
+  const prev = () => stepSlide(-1);
 
   function toggleFS() {
     if (!document.fullscreenElement) {
@@ -1850,13 +1857,14 @@ APP_JS = r"""
     n.textContent = (k + 1);
     d.appendChild(n);
     d.appendChild(document.createTextNode(s.dataset.title || ''));
-    d.onclick = () => { go(k); toggleOV(false); };
+    d.onclick = () => { s.setDivider?.(false); go(k); toggleOV(false); };
     grid.appendChild(d);
   });
 
   function toggleOV(on) {
     const v = on === undefined ? !document.body.classList.contains('ov') : on;
     document.body.classList.toggle('ov', v);
+    if(!v)fit();
   }
 
   // Lightbox (full stage 1456x648 with unique SVG IDs)
@@ -2075,7 +2083,7 @@ APP_JS = r"""
       { f: 'result.txt',     sp: 'sp-file-result',    ans: 'keep', hint: 'ไฟล์ข้อความ 1 บรรทัด accuracy = 0.880', ok: 'ใช่! ผลวัดขนาดเล็กที่เป็นข้อความช่วยเทียบผลใน git diff ได้ทันที' },
       { f: '.gitignore',     sp: 'sp-file-gitignore', ans: 'keep', hint: 'กฎ 4 บรรทัดกันข้อมูล/โมเดล/__pycache__/.ipynb_checkpoints/', ok: 'ใช่! ต้อง commit เพื่อให้เพื่อนร่วมทีมได้กฎกันไฟล์ชุดเดียวกัน' },
       { f: 'make_data.py',   sp: 'sp-file-py',        ans: 'keep', hint: 'สคริปต์สร้างข้อมูลจำลอง seed 2569 (2,723 ไบต์)', ok: 'ใช่! โค้ดสร้างข้อมูลช่วยให้เพื่อนสร้าง complaints.csv ชุดเดิมซ้ำได้' },
-      { f: 'ghp_xxx (PAT)',  sp: 'sp-stop',           ans: 'ban',  hint: 'Personal Access Token สำหรับยืนยันตัวตน GitHub', ok: 'ใช่! ห้ามใส่ในโค้ด URL หรือ commit เด็ดขาด หลุดให้เพิกถอนทันที' }
+      { f: 'TOKEN_SAMPLE (PAT)',  sp: 'sp-stop',           ans: 'ban',  hint: 'Personal Access Token สำหรับยืนยันตัวตน GitHub', ok: 'ใช่! ห้ามใส่ในโค้ด URL หรือ commit เด็ดขาด หลุดให้เพิกถอนทันที' }
     ];
     let idx = 0;
     const icEl = wSort.querySelector('.sort-icon');
@@ -2164,6 +2172,8 @@ APP_JS = r"""
   document.addEventListener('keydown', e => {
     if (e.target.tagName === 'INPUT' || e.ctrlKey || e.metaKey || e.altKey) return;
     const k = e.key;
+    if (e.target.closest?.('.dev-controls button,#fileSwap') && (k === 'Enter' || k === ' ')) return;
+    if (e.repeat && slides[cur].querySelector('.dev-frame')) return;
     if (lb.classList.contains('on')) {
       if (k === 'Escape' || k === 'Enter' || k === ' ') { e.preventDefault(); closeLightbox(); }
       return;

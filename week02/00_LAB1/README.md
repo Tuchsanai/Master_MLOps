@@ -1,12 +1,10 @@
-# LAB 1 · จากหน้าแรก GitHub ถึงโปรเจกต์แรกใน devtools
+# LAB 1 · เริ่มใช้ Git ตั้งแต่ git config จนถึง git status
 
 [เตรียม devtools ใน Week 01](../../week01/01_Docker_VSCode_Setup/README.md) · [ทฤษฎี Week 02](../README.md) · [LAB 2 →](../01_LAB2/README.md)
 
-ทีมของคุณกำลังพัฒนาโมเดลคัดแยกคำร้องเร่งด่วน วันนี้เราจะสร้างที่เก็บโค้ดส่วนตัวชื่อ **`complaint-urgency`** บน GitHub แล้วคัดลอกโปรเจกต์ลงใน `devtools` ผ่าน SSH เมื่อจบแล็บ คุณจะตรวจได้ว่าไฟล์ในเครื่องมาจาก GitHub รุ่นไหน และเข้าใจความต่างระหว่างไฟล์ในเครื่องกับงานบน GitHub
+พี่เลี้ยงถามว่า “เมื่อวานเราใช้โค้ดรุ่นไหน ใครเป็นคนแก้?” ถ้าเรามีแค่ `train.py` กับ `train_final.py` ชื่อไฟล์คงตอบไม่ได้ เราจึงใช้ **Git** เก็บประวัติไว้ในโปรเจกต์ แต่ละครั้งที่เราบันทึกรุ่นเรียกว่า **commit** มีรหัส ผู้เขียน และข้อความบอกว่าเปลี่ยนอะไร
 
-![ภาพรวม LAB 1 จากการสร้าง Private repository และ token บน GitHub ไปสู่การ clone และตรวจสถานะใน devtools](images/overview.png)
-
-*ภาพประกอบสร้างด้วย AI*
+**GitHub** เป็นบริการฝากโปรเจกต์พร้อมประวัติบนเว็บ ที่เก็บโปรเจกต์เรียกว่า **repository** หรือ **repo** ในแล็บนี้เราจะตั้งชื่อผู้เขียนใน Git ก่อน แล้วสร้าง repo บน GitHub และรับสำเนาลงมาใน `devtools` ด้วย `git clone` ผ่าน HTTPS
 
 **เลือกวิธีเรียน** ทำตามภาพด้านล่างทีละข้อ หรือ [ดาวน์โหลดชุด LAB 1–3 (.zip)](../assets/week02-labs.zip) ถ้า GitHub เปิดหน้าไฟล์ให้กด **Download raw file** แล้วแตกไฟล์และเปิด `START.md` ใน VS Code กด `Ctrl+Shift+V` เพื่อดูภาพพร้อมคำอธิบาย
 
@@ -14,10 +12,12 @@
 
 | ช่วง | เปิดที่ไหน | ผ่านเมื่อ |
 |---|---|---|
+| [เริ่มที่นี่ · ตั้งค่า Git](#setup) | PowerShell / Terminal ผ่าน SSH | เห็นเลขรุ่น Git และอ่านค่าชื่อกับอีเมลกลับมาได้ |
 | [ก · สร้างที่เก็บโค้ด](#repo) | GitHub ในเบราว์เซอร์ | เห็นป้าย Private และไฟล์ `README.md` |
 | [ข · สร้าง token](#pat) | Settings ของบัญชี GitHub | เลือก Tokens (classic) กำหนดอายุและ scope `repo` แล้วเก็บรหัสไว้ส่วนตัว |
-| [ค · เข้า SSH, ตั้งค่า Git และ clone](#clone) | PowerShell / Terminal (SSH เข้า `devtools`) | เห็น `main` และ `Initial commit` |
+| [ค · กลับมาที่ SSH แล้ว clone](#clone) | PowerShell / Terminal (SSH เข้า `devtools`) | เห็น `main` และ `Initial commit` |
 | [ง · ทดลอง 4 ชุด](#experiments) | PowerShell / Terminal (SSH) และหน้าโปรเจกต์ | อธิบายได้ว่าโฟลเดอร์ `.git` ประวัติ ปลายทาง และไฟล์ในเครื่องเกี่ยวข้องกันอย่างไร |
+| [สาธิต Git ก่อน LAB 2](#practice) | สไลด์หน้า 38–56 | อธิบาย add, commit, push, fetch และ pull ได้ |
 | [แก้ปัญหา](#help) | ดูตามข้อความที่พบ | กลับไปทำขั้นที่ติดอยู่ได้ |
 
 > [!CAUTION]
@@ -32,9 +32,154 @@
 - เริ่มดูจาก **วงเลขสีแดง** ที่ตรงกับข้อในคู่มือ แล้วตามเส้นไปยังปุ่มในกรอบแดง ภาพแสดงหน้า GitHub ตั้งแต่แถบด้านบนถึงท้ายหน้า ถ้าหน้าจอคุณสั้นกว่า ให้เลื่อนลงตามตำแหน่งในภาพ คลิกภาพเพื่อขยายได้
 - แถบทึบปิดชื่อบัญชี รูปโปรไฟล์ และข้อมูลส่วนตัว ภาพหน้าที่ยาวประกอบจากภาพหน้าจอหลายช่วง จึงเห็นเมนูด้านซ้ายและส่วนล่างพร้อมกัน
 
+<a id="setup"></a>
+
+## เริ่มที่นี่ · ตั้งค่า Git ครั้งแรกใน devtools
+
+### เข้า `devtools` ด้วย SSH
+
+ตลอด LAB 1–3 เราจะพิมพ์คำสั่งทั้งหมดผ่าน **PowerShell** (Windows) หรือ **Terminal** (macOS/Linux) โดยเชื่อมต่อ SSH เข้าไปทำงานใน container `devtools` จริง เหมือนใน [Week 01 ข้อ 4.3](../../week01/01_Docker_VSCode_Setup/README.md#43-ssh-จากเครื่องของเรา) (ส่วนการสร้างและแก้ไฟล์โค้ดใน LAB 2–3 จะทำในตัวแก้ไฟล์ของ JupyterLab คู่กัน)
+
+![ภาพจริงจากหน้าต่าง PowerShell พิมพ์ ssh root@localhost -p 2222 ใส่รหัสผ่าน แล้ว prompt เปลี่ยนเป็น root@devtools:~#](../assets/lab1-ssh-login.gif)
+
+*ภาพจริงจากหน้าต่าง PowerShell ที่ SSH เข้า devtools · จบที่ prompt `root@devtools:~#` หลังใส่รหัสผ่าน (จากนั้นพิมพ์ `cd /workspace` และ `pwd` เอง ไม่อยู่ใน GIF นี้) · รหัสผ่าน SSH (`passwd`) เป็นคนละชุดกับ GitHub PAT*
+
+1. เปิด **PowerShell** จาก Start menu (macOS และ Linux ใช้ **Terminal**)
+2. พิมพ์คำสั่งด้านล่างแล้วกด Enter
+
+```powershell
+ssh root@localhost -p 2222
+```
+
+3. ครั้งแรก `ssh` จะถามยืนยันตัวตนของเครื่องปลายทาง หลังตรวจลายนิ้วมือของเครื่องตาม Week 01 แล้วจึงพิมพ์ `yes` แล้วกด Enter
+4. ใส่รหัสผ่าน `passwd` แล้วกด Enter ขณะพิมพ์รหัสผ่านจะไม่มีตัวอักษรหรือดอกจันขึ้นบนจอ (**รหัสผ่านนี้คือรหัสผ่าน SSH ของ `devtools` คนละชุดกับ GitHub PAT**)
+5. เมื่อเห็น prompt `root@devtools:~#` แปลว่าเข้ามาอยู่ใน container `devtools` แล้ว จากนั้นพิมพ์คำสั่งด้านล่างเพื่อย้ายเข้า `/workspace` และตรวจตำแหน่งเอง (ไม่ได้แสดงใน GIF ด้านบน · พิมพ์ `exit` เมื่อต้องการออกจาก SSH)
+
+```bash
+cd /workspace
+pwd
+```
+
+ผลที่ควรเห็นคือ `/workspace` และ prompt เปลี่ยนเป็น `root@devtools:/workspace#`
+
+> ถ้าเชื่อมต่อ SSH ไม่ได้ หรือเห็น `REMOTE HOST IDENTIFICATION HAS CHANGED` ให้ดูวิธีแก้ในตาราง [หากผลไม่ตรงตัวอย่าง](#help) ท้ายหน้านี้
+
+**อ่านคำสั่งก่อนพิมพ์** ข้อความหน้าตำแหน่งพิมพ์ เช่น `root@devtools:/workspace#` เรียกว่า prompt ไม่ต้องพิมพ์ตาม ให้พิมพ์เฉพาะคำสั่งทีละบรรทัดแล้วกด Enter คำสั่ง `cd` เปลี่ยนโฟลเดอร์ ส่วน `pwd` แสดงว่าเราอยู่ที่ไหน
+
+### ตรวจว่า Git พร้อมใช้งาน
+
+```bash
+git --version
+```
+
+ถ้าเห็น `git version 2.56.1` หรือเลขรุ่นอื่น แสดงว่า Git พร้อมใช้งาน ถ้าเห็น `git: command not found` ให้ตรวจว่า SSH เข้า `devtools` ตาม Week 01 แล้ว และตรวจ image ที่ใช้ก่อนทำต่อ
+
+### อ่านคำสั่ง git config ให้เป็น
+
+ใน `git config --global user.name "Somchai Student"` แต่ละส่วนทำหน้าที่ต่างกัน
+
+| ส่วนของคำสั่ง | ความหมาย |
+|---|---|
+| `git` | เรียกโปรแกรม Git |
+| `config` | อ่านหรือตั้งค่า |
+| `--global` | ใช้เป็นค่าเริ่มต้นของผู้ใช้คนนี้ใน container ทุก repo ใช้ค่านี้ได้ เว้นแต่ตั้งทับไว้เฉพาะ repo |
+| `user.name` | ชื่อค่าที่จะตั้ง ในที่นี้คือชื่อผู้เขียน commit |
+| `"Somchai Student"` | ค่าตัวอย่าง เครื่องหมายคำพูดช่วยให้ชื่อที่มีช่องว่างเป็นค่าเดียว |
+
+ใช้ `--global` ใน **devtools ส่วนตัว** หากใช้บัญชีระบบร่วมกันให้แยกสภาพแวดล้อมก่อน ตั้งครั้งเดียวแล้วใช้ต่อได้ เมื่อสร้าง container ใหม่ให้ตรวจซ้ำ
+
+### ตั้งชื่อผู้เขียน แล้วตรวจผล
+
+เปลี่ยนชื่อในเครื่องหมายคำพูดเป็นชื่อของคุณ ชื่อนี้จะปรากฏในประวัติ จะต่างจากชื่อผู้ใช้ GitHub ก็ได้
+
+```bash
+git config --global user.name "Somchai Student"
+```
+
+ถ้าไม่มีข้อความตอบกลับ ให้ลองอ่านค่าที่เพิ่งตั้งด้วย `--get`
+
+```bash
+git config --global --get user.name
+```
+
+ตัวอย่างผลคือ `Somchai Student` ถ้าค่าผิดให้รันบรรทัดตั้งชื่ออีกครั้งด้วยชื่อที่ถูก แล้วตรวจซ้ำ
+
+### ตั้งอีเมลผู้เขียน แล้วตรวจผล
+
+คนที่อ่านประวัติได้จะเห็นอีเมลนี้ ใช้อีเมลที่ผูกกับ GitHub หรือคัดลอกอีเมล **noreply** จาก [Settings → Emails](https://github.com/settings/emails) มาแทนตัวอย่าง
+
+```bash
+git config --global user.email "student@example.com"
+git config --global --get user.email
+```
+
+บรรทัดที่สองจะแสดงอีเมลที่ตั้งไว้ เช่น `student@example.com` ทั้งชื่อและอีเมลระบุผู้เขียน commit ที่เราจะสร้างใน LAB 2 การตั้งสองค่านี้ยังไม่ได้ให้สิทธิ์เข้าถึง GitHub
+
+### ตั้งชื่อสาขาเริ่มต้น
+
+สาขา (branch) คือสายงานที่เก็บประวัติชุดหนึ่ง วิชานี้ใช้สาขาหลักชื่อ `main`
+
+```bash
+git config --global init.defaultBranch main
+git config --global --get init.defaultBranch
+```
+
+ควรเห็น `main` ค่านี้ใช้เมื่อเริ่ม repo ใหม่ด้วย `git init` ในเครื่อง เมื่อรับสำเนาด้วย `git clone` สาขาเริ่มต้นจะอิงตาม GitHub
+
+### ตั้งตัวช่วยจำข้อมูลยืนยันตัวตน
+
+เมื่อเข้าถึงโปรเจกต์ส่วนตัวผ่าน HTTPS ในช่วง ค เราจะใช้รหัสที่เรียกว่า Personal Access Token (PAT) แทนรหัสผ่านบัญชี ตั้ง `credential.helper` ล่วงหน้าเพื่อให้ Git จำข้อมูลชั่วคราวหลังยืนยันสำเร็จ
+
+```bash
+git config --global credential.helper "cache --timeout=14400"
+git config --global --get credential.helper
+```
+
+ตรวจว่าผลบรรทัดสุดท้ายเป็น `cache --timeout=14400` คำสั่งนี้ตั้งเวลาไว้ **4 ชั่วโมง** เมื่อ Git รับรหัสสำเร็จจึงเริ่มจำรหัสในหน่วยความจำ ยังไม่ต้องพิมพ์ token ในขั้นนี้ ถ้า cache หมดเวลาก่อน token หมดอายุ ให้ใช้ token เดิมที่ช่อง Password ได้อีก การล้าง cache ไม่ได้เพิกถอน token บน GitHub
+
+<details>
+<summary>ดูภาพสาธิตการตั้งค่า Git ด้วยบัญชีตัวอย่างและวิธีตรวจค่าทีละรายการ</summary>
+
+![ภาพจริงจากหน้าต่าง PowerShell ที่ SSH เข้า devtools ตั้งชื่อ อีเมล branch และเวลาเก็บ token ด้วยข้อมูลสมมติ แล้วตรวจด้วย git config --global --get credential.helper](../assets/lab1-e-git-config-ssh.gif)
+
+*ภาพจริงจากหน้าต่าง PowerShell ที่ SSH เข้า devtools · แสดงด้วยข้อมูลสมมติ ในเครื่องจริงให้ใช้ชื่อและอีเมลของคุณเอง และอย่าแชร์ภาพที่มีอีเมลส่วนตัว*
+
+```bash
+git config --global --get user.name
+git config --global --get user.email
+git config --global --get init.defaultBranch
+```
+
+สองบรรทัดแรกควรตรงกับที่ตั้งไว้ บรรทัดสุดท้ายควรเป็น `main` (หรือดูทุกรายการพร้อมกันด้วย `git config --global --list` เมื่อไม่ได้แชร์หน้าจอ)
+
+</details>
+
+เมื่อใช้เสร็จแล้ว หากต้องการให้ Git ลืมข้อมูลทั้งหมดที่เก็บใน cache ของผู้ใช้คนนี้ก่อนครบเวลา ใช้ `git credential-cache exit` แล้วครั้งต่อไปค่อยยืนยันตัวตนใหม่ การล้าง cache ไม่ได้เพิกถอน token บน GitHub ดู [คู่มือ git-credential-cache](https://git-scm.com/docs/git-credential-cache)
+
+เปิดหน้าต่าง SSH ค้างไว้ แล้วสลับไปที่เบราว์เซอร์ ต่อไปเราจะสร้าง repo ที่ให้เฉพาะผู้มีสิทธิ์อ่านได้
+
 <a id="repo"></a>
 
 ## ก · สร้างที่เก็บโค้ดบน GitHub
+
+### ทำไมงานนี้จึงเลือก Private
+
+ทีมกำลังทดลองโค้ดคัดแยกคำร้องของร้านค้าออนไลน์ เรายังไม่ต้องการเผยแพร่โค้ดระหว่างพัฒนา จึงต้องตัดสินใจก่อนว่าใครควรอ่านได้
+
+| การมองเห็นบน GitHub | ใครอ่านได้ | เมื่อ clone ผ่าน HTTPS |
+|---|---|---|
+| Public | ทุกคน เช่น ตัวอย่างที่ตั้งใจแจกผู้เรียน | โดยทั่วไป clone ได้โดยไม่ต้องใช้ token |
+| Private | เจ้าของและผู้ที่ได้รับสิทธิ์ | ต้องมีสิทธิ์อ่านและยืนยันตัวตน แล็บนี้เลือกใช้ PAT |
+
+การอ่านได้ไม่ได้แปลว่าส่งงานกลับได้ การ `push` ต้องมีสิทธิ์เขียนทั้งสองแบบ แม้เลือก Private ก็ห้ามใส่ token รหัสผ่าน หรือข้อมูลลูกค้าจริงใน repo
+
+**ลองตอบก่อนคลิก** ถ้าเพื่อนรู้ URL ของ Private repo แต่ยังไม่มีสิทธิ์ เพื่อนจะ clone ได้ไหม
+
+<details><summary>ดูคำตอบ</summary>
+
+ไม่ได้ เจ้าของต้องให้สิทธิ์ก่อน แล้วเพื่อนยืนยันตัวตนด้วยบัญชีของตนเอง ห้ามส่ง token ให้กัน
+
+</details>
 
 ### ขั้นที่ 1 เริ่มจากหน้าแรก
 
@@ -221,85 +366,26 @@
 
 <a id="clone"></a>
 
-## ค · ตั้งค่า Git และ clone ลงใน devtools
+## ค · กลับไปที่ devtools แล้วรับสำเนาโปรเจกต์
 
-### เข้า `devtools` ด้วย SSH
+### ขั้นที่ 8 ตรวจชื่อผู้เขียนและอีเมลก่อนเริ่มงาน
 
-ตลอด LAB 1–3 เราจะพิมพ์คำสั่งทั้งหมดผ่าน **PowerShell** (Windows) หรือ **Terminal** (macOS/Linux) โดยเชื่อมต่อ SSH เข้าไปทำงานใน container `devtools` จริง เหมือนใน [Week 01 ข้อ 4.3](../../week01/01_Docker_VSCode_Setup/README.md#43-ssh-จากเครื่องของเรา) (ส่วนการสร้างและแก้ไฟล์โค้ดใน LAB 2–3 จะทำในตัวแก้ไฟล์ของ JupyterLab คู่กัน)
-
-![ภาพจริงจากหน้าต่าง PowerShell พิมพ์ ssh root@localhost -p 2222 ใส่รหัสผ่าน แล้ว prompt เปลี่ยนเป็น root@devtools:~#](../assets/lab1-ssh-login.gif)
-
-*ภาพจริงจากหน้าต่าง PowerShell ที่ SSH เข้า devtools · จบที่ prompt `root@devtools:~#` หลังใส่รหัสผ่าน (จากนั้นพิมพ์ `cd /workspace` และ `pwd` เอง ไม่อยู่ใน GIF นี้) · รหัสผ่าน SSH (`passwd`) เป็นคนละชุดกับ GitHub PAT*
-
-1. เปิด **PowerShell** จาก Start menu (macOS และ Linux ใช้ **Terminal**)
-2. พิมพ์คำสั่งด้านล่างแล้วกด Enter
-
-```powershell
-ssh root@localhost -p 2222
-```
-
-3. ครั้งแรก `ssh` จะถามยืนยันตัวตนของเครื่องปลายทาง ให้พิมพ์ `yes` แล้วกด Enter
-4. ใส่รหัสผ่าน `passwd` แล้วกด Enter ขณะพิมพ์รหัสผ่านจะไม่มีตัวอักษรหรือดอกจันขึ้นบนจอ (**รหัสผ่านนี้คือรหัสผ่าน SSH ของ `devtools` คนละชุดกับ GitHub PAT**)
-5. เมื่อเห็น prompt `root@devtools:~#` แปลว่าเข้ามาอยู่ใน container `devtools` แล้ว จากนั้นพิมพ์คำสั่งด้านล่างเพื่อย้ายเข้า `/workspace` และตรวจตำแหน่งเอง (ไม่ได้แสดงใน GIF ด้านบน · พิมพ์ `exit` เมื่อต้องการออกจาก SSH)
-
-```bash
-cd /workspace
-pwd
-```
-
-ผลที่ควรเห็นคือ `/workspace` และ prompt เปลี่ยนเป็น `root@devtools:/workspace#`
-
-> ถ้าเชื่อมต่อ SSH ไม่ได้ หรือเห็น `REMOTE HOST IDENTIFICATION HAS CHANGED` ให้ดูวิธีแก้ในตาราง [หากผลไม่ตรงตัวอย่าง](#help) ท้ายหน้านี้
-
-### ขั้นที่ 8 ตรวจ Git และตั้งชื่อผู้ทำงาน
-
-ในหน้าต่าง PowerShell / Terminal ที่ขึ้น prompt `root@devtools:/workspace#` แล้ว พิมพ์คำสั่งทีละบรรทัด กด Enter หลังแต่ละคำสั่ง ไม่ต้องพิมพ์เครื่องหมายหน้าพรอมต์ เช่น `$` หรือ `#`
-
-```bash
-git --version
-```
-
-ควรแสดง `git version` ตามด้วยเลขรุ่น (เช่น `git version 2.56.1`) ถ้า SSH เข้าไม่ได้ ให้ตรวจว่า container `devtools` ทำงานอยู่ตาม [คู่มือ Week 01](../../week01/01_Docker_VSCode_Setup/README.md)
-
-แทนชื่อและอีเมลตัวอย่างด้วยข้อมูลที่คุณต้องการให้ปรากฏใน commit หากต้องการเก็บอีเมลส่วนตัวไว้ ให้ใช้ที่อยู่ **noreply** ของบัญชีตนเองจาก [GitHub → Settings → Emails](https://github.com/settings/emails)
-
-```bash
-git config --global user.name "Somchai Student"
-git config --global user.email "student@example.com"
-git config --global init.defaultBranch main
-```
-
-- `user.name` และ `user.email` ระบุผู้สร้าง commit ส่วนการยืนยันตัวตนกับ GitHub จะเกิดตอน clone
-- `init.defaultBranch` กำหนดชื่อ branch เริ่มต้นเมื่อสร้าง repository ใหม่ในเครื่อง ส่วนการ clone จะอิง branch เริ่มต้นของปลายทาง
-- `--global` มีผลกับทุก repository ของผู้ใช้คนนี้ใน container ใช้กับ `devtools` ส่วนตัวของคุณ
-
-### ขั้นที่ 9 ให้ Git จำ token ชั่วคราวในหน่วยความจำ
-
-```bash
-git config --global credential.helper "cache --timeout=14400"
-git config --global --get credential.helper
-```
-
-ตรวจว่าผลบรรทัดสุดท้ายเป็น `cache --timeout=14400` คำสั่งนี้ตั้งเวลาไว้ **4 ชั่วโมง** เมื่อ Git รับรหัสสำเร็จจึงเริ่มจำรหัสในหน่วยความจำ ยังไม่ต้องพิมพ์ token ในขั้นนี้ ถ้า cache หมดเวลาก่อน token หมดอายุ ให้ใช้ token เดิมที่ช่อง Password ได้อีก การล้าง cache ไม่ได้เพิกถอน token บน GitHub
-
-<details>
-<summary>ดูภาพสาธิตการตั้งค่า Git ด้วยบัญชีตัวอย่างและวิธีตรวจค่าทีละรายการ</summary>
-
-![ภาพจริงจากหน้าต่าง PowerShell ที่ SSH เข้า devtools ตั้งชื่อ อีเมล branch และเวลาเก็บ token ด้วยข้อมูลสมมติ แล้วตรวจด้วย git config --global --get credential.helper](../assets/lab1-e-git-config-ssh.gif)
-
-*ภาพจริงจากหน้าต่าง PowerShell ที่ SSH เข้า devtools · แสดงด้วยข้อมูลสมมติ ในเครื่องจริงให้ใช้ชื่อและอีเมลของคุณเอง และอย่าแชร์ภาพที่มีอีเมลส่วนตัว*
+กลับไปหน้าต่าง SSH เดิม ถ้าปิดไปแล้วให้ [เข้า devtools ตามขั้นเตรียม](#setup) และใช้ `cd /workspace` จากนั้นตรวจค่าที่ตั้งไว้เมื่อเริ่มแล็บในหน้าต่างส่วนตัว
 
 ```bash
 git config --global --get user.name
 git config --global --get user.email
-git config --global --get init.defaultBranch
 ```
 
-สองบรรทัดแรกควรตรงกับที่ตั้งไว้ บรรทัดสุดท้ายควรเป็น `main` (หรือดูทุกรายการพร้อมกันด้วย `git config --global --list` เมื่อไม่ได้แชร์หน้าจอ)
+ถ้าค่าใดว่างหรือผิด ให้กลับไป [ตั้งค่านั้นอีกครั้ง](#setup) ชื่อและอีเมลนี้จะใช้บันทึกงานใน LAB 2
 
-</details>
+### ขั้นที่ 9 ตรวจตัวช่วยจำข้อมูลยืนยันตัวตน
 
-เมื่อใช้เสร็จแล้ว หากต้องการให้ Git ลืมข้อมูลทั้งหมดที่เก็บใน cache ของผู้ใช้คนนี้ก่อนครบเวลา ใช้ `git credential-cache exit` แล้วครั้งต่อไปค่อยยืนยันตัวตนใหม่ การล้าง cache ไม่ได้เพิกถอน token บน GitHub ดู [คู่มือ git-credential-cache](https://git-scm.com/docs/git-credential-cache)
+```bash
+git config --global --get credential.helper
+```
+
+ควรเห็น `cache --timeout=14400` ตอนนี้ยังไม่ต้องวาง token ให้รอคำถาม Password หลังสั่ง clone
 
 <a id="https-clone"></a>
 
@@ -446,7 +532,7 @@ origin	https://github.com/<ชื่อผู้ใช้>/complaint-urgency.git
 
 ### ทดลอง 4 · สร้างไฟล์ใหม่ในเครื่องแล้ว GitHub จะเปลี่ยนตามไหม
 
-ลองสร้างไฟล์ข้อความเล็ก ๆ ชื่อ `notes.txt` ในเครื่อง ตรวจด้วย `git status` แล้วรีเฟรชหน้า GitHub ดูว่ามีไฟล์นี้ขึ้นไปหรือไม่ จากนั้นลบไฟล์ฝึกออก
+ถ้ามี `notes.txt` อยู่แล้ว ให้หยุดก่อนเพื่อไม่ให้ทับงานเดิม หากยังไม่มี ให้ลองสร้างไฟล์ข้อความเล็ก ๆ ชื่อ `notes.txt` ในเครื่อง ตรวจด้วย `git status` แล้วรีเฟรชหน้า GitHub ดูว่ามีไฟล์นี้ขึ้นไปหรือไม่ จากนั้นลบไฟล์ฝึกออก
 
 ```bash
 echo "practice" > notes.txt
@@ -466,7 +552,7 @@ Untracked files:
 nothing added to commit but untracked files present (use "git add" to track)
 ```
 
-เมื่อดูบนหน้า GitHub แล้ว ให้ลบไฟล์ฝึกทิ้งและตรวจสถานะอีกครั้ง
+เมื่อดูบนหน้า GitHub แล้ว ให้ลบเฉพาะไฟล์ฝึกที่สร้างขึ้นในข้อนี้และตรวจสถานะอีกครั้ง
 
 ```bash
 rm notes.txt
@@ -509,6 +595,125 @@ nothing to commit, working tree clean
 | `not a git repository` | ตรวจ `pwd` แล้วใช้ `cd /workspace/complaint-urgency` |
 | `You appear to have cloned an empty repository` | อาจลืมเปิด Add README ให้สร้าง README บนหน้า GitHub แล้วกลับมาใช้ `git pull` ในโฟลเดอร์ที่ clone แล้วถ้ายังไม่มีงานในเครื่อง |
 | `git push` ใน LAB 2 ขึ้น `403` | ตรวจ `repo` ตามขั้นที่ 5–6 สิทธิ์เขียนของบัญชี และนโยบายองค์กรที่อาจจำกัด Classic |
+
+<a id="practice"></a>
+
+## สาธิตก่อน LAB 2 · ไฟล์เดียว สามพื้นที่ และประวัติสามรุ่น
+
+**ช่วงนี้เป็นตัวอย่างแยก ไม่มีงานเพิ่มที่ต้องส่ง** ดูหน้า 38–56 ของสไลด์ กดลูกศรขวาทีละครั้งที่หน้า 47 และ 55 เพื่อดูการเปลี่ยนแปลง กดลูกศรซ้ายเพื่อย้อน หรือเลือกเล่นขั้นเดิมซ้ำ
+
+### มี repo แล้วใช้ clone ถ้าเริ่มจากโฟลเดอร์ใช้ init
+
+ใน LAB 1 คุณใช้ `git clone` เพื่อรับไฟล์ ประวัติ และชื่อปลายทาง `origin` จาก GitHub การ clone แบบ Public กับ Private ผ่าน HTTPS ใช้คำสั่งรูปเดียวกัน ความต่างอยู่ที่สิทธิ์อ่านและการยืนยันตัวตน
+
+สำหรับการสาธิต ให้เริ่มจากโฟลเดอร์ใหม่ข้างโปรเจกต์จริง หากมี `git-practice` อยู่แล้ว ให้ดูตัวอย่างบนสไลด์แทนเพื่อไม่เขียนทับไฟล์เดิม
+
+```bash
+cd /workspace
+mkdir git-practice
+cd git-practice
+git init
+ls -a
+```
+
+`mkdir` สร้างโฟลเดอร์ ส่วน `git init` สร้าง `.git` ไว้ภายใน โฟลเดอร์ที่เปิดแก้ไฟล์อยู่จึงเป็น **Working Directory** ของ repo นี้ ยังไม่มี commit และยังไม่ได้เชื่อมกับ GitHub
+
+### ลองทายว่ารุ่นแรกจะเป็น 0.50 หรือ 0.70
+
+1. ใน JupyterLab เปิดโฟลเดอร์ `git-practice` สร้าง Text File ชื่อ `rule.txt` พิมพ์ `threshold = 0.50` แล้วกด Save
+2. ในหน้าต่าง SSH ใช้ `git status` จะเห็น `Untracked files` จากนั้นพิมพ์ `git add rule.txt` และตรวจ `git status` อีกครั้ง จะเห็น `Changes to be committed` Git เก็บเนื้อหาตอนนี้ไว้ใน **Staging Area** หรือ index
+3. กลับไปแก้ไฟล์เป็น `threshold = 0.70` กด Save แล้วกลับมาตรวจด้วยคำสั่งต่อไปนี้
+
+```bash
+git status
+git diff
+git diff --staged
+```
+
+ชื่อไฟล์ปรากฏสองครั้งเพราะมีเนื้อหาสองรุ่นที่ต่างกัน `git diff` เปรียบเทียบไฟล์กับสิ่งที่เลือกไว้ จึงเห็น 0.50 เปลี่ยนเป็น 0.70 ส่วน `git diff --staged` เปรียบเทียบสิ่งที่เลือกกับรุ่นล่าสุด ในกรณีนี้ยังไม่มีรุ่นแรก จึงเห็นไฟล์ใหม่ที่มีค่า 0.50
+
+```bash
+git commit -m "Set threshold to 0.50"
+git status
+```
+
+`-m` ตามด้วยข้อความอธิบายสิ่งที่บันทึก รุ่นแรกใน **Local Repository** มีค่า 0.50 ไฟล์ในเครื่องยังเป็น 0.70 และขึ้น `Changes not staged for commit` เลือกเนื้อหาใหม่แล้วสร้างรุ่นที่สอง
+
+```bash
+git add rule.txt
+git commit -m "Raise threshold to 0.70"
+git branch
+git log --oneline
+```
+
+| หลังขั้นนี้ | ไฟล์ในเครื่อง | Staging Area | commit ล่าสุด |
+|---|---|---|---|
+| Save ครั้งแรก | 0.50 | ยังไม่มีไฟล์ | ยังไม่มี |
+| add | 0.50 | 0.50 | ยังไม่มี |
+| Save ครั้งที่สอง | 0.70 | 0.50 | ยังไม่มี |
+| commit | 0.70 | 0.50 | C1 เก็บ 0.50 |
+| add ซ้ำ | 0.70 | 0.70 | C1 เก็บ 0.50 |
+| commit อีกครั้ง | 0.70 | 0.70 | C2 เก็บ 0.70 |
+
+เมื่อ index ตรงกับ commit ล่าสุด จะไม่มีสิ่งที่รอบันทึก ถึงแม้ index ยังมีเนื้อหาที่เลือกอยู่
+
+### อ่านจุดและเส้นในประวัติ
+
+`git branch` แสดง `* main` เครื่องหมายดอกจันบอกสาขาที่กำลังใช้ ส่วน `git log --oneline` เรียงรุ่นใหม่ก่อน ตัวอย่างผลจากการสาธิตใน devtools รหัสที่ได้แต่ละครั้งอาจต่างกัน
+
+```text
+424cc30 Raise threshold to 0.70
+6db386c Set threshold to 0.50
+```
+
+`C1 ← C2` หมายความว่า C2 อ้างถึง C1 เป็น parent แต่ละจุดคือ commit หนึ่งรุ่น ตอนนี้ `HEAD` ชี้ไปที่สาขา `main` ซึ่งชี้ไป C2 ในประวัติสายเดียวเราไล่ย้อนเหมือนรายการที่เชื่อมกันได้ โครงสร้างทั่วไปเป็นกราฟที่แยกและรวมสาขาได้
+
+### สาธิตการส่งและรับงาน
+
+ผู้สอนใช้ปลายทางจำลองแบบ bare repo แทน GitHub ถ้าสาธิตบนเว็บให้สร้าง **Private repo ว่าง** ชื่อ `git-practice` ปิด Add README เลือก No .gitignore และ No license เพื่อให้ประวัติเริ่มจาก C1 ในเครื่อง ใช้ URL ของบัญชีฝึกแทน `student` ห้ามใส่ token ใน URL
+
+```bash
+git remote -v
+git remote add origin https://github.com/student/git-practice.git
+git remote -v
+git push -u origin main
+```
+
+- ครั้งแรกไม่มีรายการ หลังเพิ่ม `origin` จะเห็นที่อยู่รับ (fetch) และส่ง (push) คำสั่ง `remote add` บันทึกชื่อกับ URL เท่านั้น หากเริ่มด้วย clone มี origin อยู่แล้ว ให้ตรวจด้วย `git remote -v` โดยไม่ต้องเพิ่มอีก
+- `push` ส่งประวัติไปยังปลายทาง ส่วน `-u` ตั้งให้ main ติดตาม origin/main เพื่อให้ครั้งต่อไปใช้ `git push` ได้
+- สมมติว่าเพื่อน clone ลงอีกโฟลเดอร์ เปลี่ยนค่าเป็น 0.80 แล้ว add, commit และ push เป็น C3 ก่อนติดต่อปลายทาง เครื่องแรกยังเห็น 0.70
+
+กลับมาที่เครื่องแรกและตรวจทีละขั้น
+
+```bash
+git fetch
+git branch -r
+git status
+cat rule.txt
+git pull
+cat rule.txt
+git log --oneline
+```
+
+| จุดตรวจ | main | origin/main ในเครื่อง | rule.txt |
+|---|---|---|---|
+| เพื่อน push แล้ว เครื่องเรายังไม่ได้รับข้อมูล | C2 | C2 | 0.70 |
+| หลัง fetch | C2 | C3 | 0.70 |
+| หลัง pull แบบ fast-forward | C3 | C3 | 0.80 |
+
+`git branch -r` แสดงสาขาที่เครื่องติดตามจากปลายทาง หลัง fetch จะเห็นว่า main ตามหลัง 1 commit แม้ไฟล์จะสะอาด ส่วน pull ดึงข้อมูลแล้วรวมเข้ากับสาขาปัจจุบัน ตัวอย่างนี้ประวัติต่อกันพอดีจึงเลื่อน main ได้เลย หากทั้งสองฝั่งแก้แยกกัน อาจต้องเลือกวิธีรวมและแก้ความขัดแย้ง
+
+**กลับไปยังงานส่งก่อนเข้า LAB 2** ถ้าทำตามตัวอย่าง ให้กลับไปที่โฟลเดอร์เดิมทั้งใน SSH และ JupyterLab
+
+```bash
+cd /workspace/complaint-urgency
+pwd
+git status
+git log --oneline
+```
+
+ควรเห็น `working tree clean` และ `Initial commit` สำหรับโปรเจกต์ใหม่ โดยไม่มี `rule.txt` หรือประวัติของงานสาธิต
+
 
 ## พร้อมทำ LAB 2 เมื่อ
 

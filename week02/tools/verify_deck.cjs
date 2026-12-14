@@ -418,7 +418,7 @@ function checkDeliverLinks(deliverDir) {
   ]);
 
   // Interactive QA
-  await page.evaluate(() => { location.hash = '#33'; });
+  await gotoSelector('.slide[data-id="S33"] .stage-wrap');
   await page.waitForTimeout(40);
   await page.keyboard.press('ArrowRight');
   await page.waitForTimeout(30);
@@ -454,8 +454,8 @@ function checkDeliverLinks(deliverDir) {
   await page.waitForTimeout(30);
   const ovClosed = await page.evaluate(() => !document.body.classList.contains('ov'));
 
-  // Full-stage Lightbox on B.05 (#33)
-  await page.evaluate(() => { location.hash = '#33'; });
+  // Full-stage Lightbox on B.05 (S33)
+  await gotoSelector('.slide[data-id="S33"] .stage-wrap');
   await page.waitForTimeout(40);
   await page.locator('.slide.active .stage-wrap').click();
   await page.waitForTimeout(40);
@@ -493,8 +493,8 @@ function checkDeliverLinks(deliverDir) {
   await page.keyboard.press('Escape');
   await page.waitForTimeout(30);
 
-  // Copy button fallback test on #33
-  await page.evaluate(() => { location.hash = '#33'; });
+  // Copy button fallback test on S33
+  await gotoSelector('.slide[data-id="S33"] .stage-wrap');
   await page.waitForTimeout(30);
   const copyFallback = await page.evaluate(() => {
     const origExec = document.execCommand;

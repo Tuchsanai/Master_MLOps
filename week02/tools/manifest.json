@@ -3,19 +3,640 @@
     "page": 1,
     "id": "S01",
     "badge": "ปก",
-    "group": "1 · เปิดบทและกรณีศึกษา complaint-urgency",
-    "title": "พรุ่งนี้เปลี่ยนเครื่องแล้วจะเทรนได้ผลเดิมไหม?",
+    "group": "01 · จากปัญหาไฟล์หลายรุ่นสู่ Git และ GitHub",
+    "title": "Git และ GitHub สำหรับงาน ML",
     "scene_step": "",
     "images": [
-      "w02-cover.jpg"
+      "git-flow.png"
     ],
     "l_ref": "L4–21"
   },
   {
     "page": 2,
+    "id": "Iproblems",
+    "badge": "กรณีศึกษา",
+    "group": "01 · จากปัญหาไฟล์หลายรุ่นสู่ Git และ GitHub",
+    "title": "สามไฟล์ในแชต รุ่นไหนให้คะแนน 80 เมื่อวาน",
+    "scene_step": "",
+    "images": [
+      "git-chat-files.png",
+      "git-dev-cases.png"
+    ],
+    "l_ref": "Intro · Development cases"
+  },
+  {
+    "page": 3,
+    "id": "Icases",
+    "badge": "กรณีศึกษา",
+    "group": "01 · จากปัญหาไฟล์หลายรุ่นสู่ Git และ GitHub",
+    "title": "Git ช่วยมินกับพลอยตามหาสาเหตุและแก้งานได้อย่างไร",
+    "scene_step": "",
+    "images": [
+      "git-dev-cases.png"
+    ],
+    "l_ref": "Intro · Development cases"
+  },
+  {
+    "page": 4,
+    "id": "Ivcs",
+    "badge": "กรณีศึกษา",
+    "group": "01 · จากปัญหาไฟล์หลายรุ่นสู่ Git และ GitHub",
+    "title": "ไฟล์ชื่อเดิม แต่ประวัติบอกได้ว่าแต่ละรุ่นเปลี่ยนอะไร",
+    "scene_step": "",
+    "images": [
+      "git-divider-intro.png"
+    ],
+    "l_ref": "Intro · Development cases"
+  },
+  {
+    "page": 5,
+    "id": "Ihistory",
+    "badge": "พื้นฐาน Git",
+    "group": "01 · จุดกำเนิดของ Git และการทำงานร่วมกัน",
+    "title": "จากทีม Linux สู่ Git และ GitHub",
+    "scene_step": "",
+    "images": [
+      "git-history-intro.png"
+    ],
+    "l_ref": "Intro"
+  },
+  {
+    "page": 6,
+    "id": "Icentral",
+    "badge": "พื้นฐาน Git",
+    "group": "01 · จุดกำเนิดของ Git และการทำงานร่วมกัน",
+    "title": "Centralized VCS  ·  ถ้าติดต่อเซิร์ฟเวอร์กลางไม่ได้ มินยังทำอะไรได้บ้าง",
+    "scene_step": "",
+    "images": [
+      "git-network-intro.png"
+    ],
+    "l_ref": "Intro"
+  },
+  {
+    "page": 7,
+    "id": "Idist",
+    "badge": "พื้นฐาน Git",
+    "group": "01 · จุดกำเนิดของ Git และการทำงานร่วมกัน",
+    "title": "Distributed VCS  ·  ถ้าใช้ Git มินบันทึกรุ่นใหม่ตอนออฟไลน์ได้ไหม",
+    "scene_step": "",
+    "images": [
+      "git-network-intro.png"
+    ],
+    "l_ref": "Intro"
+  },
+  {
+    "page": 8,
+    "id": "Icloud",
+    "badge": "พื้นฐาน Git",
+    "group": "01 · จุดกำเนิดของ Git และการทำงานร่วมกัน",
+    "title": "Git ในเครื่องกับ GitHub บนคลาวด์เก็บรุ่นเดียวกันเสมอไหม",
+    "scene_step": "",
+    "images": [
+      "git-network-intro.png"
+    ],
+    "l_ref": "Intro"
+  },
+  {
+    "page": 9,
+    "id": "Ipush",
+    "badge": "พื้นฐาน Git",
+    "group": "01 · จุดกำเนิดของ Git และการทำงานร่วมกัน",
+    "title": "git push  ·  มินส่ง V3 จากเครื่องขึ้น GitHub",
+    "scene_step": "",
+    "images": [
+      "git-network-intro.png"
+    ],
+    "l_ref": "Intro"
+  },
+  {
+    "page": 10,
+    "id": "Ipull",
+    "badge": "พื้นฐาน Git",
+    "group": "01 · จุดกำเนิดของ Git และการทำงานร่วมกัน",
+    "title": "git pull  ·  พลอยรับ V3 จาก GitHub มารวมกับงานในเครื่อง",
+    "scene_step": "",
+    "images": [
+      "git-network-intro.png"
+    ],
+    "l_ref": "Intro"
+  },
+  {
+    "page": 11,
+    "id": "S80",
+    "badge": "LAB 1–3",
+    "group": "01 · เตรียมลงมือทำ LAB",
+    "title": "เส้นทางลงมือทำ: LAB 1 → LAB 2 → LAB 3",
+    "scene_step": "",
+    "images": [
+      "w02-div-labs.jpg"
+    ],
+    "l_ref": "LAB1–3"
+  },
+  {
+    "page": 12,
+    "id": "S81",
+    "badge": "เข้า LAB (SSH)",
+    "group": "02 · LAB 1 เริ่มใช้ Git ครั้งแรก",
+    "title": "เข้า devtools ด้วย ssh root@localhost -p 2222 — รหัสผ่าน passwd (ไม่ขึ้นบนจอ)",
+    "scene_step": "",
+    "images": [
+      "lab1-ssh-login.gif"
+    ],
+    "l_ref": "LAB1 SSH"
+  },
+  {
+    "page": 13,
+    "id": "Gpath",
+    "badge": "Git เบื้องต้น",
+    "group": "02 · LAB 1 เริ่มใช้ Git ครั้งแรก",
+    "title": "เริ่มจากดูว่าเราพิมพ์คำสั่งอยู่ที่ไหน",
+    "scene_step": "",
+    "images": [],
+    "l_ref": "LAB1 setup"
+  },
+  {
+    "page": 14,
+    "id": "Gversion",
+    "badge": "Git เบื้องต้น",
+    "group": "02 · LAB 1 เริ่มใช้ Git ครั้งแรก",
+    "title": "ใน devtools มี Git พร้อมใช้หรือยัง",
+    "scene_step": "",
+    "images": [],
+    "l_ref": "LAB1 setup"
+  },
+  {
+    "page": 15,
+    "id": "Gconfig",
+    "badge": "Git เบื้องต้น",
+    "group": "02 · LAB 1 เริ่มใช้ Git ครั้งแรก",
+    "title": "git config คืออะไร",
+    "scene_step": "",
+    "images": [],
+    "l_ref": "LAB1 setup"
+  },
+  {
+    "page": 16,
+    "id": "Gname",
+    "badge": "Git เบื้องต้น",
+    "group": "02 · LAB 1 เริ่มใช้ Git ครั้งแรก",
+    "title": "ตั้งชื่อผู้เขียน แล้วอ่านค่ากลับมาตรวจ",
+    "scene_step": "",
+    "images": [],
+    "l_ref": "LAB1 setup"
+  },
+  {
+    "page": 17,
+    "id": "Gemail",
+    "badge": "Git เบื้องต้น",
+    "group": "02 · LAB 1 เริ่มใช้ Git ครั้งแรก",
+    "title": "ตั้งอีเมลผู้เขียน แล้วอ่านค่ากลับมาตรวจ",
+    "scene_step": "",
+    "images": [],
+    "l_ref": "LAB1 setup"
+  },
+  {
+    "page": 18,
+    "id": "Gbranch",
+    "badge": "Git เบื้องต้น",
+    "group": "02 · LAB 1 เริ่มใช้ Git ครั้งแรก",
+    "title": "ทำไมจึงเห็นชื่อ main",
+    "scene_step": "",
+    "images": [],
+    "l_ref": "LAB1 setup"
+  },
+  {
+    "page": 19,
+    "id": "Gcache",
+    "badge": "Git เบื้องต้น",
+    "group": "02 · LAB 1 เริ่มใช้ Git ครั้งแรก",
+    "title": "ให้ Git จำข้อมูลยืนยันตัวตนได้นานแค่ไหน",
+    "scene_step": "",
+    "images": [],
+    "l_ref": "LAB1 setup"
+  },
+  {
+    "page": 20,
+    "id": "S84",
+    "badge": "LAB 1 · เตรียม",
+    "group": "02 · LAB 1 เริ่มใช้ Git ครั้งแรก",
+    "title": "ทบทวนการตั้งค่า Git และตรวจ credential.helper ก่อน clone",
+    "scene_step": "",
+    "images": [
+      "lab1-e-git-config-ssh.gif"
+    ],
+    "l_ref": "LAB1 SSH"
+  },
+  {
+    "page": 21,
+    "id": "Gaccess",
+    "badge": "Git เบื้องต้น",
+    "group": "03 · LAB 1 ก สร้างที่เก็บโค้ดบน GitHub",
+    "title": "ใครควรเห็นโค้ดคัดแยกคำร้องลูกค้า",
+    "scene_step": "",
+    "images": [],
+    "l_ref": "LAB1 repo"
+  },
+  {
+    "page": 22,
+    "id": "S82",
+    "badge": "LAB 1 ก",
+    "group": "03 · LAB 1 ก สร้างที่เก็บโค้ดบน GitHub",
+    "title": "LAB 1 ก: สร้าง complaint-urgency แบบ Private เปิด Add README และคัดลอก HTTPS URL",
+    "scene_step": "",
+    "images": [
+      "assets/lab1-a-create-repo.gif",
+      "00_LAB1/images/07b-code.png"
+    ],
+    "l_ref": "LAB1"
+  },
+  {
+    "page": 23,
+    "id": "S12",
+    "badge": "PAT",
+    "group": "04 · LAB 1 ข ยืนยันตัวตนด้วย PAT",
+    "title": "Personal Access Token (PAT)",
+    "scene_step": "",
+    "images": [
+      "assets/git-12-pat-divider.jpg"
+    ],
+    "l_ref": "-"
+  },
+  {
+    "page": 24,
+    "id": "S13",
+    "badge": "PAT 1",
+    "group": "04 · LAB 1 ข ยืนยันตัวตนด้วย PAT",
+    "title": "ใน LAB นี้ เราใช้ PAT แทนรหัสผ่านบัญชีเมื่อ Git ถาม Password ผ่าน HTTPS",
+    "scene_step": "",
+    "images": [
+      "assets/git-13-pat-why.jpg"
+    ],
+    "l_ref": "-"
+  },
+  {
+    "page": 25,
+    "id": "Gpatkind",
+    "badge": "Git เบื้องต้น",
+    "group": "04 · LAB 1 ข ยืนยันตัวตนด้วย PAT",
+    "title": "ทำไมต้องเลือกสิทธิ์ก่อนสร้าง token",
+    "scene_step": "",
+    "images": [],
+    "l_ref": "LAB1 pat"
+  },
+  {
+    "page": 26,
+    "id": "S15",
+    "badge": "PAT 3",
+    "group": "04 · LAB 1 ข ยืนยันตัวตนด้วย PAT",
+    "title": "Token มีค่าเท่ารหัสผ่าน — ห้ามทำ 3 อย่างนี้เด็ดขาด",
+    "scene_step": "",
+    "images": [
+      "assets/git-15-pat-dont.jpg"
+    ],
+    "l_ref": "-"
+  },
+  {
+    "page": 27,
+    "id": "P0",
+    "badge": "LAB 1 ข",
+    "group": "04 · LAB 1 ข ยืนยันตัวตนด้วย PAT",
+    "title": "เริ่มจากรูปโปรไฟล์ของคุณที่มุมขวาบน",
+    "scene_step": "",
+    "images": [
+      "08-avatar.png",
+      "09-settings.png"
+    ],
+    "l_ref": "LAB1 PAT"
+  },
+  {
+    "page": 28,
+    "id": "P1",
+    "badge": "LAB 1 ข",
+    "group": "04 · LAB 1 ข ยืนยันตัวตนด้วย PAT",
+    "title": "ใน Settings ให้เลื่อนลงไปที่ Developer settings",
+    "scene_step": "",
+    "images": [
+      "10-developer.png",
+      "classic-01.png"
+    ],
+    "l_ref": "LAB1 PAT"
+  },
+  {
+    "page": 29,
+    "id": "P2",
+    "badge": "LAB 1 ข",
+    "group": "04 · LAB 1 ข ยืนยันตัวตนด้วย PAT",
+    "title": "เลือก Personal access tokens แล้วเปิดแบบฟอร์ม Classic",
+    "scene_step": "",
+    "images": [
+      "classic-01.png",
+      "classic-02.png"
+    ],
+    "l_ref": "LAB1 PAT"
+  },
+  {
+    "page": 30,
+    "id": "P3",
+    "badge": "LAB 1 ข",
+    "group": "04 · LAB 1 ข ยืนยันตัวตนด้วย PAT",
+    "title": "ตั้งชื่อให้จำได้ และกำหนดวันหมดอายุ",
+    "scene_step": "",
+    "images": [
+      "classic-03.png",
+      "classic-04.png"
+    ],
+    "l_ref": "LAB1 PAT"
+  },
+  {
+    "page": 31,
+    "id": "P4",
+    "badge": "LAB 1 ข",
+    "group": "04 · LAB 1 ข ยืนยันตัวตนด้วย PAT",
+    "title": "เลือกสิทธิ์ repo แล้วตรวจรายการที่เลือกตามมา",
+    "scene_step": "",
+    "images": [
+      "classic-05.png",
+      "classic-06.png"
+    ],
+    "l_ref": "LAB1 PAT"
+  },
+  {
+    "page": 32,
+    "id": "P5",
+    "badge": "LAB 1 ข",
+    "group": "04 · LAB 1 ข ยืนยันตัวตนด้วย PAT",
+    "title": "หยุดแชร์จอและปิดการบันทึกก่อนกด Generate token",
+    "scene_step": "",
+    "images": [
+      "classic-07.png",
+      "07b-code.png"
+    ],
+    "l_ref": "LAB1 PAT"
+  },
+  {
+    "page": 33,
+    "id": "S83",
+    "badge": "LAB 1 ข",
+    "group": "04 · LAB 1 ข ยืนยันตัวตนด้วย PAT",
+    "title": "ทบทวนขั้นสร้าง PAT ก่อนกลับไปที่ devtools",
+    "scene_step": "",
+    "images": [
+      "00_LAB1/images/classic-story.png",
+      "00_LAB1/images/classic-walkthrough.gif"
+    ],
+    "l_ref": "LAB1"
+  },
+  {
+    "page": 34,
+    "id": "S85",
+    "badge": "LAB 1 ค2",
+    "group": "05 · LAB 1 ค–ง รับสำเนาและตรวจสถานะ",
+    "title": "LAB 1 ค: cd /workspace → git clone → cd /workspace/complaint-urgency",
+    "scene_step": "",
+    "images": [
+      "lab1-f-clone-check-ssh.gif"
+    ],
+    "l_ref": "LAB1 SSH"
+  },
+  {
+    "page": 35,
+    "id": "Gstatus",
+    "badge": "Git เบื้องต้น",
+    "group": "05 · LAB 1 ค–ง รับสำเนาและตรวจสถานะ",
+    "title": "ตรวจว่าอยู่ใน repo และพร้อมเริ่มงาน",
+    "scene_step": "",
+    "images": [],
+    "l_ref": "LAB1 https-clone"
+  },
+  {
+    "page": 36,
+    "id": "S86",
+    "badge": "LAB 1 ง",
+    "group": "05 · LAB 1 ค–ง รับสำเนาและตรวจสถานะ",
+    "title": "LAB 1 ง: ทดลอง 4 ชุดพื้นฐาน — ls -a, git log --oneline, git remote -v และไฟล์ notes.txt",
+    "scene_step": "",
+    "images": [
+      "lab1-x-experiments-ssh.gif"
+    ],
+    "l_ref": "LAB1 SSH"
+  },
+  {
+    "page": 37,
+    "id": "Gtest",
+    "badge": "Git เบื้องต้น",
+    "group": "05 · LAB 1 ค–ง รับสำเนาและตรวจสถานะ",
+    "title": "ถ้าสร้างไฟล์ในเครื่อง GitHub จะเห็นทันทีไหม",
+    "scene_step": "",
+    "images": [],
+    "l_ref": "LAB1 experiments"
+  },
+  {
+    "page": 38,
+    "id": "Gstart",
+    "badge": "Git เบื้องต้น",
+    "group": "06 · สาธิต Git ด้วยไฟล์เดียวก่อนเริ่ม LAB 2",
+    "title": "จะเริ่มด้วย git clone หรือ git init",
+    "scene_step": "",
+    "images": [],
+    "l_ref": "LAB1 practice"
+  },
+  {
+    "page": 39,
+    "id": "Ginit",
+    "badge": "Git เบื้องต้น",
+    "group": "06 · สาธิต Git ด้วยไฟล์เดียวก่อนเริ่ม LAB 2",
+    "title": "git init เริ่มเก็บประวัติในโฟลเดอร์ที่เราเลือก",
+    "scene_step": "",
+    "images": [],
+    "l_ref": "LAB1 practice"
+  },
+  {
+    "page": 40,
+    "id": "Gwork",
+    "badge": "Git เบื้องต้น",
+    "group": "06 · สาธิต Git ด้วยไฟล์เดียวก่อนเริ่ม LAB 2",
+    "title": "ไฟล์หนึ่งไฟล์เกี่ยวข้องกับพื้นที่ใดบ้าง",
+    "scene_step": "",
+    "images": [],
+    "l_ref": "LAB1 practice"
+  },
+  {
+    "page": 41,
+    "id": "Gadd1",
+    "badge": "Git เบื้องต้น",
+    "group": "06 · สาธิต Git ด้วยไฟล์เดียวก่อนเริ่ม LAB 2",
+    "title": "git add เลือกเนื้อหาตอนที่สั่ง",
+    "scene_step": "",
+    "images": [],
+    "l_ref": "LAB1 practice"
+  },
+  {
+    "page": 42,
+    "id": "Gedit",
+    "badge": "Git เบื้องต้น",
+    "group": "06 · สาธิต Git ด้วยไฟล์เดียวก่อนเริ่ม LAB 2",
+    "title": "แก้ไฟล์หลัง add แล้วค่าใน Staging Area เปลี่ยนไหม",
+    "scene_step": "",
+    "images": [],
+    "l_ref": "LAB1 practice"
+  },
+  {
+    "page": 43,
+    "id": "Gtwice",
+    "badge": "Git เบื้องต้น",
+    "group": "06 · สาธิต Git ด้วยไฟล์เดียวก่อนเริ่ม LAB 2",
+    "title": "ทำไม git status แสดง rule.txt สองครั้ง",
+    "scene_step": "",
+    "images": [],
+    "l_ref": "LAB1 practice"
+  },
+  {
+    "page": 44,
+    "id": "Gc1",
+    "badge": "Git เบื้องต้น",
+    "group": "06 · สาธิต Git ด้วยไฟล์เดียวก่อนเริ่ม LAB 2",
+    "title": "commit แรกบันทึกค่า 0.50 ตามที่เลือกไว้",
+    "scene_step": "",
+    "images": [],
+    "l_ref": "LAB1 practice"
+  },
+  {
+    "page": 45,
+    "id": "Gadd2",
+    "badge": "Git เบื้องต้น",
+    "group": "06 · สาธิต Git ด้วยไฟล์เดียวก่อนเริ่ม LAB 2",
+    "title": "ใช้ git add ซ้ำเมื่ออยากบันทึกค่าที่เพิ่งแก้",
+    "scene_step": "",
+    "images": [],
+    "l_ref": "LAB1 practice"
+  },
+  {
+    "page": 46,
+    "id": "Gc2",
+    "badge": "Git เบื้องต้น",
+    "group": "06 · สาธิต Git ด้วยไฟล์เดียวก่อนเริ่ม LAB 2",
+    "title": "commit ครั้งที่สองเพิ่มประวัติอีกหนึ่งรุ่น",
+    "scene_step": "",
+    "images": [],
+    "l_ref": "LAB1 practice"
+  },
+  {
+    "page": 47,
+    "id": "GanimateLocal",
+    "badge": "Git เบื้องต้น",
+    "group": "06 · สาธิต Git ด้วยไฟล์เดียวก่อนเริ่ม LAB 2",
+    "title": "ลองทีละขั้น • เนื้อหาใดจะเข้าไปอยู่ในประวัติ",
+    "scene_step": "",
+    "images": [],
+    "l_ref": "LAB1 practice"
+  },
+  {
+    "page": 48,
+    "id": "Gnodes",
+    "badge": "Git เบื้องต้น",
+    "group": "07 · อ่านประวัติ สาขา และปลายทาง",
+    "title": "หนึ่งจุดแทนหนึ่ง commit ลูกศรชี้กลับไปหารุ่นก่อน",
+    "scene_step": "",
+    "images": [],
+    "l_ref": "LAB1 practice"
+  },
+  {
+    "page": 49,
+    "id": "Gmain",
+    "badge": "Git เบื้องต้น",
+    "group": "07 · อ่านประวัติ สาขา และปลายทาง",
+    "title": "git branch บอกว่าเรากำลังทำงานบนสาขาไหน",
+    "scene_step": "",
+    "images": [],
+    "l_ref": "LAB1 practice"
+  },
+  {
+    "page": 50,
+    "id": "Gremote",
+    "badge": "Git เบื้องต้น",
+    "group": "07 · อ่านประวัติ สาขา และปลายทาง",
+    "title": "git remote -v ตรวจว่ารับและส่งงานที่ไหน",
+    "scene_step": "",
+    "images": [],
+    "l_ref": "LAB1 practice"
+  },
+  {
+    "page": 51,
+    "id": "Gpush",
+    "badge": "Git เบื้องต้น",
+    "group": "07 · อ่านประวัติ สาขา และปลายทาง",
+    "title": "git push ส่งประวัติให้ทีมเห็นบน GitHub",
+    "scene_step": "",
+    "images": [],
+    "l_ref": "LAB1 practice"
+  },
+  {
+    "page": 52,
+    "id": "Gpeer",
+    "badge": "Git เบื้องต้น",
+    "group": "07 · อ่านประวัติ สาขา และปลายทาง",
+    "title": "เพื่อนส่ง C3 แล้ว ทำไมไฟล์เรายังเป็น 0.70",
+    "scene_step": "",
+    "images": [],
+    "l_ref": "LAB1 practice"
+  },
+  {
+    "page": 53,
+    "id": "Gfetch",
+    "badge": "Git เบื้องต้น",
+    "group": "07 · อ่านประวัติ สาขา และปลายทาง",
+    "title": "git fetch รับประวัติมาตรวจก่อน",
+    "scene_step": "",
+    "images": [],
+    "l_ref": "LAB1 practice"
+  },
+  {
+    "page": 54,
+    "id": "Gpull",
+    "badge": "Git เบื้องต้น",
+    "group": "07 · อ่านประวัติ สาขา และปลายทาง",
+    "title": "git pull นำงานจากทีมมารวมในสาขาปัจจุบัน",
+    "scene_step": "",
+    "images": [],
+    "l_ref": "LAB1 practice"
+  },
+  {
+    "page": 55,
+    "id": "GanimateRemote",
+    "badge": "Git เบื้องต้น",
+    "group": "07 · อ่านประวัติ สาขา และปลายทาง",
+    "title": "ลองทีละขั้น • ส่งงาน รับประวัติ แล้วอัปเดตไฟล์",
+    "scene_step": "",
+    "images": [],
+    "l_ref": "LAB1 practice"
+  },
+  {
+    "page": 56,
+    "id": "Grecap",
+    "badge": "Git เบื้องต้น",
+    "group": "07 · อ่านประวัติ สาขา และปลายทาง",
+    "title": "กลับมาดูประวัติหลังรับงานจากเพื่อน",
+    "scene_step": "",
+    "images": [],
+    "l_ref": "LAB1 practice"
+  },
+  {
+    "page": 57,
+    "id": "S11",
+    "badge": "พื้นฐาน 6",
+    "group": "08 · LAB 2 เทรนโมเดลให้ได้ผลซ้ำ",
+    "title": "งาน ML เทรนข้ามหลายเครื่อง: Git แบบ distributed จึงตอบโจทย์การทำงานเป็นทีม",
+    "scene_step": "",
+    "images": [
+      "w02-distributed-ml.jpg"
+    ],
+    "l_ref": "-"
+  },
+  {
+    "page": 58,
     "id": "S02",
     "badge": "โจทย์ ML",
-    "group": "1 · เปิดบทและกรณีศึกษา complaint-urgency",
+    "group": "08 · LAB 2 เทรนโมเดลให้ได้ผลซ้ำ",
     "title": "ทีม ML ต้องสร้างโมเดลคัดแยกคำร้องลูกค้าที่เร่งด่วนให้เจ้าหน้าที่ดูแลก่อน",
     "scene_step": "",
     "images": [
@@ -24,10 +645,10 @@
     "l_ref": "L107–108"
   },
   {
-    "page": 3,
+    "page": 59,
     "id": "S03",
     "badge": "คำถาม 3 ข้อ",
-    "group": "1 · เปิดบทและกรณีศึกษา complaint-urgency",
+    "group": "08 · LAB 2 เทรนโมเดลให้ได้ผลซ้ำ",
     "title": "รันโค้ดเดิมสองครั้งได้ 0.890 กับ 0.885 — พี่เลี้ยงถาม 3 ข้อก่อนนำโมเดลไปใช้ต่อ",
     "scene_step": "",
     "images": [
@@ -36,10 +657,10 @@
     "l_ref": "L120, L132"
   },
   {
-    "page": 4,
+    "page": 60,
     "id": "S04",
     "badge": "ข้อมูล ML",
-    "group": "1 · เปิดบทและกรณีศึกษา complaint-urgency",
+    "group": "08 · LAB 2 เทรนโมเดลให้ได้ผลซ้ำ",
     "title": "ข้อมูลคำร้อง complaints.csv มี 2,000 แถวและ 6 feature หลัก (urgent 23.1%)",
     "scene_step": "",
     "images": [
@@ -50,142 +671,10 @@
     "l_ref": "L107–108"
   },
   {
-    "page": 5,
-    "id": "S05",
-    "badge": "ตอนที่ 1",
-    "group": "2 · พื้นฐาน Git, GitHub และ PAT",
-    "title": "พื้นฐาน Git, GitHub และ Personal Access Token",
-    "scene_step": "",
-    "images": [
-      "w02-div-basics.jpg"
-    ],
-    "l_ref": "-"
-  },
-  {
-    "page": 6,
-    "id": "S06",
-    "badge": "พื้นฐาน 1",
-    "group": "2 · พื้นฐาน Git, GitHub และ PAT",
-    "title": "การเก็บรุ่นด้วยชื่อไฟล์ทำให้โฟลเดอร์งาน ML สับสนอย่างรวดเร็ว",
-    "scene_step": "",
-    "images": [
-      "assets/git-01-pain.jpg"
-    ],
-    "l_ref": "-"
-  },
-  {
-    "page": 7,
-    "id": "S07",
-    "badge": "พื้นฐาน 2",
-    "group": "2 · พื้นฐาน Git, GitHub และ PAT",
-    "title": "3 ปัญหาของการเก็บรุ่นด้วยชื่อไฟล์ — และแนวคิดจุดบันทึก (Save Point)",
-    "scene_step": "",
-    "images": [
-      "w02-three-problems.jpg"
-    ],
-    "l_ref": "-"
-  },
-  {
-    "page": 8,
-    "id": "S08",
-    "badge": "พื้นฐาน 3",
-    "group": "2 · พื้นฐาน Git, GitHub และ PAT",
-    "title": "Distributed VCS ให้ทุกเครื่องมีประวัติครบและบันทึกงานแบบออฟไลน์ได้",
-    "scene_step": "",
-    "images": [
-      "assets/git-05-centralized-vs-distributed.jpg"
-    ],
-    "l_ref": "-"
-  },
-  {
-    "page": 9,
-    "id": "S09",
-    "badge": "พื้นฐาน 4",
-    "group": "2 · พื้นฐาน Git, GitHub และ PAT",
-    "title": "Linus Torvalds สร้าง Git ในปี 2005 และ GitHub เกิดขึ้นในปี 2008",
-    "scene_step": "",
-    "images": [
-      "assets/git-06-git-origin-timeline.jpg"
-    ],
-    "l_ref": "-"
-  },
-  {
-    "page": 10,
-    "id": "S10",
-    "badge": "พื้นฐาน 5",
-    "group": "2 · พื้นฐาน Git, GitHub และ PAT",
-    "title": "Git ทำงานในเครื่อง (devtools) ส่วน GitHub คือที่เก็บ repository ปลายทาง",
-    "scene_step": "",
-    "images": [
-      "assets/git-07-git-vs-github.jpg"
-    ],
-    "l_ref": "-"
-  },
-  {
-    "page": 11,
-    "id": "S11",
-    "badge": "พื้นฐาน 6",
-    "group": "2 · พื้นฐาน Git, GitHub และ PAT",
-    "title": "งาน ML เทรนข้ามหลายเครื่อง: Git แบบ distributed จึงตอบโจทย์การทำงานเป็นทีม",
-    "scene_step": "",
-    "images": [
-      "w02-distributed-ml.jpg"
-    ],
-    "l_ref": "-"
-  },
-  {
-    "page": 12,
-    "id": "S12",
-    "badge": "PAT",
-    "group": "2 · พื้นฐาน Git, GitHub และ PAT",
-    "title": "Personal Access Token (PAT)",
-    "scene_step": "",
-    "images": [
-      "assets/git-12-pat-divider.jpg"
-    ],
-    "l_ref": "-"
-  },
-  {
-    "page": 13,
-    "id": "S13",
-    "badge": "PAT 1",
-    "group": "2 · พื้นฐาน Git, GitHub และ PAT",
-    "title": "GitHub ไม่รับรหัสผ่านบัญชีผ่าน HTTPS จึงต้องใช้ Personal Access Token แทน",
-    "scene_step": "",
-    "images": [
-      "assets/git-13-pat-why.jpg"
-    ],
-    "l_ref": "-"
-  },
-  {
-    "page": 14,
-    "id": "S14",
-    "badge": "PAT 2",
-    "group": "2 · พื้นฐาน Git, GitHub และ PAT",
-    "title": "PAT กำหนดขอบเขตความเสี่ยงได้: Fine-grained สำหรับงานจริง vs Classic ใน LAB 1",
-    "scene_step": "",
-    "images": [
-      "assets/git-14-pat-fine-grained.jpg"
-    ],
-    "l_ref": "-"
-  },
-  {
-    "page": 15,
-    "id": "S15",
-    "badge": "PAT 3",
-    "group": "2 · พื้นฐาน Git, GitHub และ PAT",
-    "title": "Token มีค่าเท่ารหัสผ่าน — ห้ามทำ 3 อย่างนี้เด็ดขาด",
-    "scene_step": "",
-    "images": [
-      "assets/git-15-pat-dont.jpg"
-    ],
-    "l_ref": "-"
-  },
-  {
-    "page": 16,
+    "page": 61,
     "id": "S16",
-    "badge": "ตอนที่ 2",
-    "group": "3 · การเทรนซ้ำให้ได้ผลเดิม (Reproducibility)",
+    "badge": "08",
+    "group": "08 · LAB 2 เทรนโมเดลให้ได้ผลซ้ำ",
     "title": "ทำไมรันโค้ดเดิมแล้ว accuracy เปลี่ยน และล็อกอย่างไร?",
     "scene_step": "",
     "images": [
@@ -194,10 +683,10 @@
     "l_ref": "L106–160"
   },
   {
-    "page": 17,
+    "page": 62,
     "id": "S17",
     "badge": "4 ปัจจัย",
-    "group": "3 · การเทรนซ้ำให้ได้ผลเดิม (Reproducibility)",
+    "group": "08 · LAB 2 เทรนโมเดลให้ได้ผลซ้ำ",
     "title": "ในงาน ML โค้ดอย่างเดียวไม่พอ — ค่า accuracy ขึ้นอยู่กับ 4 ปัจจัยร่วมกัน",
     "scene_step": "",
     "images": [
@@ -206,10 +695,10 @@
     "l_ref": "-"
   },
   {
-    "page": 18,
+    "page": 63,
     "id": "S18",
     "badge": "เทรนซ้ำ 1/5",
-    "group": "3 · การเทรนซ้ำให้ได้ผลเดิม (Reproducibility)",
+    "group": "08 · LAB 2 เทรนโมเดลให้ได้ผลซ้ำ",
     "title": "สร้างตารางคำร้องจำลอง 2,000 แถวด้วย python make_data.py (seed 2569)",
     "scene_step": "F01",
     "images": [
@@ -220,10 +709,10 @@
     "l_ref": "L106–108"
   },
   {
-    "page": 19,
+    "page": 64,
     "id": "S19",
     "badge": "เทรนซ้ำ 2/5",
-    "group": "3 · การเทรนซ้ำให้ได้ผลเดิม (Reproducibility)",
+    "group": "08 · LAB 2 เทรนโมเดลให้ได้ผลซ้ำ",
     "title": "รัน python train.py รอบแรกโดยยังไม่ตั้ง random_state ได้ 0.890",
     "scene_step": "F02",
     "images": [
@@ -234,10 +723,10 @@
     "l_ref": "L109–120"
   },
   {
-    "page": 20,
+    "page": 65,
     "id": "S20",
     "badge": "เทรนซ้ำ 3/5",
-    "group": "3 · การเทรนซ้ำให้ได้ผลเดิม (Reproducibility)",
+    "group": "08 · LAB 2 เทรนโมเดลให้ได้ผลซ้ำ",
     "title": "รันโค้ดเดิมรอบที่สองได้ 0.885 — อะไรเปลี่ยนทั้งที่โค้ดและข้อมูลเดิม?",
     "scene_step": "F03",
     "images": [
@@ -248,10 +737,10 @@
     "l_ref": "L121–132"
   },
   {
-    "page": 21,
+    "page": 66,
     "id": "S21",
     "badge": "เทรนซ้ำ 4/5",
-    "group": "3 · การเทรนซ้ำให้ได้ผลเดิม (Reproducibility)",
+    "group": "08 · LAB 2 เทรนโมเดลให้ได้ผลซ้ำ",
     "title": "เพิ่ม random_state=42 ใน train_test_split — รอบแรกได้ 0.880",
     "scene_step": "F04",
     "images": [
@@ -262,10 +751,10 @@
     "l_ref": "L134–147"
   },
   {
-    "page": 22,
+    "page": 67,
     "id": "S22",
     "badge": "เทรนซ้ำ 5/5",
-    "group": "3 · การเทรนซ้ำให้ได้ผลเดิม (Reproducibility)",
+    "group": "08 · LAB 2 เทรนโมเดลให้ได้ผลซ้ำ",
     "title": "รันซ้ำได้ 0.880 เท่าเดิมและตรวจตรงกับ result.txt",
     "scene_step": "F05",
     "images": [
@@ -276,20 +765,58 @@
     "l_ref": "L148–160"
   },
   {
-    "page": 23,
+    "page": 68,
     "id": "S23",
     "badge": "ลองเล่นผลรัน",
-    "group": "3 · การเทรนซ้ำให้ได้ผลเดิม (Reproducibility)",
+    "group": "08 · LAB 2 เทรนโมเดลให้ได้ผลซ้ำ",
     "title": "ลองกดเล่นผลที่บันทึกไว้: เทียบก่อนเปิดและหลังเปิด random_state=42",
     "scene_step": "",
     "images": [],
     "l_ref": "L120, L132, L147, L158"
   },
   {
-    "page": 24,
+    "page": 69,
+    "id": "S87",
+    "badge": "LAB 2 · 1–2",
+    "group": "08 · LAB 2 เทรนโมเดลให้ได้ผลซ้ำ",
+    "title": "LAB 2 ขั้น 1–2: ดึง make_data.py สร้างข้อมูลใน PowerShell แล้วสร้าง train.py ใน JupyterLab",
+    "scene_step": "",
+    "images": [
+      "lab2-a1-make-data-ssh.gif",
+      "lab2-jl-create-train.gif"
+    ],
+    "l_ref": "LAB2"
+  },
+  {
+    "page": 70,
+    "id": "S88",
+    "badge": "LAB 2 · 3",
+    "group": "08 · LAB 2 เทรนโมเดลให้ได้ผลซ้ำ",
+    "title": "LAB 2 ขั้น 3: กลับไปที่ PowerShell SSH รัน python train.py สองครั้งแล้วจดค่า accuracy",
+    "scene_step": "",
+    "images": [
+      "lab2-a2-not-reproducible-ssh.gif"
+    ],
+    "l_ref": "LAB2 SSH"
+  },
+  {
+    "page": 71,
+    "id": "S89",
+    "badge": "LAB 2 · 4",
+    "group": "08 · LAB 2 เทรนโมเดลให้ได้ผลซ้ำ",
+    "title": "LAB 2 ขั้น 4: แก้ train.py ใน JupyterLab กด Ctrl+S แล้วกลับมารันสองรอบใน PowerShell",
+    "scene_step": "",
+    "images": [
+      "lab2-jl-add-seed.gif",
+      "lab2-b-fixed-seed-ssh.gif"
+    ],
+    "l_ref": "LAB2"
+  },
+  {
+    "page": 72,
     "id": "S24",
-    "badge": "ตอนที่ 3",
-    "group": "4 · สองเส้นทางเริ่ม Repository (git init กับ git clone)",
+    "badge": "09",
+    "group": "09 · LAB 2 เลือกไฟล์ บันทึกรุ่น และส่งขึ้น GitHub",
     "title": "ไฟล์ไหนจะตามเราไปอีกเครื่อง?",
     "scene_step": "",
     "images": [
@@ -298,10 +825,10 @@
     "l_ref": "L26–83"
   },
   {
-    "page": 25,
+    "page": 73,
     "id": "S25",
     "badge": "เริ่ม repo 1/4",
-    "group": "4 · สองเส้นทางเริ่ม Repository (git init กับ git clone)",
+    "group": "09 · LAB 2 เลือกไฟล์ บันทึกรุ่น และส่งขึ้น GitHub",
     "title": "เส้นทางที่ 1 (สาธิตแยก): มีโค้ด make_data.py และ train.py ในเครื่องอยู่แล้ว",
     "scene_step": "A01",
     "images": [
@@ -313,10 +840,10 @@
     "l_ref": "L692–694, L702–705"
   },
   {
-    "page": 26,
+    "page": 74,
     "id": "S26",
     "badge": "เริ่ม repo 2/4",
-    "group": "4 · สองเส้นทางเริ่ม Repository (git init กับ git clone)",
+    "group": "09 · LAB 2 เลือกไฟล์ บันทึกรุ่น และส่งขึ้น GitHub",
     "title": "สั่ง git init เกิดโฟลเดอร์ .git (จำลองค่าเดิม master) ขึ้น No commits yet และยังไม่ผูก remote",
     "scene_step": "A02",
     "images": [
@@ -328,10 +855,10 @@
     "l_ref": "L695–707"
   },
   {
-    "page": 27,
+    "page": 75,
     "id": "S27",
     "badge": "เริ่ม repo 3/4",
-    "group": "4 · สองเส้นทางเริ่ม Repository (git init กับ git clone)",
+    "group": "09 · LAB 2 เลือกไฟล์ บันทึกรุ่น และส่งขึ้น GitHub",
     "title": "เส้นทางที่ 2 (งาน LAB): สร้าง repository บน GitHub พร้อม README.md (C1) ไว้ก่อน",
     "scene_step": "A03",
     "images": [
@@ -343,10 +870,10 @@
     "l_ref": "L26–41, L69–72"
   },
   {
-    "page": 28,
+    "page": 76,
     "id": "S28",
     "badge": "เริ่ม repo 4/4",
-    "group": "4 · สองเส้นทางเริ่ม Repository (git init กับ git clone)",
+    "group": "09 · LAB 2 เลือกไฟล์ บันทึกรุ่น และส่งขึ้น GitHub",
     "title": "คำสั่ง git clone ดึง README.md, ประวัติ C1 และผูกชื่อ origin ให้พร้อมอัตโนมัติ",
     "scene_step": "A04",
     "images": [
@@ -358,10 +885,10 @@
     "l_ref": "L43–79"
   },
   {
-    "page": 29,
+    "page": 77,
     "id": "S29",
     "badge": "4 พื้นที่ 1/17",
-    "group": "5 · ไฟล์เดินทางผ่าน 4 พื้นที่ของ Git",
+    "group": "09 · LAB 2 เลือกไฟล์ บันทึกรุ่น และส่งขึ้น GitHub",
     "title": "หลัง git clone เปิดโต๊ะทำงาน: README.md อยู่ในโฟลเดอร์ ถาด index และ C1 ตรงกัน",
     "scene_step": "B01",
     "images": [
@@ -374,10 +901,10 @@
     "l_ref": "L49–66"
   },
   {
-    "page": 30,
+    "page": 78,
     "id": "S30",
     "badge": "4 พื้นที่ 2/17",
-    "group": "5 · ไฟล์เดินทางผ่าน 4 พื้นที่ของ Git",
+    "group": "09 · LAB 2 เลือกไฟล์ บันทึกรุ่น และส่งขึ้น GitHub",
     "title": "หลังรัน make_data.py และ train.py เกิดไฟล์ใหม่ 5 ชื่อใน Working Directory",
     "scene_step": "B02",
     "images": [
@@ -390,10 +917,10 @@
     "l_ref": "L159–175"
   },
   {
-    "page": 31,
+    "page": 79,
     "id": "S31",
     "badge": "4 พื้นที่ 3/17",
-    "group": "5 · ไฟล์เดินทางผ่าน 4 พื้นที่ของ Git",
+    "group": "09 · LAB 2 เลือกไฟล์ บันทึกรุ่น และส่งขึ้น GitHub",
     "title": "ส่องถาด Staging Area (index) ก่อนเลือก: มี README.md เดิมอยู่แล้วและ git diff --staged ว่าง",
     "scene_step": "B03",
     "images": [
@@ -406,10 +933,10 @@
     "l_ref": "L185–186"
   },
   {
-    "page": 32,
+    "page": 80,
     "id": "S32",
     "badge": "4 พื้นที่ 4/17",
-    "group": "5 · ไฟล์เดินทางผ่าน 4 พื้นที่ของ Git",
+    "group": "09 · LAB 2 เลือกไฟล์ บันทึกรุ่น และส่งขึ้น GitHub",
     "title": "เราเลือกสองสคริปต์เข้า index ด้วย git add โดยไม่แตะไฟล์อื่น",
     "scene_step": "B04",
     "images": [
@@ -422,10 +949,10 @@
     "l_ref": "L186–201"
   },
   {
-    "page": 33,
+    "page": 81,
     "id": "S33",
     "badge": "4 พื้นที่ 5/17",
-    "group": "5 · ไฟล์เดินทางผ่าน 4 พื้นที่ของ Git",
+    "group": "09 · LAB 2 เลือกไฟล์ บันทึกรุ่น และส่งขึ้น GitHub",
     "title": "คำสั่ง git commit ถ่ายภาพชุดไฟล์ในถาดเป็นรุ่น c71c7b3 ในเครื่อง",
     "scene_step": "B05",
     "images": [
@@ -438,10 +965,10 @@
     "l_ref": "L219–252"
   },
   {
-    "page": 34,
+    "page": 82,
     "id": "S34",
     "badge": "4 พื้นที่ 6/17",
-    "group": "5 · ไฟล์เดินทางผ่าน 4 พื้นที่ของ Git",
+    "group": "09 · LAB 2 เลือกไฟล์ บันทึกรุ่น และส่งขึ้น GitHub",
     "title": "คำสั่ง git push ส่งรุ่น c71c7b3 ขึ้นปลายทางให้ตรงกับเครื่อง",
     "scene_step": "B06",
     "images": [
@@ -454,10 +981,10 @@
     "l_ref": "L253–276"
   },
   {
-    "page": 35,
+    "page": 83,
     "id": "S35",
     "badge": "4 พื้นที่ 7/17",
-    "group": "5 · ไฟล์เดินทางผ่าน 4 พื้นที่ของ Git",
+    "group": "09 · LAB 2 เลือกไฟล์ บันทึกรุ่น และส่งขึ้น GitHub",
     "title": "เพื่อนทีม ML บนเครื่อง GPU ใช้ git clone ตอน C2 ได้เฉพาะ 3 ไฟล์ที่ส่งไว้",
     "scene_step": "B07",
     "images": [
@@ -471,10 +998,73 @@
     "l_ref": "L278–298"
   },
   {
-    "page": 36,
+    "page": 84,
+    "id": "S90",
+    "badge": "LAB 2 · 5–9",
+    "group": "09 · LAB 2 เลือกไฟล์ บันทึกรุ่น และส่งขึ้น GitHub",
+    "title": "LAB 2 ขั้น 5–9: git status → git add สองสคริปต์ → commit C2 → git push",
+    "scene_step": "",
+    "images": [
+      "lab2-c-status-add-ssh.gif",
+      "lab2-d-commit-push-ssh.gif"
+    ],
+    "l_ref": "LAB2 SSH"
+  },
+  {
+    "page": 85,
+    "id": "S91",
+    "badge": "LAB 2 · 10",
+    "group": "09 · LAB 2 เลือกไฟล์ บันทึกรุ่น และส่งขึ้น GitHub",
+    "title": "LAB 2 ขั้น 10: รีเฟรชหน้า GitHub — ต้องเห็น 3 ไฟล์เท่านั้น (ไม่มี CSV, โมเดล หรือ checkpoints)",
+    "scene_step": "",
+    "images": [
+      "sprites/laptop.png",
+      "sprites/vault.png"
+    ],
+    "l_ref": "LAB2 SSH"
+  },
+  {
+    "page": 86,
+    "id": "S77",
+    "badge": "คัดไฟล์",
+    "group": "10 · LAB 3 เลือกไฟล์ เปรียบเทียบรุ่น และส่งงาน",
+    "title": "อะไรควรอยู่ใน Git, อะไรไม่ควร และอะไรห้ามเข้าเด็ดขาด",
+    "scene_step": "",
+    "images": [
+      "assets/story-02.jpg"
+    ],
+    "l_ref": "-"
+  },
+  {
+    "page": 87,
+    "id": "S78",
+    "badge": ".gitignore",
+    "group": "10 · LAB 3 เลือกไฟล์ เปรียบเทียบรุ่น และส่งงาน",
+    "title": ".gitignore กรองเฉพาะไฟล์ที่ยังไม่ถูกติดตาม — ส่วนข้อมูลใหญ่เก็บด้วย DVC ท้ายเทอม",
+    "scene_step": "",
+    "images": [
+      "w02-gitignore-filter.jpg"
+    ],
+    "l_ref": "L305–318"
+  },
+  {
+    "page": 88,
+    "id": "S79",
+    "badge": "ลองคัดแยก",
+    "group": "10 · LAB 3 เลือกไฟล์ เปรียบเทียบรุ่น และส่งงาน",
+    "title": "ลองคัดแยก 8 รายการงาน ML: ควรอยู่ / ไม่ควรอยู่ / ห้ามอยู่ใน Git",
+    "scene_step": "",
+    "images": [
+      "sprites/file_py.png",
+      "sprites/stop.png"
+    ],
+    "l_ref": "L305–318"
+  },
+  {
+    "page": 89,
     "id": "S36",
     "badge": "4 พื้นที่ 8/17",
-    "group": "5 · ไฟล์เดินทางผ่าน 4 พื้นที่ของ Git",
+    "group": "10 · LAB 3 เลือกไฟล์ เปรียบเทียบรุ่น และส่งงาน",
     "title": "สร้าง .gitignore — git status ซ่อน complaints.csv กับ model.pkl ออกจากรายการทันที",
     "scene_step": "B08",
     "images": [
@@ -487,10 +1077,10 @@
     "l_ref": "L305–318"
   },
   {
-    "page": 37,
+    "page": 90,
     "id": "S37",
     "badge": "4 พื้นที่ 9/17",
-    "group": "5 · ไฟล์เดินทางผ่าน 4 พื้นที่ของ Git",
+    "group": "10 · LAB 3 เลือกไฟล์ เปรียบเทียบรุ่น และส่งงาน",
     "title": "คำสั่ง git add .gitignore result.txt เพิ่มสองไฟล์ใหม่เข้าถาดรวมเป็น 5 ไฟล์",
     "scene_step": "B09",
     "images": [
@@ -503,10 +1093,10 @@
     "l_ref": "L329–339"
   },
   {
-    "page": 38,
+    "page": 91,
     "id": "S38",
     "badge": "4 พื้นที่ 10/17",
-    "group": "5 · ไฟล์เดินทางผ่าน 4 พื้นที่ของ Git",
+    "group": "10 · LAB 3 เลือกไฟล์ เปรียบเทียบรุ่น และส่งงาน",
     "title": "คำสั่ง git commit สร้าง C3 (da3d5ae) เก็บกฎกันไฟล์คู่ผลฐาน 0.880",
     "scene_step": "B10",
     "images": [
@@ -519,10 +1109,10 @@
     "l_ref": "L340–363"
   },
   {
-    "page": 39,
+    "page": 92,
     "id": "S39",
     "badge": "4 พื้นที่ 11/17",
-    "group": "5 · ไฟล์เดินทางผ่าน 4 พื้นที่ของ Git",
+    "group": "10 · LAB 3 เลือกไฟล์ เปรียบเทียบรุ่น และส่งงาน",
     "title": "ตัด days_late แล้วเทรนได้ 0.858 — git diff ชี้บรรทัดที่เปลี่ยนทั้ง 2 ไฟล์ทันที",
     "scene_step": "B11",
     "images": [
@@ -535,10 +1125,10 @@
     "l_ref": "L365–376, L382–409"
   },
   {
-    "page": 40,
+    "page": 93,
     "id": "S40",
     "badge": "4 พื้นที่ 12/17",
-    "group": "5 · ไฟล์เดินทางผ่าน 4 พื้นที่ของ Git",
+    "group": "10 · LAB 3 เลือกไฟล์ เปรียบเทียบรุ่น และส่งงาน",
     "title": "สั่ง git add train.py result.txt — git diff ว่าง แต่ git diff --staged เห็นส่วนต่าง",
     "scene_step": "B12",
     "images": [
@@ -551,10 +1141,10 @@
     "l_ref": "L410–438"
   },
   {
-    "page": 41,
+    "page": 94,
     "id": "S41",
     "badge": "4 พื้นที่ 13/17",
-    "group": "5 · ไฟล์เดินทางผ่าน 4 พื้นที่ของ Git",
+    "group": "10 · LAB 3 เลือกไฟล์ เปรียบเทียบรุ่น และส่งงาน",
     "title": "คำสั่ง git commit บันทึกการทดลอง C4 (ef030d6) นำ origin/main 2 commits",
     "scene_step": "B13",
     "images": [
@@ -567,10 +1157,10 @@
     "l_ref": "L439–462"
   },
   {
-    "page": 42,
+    "page": 95,
     "id": "S42",
     "badge": "4 พื้นที่ 14/17",
-    "group": "5 · ไฟล์เดินทางผ่าน 4 พื้นที่ของ Git",
+    "group": "10 · LAB 3 เลือกไฟล์ เปรียบเทียบรุ่น และส่งงาน",
     "title": "ใส่ days_late กลับแล้วเทรนใหม่ได้ 0.880 — HEAD ยังอยู่ที่ C4 จนกว่าจะ commit",
     "scene_step": "B14",
     "images": [
@@ -583,10 +1173,10 @@
     "l_ref": "L464–475"
   },
   {
-    "page": 43,
+    "page": 96,
     "id": "S43",
     "badge": "4 พื้นที่ 15/17",
-    "group": "5 · ไฟล์เดินทางผ่าน 4 พื้นที่ของ Git",
+    "group": "10 · LAB 3 เลือกไฟล์ เปรียบเทียบรุ่น และส่งงาน",
     "title": "สั่ง git add train.py result.txt เตรียมบันทึกการคืนค่าฐาน 0.880",
     "scene_step": "B15",
     "images": [
@@ -599,10 +1189,10 @@
     "l_ref": "L476"
   },
   {
-    "page": 44,
+    "page": 97,
     "id": "S44",
     "badge": "4 พื้นที่ 16/17",
-    "group": "5 · ไฟล์เดินทางผ่าน 4 พื้นที่ของ Git",
+    "group": "10 · LAB 3 เลือกไฟล์ เปรียบเทียบรุ่น และส่งงาน",
     "title": "คำสั่ง git commit สร้าง C5 (35cc479) นำ origin/main 3 commits และผลกลับเป็น 0.880",
     "scene_step": "B16",
     "images": [
@@ -615,10 +1205,10 @@
     "l_ref": "L477–495"
   },
   {
-    "page": 45,
+    "page": 98,
     "id": "S45",
     "badge": "4 พื้นที่ 17/17",
-    "group": "5 · ไฟล์เดินทางผ่าน 4 พื้นที่ของ Git",
+    "group": "10 · LAB 3 เลือกไฟล์ เปรียบเทียบรุ่น และส่งงาน",
     "title": "คำสั่ง git push ครั้งที่สองส่ง C3–C5 ขึ้นปลายทางครบ 5 commit 5 ไฟล์",
     "scene_step": "B17",
     "images": [
@@ -631,10 +1221,10 @@
     "l_ref": "L517–527"
   },
   {
-    "page": 46,
+    "page": 99,
     "id": "S46",
     "badge": "อ่าน Commit 1",
-    "group": "6 · อ่านสายประวัติและโครงสร้าง Commit",
+    "group": "10 · LAB 3 เลือกไฟล์ เปรียบเทียบรุ่น และส่งงาน",
     "title": "ประวัติสายเดียวในบทนี้ไล่จากลูกกลับไปหา parent จนถึง commit แรก",
     "scene_step": "RC01",
     "images": [
@@ -643,10 +1233,10 @@
     "l_ref": "L522–527"
   },
   {
-    "page": 47,
+    "page": 100,
     "id": "S47",
     "badge": "อ่าน Commit 2",
-    "group": "6 · อ่านสายประวัติและโครงสร้าง Commit",
+    "group": "10 · LAB 3 เลือกไฟล์ เปรียบเทียบรุ่น และส่งงาน",
     "title": "เปิดดูรายละเอียด 1 commit ด้วย git log -1 เห็นรหัส SHA-1, ผู้บันทึก, เวลา และข้อความ",
     "scene_step": "RC02",
     "images": [
@@ -655,10 +1245,103 @@
     "l_ref": "L449–454"
   },
   {
-    "page": 48,
+    "page": 101,
+    "id": "S92",
+    "badge": "LAB 3 · 1–3",
+    "group": "10 · LAB 3 เลือกไฟล์ เปรียบเทียบรุ่น และส่งงาน",
+    "title": "LAB 3 ขั้น 1–3: สร้าง .gitignore 4 บรรทัด ตรวจ git status แล้ว commit คู่ result.txt (C3)",
+    "scene_step": "",
+    "images": [
+      "lab3-a-gitignore-ssh.gif"
+    ],
+    "l_ref": "LAB3 SSH"
+  },
+  {
+    "page": 102,
+    "id": "S93",
+    "badge": "LAB 3 · 4–5",
+    "group": "10 · LAB 3 เลือกไฟล์ เปรียบเทียบรุ่น และส่งงาน",
+    "title": "LAB 3 ขั้น 4–5: ตัด days_late ใน JupyterLab กด Ctrl+S รันได้ 0.858 แล้วใช้ git diff",
+    "scene_step": "",
+    "images": [
+      "lab3-jl-cut-days-late.gif",
+      "lab3-b-status-diff-ssh.gif"
+    ],
+    "l_ref": "LAB3"
+  },
+  {
+    "page": 103,
+    "id": "S94",
+    "badge": "LAB 3 · 6–8",
+    "group": "10 · LAB 3 เลือกไฟล์ เปรียบเทียบรุ่น และส่งงาน",
+    "title": "LAB 3 (6–8): add → diff --staged → C4 → git diff HEAD~1 HEAD -- result.txt",
+    "scene_step": "",
+    "images": [
+      "lab3-c-diff-log-ssh.gif"
+    ],
+    "l_ref": "LAB3 SSH"
+  },
+  {
+    "page": 104,
+    "id": "S95",
+    "badge": "LAB 3 · 9",
+    "group": "10 · LAB 3 เลือกไฟล์ เปรียบเทียบรุ่น และส่งงาน",
+    "title": "LAB 3 ขั้น 9: ใส่ days_late กลับใน JupyterLab กด Ctrl+S รันได้ 0.880 แล้ว commit C5 และ git push",
+    "scene_step": "",
+    "images": [
+      "lab3-jl-put-back.gif",
+      "lab3-d-commit-push-ssh.gif"
+    ],
+    "l_ref": "LAB3"
+  },
+  {
+    "page": 105,
+    "id": "S96",
+    "badge": "LAB 3 · 10",
+    "group": "10 · LAB 3 เลือกไฟล์ เปรียบเทียบรุ่น และส่งงาน",
+    "title": "LAB 3 ขั้น 10: ตรวจบน GitHub ต้องมีครบ 5 ไฟล์และ 5 commits ตรงกับ git log --oneline",
+    "scene_step": "",
+    "images": [
+      "sprites/vault.png",
+      "sprites/album.png",
+      "sprites/stop.png"
+    ],
+    "l_ref": "LAB3 SSH"
+  },
+  {
+    "page": 106,
+    "id": "S97",
+    "badge": "ส่งงาน LAB 3",
+    "group": "10 · LAB 3 เลือกไฟล์ เปรียบเทียบรุ่น และส่งงาน",
+    "title": "สิ่งที่ต้องส่งท้าย LAB 3: ครบ 3 รายการ (ปิดข้อมูลส่วนตัวก่อนแคป)",
+    "scene_step": "",
+    "images": [
+      "sprites/vault.png",
+      "sprites/album.png",
+      "sprites/file_result.png",
+      "sprites/stop.png"
+    ],
+    "l_ref": "LAB3 SSH"
+  },
+  {
+    "page": 107,
+    "id": "S98",
+    "badge": "จบการใช้งาน",
+    "group": "10 · LAB 3 เลือกไฟล์ เปรียบเทียบรุ่น และส่งงาน",
+    "title": "จบการใช้งาน: แยก git credential-cache exit ออกจากการเพิกถอน token บน GitHub",
+    "scene_step": "",
+    "images": [
+      "sprites/laptop.png",
+      "sprites/vault.png",
+      "sprites/stop.png"
+    ],
+    "l_ref": "LAB3 SSH"
+  },
+  {
+    "page": 108,
     "id": "S48",
-    "badge": "ตอนที่ 4",
-    "group": "7 · จับตาป้าย main กับ origin/main",
+    "badge": "11",
+    "group": "11 · อ่านสถานะและรับงานจากทีม",
     "title": "จับตาป้าย main กับที่คั่น origin/main",
     "scene_step": "",
     "images": [
@@ -667,10 +1350,10 @@
     "l_ref": "L256–651"
   },
   {
-    "page": 49,
+    "page": 109,
     "id": "S49",
     "badge": "ป้ายชี้ 1/9",
-    "group": "7 · จับตาป้าย main กับ origin/main",
+    "group": "11 · อ่านสถานะและรับงานจากทีม",
     "title": "ดูเหตุการณ์เดิมตั้งแต่จบ LAB 2: ทั้งสองเครื่องเริ่มตรงกันที่ C2 (2 / 2 / 2)",
     "scene_step": "D01",
     "images": [
@@ -682,10 +1365,10 @@
     "l_ref": "L224–265"
   },
   {
-    "page": 50,
+    "page": 110,
     "id": "S50",
     "badge": "ป้ายชี้ 2/9",
-    "group": "7 · จับตาป้าย main กับ origin/main",
+    "group": "11 · อ่านสถานะและรับงานจากทีม",
     "title": "นักศึกษา commit C3 (da3d5ae) — git status ขึ้น ahead by 1 commit",
     "scene_step": "D02",
     "images": [
@@ -697,10 +1380,10 @@
     "l_ref": "L340–356"
   },
   {
-    "page": 51,
+    "page": 111,
     "id": "S51",
     "badge": "ป้ายชี้ 3/9",
-    "group": "7 · จับตาป้าย main กับ origin/main",
+    "group": "11 · อ่านสถานะและรับงานจากทีม",
     "title": "เมื่อ commit ใหม่ในเครื่อง ป้าย main ขยับไป C4 แต่ที่คั่น origin/main อยู่ที่เดิม",
     "scene_step": "D03",
     "images": [
@@ -712,10 +1395,10 @@
     "l_ref": "L439–448"
   },
   {
-    "page": 52,
+    "page": 112,
     "id": "S52",
     "badge": "ป้ายชี้ 4/9",
-    "group": "7 · จับตาป้าย main กับ origin/main",
+    "group": "11 · อ่านสถานะและรับงานจากทีม",
     "title": "นักศึกษา commit C5 คืน days_late — git status ขึ้น ahead by 3 commits",
     "scene_step": "D04",
     "images": [
@@ -727,10 +1410,10 @@
     "l_ref": "L477–487"
   },
   {
-    "page": 53,
+    "page": 113,
     "id": "S53",
     "badge": "ป้ายชี้ 5/9",
-    "group": "7 · จับตาป้าย main กับ origin/main",
+    "group": "11 · อ่านสถานะและรับงานจากทีม",
     "title": "หลัง git push ครั้งที่สอง ที่คั่น origin/main เลื่อนตามมาทัน C5",
     "scene_step": "D05",
     "images": [
@@ -742,10 +1425,10 @@
     "l_ref": "L517–527"
   },
   {
-    "page": 54,
+    "page": 114,
     "id": "S54",
     "badge": "ป้ายชี้ 6/9",
-    "group": "7 · จับตาป้าย main กับ origin/main",
+    "group": "11 · อ่านสถานะและรับงานจากทีม",
     "title": "สลับมุมมองไปเครื่องเพื่อนทีม ML (GPU) โดยยังไม่ออกคำสั่งรับงาน: ป้ายเป็น 2 / 2 / 5",
     "scene_step": "D06",
     "images": [
@@ -757,10 +1440,10 @@
     "l_ref": "L568–575"
   },
   {
-    "page": 55,
+    "page": 115,
     "id": "S55",
     "badge": "ป้ายชี้ 7/9",
-    "group": "7 · จับตาป้าย main กับ origin/main",
+    "group": "11 · อ่านสถานะและรับงานจากทีม",
     "title": "เฉลย: เพื่อนเห็น up to date เพราะ git status เทียบกับที่คั่นในเครื่อง ไม่ได้ต่อเน็ต",
     "scene_step": "D07",
     "images": [
@@ -772,10 +1455,10 @@
     "l_ref": "L570–574"
   },
   {
-    "page": 56,
+    "page": 116,
     "id": "S56",
     "badge": "ป้ายชี้ 8/9",
-    "group": "7 · จับตาป้าย main กับ origin/main",
+    "group": "11 · อ่านสถานะและรับงานจากทีม",
     "title": "หลัง git fetch ป้ายเป็น 2 / 5 / 5 ขึ้น behind by 3 commits โดยโฟลเดอร์งานยัง 3 ไฟล์เดิม",
     "scene_step": "D08",
     "images": [
@@ -787,10 +1470,10 @@
     "l_ref": "L590–600"
   },
   {
-    "page": 57,
+    "page": 117,
     "id": "S57",
     "badge": "ป้ายชี้ 9/9",
-    "group": "7 · จับตาป้าย main กับ origin/main",
+    "group": "11 · อ่านสถานะและรับงานจากทีม",
     "title": "หลัง git pull แบบ Fast-forward ป้ายเป็น 5 / 5 / 5 และได้ .gitignore กับ result.txt",
     "scene_step": "D09",
     "images": [
@@ -802,10 +1485,10 @@
     "l_ref": "L621–651"
   },
   {
-    "page": 58,
+    "page": 118,
     "id": "S58",
-    "badge": "ตอนที่ 5",
-    "group": "8 · ท่อ 4 พื้นที่และสูตร git pull",
+    "badge": "11",
+    "group": "11 · อ่านสถานะและรับงานจากทีม",
     "title": "ท่อ 4 พื้นที่: add, commit, push, fetch และ pull",
     "scene_step": "",
     "images": [
@@ -814,10 +1497,10 @@
     "l_ref": "L163–651"
   },
   {
-    "page": 59,
+    "page": 119,
     "id": "S59",
     "badge": "ท่อ 4 พื้นที่ 1/8",
-    "group": "8 · ท่อ 4 พื้นที่และสูตร git pull",
+    "group": "11 · อ่านสถานะและรับงานจากทีม",
     "title": "เปิดพื้นที่ที่ 1 — Working Directory: ก่อน add ที่ C1 มีไฟล์ใหม่ 5 ไฟล์",
     "scene_step": "E01",
     "images": [
@@ -830,10 +1513,10 @@
     "l_ref": "L163–175"
   },
   {
-    "page": 60,
+    "page": 120,
     "id": "S60",
     "badge": "ท่อ 4 พื้นที่ 2/8",
-    "group": "8 · ท่อ 4 พื้นที่และสูตร git pull",
+    "group": "11 · อ่านสถานะและรับงานจากทีม",
     "title": "เปิดพื้นที่ที่ 2 — Staging Area (index) และท่อ git add คัดสองสคริปต์เข้าถาด",
     "scene_step": "E02",
     "images": [
@@ -846,10 +1529,10 @@
     "l_ref": "L186–201"
   },
   {
-    "page": 61,
+    "page": 121,
     "id": "S61",
     "badge": "ท่อ 4 พื้นที่ 3/8",
-    "group": "8 · ท่อ 4 พื้นที่และสูตร git pull",
+    "group": "11 · อ่านสถานะและรับงานจากทีม",
     "title": "เปิดพื้นที่ที่ 3 — Local Repository และท่อ git commit ถ่ายภาพเกิด C2",
     "scene_step": "E03",
     "images": [
@@ -862,10 +1545,10 @@
     "l_ref": "L219–235"
   },
   {
-    "page": 62,
+    "page": 122,
     "id": "S62",
     "badge": "ท่อ 4 พื้นที่ 4/8",
-    "group": "8 · ท่อ 4 พื้นที่และสูตร git pull",
+    "group": "11 · อ่านสถานะและรับงานจากทีม",
     "title": "เปิดพื้นที่ที่ 4 — Remote (origin) ที่ยังอยู่ที่ C1 ก่อนเปิดท่อส่งออก",
     "scene_step": "E04",
     "images": [
@@ -878,10 +1561,10 @@
     "l_ref": "L73–75"
   },
   {
-    "page": 63,
+    "page": 123,
     "id": "S63",
     "badge": "ท่อ 4 พื้นที่ 5/8",
-    "group": "8 · ท่อ 4 พื้นที่และสูตร git pull",
+    "group": "11 · อ่านสถานะและรับงานจากทีม",
     "title": "เปิดท่อบน git push ส่งประวัติ C1 → C2 จากเครื่องขึ้น Remote",
     "scene_step": "E05",
     "images": [
@@ -894,10 +1577,10 @@
     "l_ref": "L253–263"
   },
   {
-    "page": 64,
+    "page": 124,
     "id": "S64",
     "badge": "ท่อ 4 พื้นที่ 6/8",
-    "group": "8 · ท่อ 4 พื้นที่และสูตร git pull",
+    "group": "11 · อ่านสถานะและรับงานจากทีม",
     "title": "เปิดท่อล่างฝั่งเพื่อน — git fetch ดึง C3–C5 มาหยุดแค่ Local Repository",
     "scene_step": "E06",
     "images": [
@@ -911,10 +1594,10 @@
     "l_ref": "L591–600"
   },
   {
-    "page": 65,
+    "page": 125,
     "id": "S65",
     "badge": "ท่อ 4 พื้นที่ 7/8",
-    "group": "8 · ท่อ 4 พื้นที่และสูตร git pull",
+    "group": "11 · อ่านสถานะและรับงานจากทีม",
     "title": "เปิดท่อล่าง git pull สองช่วง: Remote → ที่คั่น แล้วเลื่อน main → index → โฟลเดอร์งาน",
     "scene_step": "E07",
     "images": [
@@ -928,20 +1611,20 @@
     "l_ref": "L622–651"
   },
   {
-    "page": 66,
+    "page": 126,
     "id": "S66",
     "badge": "ท่อ 4 พื้นที่ 8/8",
-    "group": "8 · ท่อ 4 พื้นที่และสูตร git pull",
+    "group": "11 · อ่านสถานะและรับงานจากทีม",
     "title": "สูตรสำคัญ: git pull = git fetch + รวมเข้า main แบบ Fast-forward",
     "scene_step": "E08",
     "images": [],
     "l_ref": "L596–629"
   },
   {
-    "page": 67,
+    "page": 127,
     "id": "S67",
-    "badge": "ตอนที่ 6",
-    "group": "9 · สาธิตแยก: git init และคำสั่ง remote",
+    "badge": "12",
+    "group": "12 · สาธิตเสริม เมื่อเริ่มจากไฟล์ในเครื่อง",
     "title": "ถ้าเริ่มจากโค้ดในเครื่องก่อน จะส่งขึ้นปลายทางอย่างไร?",
     "scene_step": "",
     "images": [
@@ -950,10 +1633,10 @@
     "l_ref": "L695–764"
   },
   {
-    "page": 68,
+    "page": 128,
     "id": "S68",
     "badge": "สาธิต init 1/9",
-    "group": "9 · สาธิตแยก: git init และคำสั่ง remote",
+    "group": "12 · สาธิตเสริม เมื่อเริ่มจากไฟล์ในเครื่อง",
     "title": "ต่อจากขั้น git init: เลือก make_data.py และ train.py เข้าถาด",
     "scene_step": "C01",
     "images": [
@@ -964,10 +1647,10 @@
     "l_ref": "L697–708"
   },
   {
-    "page": 69,
+    "page": 129,
     "id": "S69",
     "badge": "สาธิต init 2/9",
-    "group": "9 · สาธิตแยก: git init และคำสั่ง remote",
+    "group": "12 · สาธิตเสริม เมื่อเริ่มจากไฟล์ในเครื่อง",
     "title": "สร้าง commit แรก 10b193c แล้วตรวจ git remote -v พบว่ายังว่างเปล่า",
     "scene_step": "C02",
     "images": [
@@ -978,10 +1661,10 @@
     "l_ref": "L709–720"
   },
   {
-    "page": 70,
+    "page": 130,
     "id": "S70",
     "badge": "สาธิต init 3/9",
-    "group": "9 · สาธิตแยก: git init และคำสั่ง remote",
+    "group": "12 · สาธิตเสริม เมื่อเริ่มจากไฟล์ในเครื่อง",
     "title": "ผูกปลายทางด้วย git remote add origin <url> — remote -v เห็นทั้ง fetch และ push",
     "scene_step": "C03",
     "images": [
@@ -992,10 +1675,10 @@
     "l_ref": "L721–724"
   },
   {
-    "page": 71,
+    "page": 131,
     "id": "S71",
     "badge": "สาธิต init 4/9",
-    "group": "9 · สาธิตแยก: git init และคำสั่ง remote",
+    "group": "12 · สาธิตเสริม เมื่อเริ่มจากไฟล์ในเครื่อง",
     "title": "สภาพตัวอย่างมีป้ายชื่อเสริม backup ผูกไว้คู่กับ origin — ตรวจด้วย git remote -v",
     "scene_step": "C04",
     "images": [
@@ -1006,10 +1689,10 @@
     "l_ref": "L726–730"
   },
   {
-    "page": 72,
+    "page": 132,
     "id": "S72",
     "badge": "สาธิต init 5/9",
-    "group": "9 · สาธิตแยก: git init และคำสั่ง remote",
+    "group": "12 · สาธิตเสริม เมื่อเริ่มจากไฟล์ในเครื่อง",
     "title": "เปลี่ยนชื่อป้ายเสริมด้วย git remote rename backup upstream โดย origin คงเดิม",
     "scene_step": "C05",
     "images": [
@@ -1020,10 +1703,10 @@
     "l_ref": "L731–736"
   },
   {
-    "page": 73,
+    "page": 133,
     "id": "S73",
     "badge": "สาธิต init 6/9",
-    "group": "9 · สาธิตแยก: git init และคำสั่ง remote",
+    "group": "12 · สาธิตเสริม เมื่อเริ่มจากไฟล์ในเครื่อง",
     "title": "ถอดป้ายเสริมด้วย git remote remove upstream — เหลือเฉพาะ origin และสาขา master",
     "scene_step": "C06",
     "images": [
@@ -1034,10 +1717,10 @@
     "l_ref": "L737–740"
   },
   {
-    "page": 74,
+    "page": 134,
     "id": "S74",
     "badge": "สาธิต init 7/9",
-    "group": "9 · สาธิตแยก: git init และคำสั่ง remote",
+    "group": "12 · สาธิตเสริม เมื่อเริ่มจากไฟล์ในเครื่อง",
     "title": "ส่งไม่ผ่าน! error: src refspec main does not match any เพราะในเครื่องไม่มี main",
     "scene_step": "C07",
     "images": [
@@ -1049,10 +1732,10 @@
     "l_ref": "L745–749"
   },
   {
-    "page": 75,
+    "page": 135,
     "id": "S75",
     "badge": "สาธิต init 8/9",
-    "group": "9 · สาธิตแยก: git init และคำสั่ง remote",
+    "group": "12 · สาธิตเสริม เมื่อเริ่มจากไฟล์ในเครื่อง",
     "title": "เปลี่ยนชื่อสาขาในเครื่องจาก master เป็น main ด้วย git branch -M main",
     "scene_step": "C08",
     "images": [
@@ -1063,10 +1746,10 @@
     "l_ref": "L750–752"
   },
   {
-    "page": 76,
+    "page": 136,
     "id": "S76",
     "badge": "สาธิต init 9/9",
-    "group": "9 · สาธิตแยก: git init และคำสั่ง remote",
+    "group": "12 · สาธิตเสริม เมื่อเริ่มจากไฟล์ในเครื่อง",
     "title": "ส่งสำเร็จด้วย git push -u origin main — ผูกติดตาม origin/main เรียบร้อย",
     "scene_step": "C09",
     "images": [
@@ -1077,300 +1760,20 @@
     "l_ref": "L753–764"
   },
   {
-    "page": 77,
-    "id": "S77",
-    "badge": "คัดไฟล์",
-    "group": "10 · คัดแยกไฟล์และ .gitignore ในงาน ML",
-    "title": "อะไรควรอยู่ใน Git, อะไรไม่ควร และอะไรห้ามเข้าเด็ดขาด",
-    "scene_step": "",
-    "images": [
-      "assets/story-02.jpg"
-    ],
-    "l_ref": "-"
-  },
-  {
-    "page": 78,
-    "id": "S78",
-    "badge": ".gitignore",
-    "group": "10 · คัดแยกไฟล์และ .gitignore ในงาน ML",
-    "title": ".gitignore กรองเฉพาะไฟล์ที่ยังไม่ถูกติดตาม — ส่วนข้อมูลใหญ่เก็บด้วย DVC ท้ายเทอม",
-    "scene_step": "",
-    "images": [
-      "w02-gitignore-filter.jpg"
-    ],
-    "l_ref": "L305–318"
-  },
-  {
-    "page": 79,
-    "id": "S79",
-    "badge": "ลองคัดแยก",
-    "group": "10 · คัดแยกไฟล์และ .gitignore ในงาน ML",
-    "title": "ลองคัดแยก 8 รายการงาน ML: ควรอยู่ / ไม่ควรอยู่ / ห้ามอยู่ใน Git",
-    "scene_step": "",
-    "images": [
-      "sprites/file_py.png",
-      "sprites/stop.png"
-    ],
-    "l_ref": "L305–318"
-  },
-  {
-    "page": 80,
-    "id": "S80",
-    "badge": "LAB 1–3",
-    "group": "11 · ลงมือปฏิบัติ LAB 1 → LAB 2 → LAB 3 (PowerShell SSH + JupyterLab)",
-    "title": "เส้นทางลงมือทำ: LAB 1 → LAB 2 → LAB 3",
-    "scene_step": "",
-    "images": [
-      "w02-div-labs.jpg"
-    ],
-    "l_ref": "LAB1–3"
-  },
-  {
-    "page": 81,
-    "id": "S81",
-    "badge": "เข้า LAB (SSH)",
-    "group": "11 · ลงมือปฏิบัติ LAB 1 → LAB 2 → LAB 3 (PowerShell SSH + JupyterLab)",
-    "title": "เข้า devtools ด้วย ssh root@localhost -p 2222 — รหัสผ่าน passwd (ไม่ขึ้นบนจอ)",
-    "scene_step": "",
-    "images": [
-      "lab1-ssh-login.gif"
-    ],
-    "l_ref": "LAB1 SSH"
-  },
-  {
-    "page": 82,
-    "id": "S82",
-    "badge": "LAB 1 ก",
-    "group": "11 · ลงมือปฏิบัติ LAB 1 → LAB 2 → LAB 3 (PowerShell SSH + JupyterLab)",
-    "title": "LAB 1 ก: สร้าง complaint-urgency แบบ Private เปิด Add README และคัดลอก HTTPS URL",
-    "scene_step": "",
-    "images": [
-      "assets/lab1-a-create-repo.gif",
-      "00_LAB1/images/07b-code.png"
-    ],
-    "l_ref": "LAB1"
-  },
-  {
-    "page": 83,
-    "id": "S83",
-    "badge": "LAB 1 ข",
-    "group": "11 · ลงมือปฏิบัติ LAB 1 → LAB 2 → LAB 3 (PowerShell SSH + JupyterLab)",
-    "title": "LAB 1 ข: สร้าง Classic PAT ชื่อ devtools-mlops อายุ 30 วัน เลือกสิทธิ์ repo",
-    "scene_step": "",
-    "images": [
-      "00_LAB1/images/classic-story.png",
-      "00_LAB1/images/classic-walkthrough.gif"
-    ],
-    "l_ref": "LAB1"
-  },
-  {
-    "page": 84,
-    "id": "S84",
-    "badge": "LAB 1 ค1",
-    "group": "11 · ลงมือปฏิบัติ LAB 1 → LAB 2 → LAB 3 (PowerShell SSH + JupyterLab)",
-    "title": "LAB 1 ค: ตั้ง user.name, user.email, init.defaultBranch main และ credential.helper",
-    "scene_step": "",
-    "images": [
-      "lab1-e-git-config-ssh.gif"
-    ],
-    "l_ref": "LAB1 SSH"
-  },
-  {
-    "page": 85,
-    "id": "S85",
-    "badge": "LAB 1 ค2",
-    "group": "11 · ลงมือปฏิบัติ LAB 1 → LAB 2 → LAB 3 (PowerShell SSH + JupyterLab)",
-    "title": "LAB 1 ค: cd /workspace → git clone → cd /workspace/complaint-urgency",
-    "scene_step": "",
-    "images": [
-      "lab1-f-clone-check-ssh.gif"
-    ],
-    "l_ref": "LAB1 SSH"
-  },
-  {
-    "page": 86,
-    "id": "S86",
-    "badge": "LAB 1 ง",
-    "group": "11 · ลงมือปฏิบัติ LAB 1 → LAB 2 → LAB 3 (PowerShell SSH + JupyterLab)",
-    "title": "LAB 1 ง: ทดลอง 4 ชุดพื้นฐาน — ls -a, git log --oneline, git remote -v และไฟล์ notes.txt",
-    "scene_step": "",
-    "images": [
-      "lab1-x-experiments-ssh.gif"
-    ],
-    "l_ref": "LAB1 SSH"
-  },
-  {
-    "page": 87,
-    "id": "S87",
-    "badge": "LAB 2 · 1–2",
-    "group": "11 · ลงมือปฏิบัติ LAB 1 → LAB 2 → LAB 3 (PowerShell SSH + JupyterLab)",
-    "title": "LAB 2 ขั้น 1–2: ดึง make_data.py สร้างข้อมูลใน PowerShell แล้วสร้าง train.py ใน JupyterLab",
-    "scene_step": "",
-    "images": [
-      "lab2-a1-make-data-ssh.gif",
-      "lab2-jl-create-train.gif"
-    ],
-    "l_ref": "LAB2"
-  },
-  {
-    "page": 88,
-    "id": "S88",
-    "badge": "LAB 2 · 3",
-    "group": "11 · ลงมือปฏิบัติ LAB 1 → LAB 2 → LAB 3 (PowerShell SSH + JupyterLab)",
-    "title": "LAB 2 ขั้น 3: กลับไปที่ PowerShell SSH รัน python train.py สองครั้งแล้วจดค่า accuracy",
-    "scene_step": "",
-    "images": [
-      "lab2-a2-not-reproducible-ssh.gif"
-    ],
-    "l_ref": "LAB2 SSH"
-  },
-  {
-    "page": 89,
-    "id": "S89",
-    "badge": "LAB 2 · 4",
-    "group": "11 · ลงมือปฏิบัติ LAB 1 → LAB 2 → LAB 3 (PowerShell SSH + JupyterLab)",
-    "title": "LAB 2 ขั้น 4: แก้ train.py ใน JupyterLab กด Ctrl+S แล้วกลับมารันสองรอบใน PowerShell",
-    "scene_step": "",
-    "images": [
-      "lab2-jl-add-seed.gif",
-      "lab2-b-fixed-seed-ssh.gif"
-    ],
-    "l_ref": "LAB2"
-  },
-  {
-    "page": 90,
-    "id": "S90",
-    "badge": "LAB 2 · 5–9",
-    "group": "11 · ลงมือปฏิบัติ LAB 1 → LAB 2 → LAB 3 (PowerShell SSH + JupyterLab)",
-    "title": "LAB 2 ขั้น 5–9: git status → git add สองสคริปต์ → commit C2 → git push",
-    "scene_step": "",
-    "images": [
-      "lab2-c-status-add-ssh.gif",
-      "lab2-d-commit-push-ssh.gif"
-    ],
-    "l_ref": "LAB2 SSH"
-  },
-  {
-    "page": 91,
-    "id": "S91",
-    "badge": "LAB 2 · 10",
-    "group": "11 · ลงมือปฏิบัติ LAB 1 → LAB 2 → LAB 3 (PowerShell SSH + JupyterLab)",
-    "title": "LAB 2 ขั้น 10: รีเฟรชหน้า GitHub — ต้องเห็น 3 ไฟล์เท่านั้น (ไม่มี CSV, โมเดล หรือ checkpoints)",
-    "scene_step": "",
-    "images": [
-      "sprites/laptop.png",
-      "sprites/vault.png"
-    ],
-    "l_ref": "LAB2 SSH"
-  },
-  {
-    "page": 92,
-    "id": "S92",
-    "badge": "LAB 3 · 1–3",
-    "group": "11 · ลงมือปฏิบัติ LAB 1 → LAB 2 → LAB 3 (PowerShell SSH + JupyterLab)",
-    "title": "LAB 3 ขั้น 1–3: สร้าง .gitignore 4 บรรทัด ตรวจ git status แล้ว commit คู่ result.txt (C3)",
-    "scene_step": "",
-    "images": [
-      "lab3-a-gitignore-ssh.gif"
-    ],
-    "l_ref": "LAB3 SSH"
-  },
-  {
-    "page": 93,
-    "id": "S93",
-    "badge": "LAB 3 · 4–5",
-    "group": "11 · ลงมือปฏิบัติ LAB 1 → LAB 2 → LAB 3 (PowerShell SSH + JupyterLab)",
-    "title": "LAB 3 ขั้น 4–5: ตัด days_late ใน JupyterLab กด Ctrl+S รันได้ 0.858 แล้วใช้ git diff",
-    "scene_step": "",
-    "images": [
-      "lab3-jl-cut-days-late.gif",
-      "lab3-b-status-diff-ssh.gif"
-    ],
-    "l_ref": "LAB3"
-  },
-  {
-    "page": 94,
-    "id": "S94",
-    "badge": "LAB 3 · 6–8",
-    "group": "11 · ลงมือปฏิบัติ LAB 1 → LAB 2 → LAB 3 (PowerShell SSH + JupyterLab)",
-    "title": "LAB 3 (6–8): add → diff --staged → C4 → git diff HEAD~1 HEAD -- result.txt",
-    "scene_step": "",
-    "images": [
-      "lab3-c-diff-log-ssh.gif"
-    ],
-    "l_ref": "LAB3 SSH"
-  },
-  {
-    "page": 95,
-    "id": "S95",
-    "badge": "LAB 3 · 9",
-    "group": "11 · ลงมือปฏิบัติ LAB 1 → LAB 2 → LAB 3 (PowerShell SSH + JupyterLab)",
-    "title": "LAB 3 ขั้น 9: ใส่ days_late กลับใน JupyterLab กด Ctrl+S รันได้ 0.880 แล้ว commit C5 และ git push",
-    "scene_step": "",
-    "images": [
-      "lab3-jl-put-back.gif",
-      "lab3-d-commit-push-ssh.gif"
-    ],
-    "l_ref": "LAB3"
-  },
-  {
-    "page": 96,
-    "id": "S96",
-    "badge": "LAB 3 · 10",
-    "group": "11 · ลงมือปฏิบัติ LAB 1 → LAB 2 → LAB 3 (PowerShell SSH + JupyterLab)",
-    "title": "LAB 3 ขั้น 10: ตรวจบน GitHub ต้องมีครบ 5 ไฟล์และ 5 commits ตรงกับ git log --oneline",
-    "scene_step": "",
-    "images": [
-      "sprites/vault.png",
-      "sprites/album.png",
-      "sprites/stop.png"
-    ],
-    "l_ref": "LAB3 SSH"
-  },
-  {
-    "page": 97,
-    "id": "S97",
-    "badge": "ส่งงาน LAB 3",
-    "group": "11 · ลงมือปฏิบัติ LAB 1 → LAB 2 → LAB 3 (PowerShell SSH + JupyterLab)",
-    "title": "สิ่งที่ต้องส่งท้าย LAB 3: ครบ 3 รายการ (ปิดข้อมูลส่วนตัวก่อนแคป)",
-    "scene_step": "",
-    "images": [
-      "sprites/vault.png",
-      "sprites/album.png",
-      "sprites/file_result.png",
-      "sprites/stop.png"
-    ],
-    "l_ref": "LAB3 SSH"
-  },
-  {
-    "page": 98,
-    "id": "S98",
-    "badge": "จบการใช้งาน",
-    "group": "11 · ลงมือปฏิบัติ LAB 1 → LAB 2 → LAB 3 (PowerShell SSH + JupyterLab)",
-    "title": "จบการใช้งาน: แยก git credential-cache exit ออกจากการเพิกถอน token บน GitHub",
-    "scene_step": "",
-    "images": [
-      "sprites/laptop.png",
-      "sprites/vault.png",
-      "sprites/stop.png"
-    ],
-    "l_ref": "LAB3 SSH"
-  },
-  {
-    "page": 99,
+    "page": 137,
     "id": "S99",
     "badge": "คำตอบข้อ 1",
-    "group": "12 · ปิดบท: ตอบคำถามพี่เลี้ยงและส่งต่อ Week 03",
+    "group": "13 · สรุปหลักฐานจากทั้งสาม LAB",
     "title": "คำตอบข้อที่ 1: เลือก 0.880 เป็นค่าฐาน และใช้ git diff ก่อน/หลัง commit ยืนยันผลที่เปลี่ยน",
     "scene_step": "",
     "images": [],
     "l_ref": "L120, L132, L147–160, L488–495"
   },
   {
-    "page": 100,
+    "page": 138,
     "id": "S100",
     "badge": "คำตอบข้อ 2–3",
-    "group": "12 · ปิดบท: ตอบคำถามพี่เลี้ยงและส่งต่อ Week 03",
+    "group": "13 · สรุปหลักฐานจากทั้งสาม LAB",
     "title": "คำตอบข้อที่ 2–3: โค้ดอยู่ที่ private repo และอีกเครื่องสร้างข้อมูลสมมติซ้ำแล้วเทรนได้ 0.880",
     "scene_step": "",
     "images": [
@@ -1382,10 +1785,10 @@
     "l_ref": "L559–566, L643–687"
   },
   {
-    "page": 101,
+    "page": 139,
     "id": "S101",
     "badge": "ส่งต่อ Week 03",
-    "group": "12 · ปิดบท: ตอบคำถามพี่เลี้ยงและส่งต่อ Week 03",
+    "group": "13 · สรุปหลักฐานจากทั้งสาม LAB",
     "title": "เราเทรนซ้ำได้ 0.880 แล้ว — แต่คำเตือนยังอยู่ และจับคำร้องเร่งด่วนได้กี่เรื่อง?",
     "scene_step": "",
     "images": [

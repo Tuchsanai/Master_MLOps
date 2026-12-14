@@ -16,6 +16,12 @@ Repository ประกอบการเรียนการสอนราย
 | วิชาบังคับก่อน | – |
 | ข้อมูลรายวิชาทางการ | [it.kmitl.ac.th/th/subjects/06048208-69](https://www.it.kmitl.ac.th/th/subjects/06048208-69) |
 
+## Week 02 · Git และ GitHub สำหรับงาน ML
+
+[เปิดสไลด์ HTML](week02/Week02_Git_Slides.html) · [เนื้อหาบทเรียน](week02/README.md) · [LAB 1](week02/00_LAB1/README.md) · [LAB 2](week02/01_LAB2/README.md) · [LAB 3](week02/03_LAB3/README.md) · [ชุดแล็บ ZIP](week02/assets/week02-labs.zip)
+
+เปิดไฟล์ HTML ในเบราว์เซอร์ ถ้าดูผ่าน GitHub ให้ดาวน์โหลดไฟล์ก่อน กด `O` เพื่อเลือกหัวข้อ หรือ `N` เพื่อเปิดและซ่อนคำอธิบายผู้สอน
+
 ## คำอธิบายรายวิชา
 
 ### ภาษาไทย

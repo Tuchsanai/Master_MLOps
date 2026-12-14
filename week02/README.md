@@ -2,15 +2,31 @@
 
 **ภาคทฤษฎี · Machine Learning Operations (MLOps)** · Git สำหรับงาน ML สัปดาห์ที่ 1 จาก 3
 
-เมื่อทีมรายงานผลของโมเดล เราต้องตอบให้ได้ว่าผลนั้นมาจากโค้ดรุ่นใด โค้ดเก็บไว้นอกเครื่องที่ไหน และระหว่างสองรุ่นมีบรรทัดใดเปลี่ยนไป บทนี้ใช้กรณีศึกษาการคัดแยกคำร้องเร่งด่วน (`complaint-urgency`) เพื่อพาไล่ตั้งแต่การทำให้โมเดลเทรนซ้ำได้ การเลือกไฟล์เข้า Git การส่งและรับงานระหว่างเครื่อง ไปจนถึงการลงมือทำใน LAB 1–3
+**ถ้าแก้ `train.py` วันนี้ แล้วอยากรู้ว่าเมื่อวานใช้โค้ดรุ่นไหน จะดูจากอะไร** Git ช่วยบันทึกประวัติเป็นรุ่น ๆ เรียกว่า commit ส่วน GitHub เป็นที่เก็บโปรเจกต์พร้อมประวัติให้ทีมเข้าถึงตามสิทธิ์ เราจะใช้โปรเจกต์คัดแยกคำร้องเร่งด่วน `complaint-urgency` ตั้งแต่เริ่มต้นจนส่งงาน
 
-**[เปิดสไลด์ทฤษฎี: Week02_Git_Slides.html](Week02_Git_Slides.html)** · เปิดไฟล์ HTML ในเบราว์เซอร์ ใช้ลูกศรเปลี่ยนหน้า กด `O` เปิดสารบัญ กด `F` เต็มจอ และคลิกภาพเพื่อขยาย
+**[เปิดสไลด์ทฤษฎี: Week02_Git_Slides.html](Week02_Git_Slides.html)** · เปิดไฟล์ HTML ในเบราว์เซอร์ ใช้ลูกศรเปลี่ยนหน้า กด `O` เปิดสารบัญ กด `N` เปิดหรือซ่อน[คำอธิบายผู้สอน](TEACHING.md) กด `F` เต็มจอ และคลิกภาพเพื่อขยาย
 
 > **คู่มือปฏิบัติแยกตามลำดับ (เปิดสองหน้าต่างคู่กัน: PowerShell/Terminal ผ่าน SSH สำหรับคำสั่ง · JupyterLab สำหรับแก้โค้ด)**
 >
 > [LAB 1 · เชื่อม GitHub กับ devtools](00_LAB1/README.md) → [LAB 2 · เทรนโมเดลและบันทึกโค้ด](01_LAB2/README.md) → [LAB 3 · ตรวจความต่างและส่งงาน](03_LAB3/README.md) · [ข้ามไปส่วนลงมือทำ (ส่วน 7)](#sec-7)
 
-## ลำดับของบท
+## เรียนตามสไลด์
+
+| หน้า | กิจกรรม | ตรวจผลก่อนทำต่อ |
+|---|---|---|
+| 1–4 | ไฟล์สามชื่อในแชตกับปัญหาสี่ข้อของมินและพลอย | อธิบายว่าเหตุใดการเก็บประวัติช่วยย้อนการแก้สูตรโดยยังเก็บรายงานไว้ได้ |
+| 5–11 | จากทีม Linux สู่ Git และ GitHub | เทียบระบบรวมศูนย์กับกระจายศูนย์ แล้วตามรุ่น V3 จากเครื่องมินไปถึงเครื่องพลอย |
+| 12–20 | [เปิด SSH และตั้งค่า Git](00_LAB1/README.md#setup) | `git --version` แสดงเลขรุ่น และ `git config --global --get user.name` แสดงชื่อที่ตั้งไว้ |
+| 21–33 | [เลือก Private](00_LAB1/README.md#repo) แล้ว [สร้าง PAT](00_LAB1/README.md#pat) | อธิบายได้ว่าใคร clone ได้ และจะวาง token ที่ไหน |
+| 34–37 | [clone และทดลองอ่านสถานะ](00_LAB1/README.md#clone) | เห็น Initial commit และกลับมาที่ working tree clean |
+| 38–56 | [สาธิต Git ด้วยไฟล์เดียว](00_LAB1/README.md#practice) | ดูแอนิเมชันหน้า 47 และ 55 กด → ทีละขั้น หรือกด ← ย้อนกลับ |
+| 57–85 | [LAB 2](01_LAB2/README.md) เทรนและบันทึกรุ่น | รีเฟรช GitHub แล้วเห็นสคริปต์ทั้งสองไฟล์ |
+| 86–107 | [LAB 3](03_LAB3/README.md) เปรียบเทียบผล | อธิบายความต่างจาก diff และตรวจประวัติที่ส่งขึ้น GitHub |
+| 108–139 | ทบทวนการรับงาน สาธิตการเริ่มจากเครื่อง และตอบคำถามพี่เลี้ยง | แยกสิ่งที่เปลี่ยนในเครื่องกับสิ่งที่เปลี่ยนบน GitHub |
+
+**เริ่มลงมือครั้งแรก** ให้เปิด [LAB 1 ขั้นเตรียม Git](00_LAB1/README.md#setup) ควบคู่กับหน้า 12 ก่อนสร้าง repo บนเว็บ
+
+## สารบัญเนื้อหาอ้างอิงตามหัวข้อ
 
 | ส่วน | เรื่อง | เมื่ออ่านจบ |
 |---|---|---|
@@ -915,9 +931,10 @@ git config --global --get credential.helper
 
 - **จุดเข้า**: มีบัญชี GitHub ส่วนตัว (แนะนำบัญชีฝึก), container `devtools` เปิดพอร์ต `2222:22` และ `8885:8888` อยู่ตาม Week 01 และเปิด **PowerShell** (Windows) หรือ **Terminal** (macOS/Linux)
 - **ขั้นที่ลงมือ**:
+  - [เริ่มที่นี่ · SSH และ git config](00_LAB1/README.md#setup) ตรวจ Git ตั้งชื่อ อีเมล สาขา และตัวช่วยจำข้อมูล แล้วอ่านแต่ละค่าด้วย `--get`
   1. [ช่วง ก · สร้างที่เก็บโค้ด](00_LAB1/README.md#repo) — สร้าง repository ชื่อ `complaint-urgency` แบบ **Private** เปิด **Add README** คง No `.gitignore` และ No license แล้วเปิดแท็บ **Code → HTTPS** ค้างไว้ (ภาพชี้ปุ่มในคู่มือถ่ายตอนมี 8 commits ใช้ดูตำแหน่งปุ่มเท่านั้น)
   2. [ช่วง ข · สร้าง Personal access token (classic)](00_LAB1/README.md#pat) — หยุดแชร์และปิดบันทึกวิดีโอก่อนสร้าง ตั้ง Note `devtools-mlops` อายุ `30 days` เลือก scope `repo` แล้วเก็บในที่ปลอดภัย
-  3. [ช่วง ค · เข้า SSH, ตั้งค่า Git และ clone](00_LAB1/README.md#clone) — เชื่อมต่อ `ssh root@localhost -p 2222` (รหัสผ่าน SSH `passwd` ไม่ขึ้นบนจอ) จนได้ `root@devtools:~#`, ตั้ง `user.name`, `user.email`, `init.defaultBranch main`, `credential.helper "cache --timeout=14400"` (ตรวจด้วย `--get credential.helper`) แล้วทำ [ขั้นที่ 10 · คัดลอก repository ลงในเครื่อง](00_LAB1/README.md#https-clone) ที่ `/workspace` (วาง URL และ GitHub PAT ใน PowerShell ด้วยคลิกขวาหรือ `Ctrl+V`)
+  3. [ช่วง ค · กลับไปที่ SSH และ clone](00_LAB1/README.md#clone) ตรวจค่าที่ตั้งไว้แล้ว [clone ผ่าน HTTPS](00_LAB1/README.md#https-clone) วาง PAT เฉพาะเมื่อ Git ถาม Password
   4. [ช่วง ง · ทดลอง 4 ชุด](00_LAB1/README.md#experiments) — (1) `ls` กับ `ls -a` เห็น `.git` (2) `git log --oneline` เทียบหน้า GitHub + `cat README.md` (3) `git remote -v` และ `git branch -r` (4) สร้าง `notes.txt` (`echo "practice" > notes.txt`) → `git status` → ตรวจหน้า GitHub → `rm notes.txt` → `git status` สะอาด (หากติดขัดเรื่อง SSH เช่น `Connection refused`, `Permission denied` หรือ `REMOTE HOST IDENTIFICATION HAS CHANGED` ให้ดู [แก้ปัญหา LAB 1](00_LAB1/README.md#help))
 - **จุดตรวจออก**: อยู่ที่ `/workspace/complaint-urgency` บน `main`, `git status` สะอาด (`working tree clean`), `git log --oneline` มี 1 commit (`Initial commit`) และมีไฟล์ `README.md` ตรงกับบน GitHub
 - **สิ่งที่ต้องคงไว้ให้ LAB 2**: โฟลเดอร์ `/workspace/complaint-urgency` ที่สะอาดพร้อม `origin` และ token ที่เก็บไว้ส่วนตัว
