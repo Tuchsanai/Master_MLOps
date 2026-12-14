@@ -28,7 +28,8 @@ CSS += """
 .pair-demo .local-take strong{font-size:29px}
 .pair-demo .local-console,.pair-demo .shell-window{position:absolute;top:130px;width:698px;height:426px;margin:0}
 .pair-demo .local-console{left:20px;padding:16px 22px}
-.pair-demo .local-console pre{font-size:22px;line-height:1.75;margin-top:12px}
+.pair-demo .local-list{font:24px/34px var(--mono)}
+.pair-demo .local-list strong{display:block;color:#ffd294;font:600 23px/34px var(--font);margin-top:10px}
 .pair-demo .local-console header{font-size:22px;padding-bottom:12px}
 .pair-demo .shell-window{right:20px;border:2px solid #00786e}
 .pair-demo .shell-title{height:65px;background:#006c63;color:#fff;font-size:22px;padding:0 18px}
@@ -45,19 +46,14 @@ CSS += """
 """
 # Lines beginning with "$ " are shell input. Outputs are abbreviated for projection.
 CASES=[
- ('Init','เริ่มจากโฟลเดอร์ใหม่ในเครื่อง','/workspace',
+ ('Init','สร้าง repo ในเครื่อง แล้วตรวจไฟล์และสาขาแรก','devtools',
   ['$ cd /workspace','$ mkdir git-local','$ cd git-local','$ git init',
-   'Initialized empty Git repository in','/workspace/git-local/.git/'],
-  'git init สร้างที่เก็บประวัติ Git ในโฟลเดอร์ปัจจุบัน',
-  'ใช้ cd เข้า /workspace แล้วใช้ mkdir สร้าง git-local เข้าไปในนั้นก่อนสั่ง git init จะได้โฟลเดอร์ซ่อน .git โดยยังไม่ต้องใช้อินเทอร์เน็ต',
-  'ทำใน Terminal ของ devtools • ถ้ามี git-local อยู่แล้ว ให้ใช้ชื่อโฟลเดอร์ใหม่และใช้ชื่อนั้นตลอดตัวอย่าง',
-  'ถ้าปิดอินเทอร์เน็ตยังเริ่มงานได้ไหม','ได้ เมื่อ Git ติดตั้งแล้ว ให้สร้างโฟลเดอร์งานแยกจาก /workspace แล้วเข้าไปก่อนสั่ง git init'),
- ('Status','ยังไม่มีไฟล์งาน ตอนนี้เราอยู่สาขาไหน','git-local',
-  ['$ ls -la','drwxr-xr-x 6 root root 4096 Dec 14 13:52 .git','$ git status','On branch main','No commits yet','$ git branch --show-current','main'],
-  'ls -la แสดงรายการแบบละเอียด (-l) รวมถึงชื่อที่ขึ้นต้นด้วยจุด (-a)',
-  'git status บอกสาขาและสถานะไฟล์ ส่วน git branch --show-current แสดงเฉพาะชื่อสาขาปัจจุบัน',
-  'ผลย่อ • d หน้าแถว .git หมายถึงโฟลเดอร์ • On branch main คือสาขาปัจจุบัน • No commits yet คือยังไม่มีรุ่นที่บันทึก',
-  'ทำไมต้องมี -a','ls ปกติซ่อนชื่อที่ขึ้นต้นด้วยจุด ใช้ ls -la แล้วชี้ .git จากนั้นอ่าน git status ก่อนสร้างไฟล์ ลอง git branch ก่อน commit แรก รายการยังว่างอยู่'),
+   'Initialized empty Git repository in','/workspace/git-local/.git/',
+   '$ ls -la','drwxr-xr-x 6 root root 4096 Dec 14 13:52 .git','$ git status','On branch main','No commits yet','$ git branch --show-current','main'],
+  'git init สร้างที่เก็บประวัติในโฟลเดอร์งาน  •  git status ตรวจสถานะและสาขา',
+  'ใช้ cd เข้าโฟลเดอร์และ mkdir สร้างโฟลเดอร์ใหม่ จากนั้นใช้ ls -la ดูรายละเอียด (-l) รวมชื่อที่ซ่อนอยู่ (-a) เช่น .git',
+  'ผลย่อ • ถ้ามี git-local อยู่แล้วให้ใช้ชื่อใหม่ • No commits yet คือยังไม่มีรุ่นที่บันทึก • ↑ ↓ เลื่อนทีละคำสั่ง',
+  'เริ่มงานแบบออฟไลน์ได้ไหม','ได้ ใช้ git init สร้าง repo ในเครื่อง แล้วตรวจ .git ด้วย ls -la และอ่านสาขาจาก git status'),
  ('Editor','วางโค้ดใน test.py แล้วบันทึกก่อนรัน','test.py',
   iris_demo.CODE.splitlines(),
   'เปิด workspace → git-local ในแถบไฟล์ด้านซ้ายของ JupyterLab',
@@ -133,7 +129,7 @@ def stage(index,folder,lines):
             f'<button class="copy-btn" data-copy="{escape(commands)}" type="button">คัดลอกคำสั่ง</button></header>'
             f'<pre>{code}</pre></div><div class="local-tree"><h3>git-local/</h3>{tree}</div>')
 
-def paired_terminal(index,folder,lines,lesson,explain):
+def paired_terminal(lines,lesson,explain):
     # The two panels derive their commands and sample output from the same list.
     chunks=[]
     for row in lines:
@@ -143,9 +139,11 @@ def paired_terminal(index,folder,lines,lesson,explain):
             chunks[-1][1].append(row)
     frames=[]
     history=''
-    path='~' if index==0 else 'git-local'
-    hints=['เข้าโฟลเดอร์รวมงาน','สร้างโฟลเดอร์ใหม่','เข้าโฟลเดอร์งาน','สร้างที่เก็บประวัติ'] if index==0 else ['ดูรายการที่ซ่อนอยู่','อ่านสถานะของงาน','ดูชื่อสาขาปัจจุบัน']
-    for (cmd,output),hint in zip(chunks,hints,strict=True):
+    path='~'
+    hints=['เข้าโฟลเดอร์รวมงาน','สร้างโฟลเดอร์ใหม่','เข้าโฟลเดอร์งาน','สร้างที่เก็บประวัติ','ดูรายการที่ซ่อนอยู่','อ่านสถานะของงาน','ดูชื่อสาขาปัจจุบัน']
+    for step,((cmd,output),hint) in enumerate(zip(chunks,hints,strict=True)):
+        if step==4:
+            history=''  # Start the status section at the current prompt.
         prompt=f'<i>{path}</i> $ '
         if cmd.startswith('cd '):
             path=cmd[3:]
@@ -155,7 +153,12 @@ def paired_terminal(index,folder,lines,lesson,explain):
                       f'<span class="net-command typing">{escape(cmd)}</span><span class="caret key-caret"></span>'
                       f'<span class="result">\n{reply}<i>{path}</i> $ <span class="caret"></span></span></div></div>')
         history+=prompt+escape(cmd)+'\n'+reply
-    reference=stage(index,folder,lines).split('<div class="local-tree">')[0]
+    commands=' && '.join(cmd for cmd,_ in chunks)
+    rows=''.join(('<strong>1　สร้าง repo</strong>' if j==0 else '<strong>2　ตรวจไฟล์และสาขา</strong>' if j==4 else '')+
+                 f'<div><span class="prompt">$ </span>{escape(cmd)}</div>' for j,(cmd,_) in enumerate(chunks))
+    reference=('<div class="local-console"><header>Terminal · devtools'
+               f'<button class="copy-btn" data-copy="{escape(commands)}" type="button">คัดลอกทั้ง 7 คำสั่ง</button></header>'
+               f'<div class="local-list">{rows}</div></div>')
     header=f'<div class="local-take"><strong>{lesson}</strong>{explain}</div>'
     demo=lab_setup.player(frames,practice=True,delay=3950)
     return demo.replace('network-demo setup">','network-demo setup pair-demo">'+header+reference)
@@ -191,12 +194,10 @@ def add_pages(out,content,group,reg):
             out.append(content('LocalFlow',group,'Week 02',group,'จากไฟล์ที่แก้ไปสู่ประวัติในเครื่อง','<div class="scene-stage">'+svg(art)+'</div>',
                 'ไฟล์ยังอยู่ในโฟลเดอร์เดิม • git status ใช้ตรวจได้ทุกขั้นว่ามีอะไรเปลี่ยนและเลือกอะไรไว้แล้ว',
                 no_zoom=True,images=['git-local-flow.png'],l_ref='Week02 offline'))
-        body=('<div class="scene-stage local-demo">'+stage(i,folder,lines)
+        body=('<div class="scene-stage local-demo">'+stage(i+1,folder,lines)
               +f'<div class="local-take"><strong>{lesson}</strong>{explain}</div></div>')
-        if key in ('Init','Status'):
-            body=paired_terminal(i,folder,lines,lesson,explain)
-            cap=('Terminal จำลอง • ถ้ามี git-local อยู่แล้ว ให้ใช้ชื่อใหม่ • ↑ ↓ ทีละขั้น • ฝึกพิมพ์เองทางขวา' if key=='Init' else
-                 'ผลย่อ • d หน้า .git หมายถึงโฟลเดอร์ • On branch main คือสาขาปัจจุบัน • No commits yet คือยังไม่มีรุ่นที่บันทึก')
+        if key=='Init':
+            body=paired_terminal(lines,lesson,explain)
         out.append(content('Local'+key,group,'Week 02',group,title,body,cap,no_zoom=True,
             lab_link=('00_LAB1/README.md#offline','ฝึกในเครื่อง'),l_ref='Week02 offline'))
 

@@ -46,14 +46,18 @@ NAMES = ['1','2','3','new','4','5','copy','7','8','launcher','9','run','10','11'
 FILES = ['jupyter-iris/'+name+'.png' for name in NAMES]
 TIPS = ['http://localhost:8885/lab','ดูแถบไฟล์ด้านซ้าย','เข้าโฟลเดอร์ที่สร้างด้วย git init',
         'คลิกใต้รายชื่อไฟล์ทางซ้าย','Ctrl+A เลือก untitled.py','พิมพ์ชื่อแล้วกด Enter',
-        'เปิดตัวแก้ไขทางขวา','ใช้ปุ่มด้านล่างหรือหน้า 22','คลิกบรรทัดแรกของ test.py',
+        'เปิดตัวแก้ไขทางขวา','ใช้ปุ่มด้านล่างหรือหน้า 21','คลิกบรรทัดแรกของ test.py',
         'บันทึกแล้ว ยังไม่ได้รัน','Launcher → Other → Terminal','ต้องเห็น /workspace/git-local',
         'กด Enter เพื่อฝึกโมเดล','train.log ปรากฏทางซ้าย','ความแม่นยำบนชุดฝึก Iris']
 CSS += '''
-[data-id="LocalLaunch"] .jp-shot{display:block;width:1400px;height:496px;object-fit:contain;margin:0 auto}
+[data-id="LocalLaunch"] .jp-shot{display:block;width:1416px;height:496px;object-fit:cover;object-position:top left;margin:0 auto}
 [data-id="LocalLaunch"] .jp-action{display:flex;justify-content:space-between;align-items:center;background:#112948;color:white;font:700 31px var(--font);height:64px;padding:0 30px;margin:4px 22px 7px;border-radius:12px}
 [data-id="LocalLaunch"] .jp-action span{font-size:26px;color:#9af4dc}
-[data-id="LocalLaunch"] .jp-shot.address{object-fit:cover;object-position:top left;width:960px}
+[data-id="LocalLaunch"] .jp-shot.address{object-position:top left}
+[data-id="LocalLaunch"] .jp-shot.workspace{object-position:bottom left}
+[data-id="LocalLaunch"] .jp-shot.copy{object-fit:contain}
+[data-id="LocalLaunch"] .jp-shot{cursor:zoom-in}
+[data-id="LocalLaunch"] .jp-shot:active{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fff;z-index:3;cursor:zoom-out}
 '''
 
 def player(lab_setup,reg):
@@ -65,7 +69,7 @@ def player(lab_setup,reg):
         keys.append(key)
     frames=[]
     for i,(key,(action,_),tip) in enumerate(zip(keys,STEPS,TIPS,strict=True)):
-        cls='jp-shot address' if i==0 else 'jp-shot'
+        cls='jp-shot '+{0:'address',1:'workspace',7:'copy'}.get(i,'')
         frames.append(f'<div class="jp-action">{escape(action)}<span>{escape(tip)}</span></div>'
                       f'<img class="{cls}" data-asset="{key}" alt="{escape(action)}">')
     button=f'<button class="copy-btn" type="button" data-copy="{escape(CODE)}">คัดลอกโค้ด test.py</button>'
