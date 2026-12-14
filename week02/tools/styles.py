@@ -1936,8 +1936,8 @@ APP_JS = r"""
 
   // Copy button with truthful fallback
   function selectCmdText(btn) {
-    const bar = btn.closest('.cmd-bar');
-    const codeEl = bar && bar.querySelector('.cmd-text');
+    const bar = btn.closest('.cmd-bar,.setup-code');
+    const codeEl = bar && bar.querySelector('.cmd-text,code');
     if (codeEl && window.getSelection) {
       const range = document.createRange();
       range.selectNodeContents(codeEl);
@@ -2178,7 +2178,7 @@ APP_JS = r"""
       if(!e.repeat)demo.togglePlay();
       return;
     }
-    if (e.target.closest?.('.dev-controls button,.net-controls button,#fileSwap') && (k === 'Enter' || k === ' ')) return;
+    if (e.target.closest?.('.dev-controls button,.net-controls button,.git-settings button,#fileSwap') && (k === 'Enter' || k === ' ')) return;
     if (e.repeat && slides[cur].querySelector('.dev-frame')) return;
     if (lb.classList.contains('on')) {
       if (k === 'Escape' || k === 'Enter' || k === ' ') { e.preventDefault(); closeLightbox(); }

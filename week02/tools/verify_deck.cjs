@@ -433,8 +433,10 @@ function checkDeliverLinks(deliverDir) {
     if (commands.join('|') !== expected) throw new Error('Unexpected Terminal sequence in ' + demo);
   }
   const author = page.locator('[data-id="Gname"]');
-  if (await author.locator('svg rect[fill="#112948"]').count() !== 1 || (await author.textContent()).includes('--get')) {
-    throw new Error('Keep author setup in one block and verification on the later terminal slide');
+  const copyCommands = await author.locator('.setup-code .copy-btn').evaluateAll(nodes=>nodes.map(n=>n.dataset.copy));
+  if (await author.locator('.git-settings section').count() !== 2 ||
+      copyCommands.join('|') !== 'git config --global user.name "Somchai Student"|git config --global user.email "student@example.com"|git config --global init.defaultBranch main') {
+    throw new Error('Expected two sections and three copyable setup commands');
   }
   await gotoSelector('[data-id="S84"]');
   const exercise = page.locator('[data-id="S84"]');

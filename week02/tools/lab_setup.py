@@ -1,9 +1,10 @@
 """Week 01 walkthrough using the slide 7 player."""
+from html import escape
 from git_intro import label, rect, line, svg, NAVY, TEAL, MUTED
 
 CSS = """
-:is([data-id="S80"],[data-id="Gconfig"],[data-id="GlocalReview"]) .stage-wrap,:is([data-id="S80"],[data-id="Gconfig"],[data-id="GlocalReview"]) .scene-stage{inset:0;width:1600px;height:900px;border-radius:0;z-index:9}
-:is([data-id="S80"],[data-id="Gconfig"],[data-id="GlocalReview"]) .hd,:is([data-id="S80"],[data-id="Gconfig"],[data-id="GlocalReview"]) .caption-box{visibility:hidden}
+:is([data-id="S80"],[data-id="Gconfig"],[data-id="GlocalReview"],[data-id="GlabStart"]) .stage-wrap,:is([data-id="S80"],[data-id="Gconfig"],[data-id="GlocalReview"],[data-id="GlabStart"]) .scene-stage{inset:0;width:1600px;height:900px;border-radius:0;z-index:9}
+:is([data-id="S80"],[data-id="Gconfig"],[data-id="GlocalReview"],[data-id="GlabStart"]) .hd,:is([data-id="S80"],[data-id="Gconfig"],[data-id="GlocalReview"],[data-id="GlabStart"]) .caption-box{visibility:hidden}
 @media(prefers-reduced-motion:no-preference){
 .setup .net-frame:not([hidden]) .pointer{animation:aim .7s ease-out both}
 @keyframes aim{from{transform:translate(68px,40px)}to{transform:translate(0,0)}}
@@ -225,22 +226,36 @@ def setup(out,reg,content,group):
 AUTHOR_NAME='Somchai Student'
 AUTHOR_EMAIL='student@example.com'
 
-def author():
-    body=(left(68,105,'Git จะบันทึกสองค่านี้ไว้ใน commit ที่คุณสร้าง',38,NAVY)
-          +rect(65,161,1326,241,NAVY)
-          +left(113,254,f'git config --global user.name "{AUTHOR_NAME}"',36,'white')
-          +left(113,337,f'git config --global user.email "{AUTHOR_EMAIL}"',36,'white')
-          +left(68,497,'user.name คือชื่อที่ทีมเห็นในประวัติงาน',32,TEAL)
-          +left(68,563,'user.email คืออีเมลที่ผู้อ่านประวัติจะเห็น ใช้อีเมล noreply ของ GitHub ได้',30,MUTED,False))
-    return '<div class="scene-stage">'+svg(body)+'</div>'
+CSS+="""
+.git-settings{display:grid;grid-template-columns:1fr 1fr;gap:44px;background:white;padding:32px 38px;color:#112948}
+.git-settings section{min-width:0;border-top:6px solid #00786e}
+.git-settings section+section{border-color:#d67931}
+.git-settings h3{font:700 37px/1.4 var(--font);margin:18px 0 10px}
+.git-settings p{font:400 26px/1.5 var(--font);margin:0;min-height:100px}
+.git-settings .setup-code{background:#112948;color:white;border-radius:14px;padding:16px 23px}
+.git-settings .setup-code+.setup-code{margin-top:14px}
+.git-settings header{display:flex;justify-content:space-between;align-items:center;color:#8df4dd;font:600 24px/1.5 var(--font)}
+.git-settings code{display:block;font:24px/1.45 var(--mono);margin-top:6px;white-space:nowrap}
+.git-settings code span{display:block;color:#ffce82}
+.git-settings .example{margin:24px 8px 0;font:400 25px/1.5 var(--font)}
+.git-settings .example strong{display:block;color:#00786e;font-weight:700;margin-bottom:6px}
+"""
 
-def branch():
-    body=(left(68,105,'เมื่อสร้างโปรเจกต์ใหม่ Git จะเริ่มที่สาขาไหน',38,NAVY)
-          +rect(65,161,1326,203,NAVY)
-          +left(113,280,'git config --global init.defaultBranch main',38,'white')
-          +left(68,458,'init.defaultBranch คือชื่อสาขาแรกเมื่อเริ่มด้วย git init',32,TEAL)
-          +left(68,528,'ตั้งครั้งเดียวสำหรับผู้ใช้คนนี้ สาขาของโปรเจกต์เดิมจะยังใช้ชื่อเดิม',30,MUTED,False))
-    return '<div class="scene-stage">'+svg(body)+'</div>'
+def settings():
+    def command(index,label):
+        cmd=VERIFY[index][0]
+        *prefix,value=cmd.split(' ',4)
+        return (f'<div class="setup-code"><header>{label}'
+                f'<button class="copy-btn" type="button" data-copy="{escape(cmd)}" aria-label="คัดลอกคำสั่ง{label}" aria-live="polite">คัดลอก</button></header>'
+                f'<code>{escape(" ".join(prefix))} <span>{escape(value)}</span></code></div>')
+    return ('<div class="scene-stage git-settings">'
+            '<section><h3>1　ชื่อและอีเมลผู้เขียน</h3>'
+            '<p>ข้อมูลทั้งสองจะติดไปกับ commit ที่คุณสร้าง<br>เปลี่ยนข้อความในเครื่องหมายคำพูดเป็นข้อมูลของคุณ</p>'
+            +command(0,'ชื่อผู้เขียน')+command(1,'อีเมลผู้เขียน')+'</section>'
+            '<section><h3>2　สาขาเริ่มต้น</h3>'
+            '<p>เมื่อใช้ git init สร้าง repo ใหม่ Git จะเริ่มที่ main<br>สาขาของโปรเจกต์เดิมยังใช้ชื่อเดิม</p>'
+            +command(2,'ตั้งชื่อสาขาแรก')+
+            '<div class="example"><strong>ถ้าใช้ git clone ล่ะ</strong>Git จะเลือกสาขาเริ่มต้นจากโปรเจกต์ต้นทาง<br>ซึ่งอาจใช้ชื่ออื่นได้</div></section></div>')
 
 VERIFY=[
     (f'git config --global user.name "{AUTHOR_NAME}"','','ตั้งชื่อผู้เขียน','ใส่ชื่อที่ทีมรู้จักไว้ในเครื่องหมายคำพูด'),

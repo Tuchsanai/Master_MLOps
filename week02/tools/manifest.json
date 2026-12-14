@@ -168,23 +168,13 @@
     "id": "Gname",
     "badge": "Git เบื้องต้น",
     "group": "02 · Week 02 เตรียมเครื่องมือและตั้งค่า Git",
-    "title": "ตั้งชื่อและอีเมลผู้เขียน commit",
+    "title": "ตั้งค่า Git ด้วย --global สำหรับผู้ใช้คนนี้",
     "scene_step": "",
     "images": [],
     "l_ref": "Week02 setup"
   },
   {
     "page": 16,
-    "id": "Gbranch",
-    "badge": "Git เบื้องต้น",
-    "group": "02 · Week 02 เตรียมเครื่องมือและตั้งค่า Git",
-    "title": "ตั้งสาขาเริ่มต้นเป็น main สำหรับ git init",
-    "scene_step": "",
-    "images": [],
-    "l_ref": "Week02 setup"
-  },
-  {
-    "page": 17,
     "id": "S84",
     "badge": "Week 02",
     "group": "02 · Week 02 เตรียมเครื่องมือและตั้งค่า Git",
@@ -194,7 +184,7 @@
     "l_ref": "Week02 setup"
   },
   {
-    "page": 18,
+    "page": 17,
     "id": "Gemail",
     "badge": "Git เบื้องต้น",
     "group": "02 · Week 02 เตรียมเครื่องมือและตั้งค่า Git",
@@ -202,6 +192,18 @@
     "scene_step": "",
     "images": [],
     "l_ref": "Week02 setup"
+  },
+  {
+    "page": 18,
+    "id": "GlabStart",
+    "badge": "Week 02",
+    "group": "03 · LAB 1 ก สร้างที่เก็บโค้ดบน GitHub",
+    "title": "LAB 1 เริ่มทำงานกับ GitHub",
+    "scene_step": "",
+    "images": [
+      "w02-div-labs.jpg"
+    ],
+    "l_ref": "Week02 section"
   },
   {
     "page": 19,

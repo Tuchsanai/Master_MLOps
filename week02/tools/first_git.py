@@ -63,10 +63,8 @@ def sequence(slides,reg,content,split):
             images=[art.replace('_','-')+'.jpg'],l_ref='Week02 section'))
     divider('Gconfig','ตั้งค่า Git ก่อนเริ่มงาน','w02_div_basics','WEEK 02    /    GIT CONFIG',
             ('ตั้งค่า Git','ก่อนเริ่มงาน','ใครเป็นผู้เขียน commit','สาขาแรกของโปรเจกต์จะชื่ออะไร'))
-    page('name','ตั้งชื่อและอีเมลผู้เขียน commit',lab_setup.author(),
-         '--global ตั้งค่าเริ่มต้นให้ผู้ใช้คนนี้ในเครื่องฝึก • เปลี่ยนข้อมูลในเครื่องหมายคำพูดแล้วพิมพ์ทีละบรรทัด')
-    page('branch','ตั้งสาขาเริ่มต้นเป็น main สำหรับ git init',lab_setup.branch(),
-         'ค่านี้ใช้กับ repo ใหม่ที่สร้างด้วย git init ส่วน git clone ใช้สาขาเริ่มต้นจากโปรเจกต์ต้นทาง')
+    page('name','ตั้งค่า Git ด้วย --global สำหรับผู้ใช้คนนี้',lab_setup.settings(),
+         'กดคัดลอกทีละคำสั่ง แล้ววางใน Terminal ของ devtools • แก้ชื่อและอีเมลตัวอย่างก่อนกด Enter • กด → ดูเดโมรวม')
     out.append(content('S84',current,'Week 02',current,'ลองตั้งชื่อ อีเมล และสาขาเริ่มต้น แล้วอ่านค่ากลับ',
         lab_setup.check_terminal(),
         'Terminal จำลอง • กด “ฝึกพิมพ์เอง” แล้วพิมพ์คำสั่งตามตัวอย่าง กด Enter ดูผล • กด Esc กลับไปดูเดโม',
@@ -76,6 +74,8 @@ def sequence(slides,reg,content,split):
          ('ใครเข้าถึงงานได้','GitHub ตรวจบัญชีและสิทธิ์เข้าถึง repo ในแล็บนี้เราจะใช้ Personal Access Token (PAT) เมื่อเชื่อมต่อผ่าน HTTPS'),
          'หากต้องการเก็บอีเมลส่วนตัวไว้ ให้ใช้ที่อยู่ noreply จาก GitHub → Settings → Emails')
     group('03 · LAB 1 ก สร้างที่เก็บโค้ดบน GitHub')
+    divider('GlabStart','LAB 1 เริ่มทำงานกับ GitHub','w02_div_labs','WEEK 02    /    LAB 1',
+            ('เริ่มทำงาน','กับ GitHub','สร้าง repo และกำหนดสิทธิ์','รับโค้ดลงเครื่องด้วย git clone'))
     pair('access','ใครควรเห็นโค้ดคัดแยกคำร้องลูกค้า','เปรียบเทียบการอ่าน repo บน GitHub ผ่าน HTTPS',
          ('Public','ทุกคนอ่านโค้ดได้ โดยทั่วไป clone ได้ทันทีโดยไม่ต้องใช้ token เหมาะกับตัวอย่างที่ตั้งใจเผยแพร่'),
          ('Private','เฉพาะผู้มีสิทธิ์จึงอ่านได้ ต้องยืนยันตัวตนเมื่อ clone เหมาะกับโค้ดที่ทีมยังพัฒนาอยู่'),
