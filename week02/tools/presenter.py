@@ -1,3 +1,4 @@
+import git_sequence
 import local_git
 from team_sim import NOTES
 from lab_setup import STEPS as SETUP_STEPS
@@ -44,6 +45,7 @@ def data(slides):
     rows.extend(('Local'+case[0],case[-2],case[-1]) for case in local_git.CASES)
     if not local_git.INCLUDE_IRIS:
         rows=[row for row in rows if row[0] not in ('LocalLaunch','LocalFlow')]
+    rows.extend(git_sequence.NOTES)
     notes={i:[q,a] for i,q,a in rows}
     assert len(rows)==len(notes)==len(slides) and set(notes)=={s['id'] for s in slides}
     steps=dict(STEPS)

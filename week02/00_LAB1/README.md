@@ -164,7 +164,40 @@ git branch --show-current
 
 อ่าน `On branch main` และ `No commits yet` ใน devtools ที่ตั้งค่าแล้ว ถ้ายังไม่ตั้งค่า Git 2.56.1 ที่ทดลองเริ่มที่ master ก่อน commit แรก git branch อาจยังว่าง ให้เติม --show-current เพื่อดูชื่อสาขา
 
-ถ้าเรียนตามสไลด์ ให้กลับไปที่ `/workspace` ด้วย `cd /workspace` แล้วไปที่หัวข้อ [เตรียมเชื่อมต่อ GitHub](#เตรียมเชื่อมต่อ-github) ส่วนข้อ 2–4 เป็นแบบฝึกเสริมในคู่มือนี้
+<a id="local-sequence"></a>
+
+### หน้า 22–30 · จากสามไฟล์สู่สอง commit บน main
+
+ทำต่อใน `/workspace/git-local` ที่เพิ่งสร้างไว้ ตรวจว่าไม่มีไฟล์งานอื่นก่อนเริ่ม เพราะ `>` เขียนทับไฟล์ชื่อเดิมได้
+
+```bash
+git status
+echo 'print("Iris")' > train.py
+git status
+echo 'SEED = 42' > config.py
+echo '# Iris' > README.md
+git status
+git add train.py
+git status
+git commit -m "Add Iris script"
+git status
+```
+
+ตอนนี้รุ่นแรกมี train.py เท่านั้น ตรวจว่าเหลือเฉพาะ config.py และ README.md ที่ยังไม่ติดตาม ก่อนเลือกการเปลี่ยนแปลงในโฟลเดอร์ปัจจุบันและโฟลเดอร์ย่อยด้วย `git add .`
+
+```bash
+git add .
+git status
+git commit -m "Add config and README"
+git status
+git log --oneline
+git status
+cd /workspace
+```
+
+ข้อความหลัง `-m` อธิบายสิ่งที่เปลี่ยนไป รุ่นที่สองเพิ่มสองไฟล์และยังมี train.py จากรุ่นแรก ใช้รหัสย่อของแต่ละ commit ในเครื่องตนเอง รหัสอาจต่างจากภาพในสไลด์ ทั้งสองรุ่นยังอยู่ในเครื่อง
+
+ไปที่ [เตรียมเชื่อมต่อ GitHub](#เตรียมเชื่อมต่อ-github) เพื่อเริ่ม LAB 1 ข้อ 2–4 ต่อไปนี้เป็นแบบฝึกเสริมแยกต่างหาก เมื่อจะฝึกให้เริ่มด้วย repo ว่างตามข้อ 1 โดยใช้ชื่อโฟลเดอร์ใหม่
 
 ### 2. สร้างไฟล์ใน JupyterLab
 

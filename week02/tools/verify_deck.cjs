@@ -25,7 +25,7 @@ const REPORT_JSON = path.join(ROOT_DIR, 'site', 'tools', 'auto_report.json');
 const REPORT_MD = path.join(ROOT_DIR, 'site', 'B2_auto.md');
 const CHROME_EXEC = '/opt/ms-playwright/chromium-1255/chrome-linux64/chrome';
 
-const FORBIDDEN_RE = /\bL\d{2,3}\b|canonical_output|canonical\s+L|checks\/q\d|\bI[1-6]\b|\b[ABCDEF]\.\d{2}\b|ฉาก\s*[ABCDEF]\b|main_lab\/|init_demo\/complaint|rev-parse|rev-list|ls-remote|ls-files|ls-tree|cat-file|git show|check-ignore|branch -vv|status -sb|status --short|GIT_TRACE|git -C|mktemp|--no-hardlinks|log --format|diff HEAD~2|\bnano\b|Terminal ของ JupyterLab|grep -n|--decorate|\bhostname\b|ssh-keygen|git merge|git add \.(?:\s|$)|remote add backup|git restore/g;
+const FORBIDDEN_RE = /\bL\d{2,3}\b|canonical_output|canonical\s+L|checks\/q\d|\bI[1-6]\b|\b[ABCDEF]\.\d{2}\b|ฉาก\s*[ABCDEF]\b|main_lab\/|init_demo\/complaint|rev-parse|rev-list|ls-remote|ls-files|ls-tree|cat-file|git show|check-ignore|branch -vv|status -sb|status --short|GIT_TRACE|git -C|mktemp|--no-hardlinks|log --format|diff HEAD~2|\bnano\b|Terminal ของ JupyterLab|grep -n|--decorate|\bhostname\b|ssh-keygen|git merge|remote add backup|git restore/g;
 
 function rectsOverlap(a, b, pad = 0) {
   return !(
@@ -467,13 +467,15 @@ function checkDeliverLinks(deliverDir) {
   if (!(await branch.locator('.answered').innerText()).includes('* main')) throw new Error('Missing branch output');
   for (const [id,expected] of [
     ['Goffline','git init'], ['GfileStatus','Untracked files'], ['GlocalBranches','git branch --show-current'],
+    ['TrackSelect','git add train.py'], ['TrackFirst','282e99b'], ['TrackAll','git add .'],
+    ['TrackSecond','278ecc0'], ['TrackLog','git log --oneline'],
     ['LocalInit','No commits yet'], ['LocalCompare','On branch master'],
   ]) {
     const text=await page.locator('[data-id="' + id + '"]').textContent();
     if (!text.includes(expected)) throw new Error('Offline lesson: '+id);
   }
-  if (await page.locator('[data-id="LocalInit"] + [data-id="GlabStart"]').count() !== 1) {
-    throw new Error('Expected LAB 1 immediately after the local Git exercise');
+  if (await page.locator('[data-id="LocalInit"] + [data-id="TrackStart"]').count() !== 1) {
+    throw new Error('Expected the local Git sequence after setup');
   }
   // Both HUD arrows must advance the chat before crossing the slide boundary.
   await gotoSelector('#fileSwap');

@@ -1936,7 +1936,7 @@ APP_JS = r"""
 
   // Copy button with truthful fallback
   function selectCmdText(btn) {
-    if(btn.closest('.network-demo,.branch-probe,.git-basics')){
+    if(btn.closest('.network-demo,.branch-probe,.git-basics,.trackgit')){
       const field=document.createElement('textarea');
       field.value=btn.dataset.copy;
       field.readOnly=true;

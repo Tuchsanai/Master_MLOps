@@ -1,8 +1,8 @@
 """Week 02 teaching order. Keep original scene IDs for cross-references."""
 from html import escape
-import lab_setup, local_git
+import lab_setup, local_git, git_sequence
 
-CSS = lab_setup.CSS + local_git.CSS + """
+CSS = git_sequence.CSS + lab_setup.CSS + local_git.CSS + """
 [data-id="S01"] .dark-scrim{background:none}
 [data-id="S01"] .dark-content{top:145px;width:760px;gap:28px}
 [data-id="S01"] .dark-title{font-size:78px;line-height:1.22}
@@ -76,6 +76,7 @@ def sequence(slides,reg,content,split):
     group('02 · เริ่มใช้ Git ในเครื่อง')
     lab_setup.git_guide.add_pages(out,content,current,reg)
     local_git.add_pages(out,content,current,reg)
+    git_sequence.add_pages(out,content,current,reg)
     group('03 · LAB 1 ก สร้างที่เก็บโค้ดบน GitHub')
     divider('GlabStart','LAB 1 เริ่มทำงานกับ GitHub','w02_div_labs','WEEK 02    /    LAB 1',
             ('เริ่มทำงาน','กับ GitHub','สร้าง repo และกำหนดสิทธิ์','รับโค้ดลงเครื่องด้วย git clone'))
