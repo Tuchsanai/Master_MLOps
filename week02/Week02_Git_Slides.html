@@ -2318,11 +2318,9 @@ body.notes-on #notesToggle{display:none}
 .trackgit.commit-pair .tg-history{justify-content:center;align-items:center}
 .trackgit.commit-pair .tg-node{flex:0 0 29%;padding-top:10px}
 .trackgit.commit-pair .tg-node:nth-child(2){--ink:#ae500d}
-@media(prefers-reduced-motion:no-preference){
-html:not(.no-anim) .active .commit-pair .tg-node:first-child::before,
-html:not(.no-anim) .active .commit-pair .tg-node:first-child::after{animation:tgReveal .35s .35s both}
-html:not(.no-anim) .active .commit-pair .tg-node:last-child{animation:tgReveal .45s .65s both}
-}
+.trackgit .tg-board.static-board *,
+.trackgit .tg-board.static-board *::before,
+.trackgit .tg-board.static-board *::after{animation:none!important;transition:none!important}
 </style>
 </head>
 <body>
@@ -3196,7 +3194,7 @@ nothing added to commit but untracked files present (use &quot;git add&quot; to 
       </header>
 
       <div class="stage-wrap no-zoom">
-        <div class="scene-stage trackgit tg-step-5"><div class="tg-top"><b>git-local/　·　main</b><span>ขั้นที่ 6 / 11　 <button data-play="auto">▶ พิมพ์อัตโนมัติ</button> <button data-play="full">แสดงทั้งหมด</button> <button data-play="again">↻ เล่นซ้ำ</button></span></div><div class="tg-board tg-add"><code class="tg-action">git add .</code><div class="tg-part"><div class="tg-head"><img data-asset="gitStations" style="object-position:left" alt=""><div><b>Working Directory</b><span>ไฟล์ในโฟลเดอร์งาน</span></div></div><div class="tg-row "><small>บันทึกแล้ว</small>train.py</div><div class="tg-row "><small>เลือกแล้ว</small>config.py<span class="tg-arrow">→</span></div><div class="tg-row "><small>เลือกแล้ว</small>README.md<span class="tg-arrow">→</span></div></div><div class="tg-part"><div class="tg-head"><img data-asset="gitStations" style="object-position:center" alt=""><div><b>Staging Area</b><span>การเปลี่ยนแปลงที่เลือกไว้</span></div></div><div class="tg-row blank"></div><div class="tg-row staged tg-new">config.py</div><div class="tg-row staged tg-new">README.md</div></div><div class="tg-part"><div class="tg-head"><img data-asset="gitStations" style="object-position:right" alt=""><div><b>Local Repository</b><span>ไฟล์ในรุ่นล่าสุด</span></div></div><div class="tg-row saved">train.py</div><div class="tg-row blank"></div><div class="tg-row blank"></div><div class="tg-id">4dfab2d · Add Iris script</div></div></div><div class="tg-bottom"><div class="tg-console"><div class="tg-label">คำสั่ง · รันตามลำดับ</div><div class="tg-line"><code>$ git add .</code><button class="copy-btn" type="button" data-copy="git add .">คัดลอก</button></div><div class="tg-line"><code>$ git status</code><button class="copy-btn" type="button" data-copy="git status">คัดลอก</button></div><p>ตรวจรายชื่อไฟล์ก่อนบันทึกทั้งสองไฟล์</p></div><div class="tg-console tg-terminal"><small>$ git add .</small><small>$ git status</small><pre>On branch main
+        <div class="scene-stage trackgit tg-step-5"><div class="tg-top"><b>git-local/　·　main</b><span>ขั้นที่ 6 / 11　 <button data-play="auto">▶ พิมพ์อัตโนมัติ</button> <button data-play="full">แสดงทั้งหมด</button> <button data-play="again">↻ เล่นซ้ำ</button></span></div><div class="tg-board static-board tg-add"><code class="tg-action">git add .</code><div class="tg-part"><div class="tg-head"><img data-asset="gitStations" style="object-position:left" alt=""><div><b>Working Directory</b><span>ไฟล์ในโฟลเดอร์งาน</span></div></div><div class="tg-row "><small>บันทึกแล้ว</small>train.py</div><div class="tg-row "><small>เลือกแล้ว</small>config.py<span class="tg-arrow">→</span></div><div class="tg-row "><small>เลือกแล้ว</small>README.md<span class="tg-arrow">→</span></div></div><div class="tg-part"><div class="tg-head"><img data-asset="gitStations" style="object-position:center" alt=""><div><b>Staging Area</b><span>การเปลี่ยนแปลงที่เลือกไว้</span></div></div><div class="tg-row blank"></div><div class="tg-row staged tg-new">config.py</div><div class="tg-row staged tg-new">README.md</div></div><div class="tg-part"><div class="tg-head"><img data-asset="gitStations" style="object-position:right" alt=""><div><b>Local Repository</b><span>ไฟล์ในรุ่นล่าสุด</span></div></div><div class="tg-row saved">train.py</div><div class="tg-row blank"></div><div class="tg-row blank"></div><div class="tg-id">4dfab2d · Add Iris script</div></div></div><div class="tg-bottom"><div class="tg-console"><div class="tg-label">คำสั่ง · รันตามลำดับ</div><div class="tg-line"><code>$ git add .</code><button class="copy-btn" type="button" data-copy="git add .">คัดลอก</button></div><div class="tg-line"><code>$ git status</code><button class="copy-btn" type="button" data-copy="git status">คัดลอก</button></div><p>ตรวจรายชื่อไฟล์ก่อนบันทึกทั้งสองไฟล์</p></div><div class="tg-console tg-terminal"><small>$ git add .</small><small>$ git status</small><pre>On branch main
 Changes to be committed:
   (use &quot;git restore --staged &lt;file&gt;...&quot; to unstage)
 <span class="tg-green">   new file:   README.md</span>
@@ -3224,7 +3222,7 @@ Changes to be committed:
       </header>
 
       <div class="stage-wrap no-zoom">
-        <div class="scene-stage trackgit tg-step-6"><div class="tg-top"><b>git-local/　·　main</b><span>ขั้นที่ 7 / 11　 <button data-play="auto">▶ พิมพ์อัตโนมัติ</button> <button data-play="full">แสดงทั้งหมด</button> <button data-play="again">↻ เล่นซ้ำ</button></span></div><div class="tg-board"><div class="tg-part"><div class="tg-head"><img data-asset="gitStations" style="object-position:left" alt=""><div><b>Working Directory</b><span>ไฟล์ในโฟลเดอร์งาน</span></div></div><div class="tg-row "><small>บันทึกแล้ว</small>train.py</div><div class="tg-row "><small>บันทึกแล้ว</small>config.py</div><div class="tg-row "><small>บันทึกแล้ว</small>README.md</div></div><div class="tg-part"><div class="tg-head"><img data-asset="gitStations" style="object-position:center" alt=""><div><b>Staging Area</b><span>การเปลี่ยนแปลงที่เลือกไว้</span></div></div><div class="tg-empty">ไม่มีการเปลี่ยนแปลงรอบันทึก</div></div><div class="tg-part"><div class="tg-head"><img data-asset="gitStations" style="object-position:right" alt=""><div><b>Local Repository</b><span>ไฟล์ในรุ่นล่าสุด</span></div></div><div class="tg-row saved">train.py</div><div class="tg-row saved tg-new">config.py<span class="tg-arrow commit" style="right:auto;left:-80px">→</span></div><div class="tg-row saved tg-new">README.md<span class="tg-arrow commit" style="right:auto;left:-80px">→</span></div><div class="tg-id">2972deb · Add config and README</div></div></div><div class="tg-bottom"><div class="tg-console"><div class="tg-label">คำสั่ง · รันตามลำดับ</div><div class="tg-line"><code>$ git commit -m &quot;Add config and README&quot;</code><button class="copy-btn" type="button" data-copy="git commit -m &quot;Add config and README&quot;">คัดลอก</button></div><div class="tg-line"><code>$ git status</code><button class="copy-btn" type="button" data-copy="git status">คัดลอก</button></div><p>main ชี้ไปที่ 2972deb และไม่มีงานค้าง</p></div><div class="tg-console tg-terminal"><small>$ git commit -m &quot;Add config and README&quot;</small><pre>[main 2972deb] Add config and README
+        <div class="scene-stage trackgit tg-step-6"><div class="tg-top"><b>git-local/　·　main</b><span>ขั้นที่ 7 / 11　 <button data-play="auto">▶ พิมพ์อัตโนมัติ</button> <button data-play="full">แสดงทั้งหมด</button> <button data-play="again">↻ เล่นซ้ำ</button></span></div><div class="tg-board static-board"><div class="tg-part"><div class="tg-head"><img data-asset="gitStations" style="object-position:left" alt=""><div><b>Working Directory</b><span>ไฟล์ในโฟลเดอร์งาน</span></div></div><div class="tg-row "><small>บันทึกแล้ว</small>train.py</div><div class="tg-row "><small>บันทึกแล้ว</small>config.py</div><div class="tg-row "><small>บันทึกแล้ว</small>README.md</div></div><div class="tg-part"><div class="tg-head"><img data-asset="gitStations" style="object-position:center" alt=""><div><b>Staging Area</b><span>การเปลี่ยนแปลงที่เลือกไว้</span></div></div><div class="tg-empty">ไม่มีการเปลี่ยนแปลงรอบันทึก</div></div><div class="tg-part"><div class="tg-head"><img data-asset="gitStations" style="object-position:right" alt=""><div><b>Local Repository</b><span>ไฟล์ในรุ่นล่าสุด</span></div></div><div class="tg-row saved">train.py</div><div class="tg-row saved tg-new">config.py<span class="tg-arrow commit" style="right:auto;left:-80px">→</span></div><div class="tg-row saved tg-new">README.md<span class="tg-arrow commit" style="right:auto;left:-80px">→</span></div><div class="tg-id">2972deb · Add config and README</div></div></div><div class="tg-bottom"><div class="tg-console"><div class="tg-label">คำสั่ง · รันตามลำดับ</div><div class="tg-line"><code>$ git commit -m &quot;Add config and README&quot;</code><button class="copy-btn" type="button" data-copy="git commit -m &quot;Add config and README&quot;">คัดลอก</button></div><div class="tg-line"><code>$ git status</code><button class="copy-btn" type="button" data-copy="git status">คัดลอก</button></div><p>main ชี้ไปที่ 2972deb และไม่มีงานค้าง</p></div><div class="tg-console tg-terminal"><small>$ git commit -m &quot;Add config and README&quot;</small><pre>[main 2972deb] Add config and README
  2 files changed, 4 insertions(+)
  create mode 100644 README.md
  create mode 100644 config.py</pre><small>$ git status</small><pre>On branch main
@@ -10932,15 +10930,16 @@ const IMG_ASSETS = {
     const files=box.querySelectorAll('.tg-step-2 .tg-new');
     const added=box.querySelectorAll('.tg-add .tg-new,.tg-add .tg-arrow,.tg-add .tg-action');
     const tags=box.querySelectorAll('.tg-add .tg-row:has(.tg-arrow) small');
-    const afterCommit=box.matches('.tg-step-4,.tg-step-6')?box.querySelector('.tg-board'):null;
+    const staticBoard=box.querySelector('.static-board');
+    const afterCommit=box.matches('.tg-step-4')?box.querySelector('.tg-board'):null;
     let beforeCommit;
     if(afterCommit){
-      const source=box.matches('.tg-step-4')?'TrackSelect':'TrackAll';
+      const source='TrackSelect';
       beforeCommit=document.querySelector('[data-id="'+source+'"] .tg-board').cloneNode(true);
       beforeCommit.querySelectorAll('.tg-arrow,.tg-action').forEach(el=>el.remove());
       beforeCommit.querySelectorAll('.tg-new').forEach(el=>{el.hidden=false;el.classList.remove('tg-new');});
       beforeCommit.querySelectorAll('.tg-part:first-child small').forEach((el,i)=>{
-        if(source==='TrackSelect'?i===0:i>0)el.textContent='เลือกแล้ว';
+        if(i===0)el.textContent='เลือกแล้ว';
       });
       beforeCommit.classList.remove('tg-add');
       afterCommit.before(beforeCommit);
@@ -10959,7 +10958,7 @@ const IMG_ASSETS = {
     const baseCount=timeline ? historyNodes.findIndex(el=>el.querySelector('code').textContent===timeline.dataset.tip)+1 : 0;
     let previous=-1;
     function syncDiagram(done){
-      if(done===previous)return;
+      if(staticBoard || done===previous)return;
       previous=done;
       if(timeline){
         const saved=done>=commitStep;
