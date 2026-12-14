@@ -418,6 +418,13 @@ function checkDeliverLinks(deliverDir) {
   ]);
 
   // Interactive QA
+  if (await page.locator('[data-id="Ivcs"] .shell-window, #shellToggle').count()) {
+    throw new Error('The Git history slide must not include the Terminal demo');
+  }
+  for (const id of ['Gpath', 'Gversion']) {
+    const commands = await page.locator('[data-id="' + id + '"] .shell-screen .typing').allTextContents();
+    if (commands.join('|') !== 'cd /workspace|pwd|git --version') throw new Error('Unexpected Terminal sequence in ' + id);
+  }
   // Both HUD arrows must advance the chat before crossing the slide boundary.
   await gotoSelector('#fileSwap');
   if (await page.locator('.slide.active .dev-frame[data-index-case="1"]').isVisible()) {

@@ -113,7 +113,7 @@
     "id": "Gpath",
     "badge": "LAB 1",
     "group": "02 · LAB 1 เริ่มใช้ Git ครั้งแรก",
-    "title": "วิธีที่ 1   เข้า devtools ด้วย SSH แล้วตรวจ Git",
+    "title": "วิธีที่ 1   สาธิต Terminal ผ่าน SSH แล้วตรวจ Git",
     "scene_step": "",
     "images": [],
     "l_ref": "LAB1 setup"
@@ -123,7 +123,7 @@
     "id": "Gversion",
     "badge": "LAB 1",
     "group": "02 · LAB 1 เริ่มใช้ Git ครั้งแรก",
-    "title": "วิธีที่ 2   เปิด Terminal ใน JupyterLab แล้วตรวจ Git",
+    "title": "วิธีที่ 2   จากหน้าเว็บ JupyterLab สู่ Terminal ใน devtools",
     "scene_step": "",
     "images": [
       "setup-address.png",

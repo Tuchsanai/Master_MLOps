@@ -95,15 +95,15 @@ JS="""
    if(pane.hidden)return;
    const slide=document.querySelector('.slide.active');
    if(!slide)return;
-   const id=slide.querySelector('.mini-shell:not([hidden])')?'MiniShell':slide.dataset.id;
-   const n=slide.querySelector('.network-demo:not([hidden])')?Number(slide.querySelector('.net-frame:not([hidden])').dataset.indexCase):(id==='Icases'||id==='Iproblems'||id==='Ivcs')?Number(slide.querySelector('.dev-frame:not([hidden])').dataset.indexCase):slide.querySelectorAll('.motion .track .done').length-1;
+   const id=slide.dataset.id;
+   const n=slide.querySelector('.network-demo')?Number(slide.querySelector('.net-frame:not([hidden])').dataset.indexCase):(id==='Icases'||id==='Iproblems'||id==='Ivcs')?Number(slide.querySelector('.dev-frame:not([hidden])').dataset.indexCase):slide.querySelectorAll('.motion .track .done').length-1;
    const [q,a]=steps[id]?.[n]||notes[id];
    const step=steps[id]?'  ·  จังหวะ '+(n+1)+' / '+steps[id].length:'';
    el('notesPos').textContent='หน้า '+el('count').textContent+step;
    el('notesTitle').textContent=slide.classList.contains('break-open')?'จุดกำเนิดของ Git':slide.querySelector('h2,.dark-title')?.innerText||slide.dataset.title.split(' · ').slice(1).join(' · ');
    el('notesQ').textContent=q;
    el('notesA').textContent=a;
-   const cmd=slide.querySelector('.network-demo:not([hidden]) .net-frame:not([hidden]) .net-command, .cmd-text')?.textContent;
+   const cmd=slide.querySelector('.net-frame:not([hidden]) .net-command, .cmd-text')?.textContent;
    el('notesCmd').hidden=!cmd;
    el('notesCmd').querySelector('code').textContent=cmd||'';
    el('notesBody').scrollTop=0;
