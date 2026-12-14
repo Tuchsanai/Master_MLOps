@@ -10,7 +10,7 @@ CSS = """
 .git-basics .gg-cmd{display:flex;align-items:center;justify-content:space-between;color:white;gap:10px;margin:4px 0}
 .git-basics .gg-cmd code{font:600 25px var(--mono)}
 .git-basics .gg-cmd code:before{content:'$ ';color:#8ef4db}
-.git-basics .gg-item{border-top:1px solid #cbd9e4;padding:12px 0;font-size:25px}
+.git-basics .gg-item{border-top:1px solid #cbd9e4;padding:9px 0;font-size:25px}
 .git-basics .gg-item strong{display:block;font:700 25px/1.5 var(--mono);color:#006b61}
 .git-basics .gg-note{padding:12px 18px;border-left:6px solid #bd5a16;background:#fff6e8;font-size:25px}
 """
@@ -40,14 +40,14 @@ def add_pages(out,content,group,reg):
          <div class="gg-note">ไฟล์ใหม่ยังไม่ถูกติดตามอัตโนมัติ ใช้ git add เลือกเนื้อหา แล้วใช้ git commit บันทึกเป็นรุ่น</div>""",
          'เริ่มได้ทั้งในโฟลเดอร์ว่างและโฟลเดอร์ที่มีงานอยู่แล้ว โดยยังไม่ต้องเชื่อมต่อ GitHub')
 
-    page('GfileStatus','status','git status ไฟล์ไหนเปลี่ยนไป และไฟล์ไหนพร้อมบันทึก',
-         'test.py เป็นไฟล์ใหม่ README.md มีการแก้ไข ส่วน .gitignore เลือกไว้บันทึกแล้ว',
+    page('GfileStatus','status','git status แสดงการเปลี่ยนแปลง 3 กลุ่มที่พบบ่อย',
+         'test.py เป็นไฟล์ใหม่ README.md มีการแก้ไขที่ยังไม่ได้เลือก ส่วน .gitignore พร้อมบันทึกแล้ว',
          f"""{command('git status')}
-         <div class="gg-item"><strong>Untracked files</strong>test.py เป็นไฟล์ใหม่ที่ Git ยังไม่ได้ติดตาม</div>
-         <div class="gg-item"><strong>Changes not staged for commit</strong>แก้ README.md แล้ว แต่ยังไม่ได้เลือกส่วนที่แก้ล่าสุด</div>
-         <div class="gg-item"><strong>Changes to be committed</strong>ใช้ git add เลือก .gitignore ไว้สำหรับ commit ถัดไปแล้ว</div>
-         <div class="gg-note"><b>working tree clean</b> หมายถึงไม่มีงานค้างที่ Git รายงาน ไฟล์ที่ตั้งให้ข้ามยังอยู่ในเครื่องได้</div>""",
-         'อ่าน On branch เพื่อดูสาขา • No commits yet หมายถึงยังไม่มี commit แรก • ไฟล์ที่แก้ซ้ำหลัง git add อาจอยู่สองกลุ่ม')
+         <div class="gg-item"><strong>1  Untracked files</strong>Git พบไฟล์ใหม่ test.py แต่ยังไม่ได้ติดตามไฟล์นี้</div>
+         <div class="gg-item"><strong>2  Changes not staged for commit</strong>แก้ไข README.md ที่ Git ติดตามอยู่ แต่ยังไม่ได้ใช้ git add เลือกส่วนที่แก้ไข จึงยังไม่รวมใน commit ถัดไป</div>
+         <div class="gg-item"><strong>3  Changes to be committed</strong>ใช้ git add เลือกเนื้อหาของ .gitignore แล้ว เมื่อสั่ง git commit จะบันทึกเนื้อหาที่เลือกไว้</div>
+         <div class="gg-note"><b>working tree clean</b> หมายถึง Git ไม่พบการเปลี่ยนแปลงค้างอยู่ในโครงการ รวมถึงไฟล์ใหม่ที่ต้องรายงาน</div>""",
+         'ลองอ่านผลจากภาพ ถ้าสั่ง git commit ตอนนี้ จะบันทึกเฉพาะการเปลี่ยนแปลงของ .gitignore')
 
     page('GlocalBranches','branch','git branch ดูสาขาในเครื่องและหาสาขาที่กำลังใช้',
          'สาขา report แยกจาก main ดาวข้าง main แสดงสาขาที่กำลังใช้อยู่',

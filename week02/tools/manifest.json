@@ -212,7 +212,7 @@
     "id": "GfileStatus",
     "badge": "Week 02",
     "group": "02 · เริ่มใช้ Git ในเครื่อง",
-    "title": "git status ไฟล์ไหนเปลี่ยนไป และไฟล์ไหนพร้อมบันทึก",
+    "title": "git status แสดงการเปลี่ยนแปลง 3 กลุ่มที่พบบ่อย",
     "scene_step": "",
     "images": [
       "git-guide-status.png"
