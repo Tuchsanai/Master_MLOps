@@ -56,23 +56,25 @@ def sequence(slides,reg,content,split):
     out.extend(intro(slides,reg,content))
     group('02 · Week 02 เตรียมเครื่องมือและตั้งค่า Git')
     lab_setup.setup(out,reg,content,current)
-    pair('config','git config คืออะไร','ก่อนบันทึกงาน Git ต้องรู้ว่าใครเป็นผู้เขียน',
-         ('git config','ใช้ตั้งค่าหรืออ่านค่าของ Git เช่น ชื่อผู้เขียน (user.name) และอีเมล (user.email) ที่จะติดไปกับ commit'),
-         ('--global','ตั้งค่าเริ่มต้นให้ผู้ใช้คนนี้ใน devtools ใช้ได้กับทุก repo ที่ไม่ได้ตั้งค่าทับไว้เฉพาะโปรเจกต์'),
-         'ตั้งครั้งเดียวใน devtools ส่วนตัว • ถ้าสร้าง container ใหม่ ให้ตรวจค่าอีกครั้ง • ยังไม่ต้องเข้าสู่ระบบ GitHub')
+    def divider(key,title,art,topic,lines):
+        reg.mark_used(art)
+        out.append(content(key,current,'Week 02',current,title,
+            lab_setup.section(art,topic,*lines),title,no_zoom=True,
+            images=[art.replace('_','-')+'.jpg'],l_ref='Week02 section'))
+    divider('Gconfig','ตั้งค่า Git ก่อนเริ่มงาน','w02_div_basics','WEEK 02    /    GIT CONFIG',
+            ('ตั้งค่า Git','ก่อนเริ่มงาน','ใครเป็นผู้เขียน commit','สาขาแรกของโปรเจกต์จะชื่ออะไร'))
     page('name','ตั้งชื่อและอีเมลผู้เขียน commit',lab_setup.author(),
-         'ใช้ข้อมูลของคุณแทนตัวอย่างในเครื่องหมายคำพูด พิมพ์ทีละบรรทัดแล้วกด Enter')
-    term('branch','ตั้งสาขาเริ่มต้นเป็น main สำหรับ git init','branch คือสายงานที่มีประวัติของตัวเอง',['$ git config --global init.defaultBranch main','$ git config --global --get init.defaultBranch','main'],
-         'ค่านี้ใช้เมื่อเริ่ม repo ใหม่ด้วย git init ในเครื่อง ส่วน git clone จะตามสาขาเริ่มต้นของ repo บน GitHub',
-         'ถ้าเริ่มงานด้วย git clone ให้ดูสาขาเริ่มต้นจากโปรเจกต์ต้นทาง')
+         '--global ตั้งค่าเริ่มต้นให้ผู้ใช้คนนี้ในเครื่องฝึก • เปลี่ยนข้อมูลในเครื่องหมายคำพูดแล้วพิมพ์ทีละบรรทัด')
+    page('branch','ตั้งสาขาเริ่มต้นเป็น main สำหรับ git init',lab_setup.branch(),
+         'ค่านี้ใช้กับ repo ใหม่ที่สร้างด้วย git init ส่วน git clone ใช้สาขาเริ่มต้นจากโปรเจกต์ต้นทาง')
+    out.append(content('S84',current,'Week 02',current,'ลองตั้งชื่อ อีเมล และสาขาเริ่มต้น แล้วอ่านค่ากลับ',
+        lab_setup.check_terminal(),
+        'Terminal จำลอง • กด “ฝึกพิมพ์เอง” แล้วพิมพ์คำสั่งตามตัวอย่าง กด Enter ดูผล • กด Esc กลับไปดูเดโม',
+        no_zoom=True,l_ref='Week02 setup'))
     pair('email','ชื่อในประวัติงานกับสิทธิ์บน GitHub ต่างกันอย่างไร','เมื่อตั้งชื่อและอีเมลแล้ว เราเข้า repo ส่วนตัวได้เลยไหม',
          ('ใครเขียนงาน','Git ใช้ user.name และ user.email ระบุผู้เขียนใน commit ผู้ที่อ่านประวัติจะเห็นอีเมลนี้ด้วย'),
          ('ใครเข้าถึงงานได้','GitHub ตรวจบัญชีและสิทธิ์เข้าถึง repo ในแล็บนี้เราจะใช้ Personal Access Token (PAT) เมื่อเชื่อมต่อผ่าน HTTPS'),
          'หากต้องการเก็บอีเมลส่วนตัวไว้ ให้ใช้ที่อยู่ noreply จาก GitHub → Settings → Emails')
-    out.append(content('S84',current,'Week 02',current,'ตรวจความพร้อมของ Git และข้อมูลผู้เขียน',
-        lab_setup.check_terminal(),
-        'Terminal จำลอง • กด “ฝึกพิมพ์เอง” แล้วพิมพ์คำสั่งตามตัวอย่าง กด Enter ดูผล • กด Esc กลับไปดูเดโม',
-        no_zoom=True,l_ref='Week02 setup'))
     group('03 · LAB 1 ก สร้างที่เก็บโค้ดบน GitHub')
     pair('access','ใครควรเห็นโค้ดคัดแยกคำร้องลูกค้า','เปรียบเทียบการอ่าน repo บน GitHub ผ่าน HTTPS',
          ('Public','ทุกคนอ่านโค้ดได้ โดยทั่วไป clone ได้ทันทีโดยไม่ต้องใช้ token เหมาะกับตัวอย่างที่ตั้งใจเผยแพร่'),
@@ -101,7 +103,7 @@ def sequence(slides,reg,content,split):
          'Git เห็นไฟล์ใหม่ แต่ยังไม่ติดตาม ลองรีเฟรช GitHub จะยังเห็น README.md เหมือนเดิม',
          'ลบเฉพาะ notes.txt ที่สร้างเพื่อทดลองตามคู่มือ แล้วตรวจ git status ให้กลับเป็น clean ก่อนเริ่ม LAB 2','experiments','git status')
     from git_basics import basic_pages
-    basic_pages(group,page,pair,term)
+    basic_pages(group,page,pair,term,divider)
     group('08 · LAB 2 เทรนโมเดลให้ได้ผลซ้ำ')
     take(11,2,3,4,*range(16,24),87,88,89)
     group('09 · LAB 2 เลือกไฟล์ บันทึกรุ่น และส่งขึ้น GitHub')

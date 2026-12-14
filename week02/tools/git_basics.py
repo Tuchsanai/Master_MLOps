@@ -28,7 +28,7 @@ CSS="""
 .node em{font:700 24px/1.4 var(--mono);color:#9d4110;min-height:36px}
 .nodes .edge{font:60px/1 sans-serif;color:#52677e}
 """
-def basic_pages(group,page,pair,term):
+def basic_pages(group,page,pair,term,divider):
     group('06 · สาธิต Git ด้วยไฟล์เดียวก่อนเริ่ม LAB 2')
     a='practice'
     pair('start','จะเริ่มด้วย git clone หรือ git init','เลือกตามสิ่งที่มีอยู่ตอนเริ่มงาน เลือกเพียงทางเดียว',
@@ -62,9 +62,9 @@ def basic_pages(group,page,pair,term):
     zones('c1','commit แรกบันทึกค่า 0.50 ตามที่เลือกไว้','$ git commit -m "Set threshold to 0.50"',['0.70','0.50','0.50'],2,
           'C1 คือชื่อย่อของ commit แรก ส่วน -m ระบุข้อความอธิบายรุ่นนี้ ไฟล์ที่แก้เป็น 0.70 ยังอยู่','หลัง commit เนื้อหาใน index ตรงกับ C1 จึงไม่มีส่วนที่รอบันทึก • ค่า 0.70 ยังเป็นการแก้ที่ไม่ได้เลือก')
     zones('add2','ใช้ git add ซ้ำเมื่ออยากบันทึกค่าที่เพิ่งแก้','$ git add rule.txt',['0.70','0.70','0.50'],1,
-          'ตอนนี้ Staging Area มีค่า 0.70 ส่วนประวัติล่าสุดยังเป็น 0.50','git diff ไม่แสดงความต่างแล้ว • git diff --staged แสดงการเปลี่ยนจาก 0.50 เป็น 0.70')
-    zones('c2','commit ครั้งที่สองเพิ่มประวัติอีกหนึ่งรุ่น','$ git commit -m "Raise threshold to 0.70"',['0.70','0.70','0.70'],2,
-          'C2 เก็บค่า 0.70 และอ้างถึง C1 ที่เก็บ 0.50 เรายังย้อนดูได้ทั้งสองรุ่น','git status แสดง working tree clean • ทั้งสอง commit ยังอยู่ในเครื่อง')
+          'ตอนนี้ Staging Area มีค่า 0.70 ส่วนประวัติล่าสุดยังเป็น 0.50','จากนั้นพิมพ์ git commit -m "Raise threshold to 0.70" เพื่อสร้าง C2 • ย้อนดูค่า 0.50 ใน C1 ได้เสมอ')
+    divider('GlocalReview','จากไฟล์ที่แก้สู่ประวัติ Git','w02_div_flow','WEEK 02    /    GIT WORKFLOW',
+            ('จากไฟล์ที่แก้','สู่ประวัติ Git','ลองตามไฟล์ rule.txt ทีละขั้น','Git จะบันทึก 0.50 หรือ 0.70'))
     page('animateLocal','ลองทีละขั้น • เนื้อหาใดจะเข้าไปอยู่ในประวัติ',stage('local'),'กด → ทีละครั้งเพื่อดูผลของแต่ละคำสั่ง • กด ← เพื่อย้อน • ใช้ปุ่มเล่นซ้ำได้ทุกขั้น',a)
     group('07 · อ่านประวัติ สาขา และปลายทาง')
     def graph(key,title,cmd,tags,why,cap):

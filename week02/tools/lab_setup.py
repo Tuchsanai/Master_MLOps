@@ -2,8 +2,8 @@
 from git_intro import label, rect, line, svg, NAVY, TEAL, MUTED
 
 CSS = """
-[data-id="S80"] .stage-wrap,[data-id="S80"] .scene-stage{inset:0;width:1600px;height:900px;border-radius:0;z-index:9}
-[data-id="S80"] .hd,[data-id="S80"] .caption-box{visibility:hidden}
+:is([data-id="S80"],[data-id="Gconfig"],[data-id="GlocalReview"]) .stage-wrap,:is([data-id="S80"],[data-id="Gconfig"],[data-id="GlocalReview"]) .scene-stage{inset:0;width:1600px;height:900px;border-radius:0;z-index:9}
+:is([data-id="S80"],[data-id="Gconfig"],[data-id="GlocalReview"]) .hd,:is([data-id="S80"],[data-id="Gconfig"],[data-id="GlocalReview"]) .caption-box{visibility:hidden}
 @media(prefers-reduced-motion:no-preference){
 .setup .net-frame:not([hidden]) .pointer{animation:aim .7s ease-out both}
 @keyframes aim{from{transform:translate(68px,40px)}to{transform:translate(0,0)}}
@@ -14,6 +14,17 @@ CSS = """
 
 def left(x,y,s,size=30,c=NAVY,b=True):
     return label(x,y,s,size,c,b,'start')
+
+def section(art,topic,first,second,detail,question):
+    return ('<div class="scene-stage"><svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" font-family="Leelawadee UI, Tahoma, sans-serif">'
+            f'<image data-asset="{art}" width="1600" height="900" preserveAspectRatio="xMidYMid slice"/>'
+            +line(95,205,185,205,'#62eed8',7)
+            +left(94,277,topic,32,'#7ff4df')
+            +left(88,410,first,84,'white')
+            +left(90,518,second,84,'#7ff4df')
+            +left(95,638,detail,36,'white',False)
+            +left(95,702,question,36,'white',False)
+            +'</svg></div>')
 
 def cover():
     return ('<div class="scene-stage"><svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" font-family="Leelawadee UI, Tahoma, sans-serif">'
@@ -170,7 +181,7 @@ def player(frames,practice=False):
                     [('reset','เริ่มใหม่'),('play','หยุดชั่วคราว'),('back','↑ ย้อนขั้น'),('next','↓ ขั้นถัดไป')])
     if practice:
         buttons+='<button type="button" data-net="practice">ฝึกพิมพ์เอง</button>'
-    delay=5200 if practice else 3500
+    delay=6400 if practice else 3500
     return (f'<div class="scene-stage devcases network-demo setup" data-delay="{delay}">'+body+
             '<div class="net-controls">'+buttons+'<span class="net-count" aria-live="polite"></span></div></div>')
 
@@ -201,16 +212,26 @@ def author():
           +left(68,563,'user.email คืออีเมลที่ผู้อ่านประวัติจะเห็น ใช้อีเมล noreply ของ GitHub ได้',30,MUTED,False))
     return '<div class="scene-stage">'+svg(body)+'</div>'
 
+def branch():
+    body=(left(68,105,'เมื่อสร้างโปรเจกต์ใหม่ Git จะเริ่มที่สาขาไหน',38,NAVY)
+          +rect(65,161,1326,203,NAVY)
+          +left(113,280,'git config --global init.defaultBranch main',38,'white')
+          +left(68,458,'init.defaultBranch คือชื่อสาขาแรกเมื่อเริ่มด้วย git init',32,TEAL)
+          +left(68,528,'ตั้งครั้งเดียวสำหรับผู้ใช้คนนี้ สาขาของโปรเจกต์เดิมจะยังใช้ชื่อเดิม',30,MUTED,False))
+    return '<div class="scene-stage">'+svg(body)+'</div>'
+
 VERIFY=[
-    ('pwd','/workspace','ตรวจโฟลเดอร์','ถ้าอยู่ที่อื่น ให้ใช้ cd /workspace ก่อน'),
-    ('git --version','git version 2.56.1','ตรวจว่าเรียก Git ได้','เลขรุ่นของคุณอาจต่างจากตัวอย่าง'),
-    ('git config --global --get user.name',AUTHOR_NAME,'ตรวจชื่อผู้เขียน','เทียบชื่อกับที่ตั้งไว้ในหน้า 15'),
-    ('git config --global --get user.email',AUTHOR_EMAIL,'ตรวจอีเมลผู้เขียน','เทียบอีเมลกับที่ตั้งไว้ในหน้า 15')]
+    (f'git config --global user.name "{AUTHOR_NAME}"','','ตั้งชื่อผู้เขียน','ใส่ชื่อที่ทีมรู้จักไว้ในเครื่องหมายคำพูด'),
+    (f'git config --global user.email "{AUTHOR_EMAIL}"','','ตั้งอีเมล','ใช้ที่อยู่ที่ต้องการให้ปรากฏในประวัติ'),
+    ('git config --global init.defaultBranch main','','ตั้งสาขาแรก','กำหนด main สำหรับ git init ครั้งต่อไป'),
+    ('git config --global --get user.name',AUTHOR_NAME,'ตรวจชื่อ','เทียบชื่อกับที่พิมพ์ในขั้นแรก'),
+    ('git config --global --get user.email',AUTHOR_EMAIL,'ตรวจอีเมล','ตรวจตัวสะกดและชื่อโดเมน'),
+    ('git config --global --get init.defaultBranch','main','ตรวจสาขาแรก','ควรเห็น main')]
 
 CSS+="""
-[data-id="S84"] .shell-screen{font-size:28px;line-height:39px;padding:17px 32px}
+[data-id="S84"] .shell-screen{font-size:26px;line-height:36px;padding:14px 28px}
 [data-id="S84"] .net-controls button[data-net=practice]{background:#112948;color:white}
-[data-id="S84"] .shell-screen input{font:inherit;width:39ch;color:white;background:transparent;border:0;border-bottom:2px solid #ffcf78;outline:none;padding:0}
+[data-id="S84"] .shell-screen input{font:inherit;width:55ch;color:white;background:transparent;border:0;border-bottom:2px solid #ffcf78;outline:none;padding:0}
 [data-id="S84"] .shell-screen .reply{color:#ffcf78}
 [data-id="S84"] .retry{color:#a53714}
 [data-id="S84"].editing .net-controls button:not([data-net=practice],[data-net=reset]){display:none}
@@ -223,15 +244,16 @@ CSS+="""
 def check_terminal():
     prompt='<i>root@devtools</i>:<b>/workspace</b># '
     frames=[]
-    past=''
+    past=[]
     for cmd,result,title,hint in VERIFY:
-        reply=f'<span class="reply">{result}</span>\n'
+        reply=f'<span class="reply">{result}</span>\n' if result else ''
+        previous=''.join(past)
         frames.append(f'<div class="shell-title">{title}<span>{hint}</span></div>'
             '<div class="shell-window"><div class="shell-bar"><span>devtools  /  bash</span><span>Git setup</span></div>'
-            f'<div class="shell-screen" style="--chars:{len(cmd)};--time:{len(cmd)*85}ms">{past}{prompt}'
+            f'<div class="shell-screen" style="--chars:{len(cmd)};--time:{len(cmd)*85}ms">{previous}{prompt}'
             f'<span class="net-command typing">{cmd}</span><span class="caret key-caret"></span>'
             f'<span class="result">\n{reply}{prompt}<span class="caret"></span></span></div></div>')
-        past+=prompt+cmd+'\n'+reply
+        past.append(prompt+cmd+'\n'+reply)
     return player(frames,practice=True)
 
 CHECK_NOTES=[
@@ -240,10 +262,12 @@ CHECK_NOTES=[
     ('เลขรุ่นต้องตรงกับสไลด์ไหม','ขอให้เห็น git version ตามด้วยเลขรุ่น หากไม่พบคำสั่ง ให้ตรวจว่าอยู่ใน devtools ของ Week 01')]
 STEPS={
     'S84':[
-        ('อยู่ในโฟลเดอร์ฝึกหรือยัง','ให้ดูผล pwd ถ้าเป็น /workspace ก็พร้อมไปต่อ'),
-        ('ต้องเห็นเลขรุ่นเดียวกับตัวอย่างไหม','ขอให้เห็น git version ตามด้วยเลขรุ่น ถ้าคำสั่งไม่ทำงานให้ตรวจว่าอยู่ใน devtools'),
-        ('เจ้าของ commit จะใช้ชื่ออะไร','เทียบผลกับ user.name ที่ตั้งไว้ ถ้าผิดหรือไม่มีผลลัพธ์ ให้ตั้งชื่อใหม่ตามหน้า 15'),
-        ('อีเมลตรงกับที่ตั้งไว้ไหม','อ่าน user.email แล้วเทียบกับหน้า 15 ตรวจในเครื่องส่วนตัวโดยไม่ฉายข้อมูลจริง ตัวอย่างนี้อ่านค่า global และแต่ละ repo อาจตั้งทับได้')],
+        ('ใครเป็นผู้เขียน commit','ใช้ชื่อสมมติสำหรับฝึกในสไลด์ ชื่อมีช่องว่างจึงใส่เครื่องหมายคำพูด'),
+        ('อีเมลนี้จะปรากฏที่ไหน','อีเมลจะปรากฏในประวัติ commit แนะนำ noreply เมื่อต้องการความเป็นส่วนตัว'),
+        ('ทำไมหน้าจอจึงเงียบ','การตั้งค่าสำเร็จมักไม่แสดงผล ต่อไปจะอ่านค่าด้วย --get'),
+        ('ชื่อที่อ่านได้ตรงหรือไม่','เทียบกับชื่อในคำสั่งแรก ถ้าไม่ตรงให้ตั้งค่าใหม่'),
+        ('อีเมลถูกต้องไหม','เปรียบเทียบกับค่าจากคำสั่งที่สอง ใช้ข้อมูลสมมติในการฉายหน้าจอ'),
+        ('main มีผลตอนไหน','ใช้เป็นชื่อสาขาเริ่มต้นตอน git init โดยไม่มีการระบุชื่ออื่น และไม่เปลี่ยนชื่อสาขาที่มีอยู่แล้ว')],
     'S81':[
         ('เปิด Docker Desktop แล้วเริ่มพิมพ์ Git ได้เลยไหม','เปิด Containers เพื่อดูรายการเครื่องฝึกของเรา ลองค้นหา devtools'),
         ('จะรู้ได้อย่างไรว่าเครื่องฝึกพร้อม','ดูจุดสีเขียวข้างชื่อ ถ้าเป็น Stopped ให้กด Start ถ้าไม่พบให้ล้างตัวกรองก่อนกลับไปตรวจ Week 01'),

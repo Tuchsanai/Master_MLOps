@@ -439,7 +439,14 @@ function checkDeliverLinks(deliverDir) {
   await gotoSelector('[data-id="S84"]');
   const exercise = page.locator('[data-id="S84"]');
   await exercise.locator('[data-net="practice"]').click();
-  for (const cmd of ['pwd','git --version','git config --global --get user.name','git config --global --get user.email']) {
+  for (const cmd of [
+    'git config --global user.name "Somchai Student"',
+    'git config --global user.email "student@example.com"',
+    'git config --global init.defaultBranch main',
+    'git config --global --get user.name',
+    'git config --global --get user.email',
+    'git config --global --get init.defaultBranch'
+  ]) {
     const input = exercise.locator('input');
     await input.fill(cmd);
     await input.press('Enter');

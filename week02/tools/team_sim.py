@@ -318,7 +318,7 @@ JS=r"""
        hint.classList.remove('retry');
        if(at===last){
          frame.classList.add('answered');
-         hint.textContent='ครบแล้ว • เทียบชื่อและอีเมลกับหน้า 15';
+         hint.textContent='ครบแล้ว • ตรวจชื่อ อีเมล และ main';
          practice.focus({preventScroll:true});
        }else{
          show(at+1);
