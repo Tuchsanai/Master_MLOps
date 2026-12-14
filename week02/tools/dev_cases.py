@@ -247,7 +247,6 @@ JS=team_sim.JS+"""
    }
    swap.onclick=()=>selectFrame(1-at);
    chat.advanceCase=delta=>{
-     if(!mini.hidden){terminal(false);return true}
      if(at+delta<0||at+delta>1)return false;
      selectFrame(at+delta);return true;
    };

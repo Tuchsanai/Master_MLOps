@@ -418,6 +418,18 @@ function checkDeliverLinks(deliverDir) {
   ]);
 
   // Interactive QA
+  // Both HUD arrows must advance the chat before crossing the slide boundary.
+  await gotoSelector('#fileSwap');
+  if (await page.locator('.slide.active .dev-frame[data-index-case="1"]').isVisible()) {
+    await page.locator('#fileSwap').click();
+  }
+  for (const [button, expected] of [
+    ['bn', 'Iproblems'], ['bn', 'Icases'], ['bp', 'Iproblems'], ['bp', 'Iproblems'], ['bp', 'S01'],
+  ]) {
+    await page.locator('#' + button).click();
+    const actual = await page.locator('.slide.active').getAttribute('data-id');
+    if (actual !== expected) throw new Error('HUD ' + button + ' expected ' + expected + ', got ' + actual);
+  }
   await gotoSelector('.slide[data-id="S33"] .stage-wrap');
   await page.waitForTimeout(40);
   await page.keyboard.press('ArrowRight');
