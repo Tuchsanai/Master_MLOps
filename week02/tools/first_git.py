@@ -69,9 +69,9 @@ def sequence(slides,reg,content,split):
     page('name','ตั้งค่า Git ด้วย --global สำหรับผู้ใช้คนนี้',lab_setup.settings(),
          'กดคัดลอกทีละคำสั่ง แล้ววางใน Terminal ของ devtools • แก้ชื่อและอีเมลตัวอย่างก่อนกด Enter • กด → เปรียบเทียบชื่อสาขาแรก')
     local_git.branch_setup(out,content,current,reg)
-    out.append(content('S84',current,'Week 02',current,'ตรวจชื่อสาขาเริ่มต้นก่อนและหลังตั้งค่า main',
+    out.append(content('S84',current,'Week 02',current,'ตั้งสาขาเริ่มต้น ชื่อ และอีเมล แล้วตรวจค่าที่บันทึก',
         lab_setup.check_terminal(),
-        'Terminal จำลองใน devtools • ถ้าตั้ง main ตามหน้า 15 แล้ว จะเห็น main ตั้งแต่ครั้งแรก • กดฝึกพิมพ์เองเพื่อทดลอง',
+        'Terminal จำลอง • หากตั้ง main ไว้แล้วจะเห็น main ตั้งแต่แรก • เมื่อใช้จริงให้เปลี่ยนชื่อและอีเมลเป็นของตัวเอง',
         no_zoom=True,l_ref='Week02 setup'))
     group('02 · เริ่มใช้ Git ในเครื่อง')
     reg.register('localStart','git-local-start.png',max_width=1800,is_ai=True)

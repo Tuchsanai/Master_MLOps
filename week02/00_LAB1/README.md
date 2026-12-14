@@ -140,7 +140,7 @@ git config --global --get init.defaultBranch
 
 ทำตามหน้า 18–30 ใน devtools หลังตั้งค่าตามหน้า 15–17 ใช้โฟลเดอร์ใหม่ ถ้ามี git-local อยู่แล้ว ให้ใช้ชื่อใหม่ตลอดตัวอย่าง
 
-หน้า 17 ใช้ `git var GIT_DEFAULT_BRANCH` ดูค่าเริ่มต้น แล้วใช้ `git config --global init.defaultBranch main` และตรวจอีกครั้ง ถ้าเคยตั้งแล้วจะได้ main ตั้งแต่ครั้งแรก
+หน้า 17 ใช้ `git var GIT_DEFAULT_BRANCH` ดูค่าเริ่มต้น แล้วใช้ `git config --global init.defaultBranch main` และตรวจอีกครั้ง ถ้าเคยตั้งแล้วจะได้ main ตั้งแต่ครั้งแรก จากนั้นตั้ง user.name และ user.email ตามหน้า 15 แล้วใช้ `git config --global --get user.name` และ `git config --global --get user.email` ตรวจทั้งสองค่า
 
 ### 1. เริ่มจากโฟลเดอร์ว่าง
 
@@ -165,14 +165,19 @@ git branch --show-current
 
 ### 2. สร้างไฟล์ใน JupyterLab
 
-เปิด Chrome เข้า http://localhost:8885/lab เปิด workspace → git-local (ถ้าอยู่ใน workspace แล้วเปิด git-local ได้เลย) กด + เลือก Python File คลิกขวาที่ untitled.py แล้ว Rename เป็น `test.py` เปิดไฟล์ วางโค้ดแล้วกด Ctrl+S
+เปิด Chrome เข้า http://localhost:8885/lab เปิด workspace → git-local (ถ้าอยู่ใน workspace แล้วเปิด git-local ได้เลย) คลิกขวาบริเวณว่างในแถบไฟล์ เลือก New Python File กด Ctrl+A ในช่องชื่อแล้วพิมพ์ `test.py` กด Enter ดับเบิลคลิกเปิดไฟล์ วางโค้ดแล้วกด Ctrl+S
 
 ```python
 from pathlib import Path
-epochs = 5
-log = Path("train.log")
-log.write_text(f"epochs={epochs}\n")
-print(log.read_text().strip())
+from sklearn.datasets import load_iris
+from sklearn.tree import DecisionTreeClassifier
+X, y = load_iris(return_X_y=True)
+model = DecisionTreeClassifier(max_depth=2, random_state=42)
+model.fit(X, y)
+result = f"train_accuracy={model.score(X, y):.2%}"
+Path("train.log").write_text(result + "\n")
+print(result)
+
 ```
 
 ใน Terminal เดิมใช้ pwd ตรวจว่าอยู่ใน /workspace/git-local แล้วเปรียบเทียบสถานะก่อนและหลังรัน
@@ -184,7 +189,7 @@ python test.py
 git status
 ```
 
-ครั้งแรกพบ test.py ใต้ Untracked files เมื่อรันแล้วจะมี train.log เพิ่มขึ้น บันทึกนี้จำลองจำนวนรอบฝึก
+ครั้งแรกพบ test.py ใต้ Untracked files เมื่อรันแล้วจะมี train.log เพิ่มขึ้น เปิด train.log จะพบ `train_accuracy=96.00%` เป็นความแม่นยำของ Decision Tree บนชุดฝึก Iris เท่านั้น
 
 ### 3. ข้ามผลลัพธ์ที่สร้างซ้ำได้
 
@@ -204,7 +209,7 @@ git status --ignored
 ```bash
 git add test.py .gitignore
 git status
-git commit -m "Log training epochs"
+git commit -m "Log Iris training accuracy"
 git branch
 git status
 cd /workspace

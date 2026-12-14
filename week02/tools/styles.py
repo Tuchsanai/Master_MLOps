@@ -1936,6 +1936,17 @@ APP_JS = r"""
 
   // Copy button with truthful fallback
   function selectCmdText(btn) {
+    if(btn.closest('.network-demo,.branch-probe')){
+      const field=document.createElement('textarea');
+      field.value=btn.dataset.copy;
+      field.readOnly=true;
+      field.style.cssText='position:absolute;bottom:90px;left:12%;z-index:20;width:76%;height:140px;font:21px var(--mono)';
+      btn.closest('.scene-stage').append(field);
+      field.onblur=()=>field.remove();
+      field.focus();
+      field.select();
+      return;
+    }
     const consoleBox=btn.closest('.local-console');
     if(consoleBox){
       const field=document.createElement('textarea');
@@ -2190,7 +2201,7 @@ APP_JS = r"""
       if(!e.repeat)demo.togglePlay();
       return;
     }
-    if (e.target.closest?.('.dev-controls button,.net-controls button,.local-console button,.git-settings button,#fileSwap') && (k === 'Enter' || k === ' ')) return;
+    if (e.target.closest?.('.copy-btn,.dev-controls button,.net-controls button,.local-console button,.git-settings button,#fileSwap') && (k === 'Enter' || k === ' ')) return;
     if (e.repeat && slides[cur].querySelector('.dev-frame')) return;
     if (lb.classList.contains('on')) {
       if (k === 'Escape' || k === 'Enter' || k === ' ') { e.preventDefault(); closeLightbox(); }

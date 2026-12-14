@@ -1,5 +1,6 @@
 """Week 01 walkthrough using the slide 7 player."""
 from html import escape
+import iris_demo
 from git_intro import label, rect, line, svg, NAVY, TEAL, MUTED
 
 CSS = """
@@ -258,8 +259,8 @@ def settings():
             '<div class="example"><strong>ถ้าใช้ git clone ล่ะ</strong>Git จะเลือกสาขาเริ่มต้นจากโปรเจกต์ต้นทาง<br>ซึ่งอาจใช้ชื่ออื่นได้</div></section></div>')
 
 VERIFY=[
-    (f'git config --global user.name "{AUTHOR_NAME}"','','ตั้งชื่อผู้เขียน','ใส่ชื่อที่ทีมรู้จักไว้ในเครื่องหมายคำพูด'),
-    (f'git config --global user.email "{AUTHOR_EMAIL}"','','ตั้งอีเมล','ใช้ที่อยู่ที่ต้องการให้ปรากฏในประวัติ'),
+    (f'git config --global user.name "{AUTHOR_NAME}"','','4   ตั้งชื่อผู้เขียน','ใส่ชื่อที่ทีมรู้จักไว้ในเครื่องหมายคำพูด'),
+    (f'git config --global user.email "{AUTHOR_EMAIL}"','','5   ตั้งอีเมล','ใช้ที่อยู่ที่ต้องการให้ปรากฏในประวัติ'),
     ('git config --global init.defaultBranch main','','2   ตั้งสาขาแรก','กำหนด main สำหรับ git init ครั้งต่อไป')]
 
 
@@ -288,12 +289,16 @@ def check_terminal():
     for cmd,result,title,hint in [
         (probe,'master','1   ตรวจชื่อสาขาเริ่มต้น','ดูค่าที่ git init จะใช้ใน devtools ก่อนตั้งค่า'),
         VERIFY[2],
-        (probe,'main','3   ตรวจอีกครั้ง','ตอนนี้ repo ใหม่จะเริ่มที่ main')]:
+        (probe,'main','3   ตรวจอีกครั้ง','ตอนนี้ repo ใหม่จะเริ่มที่ main'),
+        VERIFY[0], VERIFY[1],
+        ('git config --global --get user.name',AUTHOR_NAME,'6   ตรวจชื่อผู้เขียน','อ่านชื่อที่ตั้งไว้ด้วย --get'),
+        ('git config --global --get user.email',AUTHOR_EMAIL,'7   ตรวจอีเมล','ตรวจทั้งชื่อและอีเมลก่อนเริ่มงาน')]:
         reply=f'<span class="reply">{result}</span>\n' if result else ''
         # Keep the command, its output and the next prompt inside the ten-line viewport.
         previous='\n'.join(past[-7 if result else -8:])+'\n'
         frames.append(f'<div class="shell-title">{title}<span>{hint}</span></div>'
-            '<div class="shell-window"><div class="shell-bar"><span>Windows PowerShell</span><span>SSH  /  localhost:2222</span></div>'
+            '<div class="shell-window"><div class="shell-bar"><span>SSH  /  devtools  /  workspace</span>'
+            f'<button class="copy-btn" type="button" data-copy="{escape(cmd)}">คัดลอกคำสั่งขั้นนี้</button></div>'
             f'<div class="shell-screen" style="--chars:{len(cmd)};--time:{len(cmd)*85}ms">{previous}{prompt}'
             f'<span class="net-command typing">{cmd}</span><span class="caret key-caret"></span>'
             f'<span class="result">\n{reply}{prompt}<span class="caret"></span></span></div></div>')
@@ -310,12 +315,21 @@ STEPS={
     'S84':[
         ('ทำไมไม่ใช้ git branch','เราต้องการดูค่าเริ่มต้นสำหรับ repo ใหม่ ก่อนตั้งค่าใน devtools ชุดนี้ได้ master ถ้าเคยตั้งแล้วอาจเห็น main ทันที'),
         ('ทำไมไม่มีข้อความตอบกลับ','การตั้งค่าที่สำเร็จมักไม่แสดงผล ลองใช้คำสั่งเดิมตรวจซ้ำ'),
-        ('สาขาเดิมเปลี่ยนชื่อด้วยไหม','ไม่เปลี่ยน ค่า main ใช้ตอนเริ่ม repo ใหม่ด้วย git init')],
-    'LocalLaunch':[
-        ('จะเปิด JupyterLab ได้อย่างไร','เปิด Chrome พิมพ์ http://localhost:8885/lab แล้วกด Enter ตรวจว่า devtools กำลังทำงาน'),
-        ('ต้องเปิด workspace ทุกครั้งไหม','หากแถบซ้ายอยู่ใน /workspace อยู่แล้ว ให้เปิด git-local ได้เลย'),
-        ('ทำไมไม่ต้องพิมพ์ cd','การเปิดโฟลเดอร์ในแถบซ้ายระบุตำแหน่งไฟล์ใหม่ แต่ไม่เปลี่ยนตำแหน่ง Terminal ที่เปิดอยู่ก่อน'),
-        ('สร้างไฟล์แบบไหน','เลือก Python File หรือคลิกขวา New Python File จากนั้น Rename เป็น test.py')],
+        ('สาขาเดิมเปลี่ยนชื่อด้วยไหม','ไม่เปลี่ยน ค่า main ใช้ตอนเริ่ม repo ใหม่ด้วย git init'),
+        ('user.name ใช้ทำอะไร','เป็นชื่อผู้เขียนที่จะแสดงในประวัติ commit ใช้ชื่อสมมติในเดโม เมื่อทำจริงให้เปลี่ยนเป็นชื่อของตัวเอง'),
+        ('user.email ใช้อีเมลไหน','ใช้ที่อยู่ที่ต้องการให้ปรากฏใน commit เช่นอีเมล noreply ของ GitHub'),
+        ('ชื่อที่บันทึกตรงไหม','--get อ่านค่ากลับโดยไม่เปลี่ยนค่า ลองเทียบกับชื่อที่เพิ่งพิมพ์'),
+        ('ตั้งค่าครบหรือยัง','ตรวจว่ามี main ชื่อ และอีเมลครบแล้ว --global มีผลกับผู้ใช้ในคอนเทนเนอร์นี้ โดยแต่ละ repo อาจมีค่าของตัวเอง')],
+    'LocalInit':[
+        ('ตอนนี้อยู่ที่ไหน','cd /workspace เข้าโฟลเดอร์รวมงานใน devtools'),
+        ('mkdir ทำอะไร','สร้างโฟลเดอร์ git-local หากเคยสร้างแล้วให้ใช้ชื่อใหม่ตลอดแบบฝึก'),
+        ('ทำไมต้อง cd อีกครั้ง','การสร้างโฟลเดอร์ยังไม่เปลี่ยนตำแหน่ง ต้องเข้า git-local ก่อน'),
+        ('git init สร้างอะไร','สร้างโฟลเดอร์ซ่อน .git ภายใน git-local สำหรับเก็บประวัติในเครื่อง')],
+    'LocalStatus':[
+        ('ทำไมใช้ ls -la','-l ดูรายละเอียด -a รวมชื่อที่ขึ้นต้นด้วยจุด ในภาพยกเฉพาะบรรทัด .git'),
+        ('git status บอกอะไร','ดูชื่อสาขาและตรวจว่ายังไม่มี commit แรก'),
+        ('ก่อน commit แรกดูชื่อสาขาได้ไหม','ได้ด้วย git branch --show-current ส่วน git branch อย่างเดียวอาจยังไม่แสดงรายการ')],
+    'LocalLaunch':list(iris_demo.STEPS),
     'S81':[
         ('เปิด Docker Desktop แล้วเริ่มพิมพ์ Git ได้เลยไหม','เปิด Containers เพื่อดูรายการเครื่องฝึกของเรา ลองค้นหา devtools'),
         ('จะรู้ได้อย่างไรว่าเครื่องฝึกพร้อม','ดูจุดสีเขียวข้างชื่อ ถ้าเป็น Stopped ให้กด Start ถ้าไม่พบให้ล้างตัวกรองก่อนกลับไปตรวจ Week 01'),

@@ -190,7 +190,7 @@
     "id": "S84",
     "badge": "Week 02",
     "group": "02 · Week 02 เตรียมเครื่องมือและตั้งค่า Git",
-    "title": "ตรวจชื่อสาขาเริ่มต้นก่อนและหลังตั้งค่า main",
+    "title": "ตั้งสาขาเริ่มต้น ชื่อ และอีเมล แล้วตรวจค่าที่บันทึก",
     "scene_step": "",
     "images": [],
     "l_ref": "Week02 setup"
@@ -232,10 +232,24 @@
     "id": "LocalLaunch",
     "badge": "Week 02",
     "group": "02 · เริ่มใช้ Git ในเครื่อง",
-    "title": "เปิด Chrome แล้วสร้างไฟล์ในคอนเทนเนอร์ผ่าน JupyterLab",
+    "title": "สร้าง test.py ใน JupyterLab แล้วฝึกโมเดลด้วย scikit-learn",
     "scene_step": "",
     "images": [
-      "setup-address.png"
+      "setup-address.png",
+      "jupyter-iris/1.png",
+      "jupyter-iris/2.png",
+      "jupyter-iris/3.png",
+      "jupyter-iris/new.png",
+      "jupyter-iris/4.png",
+      "jupyter-iris/5.png",
+      "jupyter-iris/copy.png",
+      "jupyter-iris/7.png",
+      "jupyter-iris/8.png",
+      "jupyter-iris/launcher.png",
+      "jupyter-iris/9.png",
+      "jupyter-iris/run.png",
+      "jupyter-iris/10.png",
+      "jupyter-iris/11.png"
     ],
     "l_ref": "Week02 offline"
   },

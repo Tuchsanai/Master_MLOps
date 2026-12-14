@@ -1,13 +1,15 @@
 """Offline exercise preceding the first GitHub repository."""
 from html import escape
 import lab_setup
+import iris_demo
 from git_intro import label,rect,svg,TEAL,NAVY
 
-CSS = """
+CSS = iris_demo.CSS + """
 .local-demo{background:white;padding:28px 36px;display:grid;grid-template-columns:870px 1fr;grid-template-rows:120px 435px;gap:25px 32px}
 .local-console{background:#10233e;border-radius:16px;overflow:hidden;color:white;padding:22px 27px}
 .local-console header{display:flex;justify-content:space-between;align-items:center;color:#95f1de;font:600 24px var(--mono);padding-bottom:16px;border-bottom:1px solid #506780}
 .local-console pre{margin:20px 0 0;font:26px/1.46 var(--mono);white-space:pre-wrap}
+[data-id="LocalEditor"] .local-console pre{font-size:21px;line-height:1.56}
 .local-console .output{color:#ffd294}
 .local-console .prompt{color:#87eed9;user-select:none}
 .local-tree{background:#eff6f7;border-radius:16px;padding:24px}
@@ -21,6 +23,26 @@ CSS = """
 .local-take strong{display:block;color:#00786e;font-size:31px}
 """
 
+CSS += """
+.pair-demo .local-take{position:absolute;inset:16px 24px auto;font-size:25px;line-height:1.38}
+.pair-demo .local-take strong{font-size:29px}
+.pair-demo .local-console,.pair-demo .shell-window{position:absolute;top:130px;width:698px;height:426px;margin:0}
+.pair-demo .local-console{left:20px;padding:16px 22px}
+.pair-demo .local-console pre{font-size:22px;line-height:1.75;margin-top:12px}
+.pair-demo .local-console header{font-size:22px;padding-bottom:12px}
+.pair-demo .shell-window{right:20px;border:2px solid #00786e}
+.pair-demo .shell-title{height:65px;background:#006c63;color:#fff;font-size:22px;padding:0 18px}
+.pair-demo .shell-title span{font-size:21px;color:#fff}
+.pair-demo .shell-title .retry{color:#fff3a8}
+.pair-demo .shell-screen{font:22px/35px var(--mono);padding:16px 20px}
+.pair-demo .shell-screen .reply{color:#ffda91}
+.pair-demo .shell-screen input{width:29ch;font:inherit;color:white;border:none;border-bottom:2px solid #ffda91;background:transparent}
+.editing .pair-demo .net-controls button:not([data-net=practice],[data-net=reset]),
+.editing .pair-demo .shell-screen :is(.typing,.key-caret){display:none}
+.editing .pair-demo .shell-screen .result{animation:none;visibility:hidden}
+.editing .pair-demo .answered .result{visibility:visible}
+.editing .pair-demo .answered .typing{display:inline;animation:none}
+"""
 # Lines beginning with "$ " are shell input. Outputs are abbreviated for projection.
 CASES=[
  ('Init','เริ่มจากโฟลเดอร์ใหม่ในเครื่อง','/workspace',
@@ -37,11 +59,11 @@ CASES=[
   'ผลย่อ • d หน้าแถว .git หมายถึงโฟลเดอร์ • On branch main คือสาขาปัจจุบัน • No commits yet คือยังไม่มีรุ่นที่บันทึก',
   'ทำไมต้องมี -a','ls ปกติซ่อนชื่อที่ขึ้นต้นด้วยจุด ใช้ ls -la แล้วชี้ .git จากนั้นอ่าน git status ก่อนสร้างไฟล์ ลอง git branch ก่อน commit แรก รายการยังว่างอยู่'),
  ('Editor','วางโค้ดใน test.py แล้วบันทึกก่อนรัน','test.py',
-  ['from pathlib import Path','epochs = 5','log = Path("train.log")','log.write_text(f"epochs={epochs}\\n")','print(log.read_text().strip())'],
+  iris_demo.CODE.splitlines(),
   'เปิด workspace → git-local ในแถบไฟล์ด้านซ้ายของ JupyterLab',
-  'เมื่อเปิด test.py แล้ว ให้คัดลอกโค้ดด้านล่างไปวางในตัวแก้ไขของ JupyterLab โค้ดนี้จะเขียนจำนวนรอบฝึกลงในไฟล์เมื่อสั่งรัน',
+  'ใช้ Decision Tree เรียนรู้ชนิดดอกไม้จากข้อมูล Iris แล้วบันทึกความแม่นยำบนชุดฝึกลงใน train.log',
   'คัดลอกโค้ดไปวางใน test.py แล้วกด Ctrl+S • ตอนนี้ให้บันทึกไฟล์ก่อน ยังไม่ต้องรัน',
-  'กดบันทึกแล้วได้ไฟล์อะไร','ได้เพียง test.py โค้ดจำลองการบันทึกจำนวนรอบฝึกโมเดลจะเริ่มทำงานเมื่อสั่งรันเท่านั้น'),
+  'กดบันทึกแล้วได้ไฟล์อะไร','เมื่อบันทึกจะได้ test.py ส่วน train.log เกิดเมื่อรันสคริปต์ฝึกโมเดล'),
  ('Files','หลังบันทึก test.py มีอะไรเพิ่มใน git status','git-local',
   ['$ pwd','/workspace/git-local','$ git status','On branch main','Untracked files:','    .ipynb_checkpoints/','    test.py'],
   'กลับไปที่ Terminal เดิม ใช้ pwd ตรวจว่าอยู่ในโฟลเดอร์ไหน',
@@ -49,10 +71,10 @@ CASES=[
   'Untracked files คือรายการที่ Git ยังไม่ติดตาม • JupyterLab อาจสร้าง .ipynb_checkpoints/ เพื่อเก็บสำเนาไฟล์',
   'บันทึกไฟล์เท่ากับ commit แล้วหรือยัง','Ctrl+S เขียนไฟล์ลงเครื่องเท่านั้น ให้หา test.py ใต้ Untracked files'),
  ('Untracked','เมื่อรัน test.py ทำไม Git เห็นไฟล์ใหม่อีกไฟล์','git-local',
-  ['$ python test.py','epochs=5','$ git status','Untracked files:','    .ipynb_checkpoints/','    test.py','    train.log'],
-  'python test.py รันสคริปต์และเขียนจำนวนรอบฝึกลงใน train.log',
+  ['$ python test.py','train_accuracy=96.00%','$ git status','Untracked files:','    .ipynb_checkpoints/','    test.py','    train.log'],
+  'python test.py รันสคริปต์และเขียนความแม่นยำบนชุดฝึกลงใน train.log',
   'ลองดู git status อีกครั้ง ตอนนี้มีทั้งโค้ดและผลการรัน ถ้าอยากเก็บเฉพาะโค้ดในประวัติทีม เราจะข้ามไฟล์ผลลัพธ์ได้อย่างไร',
-  'ผลลัพธ์ย่อ • เปิด train.log ใน JupyterLab จะเห็นข้อความ epochs=5 • ตัวอย่างนี้จำลองการเขียน log',
+  'ผลลัพธ์ย่อ • เปิด train.log ใน JupyterLab จะเห็นข้อความ train_accuracy=96.00% • ค่านี้วัดจากชุดฝึก ยังไม่ได้วัดกับข้อมูลใหม่',
   'ไฟล์ไหนต้องส่งให้ทีม','เก็บโค้ดที่ใช้ซ้ำได้ ส่วนผลการรันของแต่ละเครื่องให้ลองข้ามด้วย .gitignore'),
  ('Ignore','ให้ Git ข้าม train.log ด้วยไฟล์ .gitignore','.gitignore',
   ['train.log','.ipynb_checkpoints/'],
@@ -73,7 +95,7 @@ CASES=[
   'ผลลัพธ์ย่อ • No commits yet ยังอยู่ เพราะเพิ่งเลือกไฟล์ ยังไม่ได้บันทึกเป็นรุ่น',
   'ไฟล์ต้นฉบับถูกย้ายหรือไม่','ไฟล์ยังอยู่ที่เดิม Git จดเนื้อหาตอนสั่ง add ไว้สำหรับ commit ถัดไป'),
  ('Commit','บันทึกรุ่นแรกในเครื่องโดยไม่ต้องต่ออินเทอร์เน็ต','git-local',
-  ['$ git commit -m "Log training epochs"',' 2 files changed, 7 insertions(+)','$ git status','On branch main','nothing to commit, working tree clean'],
+  ['$ git commit -m "Log Iris training accuracy"',' 2 files changed, 11 insertions(+)','$ git status','On branch main','nothing to commit, working tree clean'],
   'git commit บันทึกสิ่งที่เลือกไว้เป็นหนึ่งรุ่น ส่วน -m ระบุข้อความอธิบาย',
   'รุ่นแรกมี test.py และ .gitignore ส่วน train.log ยังอยู่ในเครื่องเท่านั้น ขณะนี้ยังไม่มีการส่งงานขึ้น GitHub',
   'ผลลัพธ์ย่อ • ตรวจชื่อและอีเมลจากหน้า 15 ก่อนสร้าง commit แรก',
@@ -89,10 +111,10 @@ CASES=[
 def stage(index,folder,lines):
     editor=folder in ('test.py','.gitignore')
     if editor:
-        create='Python File' if folder=='test.py' else 'New File'
+        create='New Python File' if folder=='test.py' else 'New File'
         text='\n'.join(lines)
         return (f'<div class="local-console"><header>JupyterLab · {folder}<button class="copy-btn" data-copy="{escape(text)}" type="button">คัดลอกเนื้อหา</button></header><pre>{escape(text)}</pre></div>'
-                f'<div class="local-tree"><h3>workspace / git-local</h3><div class="local-entry">1　{create}</div><div class="local-entry">2　Rename → {folder}</div><div class="local-entry">3　เปิดไฟล์แล้ววางข้อความ</div><div class="local-entry">4　Ctrl + S</div></div>')
+                f'<div class="local-tree"><h3>workspace / git-local</h3><div class="local-entry">1　{create}</div><div class="local-entry">2　ตั้งชื่อ {folder}</div><div class="local-entry">3　เปิดไฟล์แล้ววางข้อความ</div><div class="local-entry">4　Ctrl + S</div></div>')
     commands=' && '.join(row[2:] for row in lines if row.startswith('$ '))
     code='\n'.join('<span class="prompt">$ </span>'+escape(row[2:]) if row.startswith('$ ') else
                    '<span class="output">'+escape(row)+'</span>' for row in lines)
@@ -111,13 +133,41 @@ def stage(index,folder,lines):
             f'<button class="copy-btn" data-copy="{escape(commands)}" type="button">คัดลอกคำสั่ง</button></header>'
             f'<pre>{code}</pre></div><div class="local-tree"><h3>git-local/</h3>{tree}</div>')
 
+def paired_terminal(index,folder,lines,lesson,explain):
+    # The two panels derive their commands and sample output from the same list.
+    chunks=[]
+    for row in lines:
+        if row.startswith('$ '):
+            chunks.append((row[2:],[]))
+        else:
+            chunks[-1][1].append(row)
+    frames=[]
+    history=''
+    path='~' if index==0 else 'git-local'
+    hints=['เข้าโฟลเดอร์รวมงาน','สร้างโฟลเดอร์ใหม่','เข้าโฟลเดอร์งาน','สร้างที่เก็บประวัติ'] if index==0 else ['ดูรายการที่ซ่อนอยู่','อ่านสถานะของงาน','ดูชื่อสาขาปัจจุบัน']
+    for (cmd,output),hint in zip(chunks,hints,strict=True):
+        prompt=f'<i>{path}</i> $ '
+        if cmd.startswith('cd '):
+            path=cmd[3:]
+        reply=''.join(f'<span class="reply">{escape(line)}</span>\n' for line in output)
+        frames.append('<div class="shell-window"><div class="shell-title">devtools<span>'+hint+'</span></div>'
+                      f'<div class="shell-screen" style="--chars:{len(cmd)};--time:{len(cmd)*88}ms">{history}{prompt}'
+                      f'<span class="net-command typing">{escape(cmd)}</span><span class="caret key-caret"></span>'
+                      f'<span class="result">\n{reply}<i>{path}</i> $ <span class="caret"></span></span></div></div>')
+        history+=prompt+escape(cmd)+'\n'+reply
+    reference=stage(index,folder,lines).split('<div class="local-tree">')[0]
+    header=f'<div class="local-take"><strong>{lesson}</strong>{explain}</div>'
+    demo=lab_setup.player(frames,practice=True,delay=3950)
+    return demo.replace('network-demo setup">','network-demo setup pair-demo">'+header+reference)
+
+
 def comparison():
     body='<image data-asset="firstBranch" x="136" y="54" width="1184" height="362" preserveAspectRatio="xMidYMid meet"/>'
     for x,color,name,desc in [(436,'#ad490f','master','ยังไม่ได้ตั้ง init.defaultBranch'),(1020,TEAL,'main','ตั้ง init.defaultBranch เป็น main แล้ว')]:
         body+=label(x,52,desc,29,NAVY)+rect(x-214,417,428,67,color)+label(x,463,'On branch '+name,31,'white')
-    body+=label(728,548,'git init สร้างที่เก็บประวัติใหม่ ส่วน git status บอกว่าอยู่สาขาไหน',30,NAVY)
-    body+=label(728,603,'git config --global init.defaultBranch main มีผลกับงานที่สร้างใหม่ สาขาเดิมยังใช้ชื่อเดิม',27,TEAL)
-    return '<div class="scene-stage">'+svg(body)+'</div>'
+    body+=label(728,543,'ตรวจชื่อที่จะใช้เมื่อสร้าง repo ใหม่ได้ก่อนสั่ง git init  •  สาขาที่มีอยู่แล้วจะยังใช้ชื่อเดิม',28,NAVY)
+    return ('<div class="scene-stage">'+svg(body)+'<div class="branch-probe"><code>git var GIT_DEFAULT_BRANCH</code>'
+            '<button class="copy-btn" type="button" data-copy="git var GIT_DEFAULT_BRANCH">คัดลอกคำสั่ง</button></div></div>')
 
 def branch_setup(out,content,group,reg):
     reg.register('firstBranch','git-first-branch.png',max_width=1800,is_ai=True)
@@ -129,23 +179,9 @@ def branch_setup(out,content,group,reg):
 def add_pages(out,content,group,reg):
     for i,(key,title,folder,lines,lesson,explain,cap,*_) in enumerate(CASES):
         if key=='Editor':
-            start=lab_setup.jupyter(0).replace('เปิดเว็บในเครื่องเรา','เปิด Google Chrome').replace('เปิด Terminal ผ่านเว็บ','เปิด JupyterLab')
-            folder_frame=lab_setup.jupyter(1).replace('เปิด Terminal ผ่านเว็บ','ดูแถบไฟล์ด้านซ้าย').replace('เลื่อนลงจนเห็น workspace','ถ้าอยู่ใน /workspace แล้ว ข้ามได้')
-            frames=[start,folder_frame]
-            for last in (False,True):
-                body=rect(24,16,1408,84,NAVY)+label(728,72,'JupyterLab     /     workspace     /     git-local',36,'white')
-                body+=rect(25,120,430,425,'#eff6f7')+label(240,184,'File Browser',32,NAVY)
-                body+=label(240,260,'/ workspace /',30,TEAL)+rect(52,302,376,70,TEAL)+label(240,349,'git-local',32,'white')
-                if not last:
-                    body+=label(935,245,'ดับเบิลคลิก git-local',45,NAVY)+label(935,335,'เปิดโฟลเดอร์ที่สร้างด้วย git init',32,TEAL)+label(935,413,'กด + เพื่อเปิด Launcher',32,NAVY)
-                else:
-                    body+=label(240,440,'untitled.py',29,NAVY)+label(930,186,'Launcher    /    Other',32,NAVY)
-                    body+=rect(716,225,428,86,'#fff0db')+label(930,281,'Python File',36,'#90420e')
-                    body+=label(930,395,'คลิกขวาที่ untitled.py เลือก Rename',32,NAVY)+label(930,472,'ตั้งชื่อ test.py แล้วกด Enter',34,TEAL)
-                frames.append(svg(body))
-            out.append(content('LocalLaunch',group,'Week 02',group,'เปิด Chrome แล้วสร้างไฟล์ในคอนเทนเนอร์ผ่าน JupyterLab',lab_setup.player(frames,delay=4200),
-                'เดโมจำลอง • http://localhost:8885/lab • Space หยุดหรือเล่นต่อ • ↑ ↓ ทีละขั้น • เปิด test.py แล้วไปหน้าถัดไป',
-                no_zoom=True,images=['setup-address.png'],l_ref='Week02 offline'))
+            out.append(content('LocalLaunch',group,'Week 02',group,'สร้าง test.py ใน JupyterLab แล้วฝึกโมเดลด้วย scikit-learn',iris_demo.player(lab_setup,reg),
+                'ภาพหน้าจอจริง • Space หยุดหรือเล่นต่อ • ↑ ↓ ทีละขั้น • คัดลอกโค้ดได้ที่ปุ่มด้านล่าง • หน้าถัดไปลองทำเองทีละขั้น',
+                no_zoom=True,images=['setup-address.png',*iris_demo.FILES],l_ref='Week02 offline'))
         if key=='Add':
             reg.register('gitFlow','git-local-flow.png',max_width=1540,is_ai=True)
             reg.mark_used('gitFlow')
@@ -157,6 +193,10 @@ def add_pages(out,content,group,reg):
                 no_zoom=True,images=['git-local-flow.png'],l_ref='Week02 offline'))
         body=('<div class="scene-stage local-demo">'+stage(i,folder,lines)
               +f'<div class="local-take"><strong>{lesson}</strong>{explain}</div></div>')
+        if key in ('Init','Status'):
+            body=paired_terminal(i,folder,lines,lesson,explain)
+            cap=('Terminal จำลอง • ถ้ามี git-local อยู่แล้ว ให้ใช้ชื่อใหม่ • ↑ ↓ ทีละขั้น • ฝึกพิมพ์เองทางขวา' if key=='Init' else
+                 'ผลย่อ • d หน้า .git หมายถึงโฟลเดอร์ • On branch main คือสาขาปัจจุบัน • No commits yet คือยังไม่มีรุ่นที่บันทึก')
         out.append(content('Local'+key,group,'Week 02',group,title,body,cap,no_zoom=True,
             lab_link=('00_LAB1/README.md#offline','ฝึกในเครื่อง'),l_ref='Week02 offline'))
 

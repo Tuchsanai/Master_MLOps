@@ -267,6 +267,7 @@ JS=r"""
      if(auto&&(at<last||typing()))play();
      else controls();
    }
+   stage.pauseForCopy=pause;
    stage.stepFrame=delta=>show(at+delta);
    stage.togglePlay=()=>timer===null?play():pause();
    btn('play').onclick=stage.togglePlay;
@@ -320,7 +321,7 @@ JS=r"""
        const nextCommand=frames.findIndex((f,i)=>i>at&&f.querySelector('.typing'));
        if(nextCommand===-1){
          frame.classList.add('answered');
-         hint.textContent=slide.dataset.id==='Gmain'?'ครบแล้ว • main ชี้ไปที่ C2':'ครบแล้ว • ตรวจชื่อ อีเมล และ main';
+         hint.textContent=stage.classList.contains('pair-demo')?'ครบแล้ว • ตรวจผลทางขวา':slide.dataset.id==='Gmain'?'ครบแล้ว • main ชี้ไปที่ C2':'ครบแล้ว • ตรวจชื่อ อีเมล และ main';
          practice.focus({preventScroll:true});
        }else{
          show(nextCommand);

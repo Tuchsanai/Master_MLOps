@@ -444,7 +444,11 @@ function checkDeliverLinks(deliverDir) {
   for (const cmd of [
     'git var GIT_DEFAULT_BRANCH',
     'git config --global init.defaultBranch main',
-    'git var GIT_DEFAULT_BRANCH'
+    'git var GIT_DEFAULT_BRANCH',
+    'git config --global user.name "Somchai Student"',
+    'git config --global user.email "student@example.com"',
+    'git config --global --get user.name',
+    'git config --global --get user.email'
   ]) {
     const input = exercise.locator('input');
     await input.fill(cmd);
