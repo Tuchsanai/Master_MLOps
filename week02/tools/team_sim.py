@@ -220,7 +220,7 @@ JS=r"""
    const slide=stage.closest('.slide');
    // Allow more reading time for two-version transfers, feature code and integration.
    const focusSteps=new Set([2,3,5,8,10,11,12,13,15]);
-   const duration=n=>Number(stage.dataset.delay)||(focusSteps.has(n+1)?2000:1500);
+   const duration=n=>Number(frames[n].dataset.ms)||(focusSteps.has(n+1)?2000:1500);
    let at=0, timer=null, due=0, remaining=duration(0), active=false;
    function controls(){
      btn('back').disabled=at===0;

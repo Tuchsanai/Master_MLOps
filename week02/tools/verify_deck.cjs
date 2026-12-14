@@ -442,6 +442,10 @@ function checkDeliverLinks(deliverDir) {
   const exercise = page.locator('[data-id="S84"]');
   await exercise.locator('[data-net="practice"]').click();
   for (const cmd of [
+    'ssh root@localhost -p 2222',
+    'cd /workspace',
+    'pwd',
+    'git --version',
     'git config --global user.name "Somchai Student"',
     'git config --global user.email "student@example.com"',
     'git config --global init.defaultBranch main',

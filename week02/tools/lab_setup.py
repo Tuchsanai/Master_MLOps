@@ -199,13 +199,13 @@ def preview(ssh):
             body+=left(375,y+56+j*54,cmd or info,32 if cmd else 28,'white' if cmd else '#ffcc79')
     return '<div class="scene-stage">'+svg('<g transform="translate(0,40)">'+body+'</g>')+'</div>'
 
-def player(frames,practice=False,delay=3500):
-    body=''.join(f'<div class="net-frame" data-index-case="{i}"{"" if i==0 else " hidden"}>{f}</div>' for i,f in enumerate(frames))
+def player(frames,practice=False,delay=3500,lead_in=0):
+    body=''.join(f'<div class="net-frame" data-index-case="{i}" data-ms="{3500 if i<lead_in else delay}"{"" if i==0 else " hidden"}>{f}</div>' for i,f in enumerate(frames))
     buttons=''.join(f'<button type="button" data-net="{k}">{s}</button>' for k,s in
                     [('reset','เริ่มใหม่'),('play','หยุดชั่วคราว'),('back','↑ ย้อนขั้น'),('next','↓ ขั้นถัดไป')])
     if practice:
         buttons+='<button type="button" data-net="practice">ฝึกพิมพ์เอง</button>'
-    return (f'<div class="scene-stage devcases network-demo setup" data-delay="{delay}">'+body+
+    return ('<div class="scene-stage devcases network-demo setup">'+body+
             '<div class="net-controls">'+buttons+'<span class="net-count" aria-live="polite"></span></div></div>')
 
 def setup(out,reg,content,group):
@@ -284,18 +284,24 @@ CSS+="""
 
 def check_terminal():
     prompt='<i>root@devtools</i>:<b>/workspace</b># '
-    frames=[]
-    past=[]
+    frames=[shell(i) for i in range(-len(SSH),len(CHECKS))]
+    lead_in=len(frames)
+    past=[PS+SSH[0][0], PASSWORD, '<i>root@devtools</i>:<b>~</b># '+CHECKS[0][0]]
+    for command,_,_,result in CHECKS[1:]:
+        past.extend([prompt+command,result])
     for cmd,result,title,hint in VERIFY:
         reply=f'<span class="reply">{result}</span>\n' if result else ''
-        previous=''.join(past)
+        # Keep the command, its output and the next prompt inside the ten-line viewport.
+        previous='\n'.join(past[-7 if result else -8:])+'\n'
         frames.append(f'<div class="shell-title">{title}<span>{hint}</span></div>'
-            '<div class="shell-window"><div class="shell-bar"><span>devtools  /  bash</span><span>Git setup</span></div>'
+            '<div class="shell-window"><div class="shell-bar"><span>Windows PowerShell</span><span>SSH  /  localhost:2222</span></div>'
             f'<div class="shell-screen" style="--chars:{len(cmd)};--time:{len(cmd)*85}ms">{previous}{prompt}'
             f'<span class="net-command typing">{cmd}</span><span class="caret key-caret"></span>'
             f'<span class="result">\n{reply}{prompt}<span class="caret"></span></span></div></div>')
-        past.append(prompt+cmd+'\n'+reply)
-    return player(frames,practice=True,delay=6400)
+        past.append(prompt+cmd)
+        if result:
+            past.append(reply.rstrip('\n'))
+    return player(frames,practice=True,delay=6400,lead_in=lead_in)
 
 CHECK_NOTES=[
     ('ทำไมต้อง cd อีกครั้งเมื่อเปิดอีกหน้าต่าง','แต่ละเชลล์มีโฟลเดอร์ปัจจุบันของตัวเอง ให้ทุกคนทำงานใน /workspace จะได้หาไฟล์เจอง่าย'),
@@ -324,6 +330,7 @@ STEPS={
         ('จะพิมพ์คำสั่งเชลล์ที่ไหน','ในหมวด Other ให้คลิก Terminal สังเกตว่าไอคอนอยู่คนละหมวดกับ Notebook และ Console'),
         ('ดูตรงไหนว่าเข้าเครื่องฝึกแล้ว','ชี้ root@devtools ที่ต้นบรรทัด ตำแหน่งเริ่มต้นขึ้นกับการตั้งค่า ในตัวอย่าง Week 01 เปิดที่ /workspace แล้ว')]+CHECK_NOTES[1:]}
 
+STEPS['S84']=STEPS['Gpath']+STEPS['S84']
 STEPS['Gmain']=STEPS['Gpath']+[
     ('ทำไมต้องเข้า git-practice ก่อน','/workspace เป็นโฟลเดอร์รวมงาน ให้เข้า repo เดิมที่มี C1 และ C2 โดยไม่ต้อง git init ซ้ำ'),
     ('ดาวหน้าชื่อ main บอกอะไร','git branch แสดงสาขาในเครื่อง ดาวระบุสาขาที่ใช้อยู่ ในตัวอย่างนี้ HEAD อยู่บน main และ main ชี้ไปที่ C2'),

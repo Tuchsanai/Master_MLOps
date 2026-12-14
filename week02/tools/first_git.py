@@ -68,9 +68,9 @@ def sequence(slides,reg,content,split):
             ('ตั้งค่า Git','ก่อนเริ่มงาน','ใครเป็นผู้เขียน commit','สาขาแรกของโปรเจกต์จะชื่ออะไร'))
     page('name','ตั้งค่า Git ด้วย --global สำหรับผู้ใช้คนนี้',lab_setup.settings(),
          'กดคัดลอกทีละคำสั่ง แล้ววางใน Terminal ของ devtools • แก้ชื่อและอีเมลตัวอย่างก่อนกด Enter • กด → ดูเดโมรวม')
-    out.append(content('S84',current,'Week 02',current,'ลองตั้งชื่อ อีเมล และสาขาเริ่มต้น แล้วอ่านค่ากลับ',
+    out.append(content('S84',current,'Week 02',current,'จาก PowerShell เข้า devtools แล้วตั้งค่า Git',
         lab_setup.check_terminal(),
-        'Terminal จำลอง • กด “ฝึกพิมพ์เอง” แล้วพิมพ์คำสั่งตามตัวอย่าง กด Enter ดูผล • กด Esc กลับไปดูเดโม',
+        'Terminal จำลอง • ฝึกพิมพ์ตั้งแต่ SSH โดยข้ามรหัสผ่าน • กด Enter หลังแต่ละคำสั่ง • กด Esc กลับไปดูเดโม',
         no_zoom=True,l_ref='Week02 setup'))
     pair('email','ชื่อในประวัติงานกับสิทธิ์บน GitHub ต่างกันอย่างไร','เมื่อตั้งชื่อและอีเมลแล้ว เราเข้า repo ส่วนตัวได้เลยไหม',
          ('ใครเขียนงาน','Git ใช้ user.name และ user.email ระบุผู้เขียนใน commit ผู้ที่อ่านประวัติจะเห็นอีเมลนี้ด้วย'),

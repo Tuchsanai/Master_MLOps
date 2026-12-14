@@ -178,7 +178,7 @@
     "id": "S84",
     "badge": "Week 02",
     "group": "02 · Week 02 เตรียมเครื่องมือและตั้งค่า Git",
-    "title": "ลองตั้งชื่อ อีเมล และสาขาเริ่มต้น แล้วอ่านค่ากลับ",
+    "title": "จาก PowerShell เข้า devtools แล้วตั้งค่า Git",
     "scene_step": "",
     "images": [],
     "l_ref": "Week02 setup"
