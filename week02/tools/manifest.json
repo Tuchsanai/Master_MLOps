@@ -258,7 +258,7 @@
     "id": "TrackOne",
     "badge": "Week 02",
     "group": "02 · เริ่มใช้ Git ในเครื่อง",
-    "title": "สร้างไฟล์ทั้งสามใน git-local ด้วย echo ชุดเดียว",
+    "title": "echo แสดงข้อความ แล้วเขียนลงไฟล์ได้อย่างไร",
     "scene_step": "",
     "images": [
       "git-local-stations.png"
@@ -270,7 +270,7 @@
     "id": "TrackThree",
     "badge": "Week 02",
     "group": "02 · เริ่มใช้ Git ในเครื่อง",
-    "title": "ทำไมทั้งสามไฟล์จึงอยู่ในกลุ่ม Untracked files",
+    "title": "สร้างไฟล์ทั้งสามใน git-local ด้วย echo ชุดเดียว",
     "scene_step": "",
     "images": [
       "git-local-stations.png"

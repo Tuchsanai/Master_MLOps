@@ -28,7 +28,7 @@ from assets_loader import (
     verify_final_html_i6,
 )
 import presenter
-import first_git, git_basics, git_motion, dev_cases
+import first_git, git_sequence, git_basics, git_motion, dev_cases
 from styles import BASE_CSS, APP_JS
 from scenes_fb import (
     render_stage_badges,
@@ -1338,6 +1338,7 @@ def main():
 {img_js_map}
 {APP_JS}
 {git_motion.JS}
+{git_sequence.JS}
 {dev_cases.JS}
 const teacherNotes={presenter.data(slides)};
 {presenter.JS}

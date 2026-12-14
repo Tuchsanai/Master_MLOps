@@ -173,6 +173,17 @@ git branch --show-current
 ```bash
 git init
 git status
+```
+
+ลองใช้ `echo` เพื่อแสดงข้อความบนจอ
+
+```bash
+echo 'Iris'
+```
+
+เครื่องหมาย `>` ให้เชลล์เขียนข้อความลงไฟล์ โดยสร้างไฟล์ใหม่หรือเขียนทับไฟล์เดิม ส่วน `>>` ใช้เขียนต่อท้าย คัดลอกคำสั่งทั้งสามบรรทัดไปวางพร้อมกัน แล้วตรวจรายชื่อไฟล์ด้วย `git status`
+
+```bash
 echo 'print("Iris")' > train.py
 echo 'SEED = 42' > config.py
 echo '# Iris' > README.md

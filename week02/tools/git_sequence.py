@@ -12,12 +12,12 @@ STEPS=[
  ('Start','หลัง git init ตรวจว่าอยู่บน main และยังไม่มี commit',['git init'],
   'ภาพนี้แสดงการเริ่มครั้งแรกใน git-local ว่าง ถ้าทำ git init ในหน้า 21 แล้ว ให้เริ่มที่ git status',
   'ทั้งสามส่วนอยู่ที่ไหน','ทั้งหมดอยู่ในเครื่องเดียวกัน ฝั่งซ้ายคือโฟลเดอร์ที่เราแก้ไฟล์ ตรงกลางคือเนื้อหาที่จะใช้สร้างรุ่นถัดไป ด้านขวาคือประวัติที่บันทึกแล้วใน .git ตัวอย่างนี้เริ่มจาก repo ว่างบน main'),
- ('One','สร้างไฟล์ทั้งสามใน git-local ด้วย echo ชุดเดียว',['echo \'print("Iris")\' > train.py\necho \'SEED = 42\' > config.py\necho \'# Iris\' > README.md'],
+ ('One','echo แสดงข้อความ แล้วเขียนลงไฟล์ได้อย่างไร',["echo 'Iris'"],
+  'ลองพิมพ์ echo ก่อน ยังไม่ต้องสร้างไฟล์ • เมื่อใช้ > หรือ >> เชลล์จะส่งข้อความลงไฟล์แทนการแสดงบนจอ',
+  'ทำไมใช้ > แล้วหน้าจอจึงเงียบ','echo ส่งข้อความออกมาพร้อมขึ้นบรรทัดใหม่ เชลล์ใช้ > สร้างไฟล์หรือเขียนทับเนื้อหาเดิม ส่วน >> สร้างไฟล์ถ้ายังไม่มีหรือเขียนต่อท้ายถ้ามีแล้ว ตัวอย่างด้านบนให้อ่านจากซ้ายไปขวา ยังไม่ต้องสร้าง note.txt'),
+ ('Three','สร้างไฟล์ทั้งสามใน git-local ด้วย echo ชุดเดียว',['echo \'print("Iris")\' > train.py\necho \'SEED = 42\' > config.py\necho \'# Iris\' > README.md'],
   'คัดลอกทั้งสามบรรทัดไปวางใน Terminal ครั้งเดียว • ใช้ในโฟลเดอร์ฝึกที่ว่าง เพราะ > เขียนทับไฟล์ชื่อเดิม',
   'ทำไมมีสามบรรทัด','echo แต่ละบรรทัดเขียนข้อความลงไฟล์หนึ่งไฟล์ บรรทัดแรกสร้างสคริปต์ บรรทัดถัดไปสร้างไฟล์ตั้งค่าและคำอธิบายโครงการ เมื่อทำสำเร็จ echo จะไม่แสดงข้อความ เพราะส่งผลไปที่ไฟล์แล้ว ให้ตรวจรายชื่อด้วย git status'),
- ('Three','ทำไมทั้งสามไฟล์จึงอยู่ในกลุ่ม Untracked files',[],
-  'ไฟล์อยู่ใน Working Directory แล้ว แต่ Git ยังไม่ได้ติดตามไฟล์เหล่านี้ • ถ้าต้องการบันทึกแค่ train.py จะเลือกอย่างไร',
-  'ไฟล์ใดพร้อมเข้า commit แรกแล้วบ้าง','ยังไม่มีไฟล์ที่เลือกไว้ ลองชี้ชื่อทั้งสามในผล git status แล้วเทียบกับ Staging Area ที่ยังว่าง จากนั้นให้ทายว่า git add train.py จะเปลี่ยนสถานะของอีกสองไฟล์หรือไม่'),
  ('Select','git add train.py เลือกไฟล์เดียวเพื่อเตรียมบันทึก',['git add train.py'],
   'git add เก็บเนื้อหา ณ เวลาที่เลือกไว้ใน Staging Area • ถ้าแก้อีกครั้ง ให้ add ใหม่เพื่อรวมส่วนที่เพิ่งแก้',
   'ไฟล์ถูกย้ายออกจากโฟลเดอร์หรือไม่','ไฟล์ต้นฉบับยังอยู่ที่เดิม Git จดเนื้อหาตอนที่สั่ง add ตอนนี้ train.py พร้อมบันทึก ส่วน README.md และ config.py ยังไม่ถูกติดตาม'),
@@ -79,13 +79,36 @@ CSS="""
 .trackgit .tg-node span{position:absolute;left:calc(50% + 52px);top:24px;background:#dbf5eb;color:#005f56;border-radius:9px;padding:6px 9px;font:700 19px var(--mono)}
 .trackgit .tg-label{color:#b3cce4;font:600 21px var(--font);margin:0 0 6px}
 .trackgit .tg-console .copy-btn{flex:none}
-.trackgit .tg-output{display:flex;flex-direction:column;justify-content:center;gap:5px}
-.trackgit .tg-result small{display:block;color:#91ebdc;font:600 18px/22px var(--mono)}
-.trackgit .tg-result pre{border:0;background:none;margin:0;padding:0;color:white;font:20px/23px var(--mono);white-space:pre-wrap;overflow:visible}
-.trackgit .tg-result+.tg-result{border-top:1px solid #42617c;padding-top:3px}
-.trackgit .tg-output:has(.tg-result:nth-child(4)) .tg-result{display:grid;grid-template-columns:225px 1fr}
-.trackgit .tg-output:has(.tg-result:nth-child(4)) pre{font:19px/23px var(--mono)}
-
+.trackgit .tg-top button{font:600 20px var(--font);cursor:pointer;background:white;color:#006b61;border:1px solid #09786c;border-radius:9px;padding:1px 15px}
+.trackgit .tg-top button[aria-pressed=true]{background:#006b61;color:white}
+.trackgit .tg-terminal{padding:10px 14px;display:flex;flex-direction:column;justify-content:center;align-items:stretch}
+.trackgit .tg-terminal :is(pre,small){display:block;background:none;margin:0;padding:0;color:white;font:20px/23px var(--mono);white-space:pre-wrap;border:none;overflow:visible}
+.trackgit .tg-terminal small{min-height:1.16em;color:#94f5df;font-weight:600}
+.trackgit:is(.tg-step-2,.tg-step-3,.tg-step-4) .tg-terminal :is(pre,small){font-size:18px;line-height:21px}
+.trackgit .tg-terminal .tg-red{color:#ff8787}
+.trackgit .tg-terminal .tg-green{color:#70ed97}
+.trackgit .tg-terminal .typing-now:after{content:"▎";color:#94f5df}
+.trackgit .tg-board.tg-add{position:relative;grid-template-columns:1fr 1fr 1fr;column-gap:0}
+.trackgit .tg-add .tg-part:first-of-type{margin-right:89px}
+.trackgit .tg-add .tg-part:nth-of-type(2){margin-left:115px;margin-right:24px}
+.trackgit .tg-add .tg-head img{width:57px;height:57px}
+.trackgit .tg-add .tg-head b{font-size:24px}
+.trackgit .tg-add .tg-head span{font-size:19px}
+.trackgit .tg-add .tg-arrow{right:-206px;width:176px;font-size:0}
+.trackgit .tg-add .tg-arrow:before{content:'';position:absolute;top:19px;left:0;width:170px;height:5px;background:#a64b0a}
+.trackgit .tg-add .tg-arrow:after{content:'';position:absolute;right:-9px;top:10px;border:12px solid transparent;border-left:18px solid #a64b0a}
+.trackgit .tg-action{position:absolute;left:calc(33.333% - 87px);top:38px;width:200px;text-align:center;color:#9f4200;font:700 20px var(--mono)}
+.trackgit .tg-echo{gap:24px;grid-template-columns:repeat(3,1fr)}
+.trackgit .tg-echo>div{padding:15px 22px;background:#ecf4fc;border-radius:12px}
+.trackgit .tg-echo>div:nth-child(2){background:#fff1db}
+.trackgit .tg-echo>div:last-child{background:#def6ee}
+.trackgit .tg-echo code,.trackgit .tg-echo pre{display:block;font:600 23px/1.4 var(--mono);margin:10px 0;padding:0;background:none;color:#122a47}
+.trackgit .tg-echo pre{padding:8px 15px;background:#fff;border-radius:9px}
+.trackgit .tg-echo pre:first-line{color:#006c63}
+.trackgit .tg-echo>div:first-child pre{color:white;background:#102642}
+.trackgit .tg-echo>div:first-child pre:first-line{color:#94f5df}
+.trackgit.tg-full *{animation:none}
+.trackgit .tg-board [hidden]{display:none!important}
 @media(prefers-reduced-motion:no-preference){
 .active .tg-arrow{animation:tgReveal .65s ease-out both}
 .active .tg-new{animation:tgReveal .5s .48s ease-out both}
@@ -99,6 +122,16 @@ def command(s):
     return f'<div class="tg-line"><code>{prefix}{s}</code><button class="copy-btn" type="button" data-copy="{s}">คัดลอก</button></div>'
 
 def board(n):
+    if n==1:
+        return """<div class="tg-board tg-echo">
+        <div><b>1　แสดงบนจอ</b><code>echo 'Iris'</code><pre>$ echo 'Iris'
+Iris</pre></div>
+        <div><b>2　สร้างหรือเขียนทับ</b><code>echo 'Iris' &gt; note.txt</code><pre>note.txt
+Iris</pre></div>
+        <div><b>3　เพิ่มบรรทัดต่อท้าย</b><code>echo 'Rose' &gt;&gt; note.txt</code><pre>note.txt
+Iris
+Rose</pre></div></div>"""
+
     if n==8:
         nodes=[]
         for i,(h,msg,parent) in enumerate([(H1,M1,'ไม่มี'),(H2,M2,H1),(H3,M3,H2)],1):
@@ -128,7 +161,7 @@ def board(n):
                     tag='<small>'+('เลือกแล้ว' if i in staged else 'บันทึกแล้ว' if i in saved else 'ไฟล์ใหม่')+'</small>'
                 move=j==0 and i in staged
                 arrow='<span class="tg-arrow">→</span>' if move else ''
-                fresh=(j==1 or (j==0 and n==1))
+                fresh=(j==1 or (j==0 and n==2))
                 if j==2 and ((n==4 and i==0) or (n==6 and i>0) or (n==7 and i==2)):
                     arrow='<span class="tg-arrow commit" style="right:auto;left:-80px">→</span>'
                     fresh=True
@@ -136,17 +169,20 @@ def board(n):
         if j==2 and saved:
             rows+=f'<div class="tg-id">{H1+" · "+M1 if n==4 or n==5 else H2+" · "+M2 if n==6 else H3+" · "+M3}</div>'
         parts.append(f'<div class="tg-part">{head}{rows}</div>')
+    if staged:
+        label='git add train.py' if n==3 else 'git add .'
+        return f'<div class="tg-board tg-add"><code class="tg-action">{label}</code>{"".join(parts)}</div>'
     return '<div class="tg-board">'+''.join(parts)+'</div>'
 
 def console(n,commands):
-    lines=commands+['git status']
+    lines=commands if n==1 else commands+['git status']
     recorded=RUN[n]
     assert lines==[cmd for cmd,result in recorded]
     left=''.join(command(c) for c in lines)
     notes=['git init สร้างโฟลเดอร์ .git เพื่อเก็บประวัติในเครื่อง',
-           'หลังวางคำสั่ง กด Enter แล้วตรวจด้วย git status',
-           'No commits yet หมายถึงยังไม่มีรุ่นที่บันทึกไว้ ส่วน Untracked files แสดงรายชื่อไฟล์ใหม่ที่ Git ยังไม่ได้ติดตาม',
-           'train.py พร้อมบันทึก อีกสองไฟล์ยังไม่ได้เลือก',
+           'echo แสดงข้อความในเครื่องหมายคำพูด ลองเปลี่ยน Iris เป็นชื่อดอกไม้อื่นแล้วดูผลลัพธ์',
+           'Untracked files คือไฟล์ที่ Git ยังไม่ติดตาม ลองหาชื่อไฟล์สีแดงทั้งสามในผล git status',
+           'สีเขียวคือไฟล์ที่เลือกแล้ว ส่วนสีแดงคือไฟล์ที่ยังไม่ติดตามในตัวอย่างนี้',
            'รหัสหลัง root-commit ระบุ commit แรก',
            'ตรวจรายชื่อไฟล์ก่อนบันทึกทั้งสองไฟล์',
            'main ชี้ไปที่ '+H2+' และไม่มีงานค้าง',
@@ -154,23 +190,89 @@ def console(n,commands):
            'แต่ละจุดแทนหนึ่ง commit เมื่อบันทึกครั้งใหม่ Git จะเก็บรหัสของรุ่นก่อนหน้าไว้ในช่อง Parent ตัวอย่างนี้จึงต่อกันเป็นรายการเดียว เพราะยังไม่มีการแยกสาขา']
     right=[]
     for cmd,result in recorded:
-        if not result: continue
         output=escape(result).expandtabs(3).replace('\n\n','\n')
-        for h in (H1,H2,H3):
-            output=output.replace(h,f'<strong>{h}</strong>')
-        if n==2:
-            output=output.replace('Untracked files:', '<strong>Untracked files:</strong>')
-            for file in FILES:
-                output=output.replace(file,f'<strong>{file}</strong>')
-        right.append(f'<div class="tg-result"><small>{escape(cmd.split(" -m ")[0])}</small><pre>{output}</pre></div>')
-    return f'<div class="tg-bottom"><div class="tg-console"><div class="tg-label">คำสั่ง · รันตามลำดับ</div>{left}<p>{notes[n]}</p></div><div class="tg-console tg-output">{"".join(right)}</div></div>'
+        if cmd=='git status':
+            output='\n'.join(f'<span class="tg-green">{line}</span>' if line.lstrip().startswith('new file:') else f'<span class="tg-red">{line}</span>' if line.strip() in FILES else line for line in output.splitlines())
+        elif cmd=='git status --short':
+            color='red' if result.startswith(' ') else 'green'
+            output=output.replace('M ',f'<span class="tg-{color}">M</span> ',1)
+        elif cmd=='git log --oneline':
+            for h in (H1,H2,H3):
+                output=output.replace(h,f'<strong>{h}</strong>')
+        for line in cmd.splitlines():
+            right.append(f'<small>$ {escape(line)}</small>')
+        if result:
+            right.append(f'<pre>{output}</pre>')
+    return f'<div class="tg-bottom"><div class="tg-console"><div class="tg-label">คำสั่ง · รันตามลำดับ</div>{left}<p>{notes[n]}</p></div><div class="tg-console tg-terminal">{"".join(right)}</div></div>'
 
 def add_pages(out,content,group,reg):
     file='git-local-stations.png'
     reg.register('gitStations',file,max_width=1800,is_ai=True)
     reg.mark_used('gitStations')
     for n,(key,title,commands,caption,*_) in enumerate(STEPS):
-        lead=f'<div class="tg-top"><b>git-local/　·　main</b><span>ขั้นที่ {n+1} / {len(STEPS)}　·　ผลจาก Git ใน devtools</span></div>'
-        body='<div class="scene-stage trackgit">'+lead+board(n)+console(n,commands)+'</div>'
+        lead=f'<div class="tg-top"><b>git-local/　·　main</b><span>ขั้นที่ {n+1} / {len(STEPS)}　 <button data-play="auto">▶ พิมพ์อัตโนมัติ</button> <button data-play="full">แสดงทั้งหมด</button> <button data-play="again">↻ เล่นซ้ำ</button></span></div>'
+        body='<div class="scene-stage trackgit tg-step-'+str(n)+'">'+lead+board(n)+console(n,commands)+'</div>'
         out.append(content('Track'+key,group,'Week 02',group,title,body,caption,no_zoom=True,
             images=[file] if n<8 else [],l_ref='Week02 local workflow'))
+
+JS=r"""
+(() => {
+  let mode = document.documentElement.classList.contains('no-anim') || matchMedia('(prefers-reduced-motion: reduce)').matches ? 'full' : 'auto';
+  for (const box of document.querySelectorAll('#deck .trackgit')) {
+    const slide=box.closest('.slide');
+    const terminal=box.querySelector('.tg-terminal');
+    const lines=Array.from(terminal.children);
+    const entries=lines.map(el=>({el,cmd:el.tagName==='SMALL',text:el.textContent}));
+    const prompts=entries.filter(item=>item.cmd);
+    const tick=6200/prompts.reduce((total,item)=>total+item.text.length,0);
+    const pause=1400/prompts.length;
+    const files=box.querySelectorAll('.tg-step-2 .tg-new');
+    const added=box.querySelectorAll('.tg-add .tg-new,.tg-add .tg-arrow');
+    const tags=box.querySelectorAll('.tg-add .tg-row:has(.tg-arrow) small');
+    function syncDiagram(done){
+      files.forEach((el,i)=>{if(el.hidden!==(i>=done))el.hidden=i>=done;});
+      added.forEach(el=>{if(el.hidden!==!done)el.hidden=!done;});
+      tags.forEach(el=>{const tag=done?'เลือกแล้ว':'ไฟล์ใหม่';if(el.textContent!==tag)el.textContent=tag;});
+    }
+    let frame;
+    function render() {
+      cancelAnimationFrame(frame);
+      const active=slide.classList.contains('active');
+      const play=active && mode==='auto';
+      box.classList.toggle('tg-full',!play);
+      box.querySelectorAll('[data-play]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.play===mode)));
+      entries.forEach(({el,cmd,text})=>{
+        el.style.visibility=play?'hidden':'';
+        el.classList.remove('typing-now');
+        if(cmd)el.textContent=text;
+      });
+      syncDiagram(play?0:Infinity);
+      if(!play)return;
+      const start=performance.now();
+      function update(now){
+        let elapsed=now-start,done=0;
+        for(const {el,cmd,text} of entries){
+          if(elapsed<0)break;
+          el.style.visibility='';
+          if(!cmd)continue;
+          const duration=tick*text.length;
+          const count=Math.min(text.length,Math.floor(elapsed/tick));
+          if(el.textContent.length!==count)el.textContent=text.slice(0,count);
+          el.classList.toggle('typing-now',elapsed<duration);
+          elapsed-=duration+pause;
+          if(elapsed>=0)done++;
+        }
+        syncDiagram(done);
+        if(elapsed<0)frame=requestAnimationFrame(update);
+      }
+      frame=requestAnimationFrame(update);
+    }
+    box.querySelectorAll('[data-play]').forEach(b=>b.addEventListener('click',()=>{
+      mode=b.dataset.play==='full'?'full':'auto';
+      render();
+    }));
+    new MutationObserver(render).observe(slide,{attributes:true,attributeFilter:['class']});
+    render();
+  }
+})();
+"""
