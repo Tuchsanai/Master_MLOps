@@ -77,19 +77,61 @@ def story(i,reveal):
         body+=rect(534,318,891,206,'#fff3df')+left(388,'ลองตอบก่อน',29,AMBER)+left(458,c[5],29)
     return svg(body)
 
-def summary():
-    body=label(728,67,'ประวัติของ train.py ใน Git',38)
-    body+=line(180,213,1275,213,'#aec7c8',6)
-    changes=[('รุ่น 1','สูตรเดิม','800 ÷ 10','คะแนน 80'),
-             ('รุ่น 2','มินเปลี่ยนตัวหาร','800 ÷ 100','คะแนน 8'),
-             ('รุ่น 3','พลอยเพิ่มรายงาน','800 ÷ 100','คะแนน 8 + รายงาน'),
-             ('รุ่น 4','ทีมย้อนผลของรุ่น 2','800 ÷ 10','คะแนน 80 + รายงาน')]
-    for i,(n,a,b,c) in enumerate(changes):
-        x=188+360*i
-        color=[NAVY,AMBER,NAVY,TEAL][i]
-        body+=label(x,157,n,31,color)+f'<circle cx="{x}" cy="213" r="22" fill="{color}"/>'
-        body+=label(x,302,a,29)+label(x,370,b,35,color)+label(x,440,c,27,color,False)
-    body+=rect(43,501,1370,109,LIGHT)+label(728,569,'ได้คะแนน 80 กลับมา และยังเก็บรายงานของพลอยไว้ได้',35,TEAL)
+VERSIONS = [
+    ('09:00', 'มิน', 'วัดความแม่นยำ', 'ทายถูก 8 จาก 10 ครั้ง คิดเป็นกี่เปอร์เซ็นต์'),
+    ('09:20', 'มิน', 'แก้ตัวหารเป็น 100', 'ทายถูกเท่าเดิม แต่คะแนนลดลงสิบเท่า เกิดอะไรขึ้นที่บรรทัด 2'),
+    ('09:45', 'พลอย', 'เพิ่มรายงานจำนวนที่ถูก', 'รายงานบอกว่าถูก 8 จาก 10 ถ้าทับด้วยรุ่น 1 เราจะเสียอะไรไป'),
+    ('10:00', 'มิน', 'ย้อนการแก้ของรุ่น 2', 'มินใช้ git revert ย้อนเฉพาะการแก้ในรุ่น 2 จึงได้สูตรเดิมและยังมีรายงานของพลอย'),
+]
+
+def summary(step):
+    def left(x,y,t,n,c=NAVY,b=True):
+        return label(x,y,t,n,c,b,'start')
+    body=line(188,102,1268,102,'#cddde3',6)
+    if step:
+        body+=line(188,102,188+360*step,102,TEAL,6)
+    for j,(time,author,action,_) in enumerate(VERSIONS):
+        x=188+j*360
+        active=j==step
+        color=(AMBER if j in (1,2) else TEAL) if active else (NAVY if j<step else MUTED)
+        body+=label(x,48,time+'  ·  '+author,30,color)
+        if active:
+            body+=f'<circle cx="{x}" cy="102" r="38" fill="{color}" opacity=".15"/>'
+        body+=f'<circle cx="{x}" cy="102" r="28" fill="{color if j<=step else "#e4edf1"}"/>'
+        body+=label(x,112,str(j+1),27,'white' if j<=step else MUTED)
+        body+=label(x,182,action if j<=step else f'รุ่น {j+1}',27,color,active)
+    wrong=step in (1,2)
+    color=AMBER if wrong else TEAL
+    score=8 if wrong else 80
+    body+=rect(26,218,875,318,NAVY,21)
+    body+=left(62,269,'train.py',33,'white')+label(860,267,f'รุ่น {step+1}  /  4',25,'#95e8df',True,'end')
+    body+=line(58,292,866,292,'#395575',2)
+    code=['correct = (y_pred == y_test).sum()',
+          'accuracy = correct * 100 / '+('100' if wrong else '10'),
+          'print(f"Accuracy: {accuracy:.0f}%")']
+    if step>=2:
+        code.append('print(f"Correct: {correct}/{len(y_test)}")')
+    for k,t in enumerate(code):
+        y=347+52*k
+        hot=k==(3 if step==2 else 1)
+        if hot:
+            body+=rect(44,y-34,838,47,'#663b24' if step==1 else '#0c5256',7)
+        body+=left(63,y,str(k+1),23,'#aec5dc',False)
+        body+='<g font-family="Consolas, monospace">'+left(111,y,t,28,'#ffcb84' if hot and step==1 else '#83f9e2' if hot else '#f6faff',hot)+'</g>'
+    body+=rect(925,218,505,318,'#fff3e2' if wrong else '#e1f7f2',21)
+    body+=label(1178,269,'ผลทำนายเดิมทั้ง 10 ตัวอย่าง',27)
+    for k,status in enumerate([1,1,0,1,1,1,1,0,1,1]):
+        x=989+k*42
+        body+=f'<circle cx="{x}" cy="316" r="16" fill="{TEAL if status else AMBER}"/>'
+        if status:
+            body+=line(x-7,316,x-2,321,'white',3)+line(x-2,321,x+7,311,'white',3)
+        else:
+            body+=line(x-5,311,x+5,321,'white',3)+line(x+5,311,x-5,321,'white',3)
+    body+=label(1178,378,'โปรแกรมแสดงผล',24,MUTED,False)
+    body+=label(1178,444,f'Accuracy: {score}%',49,color)
+    if step>=2:
+        body+=label(1178,498,'Correct: 8/10',32,NAVY)
+    body+=label(728,605,VERSIONS[step][3],30,NAVY)
     return svg(body)
 
 def opening(reg,content,group):
@@ -111,14 +153,20 @@ def opening(reg,content,group):
         '<button type="button" id="fileSwap">ดู 4 ปัญหา →</button> <span id="fileCue" aria-live="polite">กด → เพื่อดูปัญหาที่ตามมา เมื่อทีมเก็บไฟล์หลายรุ่นไว้ในแชต</span>',['git-chat-files.png',path]),
       slide('Icases','Git ช่วยมินกับพลอยตามหาสาเหตุและแก้งานได้อย่างไร',frames+buttons,
         'กด → เพื่อดูคำตอบ แล้วกดอีกครั้งเพื่อไปปัญหาถัดไป • กด ← เพื่อย้อนดูทีละจังหวะ',[path]),
-      slide('Ivcs','ไฟล์ชื่อเดิม แต่ประวัติบอกได้ว่าแต่ละรุ่นเปลี่ยนอะไร','<div class="dev-frame" data-index-case="0">'+summary()+'</div><div class="dev-frame intro-break" data-index-case="1" hidden>'+divider()+'</div>',
-        '<span id="sectionCue">Git เป็นระบบควบคุมเวอร์ชัน (Version Control System หรือ VCS) ที่เก็บประวัติการแก้ไขของทีม</span>',['git-divider-intro.png'])]
+      slide('Ivcs','ไฟล์ train.py ไฟล์เดียว เก็บประวัติใน Git ได้ทั้ง 4 รุ่น',
+        ''.join(f'<div class="dev-frame" data-index-case="{j}"{"" if j==0 else " hidden"}>'+summary(j)+'</div>' for j in range(4))
+        +'<div class="dev-frame intro-break" data-index-case="4" hidden>'+divider()+'</div>',
+        '<span id="sectionCue">แต่ละจุดคือรุ่นที่ทีมบันทึกไว้ใน Git (commit) • กด → ดูรุ่นถัดไป หรือ ← ย้อนดูโค้ด</span>', ['git-divider-intro.png'])]
 
 CSS="""
 [data-id="Ivcs"].break-open .stage-wrap {inset:0;width:1600px;height:900px;z-index:9}
 [data-id="Ivcs"].break-open .devcases {width:1600px;height:900px;border-radius:0}
 [data-id="Ivcs"].break-open .hd,[data-id="Ivcs"].break-open .caption-box{visibility:hidden}
 .intro-break svg {display:block}
+@media (prefers-reduced-motion:no-preference){
+  [data-id="Ivcs"] .dev-frame:not([hidden]) {animation:historyReveal .25s ease-out}
+  @keyframes historyReveal {from{opacity:.45;transform:translateX(9px)}to{opacity:1;transform:none}}
+}
 
 .devcases {background:white}
 #fileSwap{border:0;border-radius:9px;background:#006c63;color:white;font:600 22px var(--font);padding:8px 20px;margin-right:14px;cursor:pointer}
@@ -139,15 +187,18 @@ JS="""
    const frames=bridge.querySelectorAll('.dev-frame');
    const cue=document.getElementById('sectionCue');
    const text=cue.textContent;
-   bridge.setDivider=visible=>{
-     bridge.classList.toggle('break-open',visible);
-     frames[0].hidden=visible;frames[1].hidden=!visible;
-     cue.textContent=visible?'จุดกำเนิดของ Git':text;
-   };
+   let at=0;
+   const end=frames.length-1;
+   function selectVersion(n){
+     at=n;
+     bridge.classList.toggle('break-open',n===end);
+     frames.forEach((frame,i)=>frame.hidden=i!==n);
+     cue.textContent=n===end?'จุดกำเนิดของ Git':n===end-1?'ทั้ง 4 รุ่นยังอยู่ในประวัติของ Git • กด → ไปที่จุดกำเนิดของ Git':text;
+   }
+   bridge.setDivider=visible=>selectVersion(visible?end:0);
    bridge.querySelector('.devcases').advanceCase=delta=>{
-     const visible=bridge.classList.contains('break-open');
-     if((delta>0)===visible)return false;
-     bridge.setDivider(!visible);return true;
+     if(at+delta<0||at+delta>end)return false;
+     selectVersion(at+delta);return true;
    };
  }
  const chat=document.querySelector('[data-id="Iproblems"] .devcases');
