@@ -1,1032 +1,597 @@
 # Week 02 — เริ่มใช้ Git กับ GitHub ในงาน ML
 
-**ภาคทฤษฎี · Machine Learning Operations (MLOps)** · Git สำหรับงาน ML สัปดาห์ที่ 1 จาก 3
+เมื่อเพื่อนถามว่า “โค้ดรุ่นไหนฝึกต้นไม้ตัดสินใจได้ลึก 3 ระดับ” เราจะหาโค้ดรุ่นนั้นได้อย่างไร แล้วจะส่งโค้ดให้เพื่อนโดยเก็บข้อมูลและไฟล์ตั้งค่าส่วนตัวไว้ในเครื่องได้อย่างไร
 
-เริ่มจากโปรเจกต์ Iris ในเครื่องเพื่อฝึกสร้างประวัติ 5 รุ่น จากนั้นใช้โปรเจกต์ `complaint-urgency` บน GitHub สำหรับ LAB 2 ต่อด้วยการส่งโปรเจกต์ใหม่ขึ้น GitHub ใน LAB 3 และฝึกรวมงานสองคนใน LAB 4
+สัปดาห์นี้เราจะใช้ **Git** บันทึกประวัติโปรเจกต์ในเครื่อง ใช้ **GitHub** รับและส่งงาน แล้วจำลองการทำงานของสองคนเพื่อดูว่าไฟล์ในเครื่องเปลี่ยนเมื่อใด
 
-[สไลด์ Week 02](Week02_Git_Slides.html) · [ชุด LAB 1–4 พร้อมสไลด์](assets/week02-labs.zip)
+[เปิดสไลด์ 72 หน้า](Week02_Git_Slides.html) · [ดาวน์โหลดสไลด์และคู่มือ LAB 1–4 พร้อมภาพสาธิต](assets/week02-labs.zip)
 
-**ข้ามไปหน้าที่ต้องการ** ลากแถบขอบขวาขึ้นหรือลงเพื่อดูเลขหน้าและชื่อเรื่อง แล้วปล่อยเพื่อเปิดหน้านั้น หรือคลิกเลขหน้ามุมขวาล่าง พิมพ์เลขหน้า แล้วกด Enter กด `O` เพื่อดูสารบัญ
+เปิดไฟล์ HTML ในเบราว์เซอร์ ใช้ลูกศรซ้ายขวาเปลี่ยนหน้า กด `O` ดูสารบัญ `N` ดูคำอธิบาย หรือคลิกเลขหน้ามุมขวาล่างเพื่อไปยังหน้าที่ต้องการ
 
-## เรียนตามสไลด์
+## เลือกคู่มือและตรวจโฟลเดอร์ก่อนเริ่ม
 
-เปิดไฟล์ HTML ในเบราว์เซอร์ ใช้ลูกศรซ้ายขวาเปลี่ยนหน้า กด `O` เปิดสารบัญ `N` เปิดคำอธิบาย และ `F` เต็มจอ
+ใช้คู่มือแต่ละ LAB เพื่อทำตามทีละขั้น แล้วกลับมาดูเกณฑ์ตรวจผลในหน้านี้ ทุกโฟลเดอร์ในตารางอยู่ใต้ `/workspace` ใน devtools
 
-| คู่มือ | หน้า | สิ่งที่ทำ |
-|---|---|---|
-| [เตรียม devtools](00_LAB1/README.md#setup) | 1–14 | ทำความเข้าใจ Git และ GitHub แล้วเข้า Terminal ในคอนเทนเนอร์ |
-| [LAB 1 · Git ในเครื่อง](00_LAB1/README.md) | 15–38 | [ตั้งค่า Git](00_LAB1/README.md#setup) สร้าง [git-local](00_LAB1/README.md#offline) และ [บันทึก 5 commit](00_LAB1/README.md#local-sequence) |
-| [LAB 2 ก · สร้าง Private repository](01_LAB2/README.md#repo) | 39–41 | สร้าง repo พร้อม README และคัดลอก HTTPS URL |
-| [LAB 2 ข · สร้าง PAT](01_LAB2/README.md#pat) | 42–46 | เลือกสิทธิ์และสร้างโทเคนบน GitHub |
-| [LAB 2 ค.1 · โคลนโดยตอบคำถาม Git](01_LAB2/README.md#clone) | 47 | กรอก Username และวาง PAT ที่ Password |
-| [LAB 2 ค.2 · ส่ง PAT ใน URL](01_LAB2/README.md#clone-pat) | 48 | โคลนลงอีกโฟลเดอร์ ล้างโทเคนจาก origin แล้วเทียบ commit |
-| [LAB 3 · จากเครื่องเราสู่ GitHub](02_LAB3/README.md) | 49–62 | [สร้าง Private repo ว่าง](02_LAB3/README.md#github) ทดลอง .gitignore ส่ง 3 commit แล้วตรวจไฟล์บน GitHub |
-| [LAB 4 · รับและรวมงาน](03_LAB4/README.md) | 63–72 | จบงานหลักที่หน้า 69 หน้า 70–71 เป็นแบบฝึกเสริม หน้า 72 สรุป |
-
-## สารบัญเนื้อหาอ้างอิงตามหัวข้อ
-
-| ส่วน | เรื่อง | เมื่ออ่านจบ |
-|---|---|---|
-| [1](#sec-1) | คำถามจากพี่เลี้ยง | เข้าใจโจทย์ `complaint-urgency` โครงสร้างข้อมูล และคำถาม 3 ข้อของพี่เลี้ยง |
-| [2](#sec-2) | อะไรทำให้เทรนซ้ำได้ | อธิบายปัจจัย 4 ด้านของ reproducibility และแยก seed ของข้อมูลออกจาก `random_state` ของการแบ่งชุดทดสอบ |
-| [3](#sec-3) | ไฟล์ในเครื่องไปถึงทีมได้อย่างไร | เข้าใจ VCS, กำเนิด Git/GitHub, `clone` กับ `init`, พื้นที่ 3 ส่วนในเครื่อง และวงจร `add → commit → push` |
-| [4](#sec-4) | เก็บการทดลองให้ตรวจย้อนกลับได้ | คัดแยกสิ่งที่ควรเก็บใน Git เขียน `.gitignore` ใช้ `git diff` กับ `git log --oneline` และอ่านรายละเอียดด้วย `git log -1` |
-| [5](#sec-5) | รับงานและเชื่อมปลายทาง | ตามตำแหน่งป้าย `main`/`origin/main`, ใช้ `git fetch`/`git pull` และเชื่อมโปรเจกต์จาก `git init` |
-| [6](#sec-6) | เตรียมสิทธิ์และตั้งค่า Git ก่อนทำ LAB | เลือกและป้องกัน Personal Access Token (PAT) และตั้งค่า `git config` กับ `credential.helper` ได้ถูกต้อง |
-| [7](#sec-7) | ลงมือ LAB 1–4 | บันทึกงาน โคลน ส่งขึ้น GitHub และรับงานของเพื่อน |
-| [8](#sec-8) | กลับไปตอบพี่เลี้ยง | ตอบคำถามทั้ง 3 ข้อและคำถามผลตกด้วยหลักฐานจริง ทบทวนคำสั่งพื้นฐานทั้งหมด และรับโจทย์ต่อไปใน Week 03 |
-
-ข้อมูล ณ วันที่ 13 ธันวาคม 2026 · ผลได้จากการรันจริงใน image `tuchsanai/devtools:2569_2` · Git 2.56.1 · Python 3.12.3 · scikit-learn 1.9.1 · remote ในตัวอย่างจำลองด้วย bare repo · ข้อมูลคำร้องเป็นข้อมูลสมมติที่สร้างด้วยสคริปต์ `make_data.py` (seed 2569) และพาธ `/workspace/w02/canonical/...` ในบล็อกผลลัพธ์เป็นพาธจากการจำลองรันจริงใน `devtools` (เมื่อลงมือทำใน LAB นักศึกษาจะเชื่อมต่อ SSH เข้า `devtools` ทำงานใน `/workspace/complaint-urgency` และเชื่อมต่อกับ GitHub ผ่าน HTTPS)
-
----
-
-<a id="sec-1"></a>
-
-## 1. คำถามจากพี่เลี้ยง
-
-เราต่อเรื่องจาก Week 01: ร้านค้าออนไลน์ได้รับคำร้องจากลูกค้าวันละหลายพันเรื่อง ทีม ML ต้องการโมเดลที่ทำนายว่า **คำร้องเรื่องใดเร่งด่วน** เพื่อส่งให้เจ้าหน้าที่ดูแลก่อน โดยคุณรับบทเป็นนักศึกษาฝึกงานในทีม ML และทำงานใน container `devtools`
-
-![ระบบคัดแยกคำร้องลูกค้าเข้าสู่โมเดล LogisticRegression เพื่อแยกเคสเร่งด่วนกับคิวปกติ](assets/w02-story-triage.jpg)
-*ภาพประกอบสร้างด้วย AI*
-
-> คุณเขียนสคริปต์ `train.py` เทรนโมเดลใน `devtools` รอบแรกได้ accuracy **0.890** และรายงานพี่เลี้ยงไปแล้ว
->
-> พี่เลี้ยงเดินมาขอดูการรันซ้ำ คุณรันสคริปต์เดิมอีกครั้งบนข้อมูลเดิม กลับได้ **0.885**
->
-> พี่เลี้ยงถามสามข้อ
->
-> 1. ตัวเลขไหนคือของจริง
-> 2. โค้ดอยู่ที่ไหน นอกจากในเครื่องของคุณ
-> 3. ถ้า container นี้ถูกลบ งานที่ทำมาจะเหลืออะไร
-
-ข้อมูลที่ใช้ในบทนี้คือ `complaints.csv` จำนวน 2,000 แถว (หนึ่งแถวคือหนึ่งคำร้อง) สร้างจากสคริปต์ `make_data.py` ซึ่งกำหนด `SEED = 2569` ไว้ภายในเพื่อให้ทุกเครื่องสร้างตารางข้อมูลเริ่มต้นได้ตรงกัน
-
-![การรัน python make_data.py สร้างตาราง complaints.csv จำนวน 2,000 แถว มีคำร้องเร่งด่วน 23.1% ด้วย seed 2569](assets/w02-f-01.png)
-*ภาพประกอบสร้างด้วย AI*
-
-```text
-$ python make_data.py
-saved complaints.csv  rows=2000  urgent=23.1%
-```
-
-คอลัมน์ใน `complaints.csv` มี 8 คอลัมน์ โดย `train.py` ในสัปดาห์นี้ใช้ 6 feature และทำนายคอลัมน์ `urgent`
-
-- **6 feature ที่ใช้เทรนในสัปดาห์นี้**: `order_value` (มูลค่าคำสั่งซื้อ เป็นบาท), `days_late` (จำนวนวันที่ส่งของช้า), `prev_complaints` (จำนวนครั้งที่ลูกค้าคนนี้เคยร้องเรียน), `contact_count` (จำนวนครั้งที่ติดต่อเข้ามาเรื่องนี้), `message_length` (ความยาวข้อความเป็นตัวอักษร), `is_vip` (ลูกค้า VIP หรือไม่, `1` = ใช่)
-- **คอลัมน์ที่ยังไม่ใช้ในสัปดาห์นี้**: `refund_approved` (อนุมัติคืนเงินแล้วหรือไม่ — เจ้าหน้าที่กรอกหลังจัดความเร่งด่วนแล้ว)
-- **คำตอบ (target)**: `urgent` (`1` = เร่งด่วน คิดเป็น 23.1% ของทั้งหมด)
-
----
-
-<a id="sec-2"></a>
-
-## 2. อะไรทำให้เทรนซ้ำได้ (Reproducibility)
-
-ในซอฟต์แวร์ทั่วไป โค้ดรุ่นเดียวกันมักให้ผลลัพธ์เหมือนเดิมทุกครั้ง แต่ในงาน Machine Learning ผลของการเทรนขึ้นกับปัจจัยหลัก 4 ด้าน ร่วมกับลำดับแถวของข้อมูลและสภาพแวดล้อมที่ใช้รัน (`tuchsanai/devtools:2569_2`, Python 3.12.3, scikit-learn 1.9.1)
-
-![ภาพประกอบปัจจัย 4 ด้านที่กำหนดผลลัพธ์ของโมเดล ML ได้แก่ โค้ด ค่าที่ตั้ง ข้อมูล และการสุ่ม](assets/w02-four-factors.jpg)
-*ภาพประกอบสร้างด้วย AI*
-
-1. **โค้ด** (`train.py`, `make_data.py`) — เก็บรุ่นด้วย Git
-2. **ค่าที่ตั้ง** (`test_size=0.2`, รายชื่อ `FEATURES`, `random_state=42`) — เก็บรุ่นด้วย Git (อยู่ในโค้ด)
-3. **ข้อมูล** (`complaints.csv`) — เก็บรุ่นด้วย DVC ในบทถัดไปหลังจบหัวข้อ Git (ในบทนี้สร้างซ้ำจาก `make_data.py` ที่ตรึง `SEED = 2569` ไว้)
-4. **การสุ่ม** (การแบ่งชุดฝึก 80% และชุดทดสอบ 20% ใน `train_test_split`) — ควบคุมด้วยการตั้ง `random_state` ให้คงที่
-
-**Reproducibility** คือการที่ตัวเราในวันอื่นหรือเพื่อนร่วมทีมสามารถรันซ้ำแล้วได้ผลเท่าเดิม หากทำซ้ำไม่ได้ เราจะแยกไม่ออกเลยว่าโมเดลรุ่นใหม่ดีขึ้นจริง หรือเป็นเพราะการสุ่มแบ่งข้อมูลรอบนั้นเข้าข้าง
-
-### ก่อนตั้ง `random_state`: โค้ดเดิม ข้อมูลเดิม แต่ผลแกว่ง
-
-สังเกตว่าแม้ `complaints.csv` จะถูกสร้างด้วย `SEED = 2569` คงที่แล้ว แต่หาก `train_test_split(X, y, test_size=0.2)` ไม่ได้กำหนด `random_state` การรัน `python train.py` สองครั้งติดกันจะสุ่มชุดทดสอบคนละชุดกัน
-
-![กราฟ accuracy ของการรันสองรอบก่อนตั้ง random_state โดยมีจุดรอบแรก 0.890 และรอบสอง 0.885 บนสัดส่วนแบ่ง 80/20 ที่เปลี่ยนสมาชิกตัวอย่าง](assets/w02-f-03.png)
-*ภาพประกอบสร้างด้วย AI*
-
-รอบที่ 1 (แสดงคำเตือน `ConvergenceWarning` เต็มครั้งแรก):
-
-```text
-$ python train.py
-/usr/local/lib/python3.12/dist-packages/sklearn/linear_model/_logistic.py:599: ConvergenceWarning: lbfgs failed to converge after 100 iteration(s) (status=1):
-STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
-
-Increase the number of iterations to improve the convergence (max_iter=100).
-You might also want to scale the data as shown in:
-    https://scikit-learn.org/stable/modules/preprocessing.html
-Please also refer to the documentation for alternative solver options:
-    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
-  n_iter_i = _check_optimize_result(
-accuracy = 0.890
-```
-
-รอบที่ 2 (รัน `$ python train.py` ซ้ำโดยมีคำเตือนเดียวกัน — *คัดเฉพาะบรรทัดผลลัพธ์ที่เกี่ยวข้อง*):
-
-```text
-accuracy = 0.885
-```
-
-> **หมายเหตุเรื่องคำเตือน**: คำเตือน `ConvergenceWarning: lbfgs failed to converge after 100 iteration(s)` จะยังปรากฏทุกครั้งที่รันในสัปดาห์นี้ เรายังไม่แก้ใน Week 02 เพื่อคงโจทย์ไว้ทำบน branch แยกใน Week 03
-
-### หลังตั้ง `random_state=42`: ได้ค่าฐาน `0.880` ซ้ำทุกครั้ง
-
-ต้องแยกหน้าที่ของเลขสุ่มสองตัวออกจากกันให้ชัด: `SEED = 2569` ใน `make_data.py` คุมการสร้างข้อมูล `complaints.csv` ส่วน `random_state=42` ใน `train.py` คุมการแบ่งข้อมูล 80/20 ใน `train_test_split` เมื่อใส่ `random_state=42` แล้วรันซ้ำสองรอบพร้อมอ่านไฟล์ `result.txt` จะได้ค่าเท่ากันทุกครั้ง
-
-![การรันซ้ำหลังตั้ง random_state=42 ได้จุด 0.880 ตรงกันสองรอบพร้อมยืนยันค่าใน result.txt บนชุดทดสอบชุดเดิม](assets/w02-f-05.png)
-*ภาพประกอบสร้างด้วย AI*
-
-รันรอบที่ 1 หลังเพิ่ม `random_state=42` ใน `train_test_split(X, y, test_size=0.2, random_state=42)` (*คัดเฉพาะบรรทัดผลลัพธ์ หลังคำเตือน ConvergenceWarning เดิม*):
-
-```text
-$ python train.py
-```
-
-```text
-accuracy = 0.880
-```
-
-รันรอบที่ 2 (`$ python train.py`) และตรวจไฟล์ `result.txt` (*คัดเฉพาะบรรทัดที่เกี่ยวข้อง*):
-
-```text
-accuracy = 0.880
-$ cat result.txt
-accuracy = 0.880
-```
-
-**ข้อควรระวังในการตีความ**:
-- เลข `42` ไม่ได้ทำให้โมเดลแม่นยำขึ้น แต่ล็อกชุดฝึก (1,600 แถว) และชุดทดสอบ (400 แถว) ให้เป็นชุดเดิมเมื่อข้อมูล ลำดับแถว โค้ด ค่าที่ตั้ง และสภาพแวดล้อมคงเดิม ค่า `0.880` จึงใช้เป็น **ค่าฐานอ้างอิง (baseline)** สำหรับเทียบกับการทดลองถัดไป
-- ลองคิด: หากสองรอบที่ไม่ได้ตั้ง `random_state` บังเอิญได้ `0.880` เท่ากัน แปลว่าใช้ชุดทดสอบชุดเดียวกันแล้วหรือไม่? **ไม่จำเป็น** เพราะสัดส่วนการทายถูกอาจเท่ากันโดยบังเอิญแม้สมาชิกในชุดทดสอบจะเป็นคนละชุดกัน การทำซ้ำได้จริงจึงต้องล็อกทั้งข้อมูล ลำดับแถว โค้ด ค่าที่ตั้ง และ `random_state` ควบคู่กัน
-
----
-
-<a id="sec-3"></a>
-
-## 3. ไฟล์ในเครื่องไปถึงทีมได้อย่างไร
-
-การตั้ง `random_state=42` ช่วยให้เราเทรนซ้ำในเครื่องเดิมได้ แต่ยังไม่ตอบคำถามพี่เลี้ยงว่าโค้ดอยู่ที่ไหนนอกเครื่อง และหาก container ถูกลบจะเหลืออะไร ส่วนนี้เริ่มจากปัญหาของการเก็บรุ่นด้วยชื่อไฟล์ ที่มาของ Git กับ GitHub แล้วค่อยดูว่าไฟล์เดินทางจากโฟลเดอร์งานขึ้นไปยัง repository ปลายทางอย่างไร
-
-### 3.1 ปัญหาของการเก็บรุ่นด้วยชื่อไฟล์, Version Control และกำเนิดของ Git
-
-![ภาพจำลองนักศึกษานั่งกุมศีรษะหน้าจอที่มีไฟล์ train.py, train_v2.py, train_v2_fix.py, train_final.py และ train_final_ใช้อันนี้.py](assets/git-01-pain.jpg)
-*ภาพประกอบสร้างด้วย AI*
-
-หากเราเทรนโมเดลต่อเนื่องสองสัปดาห์แล้วคัดลอกไฟล์เก็บไว้ก่อนแก้ทุกครั้ง โฟลเดอร์งานจะเต็มไปด้วยชื่อไฟล์อย่าง `train.py`, `train_v2.py`, `train_v2_fix.py`, `train_final.py` และ `train_final_ใช้อันนี้.py` วิธีนี้คือ **การเก็บรุ่นด้วยชื่อไฟล์** ซึ่งก่อปัญหา 3 ข้อทันทีเมื่องานโตขึ้นหรือทำร่วมกับทีม
-
-![ภาพ 3 ช่องแสดงปัญหาของการเก็บรุ่นด้วยชื่อไฟล์ ได้แก่ ไม่รู้ว่าไฟล์ใดตรงกับรายงาน ไม่รู้ว่าต่างกันตรงบรรทัดใด และงานทั้งหมดอยู่ในเครื่องเดียว](assets/w02-three-problems.jpg)
-*ภาพประกอบสร้างด้วย AI*
-
-1. **ไม่รู้ว่าไฟล์ใดคือรุ่นที่ให้ผลในรายงาน**: รายงาน `accuracy = 0.880` ไปแล้ว แต่บอกไม่ได้ว่าได้จาก `train_v2_fix.py` หรือ `train_final.py`
-2. **ไม่รู้ว่าสองไฟล์ต่างกันตรงบรรทัดใด**: ต้องเปิดไฟล์สองชื่อมาไล่เทียบด้วยตาทีละบรรทัด
-3. **งานทั้งหมดอยู่ในเครื่องเดียว**: เครื่องเสียหรือ container ถูกลบ งานสองสัปดาห์หายไปทั้งหมด
-
-แนวคิดการแก้ปัญหาเปรียบได้กับจุดบันทึกในวิดีโอเกม (**save point**) เครื่องมือที่ช่วยเปรียบเทียบสิ่งที่แก้ไขและเก็บรุ่นของไฟล์ไว้ตรวจย้อนหลังเมื่อเราสั่งบันทึกเรียกว่า **Version Control System (VCS)** ในกรณีของ Git เราจะมี `train.py` เพียงไฟล์เดียวในโฟลเดอร์ แต่ตรวจย้อนดูทุกรุ่นเก่าได้ผ่าน `commit`, รู้ว่าใครแก้อะไรเมื่อไรผ่านข้อความ commit และ `git diff`, เลือกไฟล์ที่จะบันทึกได้ผ่าน staging area และ `.gitignore`, และมีสำเนานอกเครื่องผ่าน remote repository (`origin`)
-
-**Git เป็นระบบควบคุมเวอร์ชันแบบกระจาย (Distributed VCS)** เมื่อ clone แบบเต็ม แต่ละคนมีไฟล์งานและประวัติในเครื่อง จึงบันทึก commit ได้แม้ออฟไลน์ ทีมใช้ GitHub เป็นจุดแลกงานผ่าน push และ pull รหัสของ commit เดิมจะเหมือนกันทุกเครื่อง
-
-หน้า 6 มินบันทึก `train.py` ในเครื่องสองครั้ง V1 กรองสแปม ส่วน V2 นับจำนวนสแปม หน้า 7 มินส่งทั้งสองรุ่นขึ้น GitHub ครั้งเดียว ก้องกับพลอยใช้ `git clone` รับโครงการ แล้วแยกสาขา `report` และ `chart` จาก V2 มินใช้ `git fetch origin` รับทั้งสองสาขา แล้วรวมรายงานและกราฟเข้า `main` เป็น V3 ก่อนส่งให้เพื่อนทั้งคู่
-
-[เปิดภาพสรุปประวัติบนรีโมตและข้อความ commit](assets/git-team-summary.png)
-
-**กำเนิดของ Git และ GitHub**: **Git** ถูกสร้างขึ้นในเดือนเมษายน ค.ศ. 2005 โดย Linus Torvalds ผู้ริเริ่มพัฒนา **Linux kernel** ตั้งแต่ปี ค.ศ. 1991 เดิมชุมชนพัฒนา Linux kernel ใช้ระบบ distributed เชิงพาณิชย์ชื่อ **BitKeeper** ตั้งแต่ปี ค.ศ. 2002 แต่เมื่อบริษัทผู้พัฒนา BitKeeper ยุติการให้สิทธิ์ใช้งานฟรีในปี ค.ศ. 2005 Linus Torvalds จึงพัฒนา Git ขึ้นเป็นซอฟต์แวร์ open source ที่ทำงานรวดเร็ว กระจายศูนย์สมบูรณ์ และตรวจสอบความถูกต้องของประวัติได้ด้วยรหัสแฮช ต่อมาในปี ค.ศ. 2008 มีบริการคลาวด์ **GitHub** สำหรับฝาก Git repository และในปี ค.ศ. 2018 บริษัท Microsoft เข้าซื้อกิจการ GitHub ปัจจุบัน Git เป็นฐานของระบบนิเวศ DevOps และ MLOps เช่น GitHub, GitLab และ Bitbucket
-
-![ไทม์ไลน์กำเนิด Git และ GitHub แสดง 5 เหตุการณ์ตั้งแต่ 1991 Linux kernel, 2002 BitKeeper, เม.ย. 2005 Git, 2008 GitHub และ 2018 Microsoft ซื้อ GitHub](assets/git-06-git-origin-timeline.jpg)
-*ภาพประกอบสร้างด้วย AI*
-
-ในงาน ML ทีมมักเทรนโมเดลข้ามหลายสภาพแวดล้อม ทั้งเครื่องส่วนตัว container `devtools` และเครื่องเซิร์ฟเวอร์ GPU โครงสร้างแบบ distributed ของ Git ช่วยให้บันทึกการทดลองในเครื่องได้ทันที และส่งประวัติขึ้น remote repository เพื่อแบ่งปันกับเครื่องอื่นในทีม
-
-![สภาพแวดล้อมงาน ML แบบกระจายศูนย์ระหว่างแล็ปท็อป คอนเทนเนอร์ devtools และเครื่อง GPU ที่เชื่อมผ่าน repository กลาง](assets/w02-distributed-ml.jpg)
-*ภาพประกอบสร้างด้วย AI*
-
-### 3.2 Git กับ GitHub และสองเส้นทางเริ่มโปรเจกต์ (`clone` กับ `init`)
-
-**Git** คือโปรแกรม open source ที่ติดตั้งและทำงานในเครื่องของเรา (ในวิชานี้คือใน container `devtools`) ส่วน **GitHub** คือบริการคลาวด์สำหรับเก็บ Git repository บนอินเทอร์เน็ตเพื่อให้ทีมเข้าถึงร่วมกันได้ (GitHub ไม่ใช่ open source โดยมีทั้งแผนฟรีและแบบชำระเงิน)
-
-![เปรียบเทียบ Git (Local) ใน devtools กับ GitHub (Remote: origin) ที่เก็บ Private repository ชื่อ complaint-urgency เชื่อมต่อกันด้วย git clone และ git push ผ่าน HTTPS และ token](assets/git-07-git-vs-github.jpg)
-*ภาพประกอบสร้างด้วย AI*
-
-คำสำคัญที่ต้องแยกให้ชัด:
-- **local repository**: repository ในเครื่องของเรา (ในโฟลเดอร์ซ่อน `.git` ภายใน `devtools`)
-- **remote repository**: repository อีกแห่งหนึ่งที่เชื่อมต่อด้วย โดยชื่อเริ่มต้นที่ `git clone` ตั้งให้ปลายทางคือ `origin`
-- **private repository**: repository ที่มองเห็นได้เฉพาะเจ้าของและผู้ที่ได้รับเชิญ เช่น `complaint-urgency`
-- **ข้อควรจำ**: commit ที่สร้างในเครื่องแต่ยังไม่ได้ `git push` จะอยู่ใน `devtools` เท่านั้น หาก container ถูกลบโดยที่พื้นที่เก็บงานไม่ได้คงอยู่ภายนอก งานส่วนที่ยังไม่ส่งขึ้น GitHub จะหายไป
-
-การเริ่มใช้ Git กับ GitHub มี **2 เส้นทาง** ต่างกันที่จุดตั้งต้น:
-
-**เส้นทางสาธิตแยก · เริ่มจากโฟลเดอร์ที่มีโค้ดในเครื่อง (`git init`)**: หากเรามี `make_data.py` และ `train.py` อยู่ในเครื่องแล้วแต่ยังไม่มี repository เลย จะใช้ `git init` ซึ่งสร้างโครงสร้าง `.git` ขึ้นมาแล้ว แต่ยังไม่มี commit ใด ๆ และยังไม่ผูก remote ตัวอย่างนี้จำลองเครื่องเก่าที่ค่าเริ่มต้นเป็นชื่อ `master` และเราจะกลับมาเชื่อม remote กับส่งงานของตัวอย่างแยกนี้ให้ครบในส่วน 5.4
-
-![เส้นทางสาธิตแยกเมื่อสั่ง git init ในเครื่องที่มีสคริปต์อยู่แล้ว เกิดโครงสร้าง .git สถานะ No commits yet และยังไม่มีสายเชื่อมปลายทาง](assets/w02-a-02.png)
-*ภาพประกอบสร้างด้วย AI*
-
-*(จำลองชื่อสาขาเริ่มต้นแบบเก่า `master`)*
-
-```text
-Initialized empty Git repository in /workspace/w02/canonical/init_demo/complaint-urgency-local/.git/
-$ git status
-On branch master
-
-No commits yet
-
-Untracked files:
-  (use "git add <file>..." to include in what will be committed)
-	make_data.py
-	train.py
-
-nothing added to commit but untracked files present (use "git add" to track)
-```
-
-**เส้นทางหลักของ LAB 2 · เริ่มสร้าง repository บน GitHub แล้ว `git clone`**: ใน LAB 2 เราสร้าง private repository `complaint-urgency` บน GitHub พร้อมเปิด Add README เพื่อให้เกิด commit แรก (`0a2f7fc Initial commit`) ไว้ที่ปลายทาง จากนั้นใช้คำสั่ง `git clone <url>` (เช่น `git clone https://github.com/<username>/complaint-urgency.git`) เพียงคำสั่งเดียวลงใน `devtools` โดยไม่ต้องสั่ง `git init` ซ้ำ Git จะสร้างโฟลเดอร์ชื่อเดียวกับชื่อ repository ท้าย URL พร้อมคัดลอก `README.md`, ประวัติ C1 และผูกชื่อ `origin` ให้อัตโนมัติ (ผลรันตัวอย่างด้านล่างจำลอง GitHub ด้วย bare repo `/workspace/w02/canonical/main_lab/origin.git` ใน devtools)
-
-![เส้นทางหลักของ LAB เมื่อนักศึกษาสั่ง git clone <url> จากปลายทางที่มี README.md รุ่น 0a2f7fc ได้ไฟล์ ประวัติ C1 และชื่อ origin อัตโนมัติ](assets/w02-a-04.png)
-*ภาพประกอบสร้างด้วย AI*
-
-*(ผลหลัง `git clone` ภายในโฟลเดอร์โปรเจกต์ — คัดเฉพาะบรรทัดที่เกี่ยวข้องของ `git status` และ `git log --oneline`)*
-
-```text
-$ git status
-On branch main
-Your branch is up to date with 'origin/main'.
-
-nothing to commit, working tree clean
-```
-
-ผลจาก `git log --oneline`:
-
-```text
-0a2f7fc (HEAD -> main, origin/main, origin/HEAD) Initial commit
-```
-
-ตรวจดูปลายทางที่ `git clone` ผูกไว้ให้ด้วย `git remote -v`:
-
-```text
-$ git remote -v
-origin	/workspace/w02/canonical/main_lab/origin.git (fetch)
-origin	/workspace/w02/canonical/main_lab/origin.git (push)
-```
-
-### 3.3 พื้นที่ 3 ส่วนในเครื่องและวงจรสู่ Remote
-
-หาก Git บันทึกทุกไฟล์ในโฟลเดอร์โดยอัตโนมัติ ไฟล์ข้อมูล `complaints.csv` และไฟล์โมเดล `model.pkl` จะติดเข้าประวัติไปด้วย Git จึงแบ่งพื้นที่ทำงานในเครื่องออกเป็น **3 ส่วน** และเชื่อมต่อไปยังพื้นที่ที่ 4 คือ **Remote repository (`origin`)**:
-
-1. **Working directory (โฟลเดอร์งาน)**: โฟลเดอร์ที่เราเปิดดูและแก้ไขไฟล์จริง ตรวจสถานะด้วย `git status`
-2. **Staging area / index (ถาดเตรียมบันทึก)**: พื้นที่เตรียมสภาพไฟล์ทั้งหมดสำหรับ commit ถัดไป **ข้อสำคัญคือ staging area ไม่ได้ว่างเปล่าหลัง commit** แต่เริ่มต้นมีสภาพเท่ากับ commit ล่าสุด (`HEAD`) และ `git add` จะคัดลอกเนื้อหารุ่นใหม่ของไฟล์ที่เลือกเข้าไปแทนหรือเพิ่มเติมในถาดนี้ ตรวจความต่างจาก `HEAD` ด้วย `git diff --staged`
-3. **Local repository (`.git`)**: คลังเก็บภาพถ่าย (commit) ทั้งหมดในเครื่อง ดูประวัติด้วย `git log --oneline` และ `git log -1`
-4. **Remote repository (`origin`)**: คลังเก็บที่ปลายทาง (GitHub ใน LAB หรือ bare repo ในตัวอย่างจำลอง) ส่งงานขึ้นด้วย `git push`
-
-หลังจากนักศึกษาสร้าง `make_data.py`, `train.py` (ตั้ง `random_state=42`) และรันเทรนตามส่วน 2 โฟลเดอร์จะมีไฟล์ใหม่ 5 ไฟล์ที่ Git ยังไม่ติดตาม ขณะที่ใน index ยังมีเพียง `README.md` ของ C1 และ `git diff --staged` ว่างเปล่า:
-
-```text
-$ git status
-On branch main
-Your branch is up to date with 'origin/main'.
-
-Untracked files:
-  (use "git add <file>..." to include in what will be committed)
-	complaints.csv
-	make_data.py
-	model.pkl
-	result.txt
-	train.py
-
-nothing added to commit but untracked files present (use "git add" to track)
-```
-
-```text
-$ git diff --staged
-```
-
-#### ขั้นที่ 1: เลือกเฉพาะไฟล์โค้ดเข้า staging area ด้วย `git add`
-
-เราระบุชื่อไฟล์ทีละชื่อ (`git add train.py make_data.py`) หลีกเลี่ยงการเลือกทั้งโฟลเดอร์ เพื่อไม่ให้เผลอส่งข้อมูลหรือโมเดลเข้าประวัติ ไฟล์จริงในโฟลเดอร์ไม่ได้ย้ายหายไปไหน ส่วนใน index จะมี 3 ไฟล์ (`README.md` เดิม + สคริปต์ใหม่ 2 ไฟล์) และอีก 3 ไฟล์ยังคงเป็น Untracked
-
-![ผลหลังสั่ง git add train.py make_data.py มีสคริปต์สองใบสว่างในถาด staging รวมเป็นสามไฟล์กับ README.md ขณะที่ complaints.csv, model.pkl และ result.txt ยังเป็น untracked](assets/w02-b-04.png)
-*ภาพประกอบสร้างด้วย AI*
-
-แสดงผล `git status` (คัดย่อ — คัดเฉพาะบรรทัดสถานะและชื่อไฟล์; บรรทัดในวงเล็บ (use "git ...") ที่เห็นในเครื่องจริงเป็นคำแนะนำที่ Git พิมพ์เอง สัปดาห์นี้ยังไม่ใช้):
-
-```text
-$ git add train.py make_data.py
-$ git status
-On branch main
-Your branch is up to date with 'origin/main'.
-
-Changes to be committed:
-	new file:   make_data.py
-	new file:   train.py
-
-Untracked files:
-	complaints.csv
-	model.pkl
-	result.txt
-```
-
-> **ลองทายก่อน commit**: หากสั่ง `git commit` ตอนนี้ ภาพถ่ายใหม่จะมีกี่ไฟล์? คำตอบคือ **3 ไฟล์** (`README.md`, `make_data.py`, `train.py`) เพราะ commit ถ่ายภาพทั้งถาด index ไม่ใช่เฉพาะสองไฟล์ที่เพิ่ง add
-
-#### ขั้นที่ 2: บันทึกภาพถ่ายลง Local repository ด้วย `git commit`
-
-เมื่อสั่ง `git commit -m` จะเกิด commit C2 (`c71c7b3`) ใน local repository สังเกต 3 จุดจากผลจริงด้านล่าง:
-- ป้าย `HEAD -> main` ขยับมาที่ `c71c7b3` แต่ `origin/main` ยังอยู่ที่ `0a2f7fc` (`ahead of 'origin/main' by 1 commit`) — **ปลายทางยังไม่มีโค้ดสองไฟล์นี้**
-- ถาด index ยังคงเก็บทั้ง 3 ไฟล์ตรงกับ `HEAD` สิ่งที่หายไปคือส่วนต่างรอ commit (`git diff --staged` ว่าง)
-- อีก 3 ไฟล์ (`complaints.csv`, `model.pkl`, `result.txt`) ยังคงสถานะ Untracked อยู่ในโฟลเดอร์งานและไม่ได้เข้าไปใน C2
-
-![ผลหลังสั่ง git commit เกิดภาพถ่าย C2 รหัส c71c7b3 เก็บทั้ง README.md, make_data.py และ train.py สถานะขึ้น ahead 1 โดยปลายทางยังอยู่ที่ C1](assets/w02-b-05.png)
-*ภาพประกอบสร้างด้วย AI*
-
-```text
-$ git commit -m 'Add training script with fixed random_state'
-[main c71c7b3] Add training script with fixed random_state
- 2 files changed, 84 insertions(+)
- create mode 100644 make_data.py
- create mode 100644 train.py
-$ git status
-On branch main
-Your branch is ahead of 'origin/main' by 1 commit.
-  (use "git push" to publish your local commits)
-
-Untracked files:
-  (use "git add <file>..." to include in what will be committed)
-	complaints.csv
-	model.pkl
-	result.txt
-
-nothing added to commit but untracked files present (use "git add" to track)
-```
-
-ผลจาก `git log --oneline`:
-
-```text
-c71c7b3 (HEAD -> main) Add training script with fixed random_state
-0a2f7fc (origin/main, origin/HEAD) Initial commit
-```
-
-#### ขั้นที่ 3: ส่ง commit ขึ้นปลายทางด้วย `git push`
-
-เมื่อสั่ง `git push` ครั้งแรก ปลายทางจะขยับจาก `0a2f7fc` เป็น `c71c7b3` และมี 3 ไฟล์ (`README.md`, `make_data.py`, `train.py`) ส่วนในโฟลเดอร์งานของนักศึกษายังคงมีทั้ง 6 ไฟล์ตามเดิม (รวม `complaints.csv`, `model.pkl` และ `result.txt` ที่ยังไม่ได้ส่ง)
-
-![การสั่ง git push ครั้งแรก ส่ง C2 รหัส c71c7b3 ขึ้นปลายทางให้มีสามไฟล์ ส่วนโฟลเดอร์ในเครื่องนักศึกษายังคงมีหกไฟล์ตามเดิม](assets/w02-b-06.png)
-*ภาพประกอบสร้างด้วย AI*
-
-```text
-$ git push
-To /workspace/w02/canonical/main_lab/origin.git
-   0a2f7fc..c71c7b3  main -> main
-```
-
-ผลจาก `git log --oneline` หลัง push (ป้าย `origin/main` เลื่อนตามมาตรงกับ `main` แล้ว):
-
-```text
-c71c7b3 (HEAD -> main, origin/main, origin/HEAD) Add training script with fixed random_state
-0a2f7fc Initial commit
-```
-
-หลังส่งโค้ดครั้งแรก สมมติว่าเพื่อนในทีม ML บนเครื่อง GPU สั่ง `git clone <url>` (ใช้ URL ของรีโปเดียวกัน) ลงเครื่องของตนเอง เพื่อนจะได้รับ 3 ไฟล์ (`README.md`, `make_data.py`, `train.py`) และประวัติถึง `c71c7b3` ทันที (เราจะกลับไปดูเครื่องของเพื่อนอีกครั้งในส่วน 5.2) ผลจาก `git log --oneline` บนเครื่องเพื่อน:
-
-```text
-c71c7b3 (HEAD -> main, origin/main, origin/HEAD) Add training script with fixed random_state
-0a2f7fc Initial commit
-```
-
----
-
-<a id="sec-4"></a>
-
-## 4. เก็บการทดลองให้ตรวจย้อนกลับได้
-
-กลับสู่เครื่องนักศึกษาหลังส่งโค้ดครั้งแรก (ที่ C2 `c71c7b3`): โค้ดอยู่บนปลายทางแล้ว แต่ในโฟลเดอร์ยังมี `complaints.csv`, `model.pkl` และ `result.txt` ค้างอยู่ ส่วนนี้จะแยกให้ชัดว่าไฟล์ใดควรอยู่ใน Git ไฟล์ใดควรถูกกันด้วย `.gitignore` และเราจะบันทึกการทดลองพร้อมไล่หาความต่างรายบรรทัดด้วย `git diff` กับ `git log` อย่างไร
-
-### 4.1 อะไรควรอยู่ใน Git และกฎของ `.gitignore`
-
-![กล่อง Git รับไฟล์โค้ด ผลวัดขนาดเล็ก และ .gitignore ส่วนไฟล์ข้อมูล โมเดล และความลับถูกแยกไว้ข้างนอก](assets/story-02.jpg)
-*ภาพประกอบสร้างด้วย AI*
-
-เกณฑ์การคัดแยกไฟล์ในงาน ML:
-- **ควรเก็บใน Git**: โค้ด (`train.py`, `make_data.py`), เอกสาร (`README.md`), กฎกันไฟล์ (`.gitignore`) และผลวัดขนาดเล็ก (`result.txt`) เพราะเป็นไฟล์ข้อความขนาดเล็ก อ่านความต่างรายบรรทัดได้ และทำให้แต่ละ commit บอกได้ว่าโค้ดรุ่นนั้นได้ผลเท่าไร
-- **ไม่ควรเก็บใน Git**: ข้อมูล (`complaints.csv` — ข้อมูลจริงมีขนาดใหญ่ และ GitHub ปฏิเสธไฟล์เกิน **100 MiB** ผ่าน Git ปกติ จึงเก็บรุ่นด้วย DVC ในบทหลัง) และไฟล์โมเดล (`model.pkl` — สร้างใหม่ได้จากโค้ดกับข้อมูล และ Git แสดงความต่างรายบรรทัดของไฟล์ไบนารีไม่ได้)
-- **ห้ามเก็บใน Git เด็ดขาด (คำเตือนด้านความปลอดภัยแยกต่างหาก)**: ความลับ เช่น token หรือไฟล์ `.env` เพราะทุกคนที่เข้าถึง repository จะมองเห็น และลบออกจากประวัติย้อนหลังได้ยาก อย่าพึ่ง `.gitignore` เป็นเกราะป้องกันความลับเพียงอย่างเดียว
-
-เราใช้ไฟล์ **`.gitignore`** เพื่อบอก Git ว่าไฟล์หรือโฟลเดอร์ใดที่ยังไม่ได้ติดตามไม่ต้องถูกแสดงเป็น untracked (เขียนหนึ่งกฎต่อหนึ่งบรรทัด โดยเครื่องหมาย `/` ท้ายชื่อหมายถึงโฟลเดอร์ เช่น `__pycache__/`)
-
-![ภาพประกอบตะแกรง .gitignore ที่กรองเฉพาะไฟล์ข้อมูล CSV ไฟล์โมเดล และ __pycache__ ออกจากการติดตามของ Git โดยไม่รวมความลับ](assets/w02-gitignore-filter.jpg)
-*ภาพประกอบสร้างด้วย AI*
-
-ในตัวอย่างภาคทฤษฎีเราสร้าง `.gitignore` 3 บรรทัด (เมื่อใช้ตัวแก้ไฟล์ของ JupyterLab เราจะเพิ่ม `.ipynb_checkpoints/` เป็นบรรทัดที่ 4 ด้วย) จากนั้นตรวจด้วย `cat .gitignore` และ `git status`:
-
-![ผลหลังสร้างไฟล์ .gitignore ไฟล์ complaints.csv และ model.pkl ยังอยู่ในโฟลเดอร์แต่ถูกกันออกจากรายการของ git status เหลือเพียง .gitignore และ result.txt](assets/w02-b-08.png)
-*ภาพประกอบสร้างด้วย AI*
-
-```text
-$ cat .gitignore
-complaints.csv
-model.pkl
-__pycache__/
-$ git status
-On branch main
-Your branch is up to date with 'origin/main'.
-
-Untracked files:
-  (use "git add <file>..." to include in what will be committed)
-	.gitignore
-	result.txt
-
-nothing added to commit but untracked files present (use "git add" to track)
-```
-
-สังเกตสองประเด็นสำคัญจากผลรันข้างต้น:
-1. `complaints.csv` และ `model.pkl` ยังอยู่ในโฟลเดอร์ให้ `train.py` ใช้งานได้ตามเดิม แต่หายไปจากรายการ `Untracked files` ของ `git status` ส่วนไฟล์ความลับอย่าง `.env` ไม่ได้ถูกกันด้วยกฎชุดนี้ จึงต้องระวังไม่สร้างหรือนำไฟล์ความลับเข้าโปรเจกต์ตั้งแต่แรก
-2. **`.gitignore` มีผลเฉพาะกับไฟล์ที่ Git ยังไม่ได้ติดตามเท่านั้น**: หากไฟล์ใดถูก `git add` และ `git commit` เข้าประวัติไปแล้ว การเพิ่มชื่อไฟล์นั้นลงใน `.gitignore` ทีหลังจะไม่หยุดการติดตามของ Git
-
-**กลับสู่เครื่องนักศึกษาที่ C2**: เราเลือก `.gitignore` และ `result.txt` เข้า staging area แล้วบันทึกเป็น commit C3 (`da3d5ae`) — ตอนนี้เครื่องนักศึกษาขึ้น `ahead of 'origin/main' by 1 commit` และ `working tree clean` แต่เรายังไม่ `git push` เพราะจะทดลองต่ออีกสองรอบ
-
-![ผลหลังสั่ง git add และ commit C3 รหัส da3d5ae เก็บ .gitignore และ result.txt รุ่น 0.880 ถาด staging มีครบห้าไฟล์ โฟลเดอร์สะอาดและสถานะขึ้น ahead 1](assets/w02-b-10.png)
-*ภาพประกอบสร้างด้วย AI*
-
-*(คัดเฉพาะบรรทัดที่เกี่ยวข้อง)*
-
-```text
-$ git add .gitignore result.txt
-```
-
-```text
-$ git commit -m 'Ignore data and model files, track result'
-[main da3d5ae] Ignore data and model files, track result
- 2 files changed, 4 insertions(+)
- create mode 100644 .gitignore
- create mode 100644 result.txt
-$ git status
-On branch main
-Your branch is ahead of 'origin/main' by 1 commit.
-  (use "git push" to publish your local commits)
-
-nothing to commit, working tree clean
-```
-
-### 4.2 ทดลองตัด `days_late` และไล่ความต่างด้วย `git diff`
-
-ลองจำลองการทดลอง: เราลบ `"days_late"` ออกจากรายการ `FEATURES` ใน `train.py` แล้วรัน `$ python train.py` ใหม่ พบว่า accuracy ลดลงจาก `0.880` เหลือ `0.858` (*คัดเฉพาะบรรทัดผลลัพธ์ หลังคำเตือน ConvergenceWarning เดิม*):
-
-```text
-accuracy = 0.858
-```
-
-#### ดูความต่างก่อน `git add` (Working directory เทียบ Staging area)
-
-เมื่อ `HEAD` อยู่ที่ C3 (`da3d5ae`) และยังไม่ได้สั่ง `git add` คำสั่ง `git status` จะแจ้งว่า `result.txt` และ `train.py` ถูกแก้ไข (`modified`) ส่วน `git diff` จะแสดงความต่างรายบรรทัดระหว่าง working directory กับ staging area โดยบรรทัด `-` คือของเดิม และ `+` คือของใหม่
-
-![สถานะหลังตัด days_late และรันเทรนได้ 0.858 ที่ HEAD=C3 คำสั่ง git diff เทียบโฟลเดอร์งานกับถาด staging เห็นทั้งบรรทัด FEATURES และผลวัดที่เปลี่ยน](assets/w02-b-11.png)
-*ภาพประกอบสร้างด้วย AI*
-
-*(แสดงผล `git diff` เต็มครั้งแรก)*
-
-```text
-$ git diff
-diff --git a/result.txt b/result.txt
-index 47861fc..c93b5bb 100644
---- a/result.txt
-+++ b/result.txt
-@@ -1 +1 @@
--accuracy = 0.880
-+accuracy = 0.858
-diff --git a/train.py b/train.py
-index dff7999..acef22b 100644
---- a/train.py
-+++ b/train.py
-@@ -4,7 +4,7 @@ from sklearn.linear_model import LogisticRegression
- from sklearn.metrics import accuracy_score
- from sklearn.model_selection import train_test_split
- 
--FEATURES = ["order_value", "days_late", "prev_complaints",
-+FEATURES = ["order_value", "prev_complaints",
-             "contact_count", "message_length", "is_vip"]
- 
- df = pd.read_csv("complaints.csv")
-```
-
-#### ดูความต่างหลัง `git add` (Staging area เทียบ `HEAD`)
-
-ทันทีที่เราสั่ง `git add train.py result.txt` เนื้อหาใน working directory กับ staging area จะตรงกัน ทำให้ `git diff` (ไม่ใส่ตัวเลือก) **ว่างเปล่า** หากต้องการตรวจดูสิ่งที่จะเข้า commit ถัดไปเทียบกับ `HEAD` (C3) ต้องใช้ `git diff --staged`
-
-![ผลหลังสั่ง git add train.py result.txt ทำให้ git diff ว่างเปล่า แต่ git diff --staged ยังแสดงความต่างของผลวัดและบรรทัด FEATURES เทียบกับ C3](assets/w02-b-12.png)
-*ภาพประกอบสร้างด้วย AI*
-
-*(คัดเฉพาะบรรทัดที่เกี่ยวข้อง — เห็น `git diff` ว่าง และ `git diff --staged` แสดงคู่ที่เปลี่ยนทั้งสองไฟล์)*
-
-```text
-$ git add train.py result.txt
-```
-
-```text
-$ git diff
-```
-
-```text
-$ git diff --staged
-```
-
-```text
--accuracy = 0.880
-+accuracy = 0.858
-```
-
-```text
--FEATURES = ["order_value", "days_late", "prev_complaints",
-+FEATURES = ["order_value", "prev_complaints",
-```
-
-#### บันทึกการทดลองที่ผลลดลงเป็น C4 และเทียบคู่ commit ด้วย `HEAD~1`
-
-ผลการทดลองที่แย่ลงก็มีค่าเพราะเป็นหลักฐานว่าเราเคยลองตัดตัวแปรนี้แล้ว จึงบันทึกเป็น C4 (`ef030d6`) ตอนนี้นำ `origin/main` อยู่ 2 commits และเมื่อ **`HEAD` อยู่ที่ C4** คำสั่ง `git diff HEAD~1 HEAD -- result.txt` จะเทียบจาก C3 (`HEAD~1`) ไปยัง C4 (`HEAD`) เห็นผลลดจาก `0.880` เป็น `0.858` โดยไม่ต้องเทรนใหม่
-
-![ผลหลัง commit C4 รหัส ef030d6 สถานะขึ้น ahead 2 และเมื่อ HEAD อยู่ที่ C4 คำสั่ง git diff HEAD~1 HEAD -- result.txt แสดงผลลดจาก 0.880 เป็น 0.858](assets/w02-b-13.png)
-*ภาพประกอบสร้างด้วย AI*
-
-*(คัดเฉพาะบรรทัดที่เกี่ยวข้อง — ยืนยัน `HEAD` ที่ C4 ด้วย `git log -1` แล้วเทียบคู่ C3→C4)*
-
-```text
-$ git commit -m 'Experiment: train without days_late'
-[main ef030d6] Experiment: train without days_late
- 2 files changed, 2 insertions(+), 2 deletions(-)
-```
-
-```text
-$ git log -1
-commit ef030d68cea048e7bed4eb6a572dd33b572c2a81
-Author: Somchai Student <student@example.com>
-Date:   Sun Dec 13 09:15:00 2026 +0700
-
-    Experiment: train without days_late
-$ git diff HEAD~1 HEAD -- result.txt
-diff --git a/result.txt b/result.txt
-index 47861fc..c93b5bb 100644
---- a/result.txt
-+++ b/result.txt
-@@ -1 +1 @@
--accuracy = 0.880
-+accuracy = 0.858
-```
-
-#### คืน `days_late` กลับเป็น C5 และสังเกตตำแหน่ง `HEAD` ที่เลื่อนไป
-
-จากนั้นเราใส่ `"days_late"` กลับเข้าไปใน `FEATURES` แล้วรัน `python train.py` ผลจะกลับเป็น `accuracy = 0.880` เมื่อ `git add` และ `git commit` เป็น C5 (`35cc479`) เครื่องจะนำ `origin/main` อยู่ 3 commits
-
-ข้อสำคัญคือ **ตัวชี้ `HEAD` เลื่อนมาที่ C5 แล้ว** ดังนั้นคำสั่งเดิม `git diff HEAD~1 HEAD -- result.txt` จึงเปลี่ยนเป็นเทียบ C4 → C5 (`0.858` → `0.880`) ยืนยันว่าผลกลับมาเท่าค่าฐานแล้ว:
-
-```text
-$ git add train.py result.txt
-$ git commit -m 'Put days_late back: accuracy returns to 0.880'
-[main 35cc479] Put days_late back: accuracy returns to 0.880
- 2 files changed, 2 insertions(+), 2 deletions(-)
-```
-
-```text
-$ git diff HEAD~1 HEAD -- result.txt
-diff --git a/result.txt b/result.txt
-index c93b5bb..47861fc 100644
---- a/result.txt
-+++ b/result.txt
-@@ -1 +1 @@
--accuracy = 0.858
-+accuracy = 0.880
-```
-
-#### ส่งทั้ง 3 commit (C3–C5) ขึ้นปลายทางในการ `git push` ครั้งที่สอง
-
-เมื่อสั่ง `git push` รอบนี้ Git จะส่ง C3, C4 และ C5 ขึ้นปลายทางพร้อมกัน (`c71c7b3..35cc479`) ปลายทางจึงมีครบ 5 commit และ 5 ไฟล์ (`.gitignore`, `README.md`, `make_data.py`, `result.txt`, `train.py`) ส่วน `complaints.csv` กับ `model.pkl` ยังคงอยู่ในเครื่องนักศึกษาเท่านั้น
-
-![การสั่ง git push ครั้งที่สอง ส่ง C3 ถึง C5 ขึ้นปลายทางครบห้า commit และห้าไฟล์ ขณะที่ complaints.csv กับ model.pkl ยังอยู่เฉพาะในเครื่องนักศึกษา](assets/w02-b-17.png)
-*ภาพประกอบสร้างด้วย AI*
-
-```text
-$ git push
-To /workspace/w02/canonical/main_lab/origin.git
-   c71c7b3..35cc479  main -> main
-```
-
-### 4.3 อ่านประวัติและข้อมูลใน commit ด้วย `git log --oneline` และ `git log -1`
-
-เมื่อส่งครบทั้ง 5 รุ่นแล้ว เราใช้ **`git log --oneline`** ดูสายประวัติย่อจากรุ่นล่าสุด (`HEAD`) ย้อนลงไปจนถึง `Initial commit` (ประวัติสายเดียวในบทนี้ไล่จากลูกกลับไปหา commit ก่อนหน้า หรือ `parent` จนถึง commit แรก ส่วนใน Week 03 เมื่อรวมสาขาแบบ merge หนึ่ง commit จะมี parent ได้ 2 ตัว):
-
-```text
-35cc479 (HEAD -> main, origin/main, origin/HEAD) Put days_late back: accuracy returns to 0.880
-ef030d6 Experiment: train without days_late
-da3d5ae Ignore data and model files, track result
-c71c7b3 Add training script with fixed random_state
-0a2f7fc Initial commit
-```
-
-หากต้องการดูรายละเอียดเต็มของ 1 commit (รหัสแฮช **SHA-1** เต็ม 40 ตัวอักษร, ชื่อและอีเมลผู้บันทึก `Author`, วันเวลา `Date` และข้อความอธิบาย) ใช้ **`git log -1`** (ตัวอย่างเมื่อ `HEAD` อยู่ที่ C4 ในส่วน 4.2):
-
-```text
-$ git log -1
-commit ef030d68cea048e7bed4eb6a572dd33b572c2a81
-Author: Somchai Student <student@example.com>
-Date:   Sun Dec 13 09:15:00 2026 +0700
-
-    Experiment: train without days_late
-```
-
-ภายในแต่ละ commit Git เก็บทั้งสภาพไฟล์ทั้งหมด (snapshot), ตัวชี้กลับไปหา commit ก่อนหน้า (`parent`), ผู้บันทึก, วันเวลา และข้อความ โดยรหัส SHA-1 คำนวณจากข้อมูลทั้งหมดนี้รวมกัน ทำให้ commit ที่สร้างแล้วแก้ไขย้อนหลังไม่ได้
-
-> **จุดสังเกตเรื่องประวัติการทดลอง**: C3 (`da3d5ae`) กับ C5 (`35cc479`) มีเนื้อหาไฟล์ทั้ง 5 ไฟล์เหมือนกันทุกบรรทัด แต่มีรหัส commit ต่างกันเพราะ C5 ต่อยอดมาจาก C4 (`ef030d6`) — นี่คือเหตุผลที่การเก็บผลทดลองที่แย่ลงไว้ในประวัติมีคุณค่า เพราะบอกทีมได้ว่าเคยลองตัด `days_late` แล้วผลตกจริง
-
-**ขอบเขตของ Git ในงาน ML**: Git ตอบได้ว่าโค้ดอยู่ที่ไหน รุ่นใดให้ผลเท่าไร และบรรทัดใดเปลี่ยนระหว่างรุ่น แต่ Git **ไม่ได้** เก็บรุ่นของไฟล์ข้อมูล (`complaints.csv`) และไฟล์โมเดล (`model.pkl`) หากข้อมูลถูกเปลี่ยนโดยไม่ผ่านสคริปต์ Git จะไม่รู้ ซึ่งเราจะใช้ DVC แก้ปัญหานี้หลังจบหัวข้อ Git
-
----
-
-<a id="sec-5"></a>
-
-## 5. รับงานและเชื่อมปลายทาง
-
-ในส่วนนี้เรากลับไปมองประวัติชุดเดิมตั้งแต่ส่งโค้ดครั้งแรก (C2) โดยจับตาป้ายบอกตำแหน่งทั้ง 3 จุด จากนั้นย้ายไปดูเครื่องของเพื่อนทีม ML เพื่อเข้าใจ `git fetch` กับ `git pull` บนท่อ 4 พื้นที่ และปิดท้ายด้วยเส้นทาง `git init` สำหรับกรณีเริ่มจากโฟลเดอร์โค้ดในเครื่อง
-
-### 5.1 ป้าย `main`, `origin/main` และสถานะ `ahead` ทีละขั้น
-
-ใน local repository มีป้ายบอกตำแหน่งสำคัญ 2 ตัวที่ต้องแยกออกจากตำแหน่งจริงบนปลายทาง:
-- **`main` (ในเครื่อง)**: ป้ายของ branch ที่เรากำลังทำงานอยู่ ขยับไปข้างหน้าทุกครั้งที่สั่ง `git commit`
-- **`origin/main` (ในเครื่อง)**: **remote-tracking branch** (รูปแบบ `<remote>/<branch>`) ที่เก็บค่าจากครั้งที่ Git อัปเดตป้ายล่าสุด (เช่น `clone`, `push`, `fetch`, `pull`)
-- **`main` (ปลายทาง)**: ตำแหน่งจริงบน GitHub (หรือ bare repo ในตัวอย่างนี้)
-
-หลังส่งโค้ดครั้งแรก (Push 1) ทั้งสามป้ายตรงกันที่ C2 (`c71c7b3`) จากนั้นบนเครื่องนักศึกษา เมื่อสร้าง C3 → C4 → C5 โดยยังไม่ส่ง ป้าย `main` ในเครื่องจะขยับนำหน้าทีละขั้น ทำให้ `git status` แสดง `Your branch is ahead of 'origin/main' by 1 commit.` → `by 2 commits.` → `by 3 commits.` ขณะที่ `origin/main` ในเครื่องและ `main` ปลายทางยังหยุดอยู่ที่ C2 ตลอด
-
-![มุมมองเครื่องนักศึกษาหลัง commit C4 ป้าย main อยู่ที่ ef030d6 นำหน้า origin/main และปลายทางซึ่งยังอยู่ที่ c71c7b3 เป็นสถานะ ahead by 2 commits](assets/w02-d-03.png)
-*ภาพประกอบสร้างด้วย AI*
-
-หลังสั่ง `git push` ครั้งที่สอง `git status` กลับมาเป็น `Your branch is up to date with 'origin/main'.` (ป้ายทั้งสามชี้ `35cc479` เหมือนกัน ส่วนเครื่องเพื่อนยังอยู่ที่ C2)
-
-![มุมมองเครื่องนักศึกษาหลังสั่ง git push ครั้งที่สอง ป้าย main ในเครื่อง origin/main และ main ปลายทางขยับตรงกันที่ 35cc479 ทั้งสามตำแหน่ง](assets/w02-d-05.png)
-*ภาพประกอบสร้างด้วย AI*
-
-### 5.2 ทำไมเพื่อนเห็นว่าเป็นรุ่นล่าสุดทั้งที่เราส่งงานแล้ว (`git fetch` กับ `git pull`)
-
-เปลี่ยนมุมมองมาที่เครื่อง GPU ของเพื่อนทีม ML ซึ่งเคย `git clone` ไว้ตั้งแต่ส่งโค้ดครั้งแรก (C2) ตัวอย่างนี้จำลองปลายทางด้วย bare repo `/workspace/w02/canonical/main_lab/origin.git`
-
-#### ก่อน `git fetch`: เครื่องเพื่อนยังเข้าใจว่าตัวเองเป็นรุ่นล่าสุด
-
-แม้ปลายทางจะไปถึง C5 (`35cc479`) แล้ว แต่ `git status` เทียบเฉพาะข้อมูลที่มีอยู่ในเครื่องเพื่อน (คือ `main` เทียบกับ `origin/main` ที่เครื่องจำไว้) ไม่ได้ออกอินเทอร์เน็ต จึงรายงานว่า `up to date`
-
-![มุมมองเครื่องเพื่อนก่อน fetch ป้าย main และ origin/main ในเครื่องเพื่อนยังอยู่ c71c7b3 ทำให้ status แจ้ง up to date ขณะที่ปลายทางไปถึง 35cc479 แล้ว](assets/w02-d-07.png)
-*ภาพประกอบสร้างด้วย AI*
-
-```text
-$ git status
-On branch main
-Your branch is up to date with 'origin/main'.
-
-nothing to commit, working tree clean
-```
-
-> **ลองทายก่อนรับประวัติ**: หากเพื่อนสั่ง `git fetch` ตอนนี้ ในโฟลเดอร์งานของเพื่อนจะมี `result.txt` โผล่มาหรือยัง?
-
-#### หลัง `git fetch`: ได้ประวัติใหม่และรู้ว่า `behind 3` แต่ไฟล์ในโฟลเดอร์ยังไม่เปลี่ยน
-
-คำสั่ง `git fetch` ดึง commit ใหม่จากปลายทางมาเก็บใน `.git` และขยับป้าย `origin/main` ไปที่ `35cc479` แต่ **ไม่แตะ `main` และไม่แก้ไฟล์ใน working directory** จึงปลอดภัยสำหรับใช้ตรวจดูความเปลี่ยนแปลงจากทีมได้ทุกเมื่อ
-
-![มุมมองเครื่องเพื่อนหลัง git fetch ป้าย origin/main เลื่อนไป 35cc479 และ status แจ้ง behind by 3 commits ส่วนป้าย main ยังอยู่ c71c7b3 และไฟล์ในโฟลเดอร์ยังมีเพียงสามชื่อเดิม](assets/w02-d-08.png)
-*ภาพประกอบสร้างด้วย AI*
-
-*(หลัง `git fetch` โฟลเดอร์งานของเพื่อนยังมี 3 ไฟล์เดิมคือ `README.md`, `make_data.py`, `train.py`)*
-
-```text
-$ git fetch
-From /workspace/w02/canonical/main_lab/origin
-   c71c7b3..35cc479  main       -> origin/main
-$ git status
-On branch main
-Your branch is behind 'origin/main' by 3 commits, and can be fast-forwarded.
-  (use "git pull" to update your local branch)
-
-nothing to commit, working tree clean
-```
-
-#### หลัง `git pull`: เลื่อน `main` ตามมาและอัปเดตไฟล์ในโฟลเดอร์แบบ Fast-forward
-
-เมื่อ `main` ตามหลัง `origin/main` อยู่ในสายเดียวและโฟลเดอร์งานสะอาด เพื่อนสั่ง `git pull` เพื่อนำความเปลี่ยนแปลงเข้ามาใช้งาน Git จะเลื่อน `main` ไปที่ `35cc479` แบบ **Fast-forward** (ไม่มี commit ที่ 6 เกิดขึ้น) และเพิ่ม `.gitignore` กับ `result.txt` ลงในโฟลเดอร์ (จาก 3 ไฟล์เป็น 5 ไฟล์)
-
-![มุมมองเครื่องเพื่อนหลัง git pull ป้าย main ขยับตรงกับ origin/main และปลายทางที่ 35cc479 แบบ Fast-forward และเพิ่มไฟล์ .gitignore กับ result.txt ลงในโฟลเดอร์](assets/w02-d-09.png)
-*ภาพประกอบสร้างด้วย AI*
-
-*(ไฟล์ในโฟลเดอร์เพิ่มจาก 3 เป็น 5 ไฟล์คือ `.gitignore`, `README.md`, `make_data.py`, `result.txt`, `train.py`)*
-
-```text
-$ git pull
-Updating c71c7b3..35cc479
-Fast-forward
- .gitignore | 3 +++
- result.txt | 1 +
- 2 files changed, 4 insertions(+)
- create mode 100644 .gitignore
- create mode 100644 result.txt
-$ git status
-On branch main
-Your branch is up to date with 'origin/main'.
-
-nothing to commit, working tree clean
-```
-
-### 5.3 ท่อ 4 พื้นที่และสูตร `git pull = git fetch + รวมเข้า main แบบ Fast-forward`
-
-เมื่อมองคำสั่งทั้งหมดบนท่อเดียวกัน (Working directory ↔ Staging area ↔ Local repository ↔ Remote repository) จะเห็นขอบเขตของแต่ละคำสั่งชัดเจน:
-- **ขาส่งออก**: `git add` (Working dir → Staging), `git commit` (Staging → Local repo), `git push` (Local repo → Remote)
-
-![ท่อขาส่งออกครบทั้งสามขั้น ได้แก่ git add จากโฟลเดอร์เข้าถาด staging, git commit ลง Local Repo และ git push ส่ง C1 ถึง C2 ขึ้น Remote](assets/w02-e-05.png)
-*ภาพประกอบสร้างด้วย AI*
-
-- **ขารับเข้า**: `git fetch` ดึงประวัติจาก Remote มาหยุดที่ Local repository (อัปเดตเฉพาะที่คั่น `origin/main`) ส่วน `git pull` ทำ `fetch` แล้วต่อด้วยการรวมเข้า `main`, index และ working directory
-
-![ท่อขารับเข้าเมื่อใช้ git fetch ดึงประวัติใหม่มาหยุดเฉพาะที่ Local Repo โดยไม่แตะถาด staging และโฟลเดอร์งาน](assets/w02-e-06.png)
-*ภาพประกอบสร้างด้วย AI*
-
-![ท่อขารับเข้าเมื่อใช้ git pull แยกเป็นสองช่วง คือ fetch ลงที่คั่นใน Local Repo แล้วรวมเข้า main แบบ Fast-forward พร้อมอัปเดต index และโฟลเดอร์งาน](assets/w02-e-07.png)
-*ภาพประกอบสร้างด้วย AI*
-
-![หน้าสูตร git pull = git fetch + รวมเข้า main แบบ Fast-forward ในกรณีสายเดียวและงานสะอาด](assets/w02-e-08.png)
-*ภาพประกอบสร้างด้วย AI*
-
-ในสัปดาห์นี้ทำงานบนสาขา `main` สายเดียวและโฟลเดอร์สะอาด การสั่ง `git pull` จึงเลื่อน `main` ขึ้นไปหา `origin/main` แบบ **Fast-forward** โดยอัตโนมัติ (การแตกสาขา, การรวมแบบ 3-way และการแก้ conflict จะเรียนใน Week 03)
-
-### 5.4 เส้นทางสร้าง repository จากโค้ดในเครื่อง (`git init` และคำสั่ง `remote`)
-
-> **สาธิตแยก · ไม่ทำใน LAB 2**: ตัวอย่างต่อไปนี้ใช้ repository แยก (`/workspace/w02/canonical/init_demo/complaint-urgency-local`) และ bare repo เปล่า (`/workspace/w02/canonical/init_demo/origin.git`) เพื่อแสดงวิธีนำโฟลเดอร์โค้ดที่มีอยู่แล้วขึ้นปลายทางเปล่า ไม่มีไฟล์หรือรหัส commit ปะปนกับสาย C1–C5
-
-ต่อจากขั้น `git init` ในส่วน 3.2 ขั้นแรกให้เลือกไฟล์และสร้าง commit แรก — ตัวอย่างนี้ได้รหัส `10b193c` บนสาขา `master` (รหัสที่คุณได้อาจต่างกัน ให้ตรวจชื่อสาขา จำนวน commit และรายชื่อไฟล์แทน):
-
-```text
-$ git add make_data.py train.py
-$ git commit -m 'Initial commit'
-[master (root-commit) 10b193c] Initial commit
- 2 files changed, 84 insertions(+)
- create mode 100644 make_data.py
- create mode 100644 train.py
-```
-
-#### จัดการชื่อปลายทางด้วย `git remote`
-
-เมื่อเริ่มจาก `git init` เครื่องจะยังไม่มี remote ใด ๆ (`git remote -v` ว่างเปล่า) เราใช้กลุ่มคำสั่ง `git remote` เพื่อผูกชื่อ เปลี่ยนชื่อ หรือถอดการตั้งค่าปลายทางในเครื่อง (คำสั่ง `git remote -v` อ่านค่าตั้งใน `.git/config` เท่านั้น ไม่ได้ทดสอบการเชื่อมต่อเครือข่าย และ `git remote remove` ลบเฉพาะชื่ออ้างอิงในเครื่อง ไม่ได้ลบ repository บน GitHub)
-
-![การผูกชื่อปลายทางด้วย git remote add origin และตรวจด้วย git remote -v เห็นทั้งทิศ fetch และ push](assets/w02-c-03.png)
-*ภาพประกอบสร้างด้วย AI*
-
-![สภาพตัวอย่างที่มีป้ายชื่อเสริม backup ผูกไว้คู่กับ origin เมื่อตรวจด้วย git remote -v](assets/w02-c-04.png)
-*ภาพประกอบสร้างด้วย AI*
-
-![การเปลี่ยนชื่อป้าย backup เป็น upstream ด้วย git remote rename โดยปลายทางจริงและป้าย origin ไม่กระทบ](assets/w02-c-05.png)
-*ภาพประกอบสร้างด้วย AI*
-
-![การถอดป้ายเสริม upstream ด้วย git remote remove เหลือเฉพาะ origin และสาขาในเครื่องยังเป็น master](assets/w02-c-06.png)
-*ภาพประกอบสร้างด้วย AI*
-
-*(คัดเฉพาะบรรทัดที่เกี่ยวข้อง — ผูก `origin` แล้วดูสภาพตัวอย่างที่มีป้ายเสริม `backup` ผูกไว้แล้ว จากนั้น `rename` และ `remove`)*
-
-```text
-$ git remote -v
-$ git remote add origin "/workspace/w02/canonical/init_demo/origin.git"
-$ git remote -v
-origin	/workspace/w02/canonical/init_demo/origin.git (fetch)
-origin	/workspace/w02/canonical/init_demo/origin.git (push)
-```
-
-ในสภาพตัวอย่างที่มีป้ายชื่อเสริม `backup` ผูกไว้คู่กับ `origin` แล้ว เมื่อตรวจด้วย `git remote -v` จะเห็นชื่อ remote ทั้งสองคู่ จากนั้นลองเปลี่ยนชื่อด้วย `rename` และถอดออกด้วย `remove`:
-
-```text
-$ git remote -v
-backup	/workspace/w02/canonical/init_demo/origin.git (fetch)
-backup	/workspace/w02/canonical/init_demo/origin.git (push)
-origin	/workspace/w02/canonical/init_demo/origin.git (fetch)
-origin	/workspace/w02/canonical/init_demo/origin.git (push)
-$ git remote rename backup upstream
-$ git remote -v
-origin	/workspace/w02/canonical/init_demo/origin.git (fetch)
-origin	/workspace/w02/canonical/init_demo/origin.git (push)
-upstream	/workspace/w02/canonical/init_demo/origin.git (fetch)
-upstream	/workspace/w02/canonical/init_demo/origin.git (push)
-$ git remote remove upstream
-$ git remote -v
-origin	/workspace/w02/canonical/init_demo/origin.git (fetch)
-origin	/workspace/w02/canonical/init_demo/origin.git (push)
-```
-
-#### ปัญหาชื่อ branch ไม่ตรง (`master` กับ `main`) และการส่งครั้งแรกด้วย `-u`
-
-ตั้งแต่ 1 ตุลาคม 2020 GitHub ใช้ `main` เป็นชื่อ branch เริ่มต้นของ repository ใหม่ หาก branch ในเครื่องยังชื่อ `master` แล้วเราสั่ง `git push -u origin main` คำสั่งจะล้มเหลวด้วย `src refspec main does not match any` เพราะในเครื่องยังไม่มี branch ชื่อ `main` ให้ส่ง
-
-![ป้ายห้ามบนคำสั่ง git push -u origin main ใน repo สาธิตแยกที่ branch ในเครื่องยังชื่อ master ทำให้เกิด error: src refspec main does not match any](assets/w02-c-07.png)
-*ภาพประกอบสร้างด้วย AI*
-
-```text
-$ git push -u origin main
-error: src refspec main does not match any
-error: failed to push some refs to '/workspace/w02/canonical/init_demo/origin.git'
-[exit_code=1]
-```
-
-*(หมายเหตุ: บรรทัด `[exit_code=1]` เป็นป้ายจากเครื่องมือบันทึกผลเพื่อบอกว่าคำสั่งล้มเหลว ใน PowerShell จริงจะไม่พิมพ์บรรทัดนี้)*
-
-**วิธีแก้**: ในรีโปสาธิตที่เพิ่งสร้าง เราทราบตั้งแต่ต้นว่ามีเพียง `master` ใช้ `git status` ดูชื่อสาขาปัจจุบันเท่านั้น ถ้าไม่แน่ใจว่ามี `main` เดิมที่ต้องเก็บให้หยุด (เพราะ `-M` จะบังคับแทนที่ชื่อเดิมที่มีอยู่) ผู้ที่เริ่มจาก `git clone` ได้ `main` อยู่แล้วข้ามขั้นนี้ได้ จากนั้นเปลี่ยนชื่อสาขาปัจจุบันเป็น `main` ด้วย `git branch -M main` แล้วส่งขึ้นปลายทางครั้งแรกด้วย `git push -u origin main` โดย `-u` ผูก `main` กับ `origin/main` เพื่อให้ครั้งถัดไปพิมพ์เพียง `git push` ได้
-
-![การเปลี่ยนชื่อสาขาในเครื่องจาก master เป็น main ด้วย git branch -M main โดยคงรหัส commit 10b193c เดิมไว้](assets/w02-c-08.png)
-*ภาพประกอบสร้างด้วย AI*
-
-![ผลหลังส่งสำเร็จด้วย git push -u origin main ป้ายในเครื่องและปลายทางตรงกันที่ 10b193c พร้อมผูกคู่ติดตาม origin/main](assets/w02-c-09.png)
-*ภาพประกอบสร้างด้วย AI*
-
-*(คัดเฉพาะบรรทัดที่เกี่ยวข้อง)*
-
-```text
-$ git branch -M main
-```
-
-```text
-$ git push -u origin main
-To /workspace/w02/canonical/init_demo/origin.git
- * [new branch]      main -> main
-branch 'main' set up to track 'origin/main'.
-```
-
-```text
-$ git branch -r
-  origin/main
-```
-
-ผลจาก `git log --oneline`:
-
-```text
-10b193c (HEAD -> main, origin/main) Initial commit
-```
-
-ใน LAB 2 เราเลือกสร้าง repository พร้อม `README.md` บน GitHub แล้วใช้ `git clone` ลงมาแทน เพื่อให้ได้สาขา `main` และชื่อ `origin` พร้อมใช้งานตั้งแต่ต้น
-
----
-
-<a id="sec-6"></a>
-
-## 6. เตรียมสิทธิ์และตั้งค่า Git ก่อนทำ LAB
-
-ก่อนเริ่มลงมือใน LAB 2 เราต้องเข้าใจสองเรื่องที่มือใหม่มักสับสน คือ **การยืนยันตัวตนกับ GitHub ด้วย Personal Access Token (PAT)** กับ **การตั้งค่าชื่อผู้สร้าง commit ใน `git config`** ซึ่งเป็นคนละกลไกกัน (และต่างจาก **รหัสผ่าน SSH `passwd`** ที่ใช้เข้า container `devtools` ด้วย)
-
-### 6.1 Personal Access Token (PAT) สำหรับ HTTPS
-
-**Personal Access Token (PAT)** ใช้ยืนยันตัวตนแทนรหัสผ่านเมื่อสั่ง `git clone` ผ่าน HTTPS บัญชีต้องมีสิทธิ์อ่าน Private repo อยู่แล้ว
-
-<img src="01_LAB2/images/pat-private.png" width="420" alt="นักศึกษาถือบัตรกุญแจเพื่อยืนยันตัวตนกับโฟลเดอร์ Private สีม่วง">
-
-*ภาพประกอบสร้างด้วย AI*
-
-**วิธีที่ 1 · ให้ Git ถาม Username และ Password (หน้า 43)**
-
-ใช้ URL จาก Code → HTTPS แทน `OWNER` ด้วยชื่อเจ้าของ repo แล้วทำตามตัวอย่างนี้ในหน้า 47
-
-```bash
-git clone https://github.com/OWNER/complaint-urgency.git
-```
-
-เมื่อ Git ถาม **Username** ให้ใส่ชื่อบัญชี GitHub ของคุณ หยุดแชร์และปิดการบันทึกก่อนวาง PAT ที่ **Password** แล้วกด Enter หน้าจอจะไม่แสดงตัวอักษรระหว่างวาง ถ้า Git จำข้อมูลไว้แล้วอาจไม่ถามซ้ำ
-
-**วิธีที่ 2 · ส่ง PAT ใน URL (หน้า 44 และ 48)**
-
-```bash
-git clone https://username:YOUR_TOKEN@github.com/username/repo.git
-```
-
-คลิปหน้า 48 ใช้ `XXXXXXXX` แทน `YOUR_TOKEN` และส่งคำขอไปเซิร์ฟเวอร์จำลองใน devtools ชื่อก่อน `:` คือบัญชีที่ใช้โคลน ชื่อหลัง `github.com/` คือเจ้าของ repo ใช้ชื่อของคุณแทนตัวอย่าง ดู [ตัวอย่างโคลนด้วยโทเคนฝึกและแก้ URL ของ origin](01_LAB2/README.md#clone-pat) ก่อนทดลอง เพราะโทเคนอาจปรากฏในรายการโปรเซสและ `.git/config` งานทั่วไปแนะนำวิธีที่ 1
-
-- **Git ผ่าน HTTPS** ใช้สิทธิ์อ่านสำหรับ `clone` และ `pull` ถ้าจะ `push` ต้องมีสิทธิ์เขียนด้วย
-- **สคริปต์ที่เรียก GitHub API** อาจอ่าน PAT จากตัวแปรสภาพแวดล้อมได้เมื่อเขียนให้รองรับ ไฟล์ `.env` ต้องมีโปรแกรมอ่านค่าให้ ส่วน `git clone` ไม่โหลดไฟล์นี้เอง แล็บนี้จึงไม่ต้องสร้าง `.env` หรือเก็บ PAT ในโฟลเดอร์งาน
-
-| ประเภท PAT | เลือกสิทธิ์อย่างไร | เหมาะกับงานไหน |
-|---|---|---|
-| **Fine-grained** | เลือกเฉพาะ `complaint-urgency` ตั้ง Contents เป็น **Read-only** ถ้าอ่านอย่างเดียว หรือ **Read and write** เพื่อ push | แนะนำเมื่อรองรับ โดยเฉพาะบัญชีที่มีหลายโปรเจกต์ |
-| **Tokens (classic)** | เลือก scope `repo` กลุ่มเดียวเพื่อ clone และ push ได้ตามสิทธิ์ของบัญชี แต่ครอบคลุมหลาย repo | ใช้สาธิตกับบัญชีฝึกที่ไม่มีงานสำคัญเท่านั้น |
-
-ทั้งสองแบบควรกำหนดวันหมดอายุ ชื่อในช่อง Note ช่วยให้จำได้ว่าใช้ทำอะไร แต่ไม่ได้จำกัดสิทธิ์ [วิธีเลือกและจัดการ PAT ตามคู่มือ GitHub](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens)
-
-[ทำตามขั้นตอน Classic ใน LAB 2](01_LAB2/README.md#classic-menu) ตั้ง Note เป็น `devtools-mlops` และ Expiration เป็น **30 days** แล้ว [ดูตัวอย่าง 13 ขั้นในหน้า 46](Week02_Git_Slides.html#46) กดหยุด ย้อนกลับ ถัดไป หรือเริ่มใหม่ได้
-
-**token มีค่าเท่ากับรหัสผ่าน — ห้าม 3 อย่างเด็ดขาด**:
-
-![ป้ายห้าม 3 ข้อสำหรับ token ได้แก่ ห้ามใส่ใน URL คำสั่ง ห้ามเขียนลงไฟล์เช่น .env และห้ามถ่ายภาพหน้าจอหรือส่งในแชต](assets/git-15-pat-dont.jpg)
-*ภาพประกอบสร้างด้วย AI*
-
-1. **ห้ามใส่ token ใน URL** เพราะ Git จะบันทึกลงใน `.git/config` และคำสั่งจะค้างอยู่ในประวัติของ shell
-2. **ห้ามเขียน token ลงในไฟล์ของโปรเจกต์** เช่น โค้ด Python หรือไฟล์ `.env`
-3. **ห้ามส่ง token ให้ผู้อื่นหรือถ่ายภาพหน้าจอที่เห็น token** — ต้องหยุดแชร์หน้าจอและปิดการบันทึกวิดีโอก่อนกด Generate token และก่อนวาง token ที่ช่อง Password ทุกครั้ง
-
-หาก token หลุดหรือหาย ให้เข้าไปเพิกถอนทันทีที่ **GitHub → Settings → Developer settings → Personal access tokens** แล้วสร้างใหม่
-
-### 6.2 การตั้งค่า Git (`git config`) และตัวจำ token ชั่วคราว
-
-ค่าตั้งของ Git ที่ใช้บ่อยมี 2 ระดับ ได้แก่ ระดับ **`--global`** (เก็บใน `~/.gitconfig` มีผลกับทุก repository ของผู้ใช้ใน container `devtools` ส่วนตัว) และระดับ **local** (เก็บใน `.git/config` มีผลเฉพาะ repository นั้น และหากตั้งค่าเดียวกันทั้งสองระดับ ระดับ local จะมีผลเหนือกว่า)
-
-- **`user.name` และ `user.email`** คือชื่อและอีเมลที่ Git เขียนกำกับลงใน commit เท่านั้น **ไม่ใช่** บัญชีที่ใช้ยืนยันตัวตนกับ GitHub (ควรใช้อีเมลที่ตรงกับบัญชี GitHub หรืออีเมล `noreply` จาก GitHub เพื่อผูกประวัติให้ถูกต้อง)
-- **`init.defaultBranch main`** กำหนดให้ repository ที่สร้างใหม่ด้วย `git init` ในเครื่องใช้ชื่อ branch หลักว่า `main`
-- **`credential.helper "cache --timeout=14400"`** ให้ Git จำ token ไว้ในหน่วยความจำชั่วคราว **4 ชั่วโมง** (14,400 วินาที) โดยไม่เขียนลงดิสก์ — **ต้องแยกอายุ cache 4 ชั่วโมง ออกจากอายุ token 30 วันบน GitHub** เมื่อ cache หมดเวลาหรือสั่ง `git credential-cache exit` เพื่อล้างความจำทันที จะเป็นเพียงการให้ Git ลืมในเครื่อง **ไม่ได้เพิกถอน token บน GitHub**
-
-คำสั่งตั้งค่าและตรวจเช็กทีละรายการก่อนเริ่ม clone ใน LAB 2 (**เปลี่ยนชื่อและอีเมลตัวอย่างเป็นข้อมูลของคุณเองก่อนรันระดับ `--global` บนเครื่องส่วนตัว** — ในเครื่องทดสอบ `git config --global --list` แสดง `user.name=Somchai Student`, `user.email=student@example.com`, `init.defaultbranch=main`):
-
-```bash
-git config --global user.name "Somchai Student"
-git config --global user.email "student@example.com"
-git config --global init.defaultBranch main
-git config --global credential.helper "cache --timeout=14400"
-```
-
-ตรวจค่าทีละรายการ (เวลาสาธิตให้ตรวจเฉพาะ `credential.helper` เพื่อหลีกเลี่ยงการฉายอีเมลส่วนตัว):
-
-```bash
-git config --global --get credential.helper
-```
-
-คำสั่งเสริมสำหรับตรวจค่าและล้าง cache: `git config --global --list` (ดูค่าตั้งระดับ `--global` ทั้งหมดเมื่อไม่ได้แชร์หน้าจอ), `git config --global --get <key>` (ดูทีละรายการ) และ `git credential-cache exit` (ล้าง token ออกจากหน่วยความจำทันที)
-
----
-
-<a id="sec-7"></a>
-
-## 7. ลงมือ LAB 1–4
-
-### LAB 1 · Git ในเครื่อง
-
-เปิด [คู่มือ LAB 1 พร้อมเลขหน้าสไลด์](00_LAB1/README.md) เข้า devtools ผ่าน PowerShell และ SSH ตรวจค่าเดิม ตั้งชื่อและอีเมลผู้เขียน กำหนด main แล้วสร้าง repo ใหม่ใน `/workspace/git-local` ด้วย git init บันทึกงาน Iris 5 ครั้ง ตรวจด้วย git status และ git log --oneline หลังแต่ละครั้ง จากนั้นกลับมาที่ `/workspace` เพื่อเริ่มโปรเจกต์ถัดไป
-
-### LAB 2 · โคลน Private repository ลงใน devtools
-
-1. [สร้าง Private repository](01_LAB2/README.md#repo) ชื่อ `complaint-urgency` และเปิด Add README
-2. [สร้าง PAT](01_LAB2/README.md#pat) ที่มีสิทธิ์อ่าน repo นี้
-3. [เข้า devtools ผ่าน SSH และทดลองทั้งสองวิธี](01_LAB2/README.md#clone) ตรวจ `git status` และเทียบ commit ของ `complaint-urgency` กับ `pat-lab/complaint-urgency` โดยใช้ `git log --oneline -1`
-
----
-
-### LAB 3 · [จากเครื่องเราสู่ GitHub](02_LAB3/README.md)
-
-สร้าง Private repo ว่างแล้วเก็บ HTTPS URL ไว้ จากนั้น SSH เข้า devtools ทำ 3 commit ใน `/workspace/iris-remote-lab` แล้ว push เปรียบเทียบ 4 รายการที่ Git ข้ามกับ 3 ไฟล์บน GitHub
-
-### LAB 4 · [รับและรวมงานของทีม](03_LAB4/README.md)
-
-เข้า devtools ด้วย SSH แล้วใช้ `/workspace/iris-team` สร้าง hub.git แยกจาก GitHub เพื่อทดลอง fetch, diff, merge และ pull จบแล็บหลักเมื่อ Bob เห็นบรรทัด Input ใน README.md
-
-<a id="sec-8"></a>
-
-## 8. กลับไปตอบพี่เลี้ยง
-
-### 8.1 คำตอบของคำถามพี่เลี้ยง 3 ข้อ และสาเหตุที่ accuracy ลดลง
-
-1. **ตัวเลขไหนคือของจริง?**
-   ทั้ง `0.890` และ `0.885` เกิดขึ้นจริงจากการรันก่อนตั้ง `random_state` เพราะ `train_test_split` สุ่มชุดทดสอบใหม่ทุกรอบ เมื่อเราตรึง `random_state=42` ภายใต้ข้อมูลเดิม ลำดับแถวเดิม โค้ด/ค่าที่ตั้งเดิม และสภาพแวดล้อมเดิม เราเลือก **`0.880`** เป็นค่าฐานอ้างอิงที่ทำซ้ำได้ (ไม่ใช่เพราะเลข 42 ทำให้โมเดลดีขึ้น แต่เพื่อเปรียบเทียบรุ่นถัดไปบนชุดทดสอบเดียวกัน)
-2. **โค้ดอยู่ที่ไหน นอกจากในเครื่องของคุณ?**
-   อยู่ใน private repository **`complaint-urgency`** บน GitHub หลังสั่ง `git push` โดยเก็บครบทั้ง 5 commit และ 5 ไฟล์ (`.gitignore`, `README.md`, `make_data.py`, `result.txt`, `train.py`)
-3. **ถ้า container นี้ถูกลบ งานที่ทำมาจะเหลืออะไร?**
-   ทุก commit ที่ `git push` แล้วจะยังคงอยู่บน GitHub เมื่อเปิดเครื่องใหม่หรือ container ใหม่ (เช่น เครื่องเพื่อนทีม ML) เรา `git clone` กลับคืนได้ทันที แต่ต้องรัน `python make_data.py` สร้างข้อมูลสมมติซ้ำก่อนเทรน เพราะ `complaints.csv` และ `model.pkl` ไม่ได้อยู่ใน Git — หลักฐานการกู้คืนจริงแสดงด้านล่าง (*คัดเฉพาะบรรทัดที่เกี่ยวข้อง — ก่อนสร้างข้อมูลพบ `FileNotFoundError` พอสร้างข้อมูลแล้วรันใหม่จะได้ `0.880` ตรงกับที่บันทึกไว้*):
-
-```text
-$ python train.py
-```
-
-```text
-FileNotFoundError: [Errno 2] No such file or directory: 'complaints.csv'
-[exit_code=1]
-$ python make_data.py
-saved complaints.csv  rows=2000  urgent=23.1%
-$ python train.py
-```
-
-```text
-accuracy = 0.880
-```
-
-4. **ทำไม accuracy ลดจาก `0.880` เป็น `0.858`?**
-   ในรอบทฤษฎี (รหัส C3 `da3d5ae` → C4 `ef030d6` → C5 `35cc479`; ส่วนรอบ LAB ของแต่ละคนรหัสจะต่างกัน เช่น `b0c6c3e` → `02760e5` → `9348b24` ในภาพจับจริง) เมื่อ `HEAD` ยังเป็น C3 ก่อน `git add` คำสั่ง `git diff` ชี้ได้ทั้งการตัด `"days_late"` ใน `train.py` และผลที่เปลี่ยน หลัง `git add` ตรวจด้วย `git diff --staged` ก่อนบันทึก C4 และหลังบันทึกจึงเทียบ `result.txt` ระหว่างสอง commit ด้วย `git diff HEAD~1 HEAD -- result.txt` เห็น `0.880 → 0.858` เมื่อคืน `"days_late"` กลับแล้วทำซ้ำที่ C5 คำสั่ง `git diff HEAD~1 HEAD -- result.txt` ยืนยันว่าผลกลับจาก `0.858 → 0.880`
-
-### 8.2 สรุปคำสั่ง Git พื้นฐานของสัปดาห์นี้
-
-| กลุ่ม | คำสั่ง / ไฟล์ | หน้าที่ | สอนในส่วน |
+| สไลด์ | คู่มือ | โฟลเดอร์ | เริ่มจากอะไร |
 |---|---|---|---|
-| ตั้งค่า | `git --version` | ตรวจว่าติดตั้ง Git แล้วและดูเลขรุ่น | [7](#sec-7) |
-| ตั้งค่า | `git config --global` (`user.name`, `user.email`, `init.defaultBranch`, `credential.helper`, `--get <key>`, `--list`) | ตั้งค่าและตรวจดูชื่อผู้สร้าง commit ชื่อสาขาเริ่มต้น และตัวจำ token ชั่วคราว | [6.2](#sec-6) |
-| ตั้งค่า | `git credential-cache exit` | ล้าง token ที่ Git จำไว้ในหน่วยความจำทันที (ไม่ได้เพิกถอน token บน GitHub) | [6.2](#sec-6), [7](#sec-7) |
-| เริ่ม repo | `git clone <url>` | คัดลอก repository พร้อมประวัติจากปลายทางลงเครื่องและผูก `origin` ให้อัตโนมัติ | [3.2](#sec-3) |
-| เริ่ม repo | `git init`, `git branch -M main` | สร้าง local repository ใหม่ในเครื่อง (ยังไม่มี commit) และเปลี่ยนชื่อ branch ปัจจุบันเป็น `main` | [3.2](#sec-3), [5.4](#sec-5) |
-| บันทึกงาน | `git status` | ดูสถานะไฟล์ใน working directory, staging area และเทียบ `main` กับ `origin/main` ที่เครื่องจำไว้ | [3.3](#sec-3), [5.1](#sec-5) |
-| บันทึกงาน | `git add <ชื่อไฟล์>` | คัดลอกเนื้อหาของไฟล์ที่เลือก ณ ตอนที่สั่งเข้า staging area (ระบุชื่อไฟล์ทีละชื่อ หลีกเลี่ยงการเลือกทั้งโฟลเดอร์) | [3.3](#sec-3) |
-| บันทึกงาน | `git commit -m "<ข้อความ>"` | บันทึกภาพถ่ายของสิ่งที่อยู่ใน staging area ณ ตอนสั่ง commit เป็น commit ใหม่ใน local repository | [3.3](#sec-3), [4.3](#sec-4) |
-| บันทึกงาน | ไฟล์ `.gitignore` | กำหนดรายชื่อหรือรูปแบบไฟล์ที่ยังไม่ได้ติดตามเพื่อกันไม่ให้เข้า Git (ไม่มีผลกับไฟล์ที่ติดตามอยู่แล้ว) | [4.1](#sec-4) |
-| ดูประวัติ | `git log --oneline` | ดูประวัติ commit แบบย่อหนึ่งบรรทัดต่อหนึ่ง commit | [3.3](#sec-3), [4.3](#sec-4) |
-| ดูประวัติ | `git log -1` | ดูรายละเอียดเต็มของ commit ล่าสุด 1 รายการ (รหัส SHA-1 เต็ม, ผู้สร้าง, วันเวลา, ข้อความ) | [4.2](#sec-4), [4.3](#sec-4) |
-| ดูประวัติ | `git diff` | ดูความต่างรายบรรทัดระหว่าง working directory กับ staging area | [4.2](#sec-4) |
-| ดูประวัติ | `git diff --staged` | ดูความต่างรายบรรทัดของเนื้อหาที่เตรียมไว้ใน staging area เทียบกับ commit ล่าสุด (`HEAD`) | [4.2](#sec-4) |
-| ดูประวัติ | `git diff HEAD~1 HEAD -- result.txt` | ดูความต่างรายบรรทัดของไฟล์ที่ระบุระหว่าง commit ก่อนหน้า (`HEAD~1`) กับ commit ปัจจุบัน (`HEAD`) | [4.2](#sec-4) |
-| เชื่อม remote | `git remote -v`, `git remote add origin <url>`, `git remote rename <เก่า> <ใหม่>`, `git remote remove <ชื่อ>` | แสดง URL ที่ตั้งไว้ (ไม่ได้ทดสอบเครือข่าย) เพิ่ม เปลี่ยนชื่อ หรือลบการตั้งค่า remote ออกจากเครื่อง (ไม่ได้ลบ repo บน GitHub) | [5.4](#sec-5) |
-| เชื่อม remote | `git branch -r` | แสดงรายชื่อ remote-tracking branch ที่เครื่องจำไว้ (`origin/main`) | [5.4](#sec-5), [7](#sec-7) |
-| ส่งและรับ | `git push`, `git push -u origin main` | ส่ง commit จากเครื่องขึ้น `origin` (`-u` ใช้ครั้งแรกเพื่อผูก `main` กับ `origin/main` ครั้งถัดไปใช้เพียง `git push`) | [3.3](#sec-3), [5.4](#sec-5) |
-| ส่งและรับ | `git fetch`, `git pull` | `fetch` ดึงประวัติมาอัปเดต `origin/main` โดยไม่แตะไฟล์งาน ส่วน `pull` ทำ `fetch` แล้วรวมเข้า `main` | [5.2](#sec-5), [5.3](#sec-5) |
+| [1–14](Week02_Git_Slides.html#1) | [เตรียม devtools](00_LAB1/README.md#setup) | `/workspace` | เข้าเครื่องฝึกจาก PowerShell |
+| [15–38](Week02_Git_Slides.html#15) | [LAB 1 · บันทึกงานในเครื่อง](00_LAB1/README.md) | `git-local` | สร้างโปรเจกต์ Iris และบันทึก 5 commit |
+| [39–48](Week02_Git_Slides.html#39) | [LAB 2 · รับงานจาก GitHub](01_LAB2/README.md) | `complaint-urgency` | สร้าง Private repository **พร้อม README** แล้วโคลนลงเครื่อง |
+| [49–62](Week02_Git_Slides.html#49) | [LAB 3 · ส่งงานขึ้น GitHub](02_LAB3/README.md) | `iris-remote-lab` | สร้างโปรเจกต์ Iris ใหม่ในเครื่อง แล้วส่ง 3 commit ไปยัง Private repository **ว่าง** |
+| [63–72](Week02_Git_Slides.html#63) | [LAB 4 · รับและรวมงาน](03_LAB4/README.md) | `iris-team` | ใช้ประวัติจาก LAB 3 จำลองการทำงานของ Alice และ Bob |
 
-สัปดาห์นี้ทำงานบน branch `main` สายเดียว ยังไม่ใช้การแตก branch การรวมสาขาแบบ 3-way หรือการแก้ conflict (เรียนใน Week 03)
+**LAB 1–3 แยกโปรเจกต์กัน** แม้ LAB 1 และ LAB 3 จะใช้ตัวอย่าง Iris เหมือนกัน แต่ LAB 1 ฝึกโมเดลใน `train.py` ส่วน LAB 3 ใช้ `iris.py` นับกลีบดอก จึงไม่ต้องย้ายไฟล์หรือรวมประวัติของทั้งสองแล็บ
 
-### 8.3 โจทย์ต่อไปใน Week 03
+## อ่านบทเรียนตามคำถาม
 
-เราตอบคำถามของพี่เลี้ยงได้ครบและเทรนซ้ำได้แล้ว แต่ยังมีสองเรื่องสำคัญที่ค้างอยู่:
+| คำถาม | อ่านช่วงไหน |
+|---|---|
+| ทำไมบันทึกไฟล์แล้วเพื่อนยังไม่ได้งาน | [จากไฟล์สู่ประวัติ](#history) |
+| ก่อน commit จะรู้ได้อย่างไรว่ากำลังบันทึกอะไร | [พื้นที่ทำงานและการดูส่วนต่าง](#snapshot) |
+| รุ่นไหนเริ่มฝึกโมเดล และต้องรู้อะไรบ้างจึงจะทำซ้ำได้ | [อ่านประวัติ](#inspect) · [การทดลองซ้ำ](#reproduce) |
+| ทำไมโคลนได้แต่ส่งงานไม่ได้ | [บัญชี ผู้เขียน และสิทธิ์](#access) |
+| จะส่งเฉพาะโค้ดกับกฎของโปรเจกต์ได้อย่างไร | [การเลือกไฟล์](#ignore) · [สาขาและปลายทาง](#remote) |
+| เพื่อนส่งงานแล้ว ทำไมไฟล์เรายังเหมือนเดิม | [จำลองทีมและติดตามประวัติ](#team) |
 
-1. คำเตือน **`ConvergenceWarning: lbfgs failed to converge after 100 iteration(s)`** ยังคงปรากฏทุกครั้งที่รัน `train.py`
-2. ค่า **`accuracy = 0.880`** ยังไม่ได้บอกว่าโมเดลจับคำร้องเร่งด่วนได้จริงกี่เรื่อง (recall)
+<a id="history"></a>
 
-ใน Week 03 เราจะคงรุ่นที่ใช้งานได้ (`0.880`) ไว้บน `main` แล้วแตก branch แยกเพื่อแก้คำเตือนและวัด recall โดยไม่ทำให้รุ่นหลักเสียหาย
+## จากไฟล์หนึ่งไฟล์สู่ประวัติของโปรเจกต์
 
-### 8.4 อ้างอิง
+ลองนึกว่ามี `train.py`, `train_final.py` และ `train_final2.py` อยู่ในโฟลเดอร์เดียวกัน ชื่อไฟล์บอกได้ยากว่ารุ่นไหนเพิ่งเพิ่มการโหลดข้อมูล รุ่นไหนฝึกโมเดลแล้ว และ README ที่วางข้างกันตรงกับโค้ดรุ่นใด ถ้าแก้ไฟล์ล่าสุดทับไปอีกครั้ง เราอาจหาค่าเดิมที่ใช้ฝึกไม่ได้
 
-- Pro Git, [About Version Control](https://git-scm.com/book/en/v2/Getting-Started-About-Version-Control)
-- GitHub Docs, [Managing your personal access tokens](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens)
-- GitHub Docs, [About large files on GitHub](https://docs.github.com/en/repositories/working-with-files/managing-large-files/about-large-files-on-github)
-- Git, [git-branch](https://git-scm.com/docs/git-branch), [git-credential-cache](https://git-scm.com/docs/git-credential-cache) และ [gitignore](https://git-scm.com/docs/gitignore)
-- scikit-learn, [train_test_split](https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.train_test_split.html)
+ระบบควบคุมเวอร์ชัน (version control) ช่วยเก็บประวัติของไฟล์ที่เกี่ยวข้องกัน ใน LAB 1 เราใช้ชื่อ `train.py` เดิมตลอด แต่เลือกบันทึกเมื่อทำงานสำเร็จทีละเรื่อง แต่ละจุดที่บันทึกเรียกว่า **commit** มีรหัสให้เปิดดูภายหลัง มีข้อมูลผู้เขียน เวลา ข้อความอธิบาย และความเชื่อมโยงกับรุ่นก่อนหน้า จึงตอบได้ทั้ง “ตอนนั้นมีอะไรอยู่บ้าง” และ “เปลี่ยนอะไรจากครั้งก่อน”
+
+**Git** เป็นโปรแกรมที่จัดการประวัตินี้ ที่เก็บไฟล์พร้อมประวัติของโครงการเรียกว่า **repository** หรือ repo ในการใช้งานปกติ Git เก็บฐานข้อมูลและข้อมูลควบคุมไว้ใน `.git` ของโปรเจกต์ เมื่อออกจาก SSH แล้วกลับมาที่โฟลเดอร์เดิม ให้เปิดดูประวัติด้วย `git log` ได้เลย
+
+**GitHub** ให้บริการเก็บ repository บนเครือข่าย คนในทีมจึงมีจุดแลกเปลี่ยนงานร่วมกัน Git ทำงานแบบกระจาย ในการโคลนตามแล็บ ผู้เรียนมีสำเนาประวัติในเครื่อง จึงอ่านประวัติ เปรียบเทียบไฟล์ และสร้าง commit ต่อได้ขณะออฟไลน์ เมื่อต้องการให้คนอื่นรับงานจึงส่ง commit ไปยังที่เก็บอีกแห่งด้วย `push`
+
+| สิ่งที่มีอยู่ตอนเริ่ม | ทำอย่างไร | ผลที่เกิดในเครื่อง |
+|---|---|---|
+| มีโฟลเดอร์ที่อยากเริ่มเก็บประวัติ เช่น LAB 1 และ 3 | `git init` ในโฟลเดอร์นั้น | ได้ที่เก็บในเครื่อง ยังไม่มี commit แรกหรือปลายทางที่ตั้งชื่อไว้ |
+| มีประวัติที่ทีมเริ่มไว้แล้ว เช่น LAB 2 | `git clone` ตามด้วย URL จากโฟลเดอร์แม่ | ได้โฟลเดอร์ใหม่พร้อมประวัติ ไฟล์ของสาขาเริ่มต้น และชื่อปลายทาง `origin` |
+| มีสำเนาอยู่แล้วและอยากรู้ว่าเพื่อนทำอะไรเพิ่ม เช่น LAB 4 | `git fetch origin` ในสำเนาเดิม | ได้ข้อมูลล่าสุดไว้ตรวจดูก่อนตัดสินใจรวมงาน |
+
+ในบทนี้อ่านคำอธิบายควบคู่กับคู่มือแล็บ เมื่อพบคำสั่งที่เปลี่ยนไฟล์หรือประวัติเหมือนกันทั้งสองแห่ง ให้ทำเพียงครั้งเดียวตามลำดับในคู่มือ ส่วนคำสั่งตรวจดู เช่น `git status` และ `git log` เรียกซ้ำได้
+
+## ก่อนเริ่ม LAB 1
+
+เปิดคอนเทนเนอร์ devtools ตาม Week 01 แล้วพิมพ์ใน **Windows PowerShell**
+
+```powershell
+ssh -p 2222 root@localhost
+```
+
+ใช้พอร์ตและรหัสผ่าน SSH จาก Week 01 เมื่อเห็น `root@devtools` ให้พิมพ์คำสั่งต่อไปนี้ใน **Bash ของ devtools**
+
+```bash
+cd /workspace
+pwd
+git --version
+```
+
+ควรเห็น `/workspace` และเลขรุ่น Git หากออกจาก SSH ไปแล้ว ให้เชื่อมต่อใหม่ก่อนทำแล็บถัดไป สำหรับ LAB 2 และ LAB 3 ให้เตรียมบัญชี GitHub และอินเทอร์เน็ตด้วย
+
+### ก่อนบันทึกงาน ให้รู้ว่ากำลังใช้ชื่อใคร
+
+ใน [LAB 1 ขั้นที่ 2–3](00_LAB1/README.md#setup) ตรวจค่าเดิมก่อนตั้งค่า แล้วรันชุดตรวจนี้อีกครั้งหลังตั้งค่า
+
+```bash
+git var GIT_DEFAULT_BRANCH
+git config --global --get user.name
+git config --global --get user.email
+```
+
+- `init.defaultBranch` กำหนดชื่อสาขาเริ่มต้นสำหรับ repo ที่สร้างใหม่ด้วย `git init` ในแล็บนี้ใช้ `main` การเปลี่ยนค่านี้ไม่มีผลเปลี่ยนชื่อสาขาเก่าที่สร้างไว้แล้ว
+- `user.name` และ `user.email` ระบุผู้เขียนใน commit ใหม่ ถ้ายังไม่เคยตั้งค่า คำสั่งอ่านค่าแบบ `--global` อาจไม่แสดงข้อความ
+- `--global` มีผลกับบัญชีผู้ใช้ในสภาพแวดล้อมที่รันคำสั่ง ในที่นี้คือผู้ใช้ใน devtools ส่วนค่าที่ตั้งภายใน repo โดยไม่ใส่ `--global` มีผลเฉพาะ repo นั้น เราจะใช้วิธีหลังแยกชื่อ Alice และ Bob ใน LAB 4
+
+## LAB 1 · จากไฟล์สามไฟล์สู่ประวัติห้ารุ่น
+
+[ตั้งค่าสาขาเริ่มต้นเป็น main พร้อมชื่อและอีเมลผู้เขียน](00_LAB1/README.md#setup) แล้ว[สร้าง git-local และใช้ git init](00_LAB1/README.md#offline) เพื่อเริ่มเก็บประวัติในโฟลเดอร์นี้
+
+ลอง[เขียนไฟล์ด้วย Bash](00_LAB1/README.md#local-sequence) ก่อนเริ่มบันทึกงาน เครื่องหมาย `>` ใช้เขียนทับ ส่วน `>>` ใช้ต่อท้าย ให้รันแต่ละชุดครั้งเดียวเพื่อหลีกเลี่ยงบรรทัดซ้ำ
+
+<a id="snapshot"></a>
+
+### ทำไมต้องเลือกเนื้อหาก่อนบันทึก
+
+หลังจากเตรียมไฟล์ในขั้นที่ 7 ลองทายว่า ถ้ามีไฟล์อยู่ 3 ไฟล์ แล้วเลือกเฉพาะ `train.py` เพื่อนที่เปิดดู commit แรกจะเห็นกี่ไฟล์ คำตอบขึ้นอยู่กับว่าเรากำลังดูพื้นที่ใด
+
+| พื้นที่ | เก็บอะไร | ตัวอย่างหลัง `git add train.py` ก่อน commit แรก |
+|---|---|---|
+| Working tree หรือ working directory | ไฟล์ที่เปิดอ่านและแก้ไขได้ในโฟลเดอร์ | มี `train.py`, `config.py` และ `README.md` |
+| Staging area หรือ index | เนื้อหาที่เตรียมเป็นภาพของโปรเจกต์รุ่นถัดไป | มี `train.py` เท่านั้น |
+| Local repository | ประวัติที่บันทึกแล้วในเครื่อง | ยังไม่มี commit จึงเห็น `No commits yet` |
+
+**Snapshot** หมายถึงภาพรวมเนื้อหาของไฟล์ที่ Git ติดตาม ณ รุ่นหนึ่ง ลองมองแต่ละคอลัมน์ด้านล่างเป็นหนึ่ง snapshot ใน LAB 1
+
+| ไฟล์ | รุ่น 1 | รุ่น 2 | รุ่น 3 | รุ่น 4 | รุ่น 5 |
+|---|---|---|---|---|---|
+| `train.py` | พิมพ์ชื่อ Iris | เหมือนรุ่น 1 | เหมือนรุ่น 1 | เพิ่มโหลดข้อมูล | เพิ่มฝึกต้นไม้ |
+| `config.py` | ยังไม่มีในรุ่นนี้ | เพิ่มค่าตั้งต้น | เหมือนรุ่น 2 | เหมือนรุ่น 2 | เหมือนรุ่น 2 |
+| `README.md` | ยังไม่มีในรุ่นนี้ | เพิ่มคำอธิบาย | เพิ่มวิธีรัน | เหมือนรุ่น 3 | เหมือนรุ่น 3 |
+
+ในรุ่น 3 เราเลือกเพียง README ที่แก้ แต่เมื่อเปิด snapshot รุ่น 3 จะยังพบไฟล์ครบทั้งสามชื่อ เพราะ index มีเนื้อหาของไฟล์ที่ติดตามจากรุ่นก่อนอยู่แล้ว Git สามารถอ้างถึงเนื้อหาเดิมที่ไม่เปลี่ยนซ้ำได้ ส่วนรายการบรรทัดที่เพิ่มหรือลบเกิดจากการนำสองภาพมาเปรียบเทียบกัน
+
+หลัง `git init` ลองเทียบ `git branch --show-current` กับ `git branch` คำสั่งแรกบอกชื่อสาขาที่กำลังใช้ได้ตั้งแต่ก่อนมี commit แรก ส่วนรายการสาขาอาจยังว่าง เพราะยังไม่มี commit ให้สาขาชี้ไป เมื่อบันทึกรุ่นแรกแล้ว `main` จึงชี้ไปยังรุ่นนั้น
+
+### Git บันทึกอะไรในแต่ละรุ่น
+
+เมื่อแก้ไฟล์แล้ว ใช้ `git status` ดูว่าไฟล์ใดเปลี่ยนไป ใช้ `git add` เลือกเนื้อหาที่จะบันทึกไว้ในพื้นที่พัก (staging area) แล้วใช้ `git commit` บันทึกสิ่งที่เลือกเป็นหนึ่งรุ่นในเครื่อง หากแก้ไฟล์ต่อหลังจากเลือกไว้ ให้ใช้ `git add` อีกครั้งเพื่อรวมการแก้ล่าสุดด้วย
+
+[ทำตามขั้นตอนบันทึก 5 commit](00_LAB1/README.md#commits) แล้วเทียบกับตารางซึ่งเรียงจากเก่าไปใหม่
+
+| รุ่น | ข้อความ commit | สิ่งที่เปลี่ยนและจุดตรวจ |
+|---|---|---|
+| 1 | `Add Iris script` | เลือกเฉพาะ `train.py` อีกสองไฟล์ยังอยู่ในกลุ่ม Untracked files |
+| 2 | `Add config and README` | เพิ่ม `config.py` และ `README.md` พร้อมกัน ตอนนี้มี 3 ไฟล์ใน 2 commit |
+| 3 | `Add run instructions` | เพิ่มวิธีรันใน `README.md` ชื่อไฟล์เหมือนเดิมแต่เนื้อหาเปลี่ยน |
+| 4 | `Load Iris data` | โหลดข้อมูลได้ `(150, 4)` หมายถึง 150 ตัวอย่าง ตัวอย่างละ 4 คุณลักษณะ |
+| 5 | `Train Iris tree` | ฝึกต้นไม้ตัดสินใจด้วย `max_depth=3` และ `random_state=42` แล้วอ่านความลึกจริงด้วย `get_depth()` |
+
+### หยุดดูสามครั้งตอนทำ commit ที่ 3
+
+ใน [LAB 1 ขั้นที่ 10](00_LAB1/README.md#commits) เราเพิ่มบรรทัด `Run python train.py` ใน README ให้สังเกตความแตกต่างตามจังหวะด้านล่าง หากทำครบห้ารุ่นแล้ว ให้ข้ามไปดูย้อนหลังด้วย `git show` ในหัวข้อถัดไปได้เลย
+
+```bash
+git status --short
+git diff -- README.md
+git diff --cached -- README.md
+```
+
+| จังหวะที่ตรวจ | สถานะย่อ | `git diff` | `git diff --cached` |
+|---|---|---|---|
+| หลังต่อท้าย README แต่ก่อน `git add` | ` M README.md` | เห็นบรรทัดใหม่ | ว่าง |
+| หลัง `git add README.md` | `M  README.md` | ว่าง | เห็นบรรทัดใหม่ |
+| หลัง commit ข้อความ `Add run instructions` | ไม่มีรายการ | ว่าง | ว่าง |
+
+ตัวอักษรสองตำแหน่งหน้าชื่อไฟล์อ่านจากซ้ายไปขวา ช่องแรกบอกการเปลี่ยนใน index เมื่อเทียบกับรุ่นปัจจุบัน ช่องที่สองบอกการเปลี่ยนใน working tree เมื่อเทียบกับ index ส่วน `??` ใช้กับไฟล์ที่ยังไม่ได้ติดตาม เช่น `config.py` หลัง commit แรก ไฟล์แบบนี้จะยังไม่ปรากฏใน `git diff` ปกติ
+
+ในผลต่าง บรรทัดเนื้อหาที่ขึ้นต้นด้วย `+` คือสิ่งที่เพิ่ม และ `-` คือสิ่งที่ลบ เช่น
+
+```text
+ # Iris
+ Train a decision tree.
++Run python train.py
+```
+
+ถ้าแก้ README ต่ออีกบรรทัดหลัง `git add` อาจเห็น `MM README.md` ได้ ไฟล์เดียวกันมีทั้งส่วนที่เลือกแล้วและส่วนที่ยังไม่ได้เลือก ลองอธิบายว่าอะไรจะเข้า commit ถ้าบันทึกตอนนี้ คำตอบดูได้จาก `git diff --cached` ส่วนบรรทัดที่เพิ่มทีหลังจะยังอยู่ใน working tree
+
+ในรุ่น 2 คู่มือใช้ `git add .` เพราะตรวจแล้วว่าต้องการทั้งสองไฟล์ที่เหลือ คำสั่งนี้เลือกการเปลี่ยนแปลงภายใต้ตำแหน่งที่ยืนอยู่ ควรตรวจ `git status` ก่อนเสมอ โดยเฉพาะเมื่อในโฟลเดอร์มีข้อมูลทดลองอย่าง LAB 3
+
+**[ตรวจผล LAB 1](00_LAB1/README.md#check)** ใน `/workspace/git-local` ให้ตรวจด้วยคำสั่งต่อไปนี้
+
+```bash
+python train.py
+git branch --show-current
+git status
+git log --oneline
+git rev-list --count HEAD
+```
+
+ผลจากโปรแกรม Python ควรเป็น
+
+```text
+Iris
+(150, 4)
+3
+```
+
+Git ควรแสดงสาขา `main` สถานะ `working tree clean` และจำนวน commit เท่ากับ `5` โดย `git log --oneline` แสดงรุ่นใหม่สุดก่อน จึงเห็น `Train Iris tree` อยู่บนสุด ให้จดรหัสข้างข้อความนี้ไว้ใช้ระบุรุ่นที่ฝึกโมเดลได้ รหัสของแต่ละคนอาจต่างกัน
+
+การย้อนดู commit ช่วยให้รู้ว่าใช้โค้ดและค่าใดในการฝึก หากต้องการทดลองซ้ำ ควรตรวจชุดข้อมูล รุ่นของไลบรารี และค่าที่ควบคุมการสุ่มควบคู่กันด้วย
+
+<a id="inspect"></a>
+
+### เปิดดูรุ่นเดิมโดยไม่ต้องแก้ไฟล์ปัจจุบัน
+
+**สาขา (branch)** เป็นชื่อที่ชี้ไปยัง commit หนึ่ง เมื่อสร้าง commit ใหม่บนสาขานั้น ชื่อก็เลื่อนไปด้วย ปกติ `HEAD` ระบุสาขาที่เรากำลังทำงานอยู่ ใน LAB 1 หลังจบรุ่นที่ 5 เราจึงอ่านเส้นประวัติเรียงจากซ้ายไปขวาได้ดังนี้
+
+```text
+1 ─── 2 ─── 3 ─── 4 ─── 5
+                        ↑
+                 HEAD → main
+```
+
+ตัวเลขในภาพใช้แทนลำดับเพื่อให้อ่านง่าย เวลาใช้ Git ให้ดูรหัสจริงจาก `git log` ส่วน `HEAD~1` หมายถึงย้อนตาม commit แม่ลำดับแรกไปหนึ่งขั้น และ `HEAD~2` ย้อนไปสองขั้น ตำแหน่งสัมพัทธ์เหล่านี้จะเปลี่ยนความหมายเมื่อเราบันทึกรุ่นถัดไป
+
+**ลองอ่านประวัติหลังจบ LAB 1** ใน `/workspace/git-local` ขณะที่รุ่นล่าสุดยังเป็น `Train Iris tree`
+
+```bash
+git log --oneline --decorate
+git log -1
+git ls-tree -r --name-only HEAD~4
+git show HEAD~2 -- README.md
+git show HEAD~1:train.py
+git diff HEAD~1 HEAD -- train.py
+```
+
+| คำสั่ง | ให้มองหาอะไร |
+|---|---|
+| `git log --oneline --decorate` | รหัสสั้น ข้อความ และป้าย `HEAD -> main` ข้างรุ่นล่าสุด |
+| `git log -1` | รหัสเต็ม ผู้เขียน วันที่ และข้อความ ใช้บันทึกที่มาของการทดลอง |
+| `git ls-tree -r --name-only HEAD~4` | ย้อนสี่ขั้นถึงรุ่นแรก เห็นเพียง `train.py` แม้วันนี้ในโฟลเดอร์มีสามไฟล์ |
+| `git show HEAD~2 -- README.md` | ส่วนต่างที่รุ่น 3 เพิ่มลงใน README คือบรรทัดวิธีรัน |
+| `git show HEAD~1:train.py` | เนื้อหาไฟล์ทั้งไฟล์ของรุ่น 4 จบที่ `print(X.shape)` |
+| `git diff HEAD~1 HEAD -- train.py` | จากรุ่น 4 ไป 5 เห็นโค้ดสร้างโมเดล ฝึก และอ่านความลึกเพิ่มเข้ามา |
+
+สังเกตว่า `git show รุ่น:ไฟล์` เปิดดูเนื้อหาที่เก็บไว้ ส่วน `git show รุ่น -- ไฟล์` แสดงการเปลี่ยนที่ commit นั้นทำกับไฟล์ เมื่อต้องการอ้างอิงในรายงาน ให้เก็บรหัส commit ไว้แทนคำว่า “ล่าสุด” เพราะเพื่อนอาจเปิดรายงานหลังจากมีรุ่นใหม่แล้ว
+
+<a id="reproduce"></a>
+
+## ทำอย่างไรให้เพื่อนทดลองซ้ำได้ (Reproducibility)
+
+สมมติว่าเพื่อนรัน `python train.py` แล้วได้ `Iris` กับ `(150, 4)` แต่ไม่มีเลข `3` บรรทัดสุดท้าย ก่อนลงไลบรารีใหม่ให้เทียบ `git log -1 --oneline` และ `git status` ของทั้งคู่ก่อน อาการนี้ตรงกับสิ่งที่รุ่น 4 ทำได้พอดี หากเป็นรหัสรุ่นเดียวกัน ให้ตรวจ `git diff HEAD -- train.py` ว่ามีการแก้โค้ดในเครื่องที่ยังไม่ได้บันทึกหรือไม่
+
+### จากข้อมูลสู่ผลที่พิมพ์ออกมา
+
+ในรุ่น 4 คำสั่ง `load_iris(return_X_y=True)` คืน `X` ซึ่งเป็นตารางคุณลักษณะของดอกไม้ และ `y` ซึ่งเป็นคำตอบว่าตัวอย่างแต่ละแถวอยู่ในกลุ่มใด ค่า `X.shape` จึงบอกจำนวนแถวและจำนวนคุณลักษณะต่อแถว รุ่น 5 เพิ่มโค้ดส่วนนี้ใน `train.py`
+
+```python
+from sklearn import tree
+model = tree.DecisionTreeClassifier(
+    max_depth=3, random_state=42)
+model.fit(X, y)
+print(model.get_depth())
+```
+
+อ่านโค้ดนี้จากไฟล์ที่มีอยู่ได้เลย หากเพิ่มซ้ำด้วย `>>` โปรแกรมจะฝึกและพิมพ์ผลซ้ำ
+
+- `max_depth=3` กำหนดเพดานความลึก หากแยกกลุ่มได้ก่อน ต้นไม้อาจตื้นกว่านี้ได้ ส่วน `get_depth()` วัดความลึกของต้นไม้ที่ฝึกเสร็จจริง ในตัวอย่างได้ `3`
+- `random_state=42` กำหนดจุดเริ่มต้นของการสุ่มในตัวสร้างต้นไม้ เช่น ลำดับพิจารณาคุณลักษณะเมื่อหาจุดแบ่ง เลข 42 เป็นค่าที่เลือกให้ใช้ตรงกัน การเปลี่ยนค่านี้อาจยังได้ต้นไม้ลึกเท่าเดิม
+- `fit(X, y)` ใช้ข้อมูลทั้งหมดที่โหลดมาฝึก แล็บนี้ยังไม่ได้แยกชุดทดสอบหรือวัดความแม่นยำ ต้นไม้สองต้นอาจลึกเท่ากันแต่เลือกจุดแบ่งคนละจุดได้
+
+### หลักฐานที่ควรเก็บคู่กับผลทดลอง
+
+| ปัจจัย | สิ่งที่ตรวจใน LAB 1 | ถ้าทำงานร่วมกันควรบันทึกอะไร |
+|---|---|---|
+| โค้ด | รุ่น 4 โหลดข้อมูล รุ่น 5 เพิ่มการฝึก | รหัส commit และคำสั่งรัน พร้อมตรวจว่างานที่เกี่ยวข้องบันทึกครบ |
+| ค่าที่ใช้จริง | `config.py` มี `SEED` และ `MAX_DEPTH` แต่ `train.py` กำหนดตัวเลขให้โมเดลโดยตรง | อ่านว่าตัวโปรแกรมรับค่าจากที่ใด ในแล็บนี้แก้เฉพาะ `config.py` ยังไม่เปลี่ยนผลการฝึก |
+| ข้อมูล | เรียกชุด Iris ผ่าน scikit-learn | ระบุแหล่งข้อมูล รุ่น ลำดับแถว และขั้นตอนเตรียมข้อมูล รูปร่างตารางที่เท่ากันอย่างเดียวบอกไม่ได้ว่าค่าข้างในตรงกัน |
+| การสุ่ม | ตั้ง `random_state` ที่ตัวสร้างโมเดล | หากภายหลังมีการสุ่มแบ่งชุดข้อมูล ให้บันทึกค่าสำหรับขั้นแบ่งข้อมูลแยกด้วย |
+| สภาพแวดล้อม | Python และ scikit-learn ใน devtools | เก็บรุ่นเครื่องมือที่ใช้จริงเพื่อเทียบเมื่อผลต่างกัน |
+
+**ตรวจเพิ่มได้โดยไม่เปลี่ยนประวัติ** รันจากโฟลเดอร์ LAB 1
+
+```bash
+git rev-parse HEAD
+git status --short
+python --version
+python -c "import sklearn; print(sklearn.__version__)"
+python train.py
+python train.py
+```
+
+ถ้า `git status --short` ไม่มีรายการ และทั้งสองรอบได้สามบรรทัดตามจุดตรวจ ให้บันทึกรหัส รุ่นเครื่องมือ และผลที่เห็นไว้ด้วยกัน นี่เป็นหลักฐานว่ารันซ้ำในสภาพแวดล้อมนี้แล้วได้ผลที่พิมพ์ตรงกัน การยืนยันว่าเพื่อนทำซ้ำได้ต้องให้เพื่อนใช้โค้ด ข้อมูล และสภาพแวดล้อมที่เทียบกันได้ด้วย
+
+<a id="access"></a>
+
+## LAB 2 · โคลนโปรเจกต์ส่วนตัวจาก GitHub
+
+เป้าหมายคือรับไฟล์และประวัติที่มีอยู่บน GitHub ลงมาใน devtools ด้วย `git clone` เราจะใช้ `complaint-urgency` ที่มี README เป็นหลักฐานสำหรับเทียบ commit แรก
+
+### แยกชื่อผู้เขียนออกจากสิทธิ์เข้าถึง
+
+| สิ่งที่ระบบถาม | ใช้ทำอะไร |
+|---|---|
+| รหัสผ่าน SSH เมื่อเข้า `root@localhost` | เข้าไปทำงานใน devtools |
+| `user.name` และ `user.email` ใน Git | ใส่ข้อมูลผู้เขียนในประวัติที่สร้างขึ้น |
+| Username และ PAT เมื่อ Git ติดต่อ GitHub ผ่าน HTTPS | ให้ GitHub ตรวจบัญชีและสิทธิ์เข้าถึง repository |
+
+การสร้าง commit ใน LAB 1 สำเร็จจึงบอกได้ว่า Git ในเครื่องพร้อมบันทึกงาน ส่วนการเข้าถึง Private repository ขึ้นอยู่กับสิทธิ์ของบัญชีและขอบเขตของโทเคน เลือกสิทธิ์ตามงานและเก็บโทเคนไว้เป็นความลับ อย่าใส่โทเคนใน README รูปส่งงาน หรือข้อความ commit
+
+### จากหน้า Code ไปยังสำเนาในเครื่อง
+
+1. [สร้าง repository บน GitHub](01_LAB2/README.md#repo) เลือก **Private** เปิด **Add README** และเว้น .gitignore กับ license ไว้ จากหน้า Code คัดลอก HTTPS URL ของตัวเอง
+2. [เตรียม Personal Access Token (PAT)](01_LAB2/README.md#pat) เพื่อใช้แทนรหัสผ่านเมื่อ Git ถามระหว่างโคลนผ่าน HTTPS สำหรับ Fine-grained PAT เลือก `complaint-urgency` และให้สิทธิ์ **Contents → Read-only** ก็เพียงพอ
+3. [วิธีที่ 1 · หน้า 47](01_LAB2/README.md#clone) เริ่มที่ `/workspace` ใช้ URL ที่คัดลอกมา แล้วกรอกชื่อบัญชีและ PAT เมื่อ Git ถาม จะได้ `/workspace/complaint-urgency`
+4. [วิธีที่ 2 · หน้า 48](01_LAB2/README.md#clone-pat) ดูการสาธิตส่งโทเคนฝึกใน URL แยกไว้ที่ `/workspace/pat-lab/complaint-urgency` แล้วเปลี่ยน URL ของ `origin` ให้ไม่มีโทเคน
+
+> **เมื่อใช้บัญชีจริง ให้ใช้วิธีที่ 1** คลิปวิธีที่ 2 ใช้เซิร์ฟเวอร์จำลองและโทเคนฝึก การใส่ PAT จริงใน URL อาจทิ้งค่าไว้ในประวัติคำสั่งหรือไฟล์ตั้งค่า Git หากต้องการเทียบสองโฟลเดอร์ด้วยบัญชีจริง ให้ทำวิธีที่ 1 ซ้ำจาก `/workspace/pat-lab` หลังสร้างโฟลเดอร์นี้แล้ว
+
+**ตรวจผล LAB 2** ในแต่ละโฟลเดอร์ที่โคลน ให้รัน
+
+```bash
+git status
+git log --oneline -1
+```
+
+ทั้งสองสำเนาควรแสดง `working tree clean` และรหัส commit ล่าสุดตรงกับสาขา `main` บน GitHub ของตนเอง หากโคลนไม่ได้ ให้[ตรวจ URL และสิทธิ์](01_LAB2/README.md#help)
+
+### ทำไมสองโฟลเดอร์จึงมีรหัสเดียวกัน
+
+เมื่อโคลน Git รับ commit ที่มีอยู่แล้วมาพร้อมประวัติ จึงคงรหัสเดิมไว้ แม้ชื่อโฟลเดอร์แม่ต่างกัน ลองตรวจในแต่ละสำเนาด้วย `git branch -vv` เพื่อดูว่า `main` ติดตามสาขาใด และใช้ `git remote` เพื่อดูชื่อปลายทาง ควรพบ `origin`
+
+หากแก้ไฟล์ในสำเนาแรก อีกสำเนาจะยังมีเนื้อหาเดิม แม้สร้าง commit ในสำเนาแรกแล้วก็เช่นกัน เพราะแต่ละโฟลเดอร์มีฐานประวัติของตัวเอง LAB 4 จะทดลองการส่งและรับการเปลี่ยนแปลงนี้โดยใช้ที่เก็บกลางใน devtools
+
+<a id="ignore"></a>
+
+## LAB 3 · เลือกไฟล์ที่จะส่งขึ้น GitHub
+
+คราวนี้ประวัติจะเริ่มในเครื่อง จึงต้อง[สร้าง iris-remote-lab บน GitHub](02_LAB3/README.md#github) แบบ **Private** ปิด **Add README** และไม่เพิ่ม .gitignore หรือ license เมื่อเห็น **Quick setup** ให้คัดลอก HTTPS URL ไว้
+
+ตรวจสิทธิ์ PAT อีกครั้ง หากใช้ Fine-grained PAT ให้เลือก `iris-remote-lab` และตั้ง **Contents → Read and write** เพราะขั้นนี้ต้องเขียนข้อมูลลงอีก repository หนึ่ง
+
+### ทดลองก่อนและหลังเขียน .gitignore
+
+1. [เริ่มโปรเจกต์ใหม่](02_LAB3/README.md#start) ที่ `/workspace/iris-remote-lab` แล้ว[บันทึกสองรุ่นแรก](02_LAB3/README.md#commits) ด้วยข้อความ `Start Iris lab` สำหรับ README และ `Count short petals` สำหรับ `iris.py`
+2. [สร้างไฟล์ทดลอง](02_LAB3/README.md#ignore-practice) โปรแกรมนับความยาวที่น้อยกว่า 2 จาก `[1.4, 1.6, 4.5]` จึงได้ `Short petals: 2` ใน `report.txt` จากนั้นสร้าง `data/sample.csv`, `debug.log` และ `.env` แล้วดู `git status --short`
+3. [เขียนกฎใน .gitignore](02_LAB3/README.md#write-rules) ให้ข้าม `.env`, `data/`, `*.log` และ `report.txt` เมื่อดูสถานะอีกครั้งควรเหลือเพียง `?? .gitignore` บันทึกไฟล์กฎเป็นรุ่นที่สามด้วยข้อความ `Ignore local data and generated reports`
+
+ลองเปิด `report.txt` อีกครั้ง ไฟล์ยังอยู่และอ่านได้ตามเดิม กฎใน `.gitignore` ช่วยข้ามไฟล์ที่ Git ยังไม่ได้ติดตาม หากเคยบันทึกไฟล์ไว้แล้ว การเพิ่มกฎภายหลังจะไม่ลบไฟล์ออกจากประวัติ
+
+### แยกสิ่งที่ต้องใช้ร่วมกันออกจากสิ่งที่สร้างใหม่ได้
+
+| ไฟล์ใน LAB 3 | เหตุผล |
+|---|---|
+| `README.md` และ `iris.py` | ทีมต้องรู้ว่าโปรเจกต์ทำอะไรและใช้โค้ดใดสร้างผล |
+| `.gitignore` | ทุกคนที่โคลนควรได้รับกฎเดียวกัน จึงต้อง commit ไฟล์กฎด้วย |
+| `report.txt` | สร้างใหม่จาก `python3 iris.py > report.txt` ได้ |
+| `debug.log` | เกิดระหว่างทำงานในเครื่อง กฎ `*.log` ครอบคลุมชื่ออื่นที่ลงท้ายแบบเดียวกัน |
+| `data/sample.csv` | ใช้สาธิตกฎ `data/` ที่ข้ามทั้งโฟลเดอร์ โปรแกรมใน LAB 3 ใช้รายการตัวเลขในโค้ดโดยตรง |
+| `.env` | เก็บค่าที่ใช้เฉพาะเครื่อง ตัวอย่างใช้ `MODE=demo` ในงานจริงควรระวังค่าลับในไฟล์ชนิดนี้ |
+
+การข้ามข้อมูลมีผลต่อการทำซ้ำด้วย ใน LAB 3 ผู้รับยังรัน `iris.py` ได้เพราะตัวเลขอยู่ในโค้ด ถ้าโปรแกรมเปลี่ยนไปอ่าน CSV ภายนอก ต้องบอกผู้รับว่าจะนำข้อมูลรุ่นใดมาจากไหนและวางที่ใด มิฉะนั้นแม้โค้ดตรงกันก็อาจรันไม่ได้
+
+**ตรวจว่ากฎใดทำงาน** หลังเขียนกฎครบแล้ว ลองรันใน `/workspace/iris-remote-lab`
+
+```bash
+git check-ignore -v .env data/sample.csv debug.log report.txt
+git ls-files
+```
+
+คำสั่งแรกบอกชื่อไฟล์กฎ เลขบรรทัด และรูปแบบที่ตรงกับแต่ละชื่อ เช่น `*.log` ตรงกับ `debug.log` คำสั่งที่สองแสดงชื่อไฟล์ใน index หลัง commit ที่สามควรมีเพียงสามชื่อเดียวกับที่คาดว่าจะส่ง หากเห็นไฟล์ที่คิดว่าข้ามอยู่ใน `git ls-files` ให้ตรวจประวัติการเพิ่มไฟล์ก่อนส่งงาน
+
+<a id="remote"></a>
+
+### เชื่อมปลายทางและตรวจสิ่งที่ส่งจริง
+
+[ตั้งชื่อปลายทางว่า origin](02_LAB3/README.md#remote) ด้วย URL ของตนเอง ตรวจด้วย `git remote -v` แล้ว[ส่งงานครั้งแรก](02_LAB3/README.md#push) ด้วย `git push -u origin main` ตัวเลือก `-u` ตั้งให้สาขา `main` ในเครื่องติดตาม `origin/main`
+
+**Remote** คือที่เก็บอีกแห่งที่ Git ติดต่อได้ เราตั้งชื่อสั้นให้ปลายทางเพื่อไม่ต้องพิมพ์ URL ทุกครั้ง ใน LAB 2 `clone` ตั้งชื่อ `origin` ให้อัตโนมัติ ใน LAB 3 เราเริ่มด้วย `init` จึงต้องผูกชื่อนี้เอง การเพิ่มชื่อด้วย `git remote add` เพียงบันทึกที่อยู่ ยังไม่มีไฟล์ใดถูกส่ง
+
+| สิ่งที่เห็น | อยู่ที่ไหน | บอกอะไร |
+|---|---|---|
+| `main` | ในเครื่องเรา | ปลายประวัติของสาขาที่เราทำงาน |
+| `main` บน GitHub | ที่ปลายทาง | รุ่นที่ทีมเปิดดูได้จากหน้า Code |
+| `origin/main` | ในเครื่องเรา | ตำแหน่งล่าสุดของสาขาปลายทางที่ Git ในเครื่องรับรู้ อาจเก่ากว่าปลายทางจริงได้ |
+
+อ่าน `git push -u origin main` จากท้ายคำสั่งได้ว่า ส่งประวัติที่สาขา `main` ชี้ถึงไปยัง `origin` แล้วตั้งความสัมพันธ์ติดตามสาขาไว้ด้วย `-u` จึงส่งครบทั้งสาม commit ในครั้งเดียว ไฟล์ที่ยังไม่ได้ commit ไม่ได้เดินทางไปด้วย
+
+หลังส่งสำเร็จ ลองดู `git branch -vv` เพื่อหา `[origin/main]` และ `git log --oneline --decorate -3` เพื่อดูว่าป้าย `main` กับ `origin/main` อยู่ข้าง commit เดียวกันหรือยัง เมื่อกำหนดสาขาติดตามแล้ว ในการตั้งค่าปกติของแล็บสามารถใช้ `git push` ครั้งถัดไปจาก `main` ได้
+
+**[ตรวจผล LAB 3](02_LAB3/README.md#verify)** เทียบสิ่งที่อยู่ในเครื่องกับสิ่งที่ส่งไป
+
+| คำสั่งใน devtools | ผลที่ควรเห็น |
+|---|---|
+| `git status` | สาขาตรงกับ `origin/main` และขึ้น `working tree clean` |
+| `git log --oneline` | มี 3 commit โดยรุ่นล่าสุดบันทึกกฎ .gitignore |
+| `git status --ignored --short` | มี `!!` หน้า `.env`, `data/`, `debug.log` และ `report.txt` |
+| `git ls-tree -r --name-only origin/main` | มีเพียง `.gitignore`, `README.md` และ `iris.py` |
+
+เปิดหน้า **Code** บน GitHub เลือก `main` แล้วตรวจว่ามีไฟล์สามชื่อนี้ ประวัติ 3 commit และรหัสล่าสุดตรงกับในเครื่อง เก็บโฟลเดอร์ `/workspace/iris-remote-lab` ไว้บนสาขา `main` สำหรับ LAB 4
+
+### ถ้า push ไม่สำเร็จ ให้เริ่มจากข้อความที่ Git แสดง
+
+| อาการ | ตรวจอะไรก่อน |
+|---|---|
+| `remote origin already exists` | ดู `git remote -v` ว่าชี้ไปยัง repo ของตนหรือยัง ถ้าถูกแล้วให้ข้ามขั้นเพิ่มชื่อซ้ำ |
+| `src refspec main does not match any` | ตรวจ `git branch --show-current` และ `git log -1` ว่ามี commit บนสาขาที่จะส่งแล้ว คู่มือ LAB 3 ตั้งชื่อสาขาเป็น `main` หลัง commit แรก |
+| `403` | ตรวจเจ้าของ repo และสิทธิ์เขียนของ PAT สำหรับ `iris-remote-lab` โดยเฉพาะกรณีที่เคยให้สิทธิ์อ่านเฉพาะ repo ของ LAB 2 |
+| `rejected (fetch first)` | ดูหน้า Code ว่าปลายทางมี commit อยู่ก่อนหรือไม่ หากเผลอสร้าง README บน GitHub ให้ใช้ repo ว่างใหม่ตามคู่มือเพื่อรักษางานเดิม |
+
+<a id="team"></a>
+
+## LAB 4 · ไฟล์ของ Bob เปลี่ยนเมื่อไร
+
+[สร้างพื้นที่ทำงานของทีม](03_LAB4/README.md#start) ใต้ `/workspace/iris-team` โดยนำประวัติจาก LAB 3 มาสร้างที่เก็บกลาง `hub.git` แล้วโคลนให้ Alice และ Bob ในแล็บนี้ `origin` ของทั้งคู่ชี้ไปที่ `hub.git` ใน devtools จึงฝึกรับส่งงานได้ในเครื่องเดียว
+
+### 4.1 จากโปรเจกต์เดียวเป็นที่เก็บกลางและสองสำเนา
+
+ใน [ขั้นเตรียมทีม](03_LAB4/README.md#start) หลังสร้างและเข้า `/workspace/iris-team` แล้ว คู่มือใช้สามคำสั่งต่อไปนี้ หากทำแล้วให้ดูโครงสร้างที่ได้ต่อได้เลย
+
+```bash
+git clone --bare ../iris-remote-lab hub.git
+git clone hub.git alice
+git clone hub.git bob
+```
+
+`--bare` สร้างที่เก็บประวัติโดยไม่มีชุดไฟล์ให้แก้โดยตรง จึงเหมาะกับการใช้เป็นจุดรับส่งงาน ส่วน `alice` กับ `bob` เป็นสำเนาปกติที่แต่ละคนเปิดแก้ README และสร้าง commit ของตนเองได้
+
+```text
+/workspace/
+├── iris-remote-lab/       LAB 3
+└── iris-team/
+    ├── hub.git/           ที่เก็บกลางของ LAB 4
+    ├── alice/             origin → hub.git
+    └── bob/               origin → hub.git
+```
+
+เมื่อสร้าง `hub.git` แล้ว การส่งงานของ Alice กับ Bob ไปยังที่เก็บกลางนี้จะไม่อัปเดต GitHub ของ LAB 3 โดยอัตโนมัติ จึงไม่ต้องใช้ PAT ใน LAB 4
+
+ตั้งชื่อผู้เขียนตามคู่มือ จากนั้นตรวจจาก `/workspace/iris-team` โดยใช้ `-C` ให้ Git ทำงานในโฟลเดอร์ที่ระบุโดยไม่ต้องเปลี่ยนตำแหน่งของหน้าต่างปัจจุบัน
+
+```bash
+git -C alice config user.name
+git -C bob config user.name
+git -C bob remote -v
+git -C bob branch -r
+```
+
+**ตรวจผล** สองบรรทัดแรกควรได้ `Alice` และ `Bob` รายการ fetch และ push ของ Bob ชี้ไปที่ `/workspace/iris-team/hub.git` และเห็น `origin/main` ในรายการสาขาปลายทางที่เครื่องรู้จัก
+
+### 4.2 Alice ส่งแล้ว Bob รู้เมื่อไร
+
+ทำตาม [ขั้นที่ 3–5](03_LAB4/README.md#fetch) โดยใช้หน้าต่าง SSH เดียวกัน ก่อนพิมพ์คำสั่งให้ใช้ `pwd` ตรวจว่าอยู่ฝั่งใคร เมื่อ Alice เพิ่ม `Run: python3 iris.py` ลงใน README แล้ว commit ด้วยข้อความ `Document the run command` ลองหยุดดู `git status -sb` ก่อน push
+
+- `-s` แสดงผลแบบย่อ และ `-b` เพิ่มข้อมูลสาขา
+- `ahead 1` ที่ Alice เห็นหมายถึง มีหนึ่ง commit ในสาขาของ Alice ที่ยังไม่อยู่ใน `origin/main` ที่เครื่อง Alice รู้จัก หลัง `git push origin main` สำเร็จ ที่เก็บกลางจะได้รับรุ่นนี้
+- เมื่อสลับมาฝั่ง Bob คำสั่ง `git status` ใช้ข้อมูลที่มีในเครื่อง Bob จึงอาจยังบอกว่าสาขาตรงกัน แม้ที่เก็บกลางเพิ่งได้รับงานใหม่แล้ว
+
+สมมติให้ **A** แทน commit สุดท้ายจาก LAB 3 และ **B** แทน commit ที่ Alice เพิ่มวิธีรัน ลองอ่านตารางโดยจับตาสองคอลัมน์ทางขวา
+
+| เวลา | `main` ที่ hub.git | `origin/main` ใน Bob | `main` ใน Bob | README ที่ Bob เปิดดู |
+|---|---|---|---|---|
+| เพิ่งโคลน | A | A | A | ยังไม่มี Run |
+| Alice commit แล้ว ยังไม่ push | A | A | A | ยังไม่มี Run |
+| Alice push แล้ว | B | A | A | ยังไม่มี Run |
+| Bob fetch แล้ว | B | B | A | ยังไม่มี Run |
+| Bob merge สำเร็จ | B | B | B | มี Run |
+
+**ทดลองในโฟลเดอร์ Bob หลัง Alice push** หากกำลังทำตามคู่มือ ให้สังเกตผลที่ขั้นเดียวกัน
+
+```bash
+cd /workspace/iris-team/bob
+git status -sb
+cat README.md
+git fetch origin
+git status -sb
+git log --oneline HEAD..origin/main
+```
+
+หลัง `fetch` Git รับข้อมูลประวัติใหม่และอัปเดต `origin/main` ในเครื่อง Bob สาขา `main` ของ Bob ยังอยู่ที่ A จึงเห็น `behind 1` ช่วง `HEAD..origin/main` เลือก commit ที่ตามย้อนได้จาก `origin/main` แต่ยังตามย้อนไม่ถึงจาก `HEAD` ในรอบนี้จึงพบเพียง `Document the run command`
+
+**ดูสิ่งที่เพื่อนส่งมาก่อนรวม** ลองอ่านผลสามคำสั่งนี้คู่กัน
+
+```bash
+git diff HEAD origin/main -- README.md
+git show origin/main:README.md
+cat README.md
+```
+
+คำสั่งแรกแสดงส่วนต่าง `+Run: python3 iris.py` คำสั่งที่สองอ่านไฟล์ทั้งฉบับจาก B จึงมีบรรทัด `Run` ส่วนคำสั่งสุดท้ายอ่านไฟล์ในโฟลเดอร์ Bob ที่ยังตรงกับ A ความต่างนี้ทำให้ Bob ตรวจงานของ Alice ได้ก่อนนำมาใช้
+
+### 4.3 รวมงานที่รับมาแล้วด้วย merge
+
+ใน [ขั้นที่ 6](03_LAB4/README.md#fast-forward) ให้ Bob อยู่ที่สาขา `main` แล้วรัน
+
+```bash
+git merge --ff-only origin/main
+cat README.md
+git status -sb
+git log --oneline --decorate -2
+```
+
+ตอนนี้ B ต่อจาก A โดยตรง Bob ยังไม่มี commit ของตนแยกออกไป Git จึงเลื่อน `main` จาก A ไป B แล้วปรับไฟล์ในโฟลเดอร์ให้ตรงกับ B ได้เลย การเลื่อนแบบนี้เรียกว่า **fast-forward** ไม่มี commit ที่สามเพิ่มขึ้นเพื่อรวมงาน ตัวเลือก `--ff-only` ให้หยุดหากเลื่อนตามแนวประวัติเดิมไม่ได้
+
+**ตรวจผล** เห็น `Fast-forward` และบรรทัด `Run: python3 iris.py` ใน README ของ Bob สถานะ `behind` หายไป ป้าย `HEAD -> main` และ `origin/main` อยู่ที่รุ่น B เดียวกัน ขั้นนี้ใช้ข้อมูลที่ fetch มาแล้ว จึงรวมงานได้โดยไม่ต้องติดต่อที่เก็บกลางซ้ำ
+
+### 4.4 รับรอบสองด้วย pull
+
+ทำตาม [ขั้นที่ 7–8](03_LAB4/README.md#pull) ให้ Alice เพิ่ม `Input: petal length in cm` แล้ว commit ด้วยข้อความ `Describe input units` และ push ไปยังที่เก็บกลาง เรียกรุ่นนี้ว่า **C** กลับมาที่ Bob แล้วเปิด README ก่อนรับงาน ควรมี `Run` แต่ยังไม่มี `Input`
+
+```bash
+cd /workspace/iris-team/bob
+cat README.md
+git status --short
+```
+
+ถ้าเห็นชื่อไฟล์ที่แก้ค้างไว้ ให้หยุดตรวจด้วย `git diff` และ `git diff --cached` ก่อน เมื่อไม่มีรายการแก้ค้างจึงทำตามขั้นรับงาน
+
+```bash
+git pull --ff-only origin main
+cat README.md
+git branch -vv
+```
+
+ในสถานการณ์นี้ `pull` ติดต่อ `origin` เพื่อรับสาขา `main` แล้วรวมเข้ากับสาขาที่กำลังใช้ โดยยอมให้เลื่อนไปข้างหน้าเท่านั้น ผลในแล็บนี้ตรงกับการทำ `git fetch origin` ตามด้วย `git merge --ff-only origin/main` ในรอบแรก เลือกวิธีแยกสองขั้นเมื่อต้องการอ่านความต่างก่อนรวม ส่วน `pull --ff-only` เหมาะเมื่อพร้อมรับงานและประวัติยังต่อกันเป็นเส้นเดียว
+
+**ตรวจผล** ควรเห็น `[origin/main]` ข้าง `main` และท้าย README ของ Bob มีสองบรรทัดนี้
+
+```text
+Run: python3 iris.py
+Input: petal length in cm
+```
+
+### ทบทวนจุดตรวจของ Bob
+
+| ขั้นตอน | สิ่งที่ Bob ควรเห็น |
+|---|---|
+| [รับข้อมูลด้วย git fetch origin](03_LAB4/README.md#fetch) | หลัง Alice ส่งงาน Git อัปเดต `origin/main` ในเครื่อง Bob เห็น `behind 1` แต่ README ของ Bob ยังไม่มีบรรทัด `Run` |
+| [รวมด้วย git merge --ff-only origin/main](03_LAB4/README.md#fast-forward) | สาขา `main` ของ Bob เลื่อนไปยังรุ่นที่รับมา README มี `Run: python3 iris.py` และสถานะ `behind` หายไป |
+| [รับและรวมด้วย git pull --ff-only origin main](03_LAB4/README.md#pull) | เมื่อ Alice ส่งงานรอบสอง README ของ Bob มีทั้งบรรทัด `Run` และ `Input: petal length in cm` |
+
+**จบแล็บหลักที่หน้า 69** ไปที่[สรุปหน้า 72](Week02_Git_Slides.html#72) หรือทำ[แบบฝึกเสริมหน้า 70–71](03_LAB4/README.md#merge) เมื่อทั้งสองคนมี commit ใหม่คนละทาง ให้ดูกราฟก่อนรวมงาน แล้วตรวจว่าหลังส่งงานกลับมีทั้ง `checks.md` และ `setup.md` โดยสถานะไม่เหลือ `ahead` หรือ `behind`
+
+
+### 4.5 แบบฝึกเสริม เมื่อทั้งสองคนมีงานใหม่
+
+ใน [ขั้นที่ 9–11](03_LAB4/README.md#merge) ทั้งสองคนเริ่มจาก C แล้วแก้คนละไฟล์ Bob เพิ่ม `checks.md` และ commit เป็น `Add output checks` เก็บไว้ในเครื่อง ขณะที่ Alice เพิ่ม `setup.md` และ commit เป็น `Add setup notes` แล้วส่งไปที่ `hub.git`
+
+**ก่อนรวม** ให้ Bob ตรวจประวัติทั้งสองฝั่ง
+
+```bash
+cd /workspace/iris-team/bob
+git fetch origin
+git status -sb
+git log --graph --oneline --decorate --all -5
+git log --oneline origin/main..HEAD
+git log --oneline HEAD..origin/main
+```
+
+```text
+          D  Add output checks   (Bob, HEAD → main)
+         /
+A ─ B ─ C
+                   E  Add setup notes     (origin/main)
+```
+
+`ahead 1, behind 1` เกิดขึ้นพร้อมกันได้ เพราะ D มีเฉพาะฝั่ง Bob ส่วน E มีเฉพาะฝั่งที่ Alice ส่งมา ลองสลับด้านของ `..` ในสองคำสั่งสุดท้าย จะพบ D และ E ตามลำดับ ถ้าเลื่อน `main` จาก D ไป E ตรง ๆ ประวัติที่ตามจาก E จะไม่ผ่าน D จึงใช้ fast-forward ไม่ได้
+
+**รวมสองแนวประวัติ** ในตัวอย่างนี้ทั้งคู่เพิ่มคนละไฟล์ Git จึงรวมเนื้อหาได้โดยอัตโนมัติ การที่ประวัติแยกทางกันเพียงอย่างเดียวยังไม่แปลว่ามีเนื้อหาขัดกัน
+
+```bash
+git merge -m "Merge setup and checks" origin/main
+git log --graph --oneline --decorate -5
+git push origin main
+git status -sb
+cat checks.md setup.md
+```
+
+```text
+          D ───┐
+         /     │
+A ─ B ─ C      M  Merge setup and checks
+         \     │
+          E ───┘
+```
+
+ครั้งนี้มี commit ใหม่ M ที่เชื่อมกลับไปยังทั้ง D และ E เรียกว่า **merge commit** ผู้เปิดดูประวัติจะตามกลับไปได้ว่าแต่ละไฟล์มาจากใคร หลัง Bob ส่ง M สำเร็จ `main` และ `origin/main` ของ Bob ตรงกันอีกครั้ง ส่วน Alice ต้องรับงานรอบใหม่จึงจะเห็นไฟล์ของ Bob ในโฟลเดอร์ของตน
+
+**ตรวจผลแบบฝึกเสริม** กราฟมี `Merge setup and checks` สถานะไม่แสดง `ahead` หรือ `behind` และสองไฟล์ให้ผลตามลำดับ
+
+```text
+Check the output
+Use Python 3
+```
+
+## กลับไปตอบคำถามต้นบท
+
+ลองตอบแต่ละข้อก่อนอ่านหลักฐานในคอลัมน์ขวา
+
+| คำถาม | หลักฐานที่ใช้ตอบ |
+|---|---|
+| โค้ดรุ่นใดฝึกต้นไม้ได้ลึก 3 ระดับ | LAB 1 ใช้รหัสของ `Train Iris tree` ดูส่วนต่างจาก `Load Iris data` แล้วตรวจผล `get_depth()` พร้อมรุ่นเครื่องมือ |
+| จะรู้ได้อย่างไรว่าได้รับรุ่นเดียวกับบน GitHub | LAB 2 เทียบรหัส commit ล่าสุดจากทั้งสองสำเนากับสาขาเดียวกันบน GitHub และตรวจการแก้ค้างในเครื่อง |
+| ทำไมยังอ่านรายงานในเครื่องได้ทั้งที่ GitHub ไม่มีไฟล์นี้ | LAB 3 ใช้ `git status --ignored --short` คู่กับ `git ls-tree -r --name-only origin/main` เพื่อแยกไฟล์ที่ข้ามออกจากไฟล์ที่อยู่ใน commit |
+| เพื่อนส่งงานแล้ว เราดูก่อนรับเข้าไฟล์ได้ไหม | LAB 4 ใช้ `fetch` แล้วอ่าน `git diff HEAD origin/main` เมื่อเข้าใจส่วนต่างจึงรวมงานบนสาขาที่ต้องการ |
+
+## เลือกคำสั่งตามสิ่งที่อยากรู้
+
+| อยากรู้เรื่องใด | คำสั่งตรวจดู |
+|---|---|
+| อยู่โฟลเดอร์ไหนและใช้สาขาอะไร | `pwd` และ `git branch --show-current` |
+| ไฟล์ไหนเปลี่ยนไปบ้าง | `git status -sb` |
+| อะไรยังไม่ได้เลือก และอะไรพร้อมบันทึก | `git diff` และ `git diff --cached` |
+| รุ่นใดเปลี่ยนไฟล์นี้ | `git log --oneline -- README.md` |
+| รุ่นล่าสุดต่างจากรุ่นก่อนตรงไหน | `git diff HEAD~1 HEAD` เมื่อมีอย่างน้อยสองรุ่นต่อกัน |
+| สาขานี้ติดตามอะไรและส่งงานไปที่ไหน | `git branch -vv` และ `git remote -v` |
+| หลัง fetch มีงานใดจากเพื่อนที่เรายังไม่มี | `git log --oneline HEAD..origin/main` |
+| สองฝ่ายมีประวัติแยกกันตรงไหน | `git log --graph --oneline --decorate --all` |
+
+## อ่านต่อ
+
+- [Pro Git · การบันทึกการเปลี่ยนแปลง](https://git-scm.com/book/en/v2/Git-Basics-Recording-Changes-to-the-Repository)
+- [Pro Git · การทำงานกับ remote](https://git-scm.com/book/en/v2/Git-Basics-Working-with-Remotes)
+- [คู่มือ Git · กฎของ .gitignore](https://git-scm.com/docs/gitignore)
+- [GitHub Docs · การจัดการ Personal Access Token](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens)
