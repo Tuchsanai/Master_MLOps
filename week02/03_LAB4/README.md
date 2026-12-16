@@ -1,385 +1,246 @@
-# LAB 4 · หาว่าอะไรเปลี่ยน และกันไฟล์ที่ไม่ควรขึ้น repository
+# LAB 4 · รับและรวมงานด้วย fetch, merge และ pull
 
-[← LAB 3](../02_LAB3/README.md) · [ทฤษฎี Week 02](../README.md) · [สิ่งที่ต้องส่ง](#สิ่งที่ต้องส่ง)
+[Week 02](../README.md) · [สไลด์หน้า 63](../Week02_Git_Slides.html#63)
 
-เมื่อ accuracy ลดลงจาก `0.880` คุณจะใช้ Git หาบรรทัดที่เปลี่ยน เทียบผลก่อนและหลัง แล้วนำตัวแปรกลับมาโดยยังเก็บประวัติการทดลองทั้งสองรุ่นไว้
+**โจทย์** Alice กับ Bob มีงานรุ่นเดียวกัน เมื่อ Alice ส่ง commit ใหม่ ดูว่าไฟล์ของ Bob เปลี่ยนตอนไหน ทำขั้น 1–8 ให้จบในเทอร์มินัลเดียว ส่วนขั้น 9–11 เป็นแบบฝึกเสริม
 
+ต้องมี `/workspace/iris-remote-lab` จาก [LAB 3](../02_LAB3/README.md) แล็บนี้ใช้ `hub.git` เป็น bare repo ในเครื่อง ทุก push ส่งไปที่โฟลเดอร์นี้ จึงฝึกได้โดยไม่ต้องใช้ PAT
 
-*ภาพประกอบสร้างด้วย AI*
-
-**เลือกวิธีเรียน** ทำตามขั้นตอนและ GIF ในหน้านี้ หรือ [ดาวน์โหลดชุด LAB 1–4 (.zip)](../assets/week02-labs.zip) แล้วแตกไฟล์ เปิด `START.md`
-
-| ช่วง | ลองทำอะไร | ตรวจผลอย่างไร |
-|---|---|---|
-| [ขั้น 1–3](#ignore) | กันข้อมูล โมเดล และ `.ipynb_checkpoints/` ออกจาก Git แล้วเก็บ `result.txt` | `git status` สะอาด แต่ไฟล์ข้อมูลและโมเดลยังอยู่ในเครื่อง |
-| [ขั้น 4–5](#diff) | ตัด `days_late` ใน JupyterLab กด `Ctrl+S` รันใหม่แล้วใช้ `git diff` | เห็นทั้งบรรทัดโค้ดและผลวัดที่เปลี่ยน |
-| [ขั้น 6–8](#compare) | ตรวจ `git diff --staged` บันทึกการทดลองแล้วเทียบสอง commit | ผลเปลี่ยนจาก `0.880` เป็น `0.858` ลดลง 2.2 จุดเปอร์เซ็นต์ |
-| [ขั้น 9–10](#restore) | ใส่ `days_late` กลับใน JupyterLab เทรนใหม่ แล้ว commit และ push | ผลกลับเป็น `0.880` บน GitHub มี 5 ไฟล์และ 5 commit ถ้าทำตามลำดับ |
-
-**ก่อนเริ่ม — เปิดสองหน้าต่างคู่กันเหมือน LAB 3**
-
-1. **PowerShell (Windows) / Terminal (macOS/Linux)** ที่ SSH เข้า `devtools` (`ssh root@localhost -p 2222`, รหัสผ่าน SSH `passwd` คนละชุดกับ GitHub PAT) สำหรับรันคำสั่งทั้งหมด
-2. **JupyterLab** (`http://localhost:8885/lab`) สำหรับแก้โค้ด `train.py` (**กด `Ctrl+S` ทุกครั้งก่อนกลับไปรันใน PowerShell**)
-
-ย้ายเข้าโฟลเดอร์เดิมจาก LAB 3 และตรวจสถานะในหน้าต่าง PowerShell SSH (ดูวิธีเข้า SSH ใน [LAB 1 ขั้นเตรียม Git](../00_LAB1/README.md#setup))
-
-```bash
-cd /workspace/complaint-urgency
-git status
-```
-
-ควรเห็น `.ipynb_checkpoints/`, `complaints.csv`, `model.pkl` และ `result.txt` อยู่ในรายการ `Untracked files` ถ้าไฟล์ข้อมูลหรือผลวัดหายไป ให้กลับไปสร้างข้อมูลและรัน `train.py` ตาม LAB 3 ก่อน
-
-<a id="ignore"></a>
-
-## ขั้นที่ 1 สร้าง `.gitignore` (PowerShell SSH)
-
-[ดูสไลด์หน้า 120](../Week02_Git_Slides.html#120)
-
-![สไลด์หน้า 120 ประกอบขั้นที่ 1](images/slide-120.png)
-
-![ภาพจริงจากหน้าต่าง PowerShell ที่ SSH เข้า devtools สร้างไฟล์ .gitignore 4 บรรทัด ตรวจ cat และ git status แล้ว git add และ git commit](../assets/lab3-a-gitignore-ssh.gif)
-
-*ภาพจริงจากหน้าต่าง PowerShell ที่ SSH เข้า devtools · รหัส commit ของแต่ละคนต่างกัน*
-
-ในโฟลเดอร์ `/workspace/complaint-urgency` สร้างไฟล์ชื่อ `.gitignore` (มีจุดนำหน้า) ด้วยคำสั่งนี้
-
-```bash
-printf 'complaints.csv\nmodel.pkl\n__pycache__/\n.ipynb_checkpoints/\n' > .gitignore
-cat .gitignore
-```
-
-```text
-complaints.csv
-model.pkl
-__pycache__/
-.ipynb_checkpoints/
-```
-
-แต่ละบรรทัดคือชื่อไฟล์หรือโฟลเดอร์ที่ Git ไม่ต้องติดตาม โดย `__pycache__/` คือโฟลเดอร์ที่ Python สร้างเองเมื่อรันโค้ด และ `.ipynb_checkpoints/` คือโฟลเดอร์สำรองที่ JupyterLab สร้างเองเมื่อบันทึกไฟล์
-
-> [!IMPORTANT]
-> กฎ 4 บรรทัดชุดนี้กันเฉพาะข้อมูล โมเดล และไฟล์ชั่วคราว — **ไม่ได้กัน token หรือไฟล์ความลับอย่าง `.env`** ห้ามวาง PAT หรือรหัสลับลงในโฟลเดอร์ repository เด็ดขาด
-
-## ขั้นที่ 2 ดูผลของ `.gitignore`
-
-[ดูสไลด์หน้า 108](../Week02_Git_Slides.html#108)
-
-![สไลด์หน้า 108 ประกอบขั้นที่ 2](images/slide-108.png)
-
-```bash
-git status
-```
-
-```text
-On branch main
-Your branch is up to date with 'origin/main'.
-
-Untracked files:
-  (use "git add <file>..." to include in what will be committed)
-	.gitignore
-	result.txt
-
-nothing added to commit but untracked files present (use "git add" to track)
-```
-
-`complaints.csv`, `model.pkl` และ `.ipynb_checkpoints/` หายไปจากรายการ ไฟล์ยังอยู่ในโฟลเดอร์ แต่ Git ไม่สนใจแล้ว
-
-## ขั้นที่ 3 commit `.gitignore` พร้อมผลวัด
-
-[ดูสไลด์หน้า 110](../Week02_Git_Slides.html#110)
-
-![สไลด์หน้า 110 ประกอบขั้นที่ 3](images/slide-110.png)
-
-```bash
-git add .gitignore result.txt
-git commit -m "Ignore data and model files, track result"
-```
-
-ตัวอย่างผล (รหัสย่อ `b0c6c3e` ของแต่ละคนต่างกัน)
-
-```text
-[main b0c6c3e] Ignore data and model files, track result
- 2 files changed, 5 insertions(+)
- create mode 100644 .gitignore
- create mode 100644 result.txt
-```
-
-เราเก็บ `result.txt` เพราะเป็นไฟล์ข้อความขนาดเล็ก และทำให้แต่ละ commit บอกได้ว่าโค้ดรุ่นนั้นได้ผลเท่าไร
-
-<a id="diff"></a>
-
-## ขั้นที่ 4 สถานการณ์: ลองแก้แล้วลืม (JupyterLab → PowerShell SSH)
-
-[ดูสไลด์หน้า 111](../Week02_Git_Slides.html#111)
-
-![สไลด์หน้า 111 ประกอบขั้นที่ 4](images/slide-111.png)
-
-จำลองเหตุการณ์เย็นวันศุกร์: คุณอยากรู้ว่าถ้าไม่ใช้จำนวนวันที่ส่งช้า โมเดลจะเป็นอย่างไร
-
-![ภาพจริงจาก JupyterLab ใน devtools เปิด train.py ลบ "days_late", ออกจาก FEATURES แล้วกด Ctrl+S](../assets/lab3-jl-cut-days-late.gif)
-
-*ภาพจริงจาก JupyterLab ใน devtools*
-
-สลับไปที่หน้าต่าง **JupyterLab** เปิด `train.py` แล้วลบ `"days_late", ` ออกจากรายการ `FEATURES` ให้เหลือแบบนี้ จากนั้น **กด `Ctrl+S` (macOS: `Cmd+S`) เพื่อบันทึกไฟล์ก่อนกลับไปรันใน PowerShell**
-
-```python
-FEATURES = ["order_value", "prev_complaints",
-            "contact_count", "message_length", "is_vip"]
-```
-
-กลับไปที่หน้าต่าง PowerShell SSH แล้วรันเทรนใหม่
-
-```bash
-python train.py
-```
-
-บรรทัดสุดท้าย
-
-```text
-accuracy = 0.858
-```
-
-สมมติว่าคุณปิดเครื่องกลับบ้าน และวันจันทร์จำไม่ได้แล้วว่าแก้อะไร รู้แค่ว่าผลไม่ใช่ 0.880
-
-## ขั้นที่ 5 หาสิ่งที่เปลี่ยนด้วย `git status` และ `git diff` (PowerShell SSH)
-
-[ดูสไลด์หน้า 121](../Week02_Git_Slides.html#121)
-
-![สไลด์หน้า 121 ประกอบขั้นที่ 5](images/slide-121.png)
-
-![ภาพจริงจากหน้าต่าง PowerShell ที่ SSH เข้า devtools รัน python train.py ได้ 0.858 แล้ว git status เห็น modified และ git diff เห็นบรรทัดที่เปลี่ยน](../assets/lab3-b-status-diff-ssh.gif)
-
-*ภาพจริงจากหน้าต่าง PowerShell ที่ SSH เข้า devtools · หมายเหตุ: บรรทัดในวงเล็บ (use "git ...") เป็นคำแนะนำที่ Git พิมพ์เอง สัปดาห์นี้ยังไม่ใช้*
-
-```bash
-git status
-```
-
-ตัวอย่างผล (คัดย่อ — คัดเฉพาะบรรทัดสถานะและชื่อไฟล์)
-
-```text
-On branch main
-Your branch is ahead of 'origin/main' by 1 commit.
-
-Changes not staged for commit:
-	modified:   result.txt
-	modified:   train.py
-```
-
-`modified` บอกว่าสองไฟล์นี้ต่างจาก commit ล่าสุด ดูต่อว่าต่างตรงไหน
-
-```bash
-git diff
-```
-
-```text
-diff --git a/result.txt b/result.txt
-index 47861fc..c93b5bb 100644
---- a/result.txt
-+++ b/result.txt
-@@ -1 +1 @@
--accuracy = 0.880
-+accuracy = 0.858
-diff --git a/train.py b/train.py
-index dff7999..acef22b 100644
---- a/train.py
-+++ b/train.py
-@@ -4,7 +4,7 @@ from sklearn.linear_model import LogisticRegression
- from sklearn.metrics import accuracy_score
- from sklearn.model_selection import train_test_split
-
--FEATURES = ["order_value", "days_late", "prev_complaints",
-+FEATURES = ["order_value", "prev_complaints",
-             "contact_count", "message_length", "is_vip"]
-
- df = pd.read_csv("complaints.csv")
-```
-
-| สัญลักษณ์ | ความหมาย |
+| ชื่อ | ความหมาย |
 |---|---|
-| บรรทัดที่ขึ้นต้นด้วย `-` | ของเดิมใน commit ล่าสุด |
-| บรรทัดที่ขึ้นต้นด้วย `+` | ของใหม่ใน working directory |
-| `@@ -4,7 +4,7 @@` | ตำแหน่งบรรทัดที่เปลี่ยนในไฟล์ |
+| `main` | สาขาที่กำลังทำงานในโฟลเดอร์ของเรา |
+| `origin` | ชื่อปลายทางที่แต่ละ clone ตั้งไว้ |
+| `origin/main` | ตำแหน่งสาขา main ของปลายทางที่ clone นี้รับรู้ล่าสุด |
+| `HEAD` | ตำแหน่งที่กำลังใช้งาน ปกติชี้ไปยังสาขาปัจจุบัน |
 
-คำตอบชัดเจน: `days_late` ถูกลบออกจาก `FEATURES` และ accuracy ลดจาก 0.880 เป็น 0.858
+<a id="start"></a>
 
-<a id="compare"></a>
+## เริ่มใน Windows PowerShell
 
-## ขั้นที่ 6 ตรวจ `git diff --staged` แล้วเก็บการทดลองนี้เป็น commit
+เปิด devtools ตาม Week 01 แล้วพิมพ์คำสั่งนี้
 
-[ดูสไลด์หน้า 112](../Week02_Git_Slides.html#112)
+![เข้า devtools ด้วย SSH](images/lab4-00.gif)
 
-![สไลด์หน้า 112 ประกอบขั้นที่ 6](images/slide-112.png)
-
-![ภาพจริงจากหน้าต่าง PowerShell ที่ SSH เข้า devtools สั่ง git add สองไฟล์ ตรวจ git diff --staged แล้ว git commit, git log --oneline และ git diff HEAD~1 HEAD -- result.txt](../assets/lab3-c-diff-log-ssh.gif)
-
-*ภาพจริงจากหน้าต่าง PowerShell ที่ SSH เข้า devtools · รหัส commit ของแต่ละคนต่างกัน*
-
-ผลการทดลองมีค่า แม้จะแย่ลง เราเก็บไว้เป็นหลักฐานว่าเคยลองแล้ว เลือกไฟล์เข้าถาดแล้วตรวจสิ่งที่จะเข้า commit ด้วย `git diff --staged` ก่อนสั่ง commit
-
-```bash
-git add train.py result.txt
-git diff --staged
-git commit -m "Experiment: train without days_late"
+```powershell
+ssh -p 2222 root@localhost
 ```
 
-ตัวอย่างผลหลัง commit (รหัสย่อ `02760e5` ของแต่ละคนต่างกัน)
+กรอกรหัส SSH เมื่อระบบถาม แล้วใช้ Bash ในหน้าต่างเดิม หากมีโฟลเดอร์ชื่อเดียวกับแล็บอยู่แล้ว ให้ตรวจงานเดิมก่อนเริ่มรอบใหม่ รหัส commit ของคุณอาจต่างจากตัวอย่าง
+
+### 1. สร้างโฟลเดอร์ของ Alice และ Bob
+
+![สร้างสนามทดลอง](images/lab4-01.gif)
+
+ใช้ประวัติจาก LAB 3 สร้าง bare repo เป็นศูนย์กลางในเครื่อง แล้วโคลนสองครั้ง ทุก push ในแล็บนี้ส่งไปที่ hub.git
+
+```bash
+cd /workspace
+mkdir iris-team && cd iris-team &&
+git clone --bare ../iris-remote-lab hub.git &&
+git clone hub.git alice && git clone hub.git bob
+```
+
+### 2. แยกผู้เขียนสองคน
+
+![แยกผู้เขียนสองคน](images/lab4-02.gif)
+
+ตรวจว่า origin ของ Bob ชี้ไปที่ hub.git และเห็น origin/main ใช้ชื่อจาก LAB 1 ได้เลย หากยังไม่มีชื่อผู้เขียน ให้ตั้งค่าตามตัวอย่างในคลิปก่อน commit
+
+```bash
+git -C bob remote -v
+git -C bob branch -r
+```
+
+<details><summary>ตั้งชื่อแยกสองคนตามคลิป (ทำเมื่อยังไม่ได้ตั้งค่าหรือต้องการแยกผู้เขียน)</summary>
+
+```bash
+git -C alice config user.name Alice
+git -C alice config user.email alice@example.com
+git -C bob config user.name Bob
+git -C bob config user.email bob@example.com
+```
+
+</details>
+
+### 3. Alice ส่งงานรอบแรก
+
+![Alice ส่งงานรอบแรก](images/lab4-03.gif)
+
+ดูสถานะก่อน push จะเห็นว่า main นำ origin/main หนึ่ง commit หลัง push ปลายทางมีข้อความใหม่แล้ว
+
+```bash
+cd /workspace/iris-team/alice
+echo "Run: python3 iris.py" >> README.md
+git add README.md
+git commit -m "Document the run command"
+git status -sb
+git push origin main
+```
+
+<a id="fetch"></a>
+
+## รอบที่ 1 · ตรวจงานก่อนรวม · [สไลด์หน้า 66](../Week02_Git_Slides.html#66)
+
+### 4. Bob · ดึงข้อมูลก่อน
+
+![Bob · ดึงข้อมูลก่อน](images/lab4-04.gif)
+
+ก่อน fetch สถานะยังอ้างข้อมูลเดิม หลัง fetch ดูว่า origin/main ขยับ แต่เนื้อหาของ README.md ยังเหมือนเดิม
+
+```bash
+cd /workspace/iris-team/bob
+git status -sb
+cat README.md
+git fetch origin
+git status -sb
+git log --oneline HEAD..origin/main
+cat README.md
+```
+
+**จุดตรวจ** หลัง fetch สถานะเป็น behind 1 แต่ README.md ในเครื่องยังไม่มีบรรทัด Run หากอยู่ในหน้าดูผลของ Git กด `q` เพื่อกลับสู่ Bash
+
+### 5. อ่านก่อนรวม
+
+![อ่านก่อนรวม](images/lab4-05.gif)
+
+ดูส่วนต่างของไฟล์และเปิด README.md จาก origin/main โดยตรง คำสั่งนี้ยังไม่เปลี่ยนไฟล์ในเครื่อง
+
+```bash
+git diff HEAD origin/main -- README.md
+git show origin/main:README.md
+cat README.md
+```
+
+### 6. รวมแบบ fast-forward
+
+![รวมแบบ fast-forward](images/lab4-06.gif)
+
+เลื่อน main ไปยัง commit ที่ดึงมาแล้ว ตรวจว่าบรรทัด Run ปรากฏและสถานะไม่ขึ้น behind แล้ว
+
+```bash
+git merge --ff-only origin/main
+cat README.md
+git status -sb
+git log --oneline --decorate -2
+```
+
+<a id="pull"></a>
+
+## รอบที่ 2 · ให้ pull รับและรวมในครั้งเดียว · [สไลด์หน้า 68](../Week02_Git_Slides.html#68)
+
+### 7. Alice ส่งงานรอบสอง
+
+![Alice ส่งงานรอบสอง](images/lab4-07.gif)
+
+สร้างการเปลี่ยนแปลงใหม่เพื่อให้ Bob ฝึก pull แล้วตรวจว่าไฟล์ฝั่ง Bob ยังไม่มีบรรทัด Input
+
+```bash
+cd /workspace/iris-team/alice
+echo "Input: petal length in cm" >> README.md
+git add README.md
+git commit -m "Describe input units"
+git push origin main
+cd /workspace/iris-team/bob
+cat README.md
+```
+
+### 8. Bob ใช้ pull
+
+![Bob ใช้ pull](images/lab4-08.gif)
+
+เมื่อไม่มีงานค้าง ให้รับและรวมในคำสั่งเดียว ตรวจว่า README.md มีบรรทัด Input และ main ตรงกับ origin/main
+
+```bash
+git status --short
+git pull --ff-only origin main
+cat README.md
+git branch -vv
+```
+
+**จบแล็บหลัก** เมื่อ Bob เห็นทั้งสองบรรทัดนี้ใน README.md และสถานะตรงกับ origin/main
 
 ```text
-[main 02760e5] Experiment: train without days_late
- 2 files changed, 2 insertions(+), 2 deletions(-)
+Run: python3 iris.py
+Input: petal length in cm
 ```
 
-## ขั้นที่ 7 อ่านประวัติด้วย `git log --oneline` และ `git log -1`
+รอบแรกใช้ fetch เพื่อดูก่อน แล้ว merge จึงเปลี่ยนไฟล์ รอบสองใช้ pull รับและรวมครั้งเดียว ตัวเลือก --ff-only ให้หยุดเมื่อประวัติแยกกัน
 
-[ดูสไลด์หน้า 119](../Week02_Git_Slides.html#119)
+<a id="merge"></a>
 
-![สไลด์หน้า 119 ประกอบขั้นที่ 7](images/slide-119.png)
+<details>
+<summary>แบบฝึกเสริม · เมื่อทั้งคู่มี commit ใหม่</summary>
+
+## รวมประวัติที่แยกกัน · [สไลด์หน้า 70](../Week02_Git_Slides.html#70)
+
+### 9. งานแยกเป็นสองทาง
+
+![งานแยกเป็นสองทาง](images/lab4-09.gif)
+
+Bob บันทึกไฟล์ของตน ส่วน Alice ส่งอีกไฟล์ขึ้นศูนย์กลาง ทั้งคู่เริ่มจาก commit เดียวกัน
 
 ```bash
-git log --oneline
+cd /workspace/iris-team/bob
+echo "Check the output" > checks.md
+git add checks.md
+git commit -m "Add output checks"
+cd /workspace/iris-team/alice
+echo "Use Python 3" > setup.md
+git add setup.md
+git commit -m "Add setup notes"
+git push origin main
+cd /workspace/iris-team/bob
 ```
 
-ตัวอย่างผล (รหัสย่อของแต่ละคนต่างกัน)
+### 10. อ่านกราฟก่อนตัดสินใจ
 
-```text
-02760e5 (HEAD -> main) Experiment: train without days_late
-b0c6c3e Ignore data and model files, track result
-331d87d (origin/main, origin/HEAD) Add training script with fixed random_state
-933917c Initial commit
-```
+![อ่านกราฟก่อนตัดสินใจ](images/lab4-10.gif)
 
-commit ล่าสุดอยู่บนสุด ป้าย `origin/main` อยู่ที่บรรทัดที่ 3 จากบน (commit ที่ 2 นับจากเก่าสุด) แปลว่า GitHub ยังไม่มี 2 commit บนสุด ถ้าต้องการเห็นรหัสเต็ม ผู้ทำ และเวลา ใช้ `git log -1` เพื่อดู commit ล่าสุด 1 รายการ
+ครั้งนี้ทั้งสองฝั่งมี commit ของตัวเอง จึงเลื่อน main ไปข้างหน้าอย่างเดียวไม่ได้ ลองชี้ว่าบรรทัดใดเป็นของใคร
 
 ```bash
-git log -1
+git fetch origin
+git status -sb
+git log --graph --oneline --decorate --all -5
 ```
 
-จุดที่ต้องสังเกตในผลลัพธ์ของ `git log -1` (รหัส ชื่อ และวันเวลาของแต่ละคนจะต่างกันตามรอบที่ทำจริง):
+### 11. รวมงานแล้วตรวจผล
 
-- **`commit ... (HEAD -> main)`**: รหัส SHA-1 เต็ม 40 ตัวอักษรของ commit ล่าสุด (7 ตัวแรกตรงกับที่เห็นใน `git log --oneline`)
-- **`Author:`**: ชื่อและอีเมลผู้บันทึกตามที่ตั้งไว้ด้วย `git config` ใน LAB 2
-- **`Date:`**: วันและเวลาจริงที่สั่ง `git commit`
-- **บรรทัดข้อความด้านล่าง**: ข้อความ commit (`Experiment: train without days_late`)
+![รวมงานแล้วตรวจผล](images/lab4-11.gif)
 
-## ขั้นที่ 8 เทียบผลของสอง commit
-
-[ดูสไลด์หน้า 122](../Week02_Git_Slides.html#122)
-
-![สไลด์หน้า 122 ประกอบขั้นที่ 8](images/slide-122.png)
-
-`HEAD` คือ commit ที่เราเปิดใช้อยู่ ตอนนี้เป็นรุ่นที่ตัด `days_late` ออก ส่วน `HEAD~1` คือรุ่นก่อนหน้าที่มีตัวแปรนี้อยู่ คำสั่งด้านล่างเรียงจากรุ่นเก่าไปใหม่ โดย `-- result.txt` จำกัดให้เทียบเฉพาะไฟล์ผลวัด
+สองคนเพิ่มคนละไฟล์ Git รวมได้อัตโนมัติ commit ใหม่มีสอง parent ส่งผลลัพธ์ไปที่ hub.git แล้วตรวจทั้งสองไฟล์
 
 ```bash
-git diff HEAD~1 HEAD -- result.txt
+git merge -m "Merge setup and checks" origin/main
+git log --graph --oneline --decorate -5
+git push origin main
+git status -sb
+git ls-files
 ```
 
-```text
-diff --git a/result.txt b/result.txt
-index 47861fc..c93b5bb 100644
---- a/result.txt
-+++ b/result.txt
-@@ -1 +1 @@
--accuracy = 0.880
-+accuracy = 0.858
-```
-
-เพราะเราเก็บ `result.txt` ไว้ใน Git เราจึงถามได้ว่าผลของสองรุ่นต่างกันเท่าไรโดยไม่ต้องเทรนใหม่
-
-<a id="restore"></a>
-
-## ขั้นที่ 9 ใส่ feature กลับ แล้วส่งขึ้น GitHub (JupyterLab → PowerShell SSH)
-
-[ดูสไลด์หน้า 123](../Week02_Git_Slides.html#123)
-
-![สไลด์หน้า 123 ประกอบขั้นที่ 9](images/slide-123.png)
-
-**ส่วนที่ 9.1 แก้โค้ดใน JupyterLab**
-
-![ภาพจริงจาก JupyterLab ใน devtools เปิด train.py ใส่ "days_late", กลับเข้าไปใน FEATURES แล้วกด Ctrl+S](../assets/lab3-jl-put-back.gif)
-
-*ภาพจริงจาก JupyterLab ใน devtools*
-
-สลับไปที่หน้าต่าง **JupyterLab** เปิด `train.py` แล้วใส่ `"days_late", ` กลับเข้าไปใน `FEATURES` ให้เหมือนเดิม จากนั้น **กด `Ctrl+S` (macOS: `Cmd+S`) เพื่อบันทึกไฟล์ก่อนกลับไปรันใน PowerShell**
-
-```python
-FEATURES = ["order_value", "days_late", "prev_complaints",
-            "contact_count", "message_length", "is_vip"]
-```
-
-**ส่วนที่ 9.2 เทรนใหม่, commit และส่งขึ้น GitHub ใน PowerShell SSH**
-
-![ภาพจริงจากหน้าต่าง PowerShell ที่ SSH เข้า devtools รัน python train.py ได้ 0.880 แล้ว git add, git commit, git push และ git log --oneline ครบ 5 commits](../assets/lab3-d-commit-push-ssh.gif)
-
-*ภาพจริงจากหน้าต่าง PowerShell ที่ SSH เข้า devtools · จำลอง GitHub ด้วย bare repo ใน devtools (ปิดพาธปลายทางไว้ ของจริงจะเห็น URL GitHub ของคุณ) · รหัส commit ของแต่ละคนต่างกัน*
-
-กลับไปที่หน้าต่าง PowerShell SSH แล้วรันเทรนใหม่
+### ตรวจผลแบบฝึกเสริม
 
 ```bash
-python train.py
+git log -1 --format=%P
+git status -sb
+git -C ../hub.git rev-parse main
+git rev-parse HEAD
 ```
 
-บรรทัดสุดท้ายต้องกลับเป็น `accuracy = 0.880` ถ้ายังไม่ใช่ ให้ตรวจ `FEATURES` และกด `Ctrl+S` ใน JupyterLab อีกครั้งก่อนไปต่อ เมื่อได้ `0.880` แล้วจึง commit และส่งขึ้น GitHub
+บรรทัดแรกต้องแสดง parent สองค่า รหัสจากสองคำสั่งสุดท้ายต้องตรงกัน ตรวจว่าไฟล์ `checks.md` และ `setup.md` อยู่ครบ
 
-```bash
-git add train.py result.txt
-git commit -m "Put days_late back: accuracy returns to 0.880"
-git push
-```
+หากเกิด conflict ให้เปิด `git status` และตกลงกับทีมว่าจะเก็บเนื้อหาใด แก้ไฟล์และเอาเครื่องหมาย conflict ออก แล้วใช้ `git add <ไฟล์>` และ `git commit` หากต้องการยกเลิกการ merge ที่ยังค้างอยู่ ใช้ `git merge --abort`
 
-`git push` ต้องจบด้วย `main -> main` (หาก Git ถามรหัสผ่าน ให้วาง **GitHub PAT** ใน PowerShell ด้วย **คลิกขวา** หรือ **Ctrl+V** แล้วกด Enter — ไม่ใช่รหัสผ่าน SSH `passwd`)
+</details>
 
-## ขั้นที่ 10 ตรวจผลบน GitHub (PowerShell SSH → หน้าเว็บ)
+### คำถามท้ายแล็บ · [สรุปหน้า 72](../Week02_Git_Slides.html#72)
 
-[ดูสไลด์หน้า 124](../Week02_Git_Slides.html#124)
+1. ทำไมก่อน fetch คำสั่ง git status จึงอาจบอกว่าตรงกันทั้งที่ Alice ส่งงานใหม่แล้ว
+2. หลัง fetch จะดู README.md ของปลายทางโดยไม่เปลี่ยนไฟล์ในเครื่องได้อย่างไร
+3. (เสริม) เหตุใดรอบที่สามจึงใช้ --ff-only ไม่ได้ แต่ merge สำเร็จโดยไม่เกิด conflict
 
-![สไลด์หน้า 124 ประกอบขั้นที่ 10](images/slide-124.png)
+<details><summary>เฉลย</summary>
 
-พิมพ์คำสั่งด้านล่างในหน้าต่าง **PowerShell (SSH)** ก่อนเปิดหน้าเว็บ GitHub
+git status เปรียบเทียบกับข้อมูลที่เครื่องจำไว้ ใช้ `git show origin/main:README.md` อ่านไฟล์หลัง fetch ได้โดยไม่ต้องเปลี่ยนสาขา รอบสุดท้ายทั้งสองคนมี commit ใหม่จึงเลื่อน main ตรง ๆ ไม่ได้ แต่เพิ่มคนละไฟล์ Git จึงรวมได้อัตโนมัติ
 
-```bash
-git log --oneline
-```
-
-ตัวอย่างผล (รหัสย่อของแต่ละคนต่างกัน)
-
-```text
-9348b24 (HEAD -> main, origin/main, origin/HEAD) Put days_late back: accuracy returns to 0.880
-02760e5 Experiment: train without days_late
-b0c6c3e Ignore data and model files, track result
-331d87d Add training script with fixed random_state
-933917c Initial commit
-```
-
-ป้าย `origin/main` กลับมาอยู่ที่ commit บนสุด แปลว่า GitHub มีครบทั้ง 5 commit แล้ว
-
-เปิดหน้า repository บน GitHub ต้องเห็น 5 ไฟล์: `.gitignore`, `README.md`, `make_data.py`, `result.txt`, `train.py` และไม่มี `complaints.csv`, `model.pkl` และ `.ipynb_checkpoints/` กดที่ข้อความ **5 Commits** จะเห็นประวัติตรงกับ `git log --oneline`
-
-## ถ้าไม่ได้ผลตามนี้
-
-| อาการ | สาเหตุและวิธีแก้ |
-|---|---|
-| `Connection refused` / `Permission denied` / `REMOTE HOST IDENTIFICATION HAS CHANGED` ตอน SSH | ตรวจว่า `devtools` กำลังรันและเปิดพอร์ต `2222:22` ใช้รหัสผ่าน SSH `passwd` (คนละชุดกับ PAT) หาก host key เปลี่ยนให้หยุดและสอบถามผู้สอนตามคู่มือ Week 01 ดูรายละเอียดใน [LAB 2 แก้ปัญหา](../01_LAB2/README.md#help) |
-| `git status` ยังเห็น `complaints.csv` หรือ `.ipynb_checkpoints/` | ชื่อใน `.gitignore` สะกดไม่ตรง หรือไฟล์ชื่อ `gitignore` ไม่มีจุดนำหน้า ตรวจด้วย `cat .gitignore` ถ้าเคย `git add` ไฟล์นั้นไปแล้ว `.gitignore` จะไม่มีผลกับไฟล์นั้น |
-| `git diff` ไม่แสดงอะไร | ยังไม่ได้กด **Ctrl+S** (macOS: **Cmd+S**) บันทึกไฟล์ใน JupyterLab หรือสั่ง `git add` ไปแล้ว ให้ใช้ `git diff --staged` |
-| accuracy ไม่กลับเป็น 0.880 | `FEATURES` ยังไม่เหมือนเดิม เปิด `train.py` ใน JupyterLab ตรวจให้ครบทั้ง 6 ตัวแปรตามขั้นที่ 9 กด **Ctrl+S** แล้วรัน `python train.py` ใหม่ |
-| `fatal: bad revision 'HEAD~1'` หรือ `fatal: ambiguous argument 'HEAD~1'` | repository มี commit เดียว จึงไม่มี commit ก่อนหน้าให้เทียบ ให้ตรวจด้วย `git log --oneline` |
-
----
-
-## สิ่งที่ต้องส่ง
-
-ก่อนส่งภาพให้ตรวจว่าไม่มีชื่อบัญชี อีเมล URL ส่วนตัว หรือ token ติดอยู่ในภาพ
-
-1. ลิงก์ repository `complaint-urgency` (ผู้สอนจะแจ้งวิธีเชิญเข้า repository)
-2. ภาพหน้าจอผลของ `git log --oneline` ที่มี 5 commit
-3. คำตอบสั้น ๆ 2 ข้อ: (ก) ทำไม `model.pkl` จึงไม่ควรอยู่ใน Git (ข) ถ้าเพื่อนรัน `train.py` ของเราแล้วได้ 0.880 เท่ากัน แปลว่าอะไร
-
-### เมื่อจบการใช้งาน
-
-ถ้าไม่ต้องใช้ token นี้ต่อ ให้เปิด [Tokens (classic)](https://github.com/settings/tokens) ตรวจ Note `devtools-mlops` และวันสร้างให้ตรงกับ LAB 2 แล้วกด **Delete** เฉพาะ token ที่เลิกใช้ จากนั้นใช้ `git credential-cache exit` ในหน้าต่าง PowerShell SSH ของ `devtools` เพื่อล้างข้อมูลยืนยันตัวตนที่ Git จำไว้ในหน่วยความจำ แล้วพิมพ์ `exit` เพื่อออกจาก SSH การล้าง cache อย่างเดียวจะไม่ยกเลิก token บน GitHub
-
----
-
-[← LAB 3](../02_LAB3/README.md) · [ทฤษฎี Week 02](../README.md) · [Week 03 →](../../week03/README.md)
+</details>

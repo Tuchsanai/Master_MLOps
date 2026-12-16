@@ -2,9 +2,11 @@
 
 **ภาคทฤษฎี · Machine Learning Operations (MLOps)** · Git สำหรับงาน ML สัปดาห์ที่ 1 จาก 3
 
-เริ่มจากโปรเจกต์ Iris ในเครื่องเพื่อฝึกสร้างประวัติ 5 รุ่น จากนั้นใช้โปรเจกต์ `complaint-urgency` บน GitHub สำหรับ LAB 2–4
+เริ่มจากโปรเจกต์ Iris ในเครื่องเพื่อฝึกสร้างประวัติ 5 รุ่น จากนั้นใช้โปรเจกต์ `complaint-urgency` บน GitHub สำหรับ LAB 2 ต่อด้วยการส่งโปรเจกต์ใหม่ขึ้น GitHub ใน LAB 3 และฝึกรวมงานสองคนใน LAB 4
 
-[สไลด์ Week 02](Week02_Git_Slides.html) · [ชุด LAB 1–4 พร้อมสไลด์](assets/week02-labs.zip) · [คำอธิบายผู้สอน](TEACHING.md)
+[สไลด์ Week 02](Week02_Git_Slides.html) · [ชุด LAB 1–4 พร้อมสไลด์](assets/week02-labs.zip)
+
+**ข้ามไปหน้าที่ต้องการ** ลากแถบขอบขวาขึ้นหรือลงเพื่อดูเลขหน้าและชื่อเรื่อง แล้วปล่อยเพื่อเปิดหน้านั้น หรือคลิกเลขหน้ามุมขวาล่าง พิมพ์เลขหน้า แล้วกด Enter กด `O` เพื่อดูสารบัญ
 
 ## เรียนตามสไลด์
 
@@ -14,10 +16,12 @@
 |---|---|---|
 | [เตรียม devtools](00_LAB1/README.md#setup) | 1–14 | ทำความเข้าใจ Git และ GitHub แล้วเข้า Terminal ในคอนเทนเนอร์ |
 | [LAB 1 · Git ในเครื่อง](00_LAB1/README.md) | 15–38 | [ตั้งค่า Git](00_LAB1/README.md#setup) สร้าง [git-local](00_LAB1/README.md#offline) และ [บันทึก 5 commit](00_LAB1/README.md#local-sequence) |
-| [LAB 2 · GitHub และ HTTPS](01_LAB2/README.md) | 39–75 | สร้าง [Private repo](01_LAB2/README.md#repo) เตรียม [PAT](01_LAB2/README.md#pat) แล้ว [clone](01_LAB2/README.md#clone) |
-| [LAB 3 · เทรนซ้ำให้ได้ผลเดิม](02_LAB3/README.md) | 76–104 | สร้างข้อมูล กำหนด seed แล้วส่งโค้ดขึ้น GitHub |
-| [LAB 4 · ตรวจความต่างและส่งงาน](03_LAB4/README.md) | 105–126 | ใช้ .gitignore อ่าน diff เปรียบเทียบผล และตรวจประวัติ |
-| ทบทวน | 127–158 | ติดตาม main กับ origin/main และอธิบายผลการทดลอง |
+| [LAB 2 ก · สร้าง Private repository](01_LAB2/README.md#repo) | 39–41 | สร้าง repo พร้อม README และคัดลอก HTTPS URL |
+| [LAB 2 ข · สร้าง PAT](01_LAB2/README.md#pat) | 42–46 | เลือกสิทธิ์และสร้างโทเคนบน GitHub |
+| [LAB 2 ค.1 · โคลนโดยตอบคำถาม Git](01_LAB2/README.md#clone) | 47 | กรอก Username และวาง PAT ที่ Password |
+| [LAB 2 ค.2 · ส่ง PAT ใน URL](01_LAB2/README.md#clone-pat) | 48 | โคลนลงอีกโฟลเดอร์ ล้างโทเคนจาก origin แล้วเทียบ commit |
+| [LAB 3 · จากเครื่องขึ้น GitHub](02_LAB3/README.md) | 49–62 | [ทบทวน branch, remote, push และ .gitignore](02_LAB3/README.md#commands) แล้วทดลองส่ง 3 commit ขึ้น GitHub |
+| [LAB 4 · รับและรวมงาน](03_LAB4/README.md) | 63–72 | จบงานหลักที่หน้า 69 หน้า 70–71 เป็นแบบฝึกเสริม หน้า 72 สรุป |
 
 ## สารบัญเนื้อหาอ้างอิงตามหัวข้อ
 
@@ -29,7 +33,7 @@
 | [4](#sec-4) | เก็บการทดลองให้ตรวจย้อนกลับได้ | คัดแยกสิ่งที่ควรเก็บใน Git เขียน `.gitignore` ใช้ `git diff` กับ `git log --oneline` และอ่านรายละเอียดด้วย `git log -1` |
 | [5](#sec-5) | รับงานและเชื่อมปลายทาง | ตามตำแหน่งป้าย `main`/`origin/main`, ใช้ `git fetch`/`git pull` และเชื่อมโปรเจกต์จาก `git init` |
 | [6](#sec-6) | เตรียมสิทธิ์และตั้งค่า Git ก่อนทำ LAB | เลือกและป้องกัน Personal Access Token (PAT) และตั้งค่า `git config` กับ `credential.helper` ได้ถูกต้อง |
-| [7](#sec-7) | ลงมือ LAB 1 → 2 → 3 → 4 | รู้วิธีใช้ PowerShell SSH คู่กับ JupyterLab, ขั้นลงมือ, จุดตรวจออก, สิ่งที่ต้องคงไว้, สิ่งที่ต้องส่ง และการเลิกใช้ token |
+| [7](#sec-7) | ลงมือ LAB 1–4 | บันทึกงาน โคลน ส่งขึ้น GitHub และรับงานของเพื่อน |
 | [8](#sec-8) | กลับไปตอบพี่เลี้ยง | ตอบคำถามทั้ง 3 ข้อและคำถามผลตกด้วยหลักฐานจริง ทบทวนคำสั่งพื้นฐานทั้งหมด และรับโจทย์ต่อไปใน Week 03 |
 
 ข้อมูล ณ วันที่ 13 ธันวาคม 2026 · ผลได้จากการรันจริงใน image `tuchsanai/devtools:2569_2` · Git 2.56.1 · Python 3.12.3 · scikit-learn 1.9.1 · remote ในตัวอย่างจำลองด้วย bare repo · ข้อมูลคำร้องเป็นข้อมูลสมมติที่สร้างด้วยสคริปต์ `make_data.py` (seed 2569) และพาธ `/workspace/w02/canonical/...` ในบล็อกผลลัพธ์เป็นพาธจากการจำลองรันจริงใน `devtools` (เมื่อลงมือทำใน LAB นักศึกษาจะเชื่อมต่อ SSH เข้า `devtools` ทำงานใน `/workspace/complaint-urgency` และเชื่อมต่อกับ GitHub ผ่าน HTTPS)
@@ -226,7 +230,7 @@ Untracked files:
 nothing added to commit but untracked files present (use "git add" to track)
 ```
 
-**เส้นทางหลักของ LAB 2–4 · เริ่มสร้าง repository บน GitHub แล้ว `git clone`**: ใน LAB 2 เราสร้าง private repository `complaint-urgency` บน GitHub พร้อมเปิด Add README เพื่อให้เกิด commit แรก (`0a2f7fc Initial commit`) ไว้ที่ปลายทาง จากนั้นใช้คำสั่ง `git clone <url>` (เช่น `git clone https://github.com/<username>/complaint-urgency.git`) เพียงคำสั่งเดียวลงใน `devtools` โดยไม่ต้องสั่ง `git init` ซ้ำ Git จะสร้างโฟลเดอร์ชื่อเดียวกับชื่อ repository ท้าย URL พร้อมคัดลอก `README.md`, ประวัติ C1 และผูกชื่อ `origin` ให้อัตโนมัติ (ผลรันตัวอย่างด้านล่างจำลอง GitHub ด้วย bare repo `/workspace/w02/canonical/main_lab/origin.git` ใน devtools)
+**เส้นทางหลักของ LAB 2 · เริ่มสร้าง repository บน GitHub แล้ว `git clone`**: ใน LAB 2 เราสร้าง private repository `complaint-urgency` บน GitHub พร้อมเปิด Add README เพื่อให้เกิด commit แรก (`0a2f7fc Initial commit`) ไว้ที่ปลายทาง จากนั้นใช้คำสั่ง `git clone <url>` (เช่น `git clone https://github.com/<username>/complaint-urgency.git`) เพียงคำสั่งเดียวลงใน `devtools` โดยไม่ต้องสั่ง `git init` ซ้ำ Git จะสร้างโฟลเดอร์ชื่อเดียวกับชื่อ repository ท้าย URL พร้อมคัดลอก `README.md`, ประวัติ C1 และผูกชื่อ `origin` ให้อัตโนมัติ (ผลรันตัวอย่างด้านล่างจำลอง GitHub ด้วย bare repo `/workspace/w02/canonical/main_lab/origin.git` ใน devtools)
 
 ![เส้นทางหลักของ LAB เมื่อนักศึกษาสั่ง git clone <url> จากปลายทางที่มี README.md รุ่น 0a2f7fc ได้ไฟล์ ประวัติ C1 และชื่อ origin อัตโนมัติ](assets/w02-a-04.png)
 *ภาพประกอบสร้างด้วย AI*
@@ -352,7 +356,7 @@ c71c7b3 (HEAD -> main) Add training script with fixed random_state
 
 #### ขั้นที่ 3: ส่ง commit ขึ้นปลายทางด้วย `git push`
 
-เมื่อสั่ง `git push` (การส่งครั้งที่ 1 ใน LAB 3) ปลายทางจะขยับจาก `0a2f7fc` เป็น `c71c7b3` และมี 3 ไฟล์ (`README.md`, `make_data.py`, `train.py`) ส่วนในโฟลเดอร์งานของนักศึกษายังคงมีทั้ง 6 ไฟล์ตามเดิม (รวม `complaints.csv`, `model.pkl` และ `result.txt` ที่ยังไม่ได้ส่ง)
+เมื่อสั่ง `git push` ครั้งแรก ปลายทางจะขยับจาก `0a2f7fc` เป็น `c71c7b3` และมี 3 ไฟล์ (`README.md`, `make_data.py`, `train.py`) ส่วนในโฟลเดอร์งานของนักศึกษายังคงมีทั้ง 6 ไฟล์ตามเดิม (รวม `complaints.csv`, `model.pkl` และ `result.txt` ที่ยังไม่ได้ส่ง)
 
 ![การสั่ง git push ครั้งแรก ส่ง C2 รหัส c71c7b3 ขึ้นปลายทางให้มีสามไฟล์ ส่วนโฟลเดอร์ในเครื่องนักศึกษายังคงมีหกไฟล์ตามเดิม](assets/w02-b-06.png)
 *ภาพประกอบสร้างด้วย AI*
@@ -370,7 +374,7 @@ c71c7b3 (HEAD -> main, origin/main, origin/HEAD) Add training script with fixed 
 0a2f7fc Initial commit
 ```
 
-ณ จังหวะจบ LAB 3 นี้ สมมติว่าเพื่อนในทีม ML บนเครื่อง GPU สั่ง `git clone <url>` (ใช้ URL ของรีโปเดียวกัน) ลงเครื่องของตนเอง เพื่อนจะได้รับ 3 ไฟล์ (`README.md`, `make_data.py`, `train.py`) และประวัติถึง `c71c7b3` ทันที (เราจะกลับไปดูเครื่องของเพื่อนอีกครั้งในส่วน 5.2) ผลจาก `git log --oneline` บนเครื่องเพื่อน:
+หลังส่งโค้ดครั้งแรก สมมติว่าเพื่อนในทีม ML บนเครื่อง GPU สั่ง `git clone <url>` (ใช้ URL ของรีโปเดียวกัน) ลงเครื่องของตนเอง เพื่อนจะได้รับ 3 ไฟล์ (`README.md`, `make_data.py`, `train.py`) และประวัติถึง `c71c7b3` ทันที (เราจะกลับไปดูเครื่องของเพื่อนอีกครั้งในส่วน 5.2) ผลจาก `git log --oneline` บนเครื่องเพื่อน:
 
 ```text
 c71c7b3 (HEAD -> main, origin/main, origin/HEAD) Add training script with fixed random_state
@@ -383,7 +387,7 @@ c71c7b3 (HEAD -> main, origin/main, origin/HEAD) Add training script with fixed 
 
 ## 4. เก็บการทดลองให้ตรวจย้อนกลับได้
 
-กลับสู่เครื่องนักศึกษาหลังจบ LAB 3 (ที่ C2 `c71c7b3`): โค้ดอยู่บนปลายทางแล้ว แต่ในโฟลเดอร์ยังมี `complaints.csv`, `model.pkl` และ `result.txt` ค้างอยู่ ส่วนนี้จะแยกให้ชัดว่าไฟล์ใดควรอยู่ใน Git ไฟล์ใดควรถูกกันด้วย `.gitignore` และเราจะบันทึกการทดลองพร้อมไล่หาความต่างรายบรรทัดด้วย `git diff` กับ `git log` อย่างไร
+กลับสู่เครื่องนักศึกษาหลังส่งโค้ดครั้งแรก (ที่ C2 `c71c7b3`): โค้ดอยู่บนปลายทางแล้ว แต่ในโฟลเดอร์ยังมี `complaints.csv`, `model.pkl` และ `result.txt` ค้างอยู่ ส่วนนี้จะแยกให้ชัดว่าไฟล์ใดควรอยู่ใน Git ไฟล์ใดควรถูกกันด้วย `.gitignore` และเราจะบันทึกการทดลองพร้อมไล่หาความต่างรายบรรทัดด้วย `git diff` กับ `git log` อย่างไร
 
 ### 4.1 อะไรควรอยู่ใน Git และกฎของ `.gitignore`
 
@@ -400,7 +404,7 @@ c71c7b3 (HEAD -> main, origin/main, origin/HEAD) Add training script with fixed 
 ![ภาพประกอบตะแกรง .gitignore ที่กรองเฉพาะไฟล์ข้อมูล CSV ไฟล์โมเดล และ __pycache__ ออกจากการติดตามของ Git โดยไม่รวมความลับ](assets/w02-gitignore-filter.jpg)
 *ภาพประกอบสร้างด้วย AI*
 
-ในตัวอย่างภาคทฤษฎีเราสร้าง `.gitignore` 3 บรรทัด (ส่วนใน LAB 4 เมื่อใช้ตัวแก้ไฟล์ของ JupyterLab เราจะเพิ่ม `.ipynb_checkpoints/` เป็นบรรทัดที่ 4 ด้วย) จากนั้นตรวจด้วย `cat .gitignore` และ `git status`:
+ในตัวอย่างภาคทฤษฎีเราสร้าง `.gitignore` 3 บรรทัด (เมื่อใช้ตัวแก้ไฟล์ของ JupyterLab เราจะเพิ่ม `.ipynb_checkpoints/` เป็นบรรทัดที่ 4 ด้วย) จากนั้นตรวจด้วย `cat .gitignore` และ `git status`:
 
 ![ผลหลังสร้างไฟล์ .gitignore ไฟล์ complaints.csv และ model.pkl ยังอยู่ในโฟลเดอร์แต่ถูกกันออกจากรายการของ git status เหลือเพียง .gitignore และ result.txt](assets/w02-b-08.png)
 *ภาพประกอบสร้างด้วย AI*
@@ -627,7 +631,7 @@ Date:   Sun Dec 13 09:15:00 2026 +0700
 
 ## 5. รับงานและเชื่อมปลายทาง
 
-ในส่วนนี้เรากลับไปมองประวัติชุดเดิมตั้งแต่จบ LAB 3 (C2) โดยจับตาป้ายบอกตำแหน่งทั้ง 3 จุด จากนั้นย้ายไปดูเครื่องของเพื่อนทีม ML เพื่อเข้าใจ `git fetch` กับ `git pull` บนท่อ 4 พื้นที่ และปิดท้ายด้วยเส้นทาง `git init` สำหรับกรณีเริ่มจากโฟลเดอร์โค้ดในเครื่อง
+ในส่วนนี้เรากลับไปมองประวัติชุดเดิมตั้งแต่ส่งโค้ดครั้งแรก (C2) โดยจับตาป้ายบอกตำแหน่งทั้ง 3 จุด จากนั้นย้ายไปดูเครื่องของเพื่อนทีม ML เพื่อเข้าใจ `git fetch` กับ `git pull` บนท่อ 4 พื้นที่ และปิดท้ายด้วยเส้นทาง `git init` สำหรับกรณีเริ่มจากโฟลเดอร์โค้ดในเครื่อง
 
 ### 5.1 ป้าย `main`, `origin/main` และสถานะ `ahead` ทีละขั้น
 
@@ -636,7 +640,7 @@ Date:   Sun Dec 13 09:15:00 2026 +0700
 - **`origin/main` (ในเครื่อง)**: **remote-tracking branch** (รูปแบบ `<remote>/<branch>`) ที่เก็บค่าจากครั้งที่ Git อัปเดตป้ายล่าสุด (เช่น `clone`, `push`, `fetch`, `pull`)
 - **`main` (ปลายทาง)**: ตำแหน่งจริงบน GitHub (หรือ bare repo ในตัวอย่างนี้)
 
-หลังจบ LAB 3 (Push 1) ทั้งสามป้ายตรงกันที่ C2 (`c71c7b3`) จากนั้นบนเครื่องนักศึกษา เมื่อสร้าง C3 → C4 → C5 โดยยังไม่ส่ง ป้าย `main` ในเครื่องจะขยับนำหน้าทีละขั้น ทำให้ `git status` แสดง `Your branch is ahead of 'origin/main' by 1 commit.` → `by 2 commits.` → `by 3 commits.` ขณะที่ `origin/main` ในเครื่องและ `main` ปลายทางยังหยุดอยู่ที่ C2 ตลอด
+หลังส่งโค้ดครั้งแรก (Push 1) ทั้งสามป้ายตรงกันที่ C2 (`c71c7b3`) จากนั้นบนเครื่องนักศึกษา เมื่อสร้าง C3 → C4 → C5 โดยยังไม่ส่ง ป้าย `main` ในเครื่องจะขยับนำหน้าทีละขั้น ทำให้ `git status` แสดง `Your branch is ahead of 'origin/main' by 1 commit.` → `by 2 commits.` → `by 3 commits.` ขณะที่ `origin/main` ในเครื่องและ `main` ปลายทางยังหยุดอยู่ที่ C2 ตลอด
 
 ![มุมมองเครื่องนักศึกษาหลัง commit C4 ป้าย main อยู่ที่ ef030d6 นำหน้า origin/main และปลายทางซึ่งยังอยู่ที่ c71c7b3 เป็นสถานะ ahead by 2 commits](assets/w02-d-03.png)
 *ภาพประกอบสร้างด้วย AI*
@@ -648,7 +652,7 @@ Date:   Sun Dec 13 09:15:00 2026 +0700
 
 ### 5.2 ทำไมเพื่อนเห็นว่าเป็นรุ่นล่าสุดทั้งที่เราส่งงานแล้ว (`git fetch` กับ `git pull`)
 
-เปลี่ยนมุมมองมาที่เครื่อง GPU ของเพื่อนทีม ML ซึ่งเคย `git clone` ไว้ตั้งแต่ตอนจบ LAB 3 (C2) ตัวอย่างนี้จำลองปลายทางด้วย bare repo `/workspace/w02/canonical/main_lab/origin.git`
+เปลี่ยนมุมมองมาที่เครื่อง GPU ของเพื่อนทีม ML ซึ่งเคย `git clone` ไว้ตั้งแต่ส่งโค้ดครั้งแรก (C2) ตัวอย่างนี้จำลองปลายทางด้วย bare repo `/workspace/w02/canonical/main_lab/origin.git`
 
 #### ก่อน `git fetch`: เครื่องเพื่อนยังเข้าใจว่าตัวเองเป็นรุ่นล่าสุด
 
@@ -736,7 +740,7 @@ nothing to commit, working tree clean
 
 ### 5.4 เส้นทางสร้าง repository จากโค้ดในเครื่อง (`git init` และคำสั่ง `remote`)
 
-> **สาธิตแยก · ไม่ทำใน LAB 2–4**: ตัวอย่างต่อไปนี้ใช้ repository แยก (`/workspace/w02/canonical/init_demo/complaint-urgency-local`) และ bare repo เปล่า (`/workspace/w02/canonical/init_demo/origin.git`) เพื่อแสดงวิธีนำโฟลเดอร์โค้ดที่มีอยู่แล้วขึ้นปลายทางเปล่า ไม่มีไฟล์หรือรหัส commit ปะปนกับสาย C1–C5
+> **สาธิตแยก · ไม่ทำใน LAB 2**: ตัวอย่างต่อไปนี้ใช้ repository แยก (`/workspace/w02/canonical/init_demo/complaint-urgency-local`) และ bare repo เปล่า (`/workspace/w02/canonical/init_demo/origin.git`) เพื่อแสดงวิธีนำโฟลเดอร์โค้ดที่มีอยู่แล้วขึ้นปลายทางเปล่า ไม่มีไฟล์หรือรหัส commit ปะปนกับสาย C1–C5
 
 ต่อจากขั้น `git init` ในส่วน 3.2 ขั้นแรกให้เลือกไฟล์และสร้าง commit แรก — ตัวอย่างนี้ได้รหัส `10b193c` บนสาขา `master` (รหัสที่คุณได้อาจต่างกัน ให้ตรวจชื่อสาขา จำนวน commit และรายชื่อไฟล์แทน):
 
@@ -843,7 +847,7 @@ $ git branch -r
 10b193c (HEAD -> main, origin/main) Initial commit
 ```
 
-ใน LAB 2–4 เราเลือกสร้าง repository พร้อม `README.md` บน GitHub แล้วใช้ `git clone` ลงมาแทน เพื่อให้ได้สาขา `main` และชื่อ `origin` พร้อมใช้งานตั้งแต่ต้น
+ใน LAB 2 เราเลือกสร้าง repository พร้อม `README.md` บน GitHub แล้วใช้ `git clone` ลงมาแทน เพื่อให้ได้สาขา `main` และชื่อ `origin` พร้อมใช้งานตั้งแต่ต้น
 
 ---
 
@@ -855,28 +859,48 @@ $ git branch -r
 
 ### 6.1 Personal Access Token (PAT) สำหรับ HTTPS
 
-**ทำไม GitHub ไม่รับรหัสผ่านบัญชี**: เมื่อใช้ Git ผ่านโปรโตคอล HTTPS GitHub ไม่อนุญาตให้ใช้รหัสผ่านของบัญชีหลักโดยตรง แต่ให้ใช้ **Personal Access Token (PAT)** แทน เพื่อจำกัดสิทธิ์และเพิกถอนเฉพาะ token ได้ทันทีหากหลุดรอดโดยไม่ต้องเปลี่ยนรหัสผ่านหลัก
+**Personal Access Token (PAT)** ใช้ยืนยันตัวตนแทนรหัสผ่านเมื่อสั่ง `git clone` ผ่าน HTTPS บัญชีต้องมีสิทธิ์อ่าน Private repo อยู่แล้ว
 
-![เส้นทางจาก devtools ไป GitHub สองเส้น เส้นบนรหัสผ่านบัญชีถูกกั้น ส่วนเส้นล่างใช้ personal access token ผ่าน HTTPS ไปยัง complaint-urgency](assets/git-13-pat-why.jpg)
+<img src="01_LAB2/images/pat-private.png" width="420" alt="นักศึกษาถือบัตรกุญแจเพื่อยืนยันตัวตนกับโฟลเดอร์ Private สีม่วง">
+
 *ภาพประกอบสร้างด้วย AI*
 
-**Fine-grained PAT จำกัดความเสี่ยงได้ 3 ด้าน** (เหมาะสำหรับงานจริงที่ต้องการแยกสิทธิ์รายโปรเจกต์):
+**วิธีที่ 1 · ให้ Git ถาม Username และ Password (หน้า 43)**
 
-![บัตร Fine-grained PAT เชื่อมกับ 3 ขอบเขตจำกัด ได้แก่ เฉพาะ repository complaint-urgency สิทธิ์ Contents: Read and write และอายุ 90 วัน](assets/git-14-pat-fine-grained.jpg)
-*ภาพประกอบสร้างด้วย AI*
+ใช้ URL จาก Code → HTTPS แทน `OWNER` ด้วยชื่อเจ้าของ repo แล้วทำตามตัวอย่างนี้ในหน้า 47
 
-- **จำกัด repository ที่เข้าถึงได้**: เลือกเฉพาะ `complaint-urgency` เพื่อไม่ให้กระทบ repository อื่นหาก token หลุด
-- **จำกัดสิทธิ์**: เลือก **Contents: Read and write** ซึ่งพอดีสำหรับ `clone` และ `push` (หากตั้ง Read-only จะ `push` ไม่ผ่าน)
-- **จำกัดอายุ**: เช่น 90 วัน ให้หมดอายุเองเมื่อจบช่วงใช้งาน
+```bash
+git clone https://github.com/OWNER/complaint-urgency.git
+```
 
-**สิ่งที่ใช้ใน LAB 2 คือ Tokens (classic)**: ตัวอย่างใน LAB 2 เลือก Note `devtools-mlops`, อายุ **30 วัน** และ scope **`repo`** เนื่องจากสิทธิ์ `repo` ของ Classic ครอบคลุม repository ทั้งหมดที่บัญชีเข้าถึงได้ (เลือกจำกัดเฉพาะ `complaint-urgency` ไม่ได้) **จึงควรใช้บัญชีฝึกที่ไม่มีงานสำคัญ** และตรวจเช็กว่าไม่ได้เลือกกลุ่มสิทธิ์เกินจำเป็น (เช่น `workflow`, `delete_repo`, `admin:...`)
+เมื่อ Git ถาม **Username** ให้ใส่ชื่อบัญชี GitHub ของคุณ หยุดแชร์และปิดการบันทึกก่อนวาง PAT ที่ **Password** แล้วกด Enter หน้าจอจะไม่แสดงตัวอักษรระหว่างวาง ถ้า Git จำข้อมูลไว้แล้วอาจไม่ถามซ้ำ
+
+**วิธีที่ 2 · ส่ง PAT ใน URL (หน้า 44 และ 48)**
+
+```bash
+git clone https://username:YOUR_TOKEN@github.com/username/repo.git
+```
+
+คลิปหน้า 48 ใช้ `XXXXXXXX` แทน `YOUR_TOKEN` และส่งคำขอไปเซิร์ฟเวอร์จำลองใน devtools ชื่อก่อน `:` คือบัญชีที่ใช้โคลน ชื่อหลัง `github.com/` คือเจ้าของ repo ใช้ชื่อของคุณแทนตัวอย่าง ดู [ตัวอย่างโคลนด้วยโทเคนฝึกและแก้ URL ของ origin](01_LAB2/README.md#clone-pat) ก่อนทดลอง เพราะโทเคนอาจปรากฏในรายการโปรเซสและ `.git/config` งานทั่วไปแนะนำวิธีที่ 1
+
+- **Git ผ่าน HTTPS** ใช้สิทธิ์อ่านสำหรับ `clone` และ `pull` ถ้าจะ `push` ต้องมีสิทธิ์เขียนด้วย
+- **สคริปต์ที่เรียก GitHub API** อาจอ่าน PAT จากตัวแปรสภาพแวดล้อมได้เมื่อเขียนให้รองรับ ไฟล์ `.env` ต้องมีโปรแกรมอ่านค่าให้ ส่วน `git clone` ไม่โหลดไฟล์นี้เอง แล็บนี้จึงไม่ต้องสร้าง `.env` หรือเก็บ PAT ในโฟลเดอร์งาน
+
+| ประเภท PAT | เลือกสิทธิ์อย่างไร | เหมาะกับงานไหน |
+|---|---|---|
+| **Fine-grained** | เลือกเฉพาะ `complaint-urgency` ตั้ง Contents เป็น **Read-only** ถ้าอ่านอย่างเดียว หรือ **Read and write** เพื่อ push | แนะนำเมื่อรองรับ โดยเฉพาะบัญชีที่มีหลายโปรเจกต์ |
+| **Tokens (classic)** | เลือก scope `repo` กลุ่มเดียวเพื่อ clone และ push ได้ตามสิทธิ์ของบัญชี แต่ครอบคลุมหลาย repo | ใช้สาธิตกับบัญชีฝึกที่ไม่มีงานสำคัญเท่านั้น |
+
+ทั้งสองแบบควรกำหนดวันหมดอายุ ชื่อในช่อง Note ช่วยให้จำได้ว่าใช้ทำอะไร แต่ไม่ได้จำกัดสิทธิ์ [วิธีเลือกและจัดการ PAT ตามคู่มือ GitHub](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens)
+
+[ทำตามขั้นตอน Classic ใน LAB 2](01_LAB2/README.md#classic-menu) ตั้ง Note เป็น `devtools-mlops` และ Expiration เป็น **30 days** แล้ว [ดูตัวอย่าง 13 ขั้นในหน้า 46](Week02_Git_Slides.html#46) กดหยุด ย้อนกลับ ถัดไป หรือเริ่มใหม่ได้
 
 **token มีค่าเท่ากับรหัสผ่าน — ห้าม 3 อย่างเด็ดขาด**:
 
 ![ป้ายห้าม 3 ข้อสำหรับ token ได้แก่ ห้ามใส่ใน URL คำสั่ง ห้ามเขียนลงไฟล์เช่น .env และห้ามถ่ายภาพหน้าจอหรือส่งในแชต](assets/git-15-pat-dont.jpg)
 *ภาพประกอบสร้างด้วย AI*
 
-1. **ห้ามใส่ token ใน URL** เช่น `https://<token>@github.com/...` เพราะ Git จะบันทึกลงใน `.git/config` และคำสั่งจะค้างอยู่ในประวัติของ shell
+1. **ห้ามใส่ token ใน URL** เพราะ Git จะบันทึกลงใน `.git/config` และคำสั่งจะค้างอยู่ในประวัติของ shell
 2. **ห้ามเขียน token ลงในไฟล์ของโปรเจกต์** เช่น โค้ด Python หรือไฟล์ `.env`
 3. **ห้ามส่ง token ให้ผู้อื่นหรือถ่ายภาพหน้าจอที่เห็น token** — ต้องหยุดแชร์หน้าจอและปิดการบันทึกวิดีโอก่อนกด Generate token และก่อนวาง token ที่ช่อง Password ทุกครั้ง
 
@@ -911,77 +935,33 @@ git config --global --get credential.helper
 
 <a id="sec-7"></a>
 
-## 7. ลงมือ LAB 1 → 2 → 3 → 4
+## 7. ลงมือ LAB 1–4
 
 ### LAB 1 · Git ในเครื่อง
 
 เปิด [คู่มือ LAB 1 พร้อมเลขหน้าสไลด์](00_LAB1/README.md) เข้า devtools ผ่าน PowerShell และ SSH ตรวจค่าเดิม ตั้งชื่อและอีเมลผู้เขียน กำหนด main แล้วสร้าง repo ใหม่ใน `/workspace/git-local` ด้วย git init บันทึกงาน Iris 5 ครั้ง ตรวจด้วย git status และ git log --oneline หลังแต่ละครั้ง จากนั้นกลับมาที่ `/workspace` เพื่อเริ่มโปรเจกต์ถัดไป
 
-### เตรียมโปรเจกต์ GitHub สำหรับ LAB 2–4
+### LAB 2 · โคลน Private repository ลงใน devtools
 
-ก่อนเริ่ม LAB 2 ให้ตรวจใน **Docker Desktop → Containers** ว่า `devtools` กำลังรัน จากนั้นลองเข้าเครื่องฝึกทั้งสองทาง
-
-1. **SSH** เปิด PowerShell หรือ Terminal แล้วพิมพ์ `ssh root@localhost -p 2222` ครั้งแรกตรวจลายนิ้วมือก่อนตอบ `yes` รหัสฝึก `passwd` จะไม่ปรากฏบนจอ และใช้คนละส่วนกับ GitHub PAT
-2. **JupyterLab** เปิด [หน้าแล็บ](http://localhost:8885/lab) ดับเบิลคลิก **workspace** ทางซ้าย กด **+** แล้วเลือก **Other → Terminal** ใน Launcher
-
-ใช้ `cd /workspace` ใน SSH ส่วน Terminal ใหม่ของ JupyterLab ให้ตรวจตำแหน่งได้เลย ทั้งสองทางใช้ `pwd` และ `git --version` เมื่อได้ตำแหน่งและเลขรุ่นเดียวกัน ให้เลือกหน้าต่างหนึ่งเพื่อตั้งค่า Git ใน LAB 3–4 ให้เปิดตัวแก้ไฟล์ของ JupyterLab คู่กันแล้วกด `Ctrl+S` ก่อนรันโค้ดทุกครั้ง
-
-รหัสย่อ commit ของแต่ละคนจะต่างจากตัวอย่างในภาคทฤษฎีและในคู่มือได้ตามเวลาที่สร้างและชื่อผู้ทำ ให้ตรวจความถูกต้องจากลำดับงาน จำนวนไฟล์ และข้อความ commit เป็นหลัก
-
-### LAB 2 · เชื่อม GitHub กับ `devtools` ([01_LAB2/README.md](01_LAB2/README.md))
-
-- **จุดเข้า**: มีบัญชี GitHub ส่วนตัว (แนะนำบัญชีฝึก), container `devtools` เปิดพอร์ต `2222:22` และ `8885:8888` อยู่ตาม Week 01 และเปิด **PowerShell** (Windows) หรือ **Terminal** (macOS/Linux)
-- **ขั้นที่ลงมือ**:
-  - [เริ่มที่นี่ · SSH และ git config](00_LAB1/README.md#setup) ตรวจ Git ตั้งชื่อ อีเมล และสาขา แล้วอ่านแต่ละค่าด้วย `--get`
-  1. [ช่วง ก · สร้างที่เก็บโค้ด](01_LAB2/README.md#repo) — สร้าง repository ชื่อ `complaint-urgency` แบบ **Private** เปิด **Add README** คง No `.gitignore` และ No license แล้วเปิดแท็บ **Code → HTTPS** ค้างไว้ (ภาพชี้ปุ่มในคู่มือถ่ายตอนมี 8 commits ใช้ดูตำแหน่งปุ่มเท่านั้น)
-  2. [ช่วง ข · สร้าง Personal access token (classic)](01_LAB2/README.md#pat) — หยุดแชร์และปิดบันทึกวิดีโอก่อนสร้าง ตั้ง Note `devtools-mlops` อายุ `30 days` เลือก scope `repo` แล้วเก็บในที่ปลอดภัย
-  3. [ช่วง ค · กลับไปที่ SSH และ clone](01_LAB2/README.md#clone) ตรวจค่าที่ตั้งไว้แล้ว [clone ผ่าน HTTPS](01_LAB2/README.md#https-clone) วาง PAT เฉพาะเมื่อ Git ถาม Password
-  4. [ช่วง ง · ทดลอง 4 ชุด](01_LAB2/README.md#experiments) — (1) `ls` กับ `ls -a` เห็น `.git` (2) `git log --oneline` เทียบหน้า GitHub + `cat README.md` (3) `git remote -v` และ `git branch -r` (4) สร้าง `notes.txt` (`echo "practice" > notes.txt`) → `git status` → ตรวจหน้า GitHub → `rm notes.txt` → `git status` สะอาด (หากติดขัดเรื่อง SSH เช่น `Connection refused`, `Permission denied` หรือ `REMOTE HOST IDENTIFICATION HAS CHANGED` ให้ดู [แก้ปัญหา LAB 2](01_LAB2/README.md#help))
-- **จุดตรวจออก**: อยู่ที่ `/workspace/complaint-urgency` บน `main`, `git status` สะอาด (`working tree clean`), `git log --oneline` มี 1 commit (`Initial commit`) และมีไฟล์ `README.md` ตรงกับบน GitHub
-- **สิ่งที่ต้องคงไว้ให้ LAB 3**: โฟลเดอร์ `/workspace/complaint-urgency` ที่สะอาดพร้อม `origin` และ token ที่เก็บไว้ส่วนตัว
-
-### LAB 3 · เทรนซ้ำให้ได้ผลเดิม แล้วส่งโค้ดขึ้น GitHub ([02_LAB3/README.md](02_LAB3/README.md))
-
-- **จุดเข้า**: เปิดสองหน้าต่างคู่กัน — PowerShell SSH ที่ `/workspace/complaint-urgency` และ JupyterLab ที่ `http://localhost:8885/lab`
-- **ขั้นที่ลงมือ**:
-  1. [ขั้น 1–3 · สร้างข้อมูล สร้าง `train.py` และเทรนสองรอบ](02_LAB3/README.md#train) — ใน PowerShell SSH ดึง [`make_data.py`](02_LAB3/make_data.py) ด้วย `curl -fO <url>` (หรือกรณี ZIP ใช้ `scp -P 2222 make_data.py root@localhost:/workspace/complaint-urgency/` จาก PowerShell เครื่องผู้เรียน) แล้วรัน `python make_data.py` · จากนั้นสลับไป **JupyterLab** (`Launcher → Python File` → วางโค้ด → `Ctrl+S` → Rename `train.py` → `Rename and Save`) · กลับ PowerShell รัน `python train.py` สองรอบและจดค่า accuracy ก่อนล็อก seed
-  2. [ขั้น 4 · ตั้ง `random_state=42`](02_LAB3/README.md#seed) — แก้บรรทัด `train_test_split` ใน JupyterLab แล้ว **กด `Ctrl+S`** ก่อนกลับไปรัน `python train.py` สองรอบใน PowerShell ให้ได้ `0.880` เท่ากัน
-  3. [ขั้น 5–8 · เลือกไฟล์และสร้าง commit](02_LAB3/README.md#commit) — ใช้ `git status` (จะเห็น `.ipynb_checkpoints/` จาก JupyterLab เป็น untracked ด้วย ไม่ต้อง add), `git add train.py make_data.py`, `git commit -m "Add training script with fixed random_state"`, ตรวจ `git log --oneline` และตรวจสถานะ `ahead of 'origin/main' by 1 commit`
-  4. [ขั้น 9–10 · ส่งขึ้น GitHub](02_LAB3/README.md#push) — สั่ง `git push` (วาง GitHub PAT ด้วยคลิกขวา/`Ctrl+V` หาก Git ถาม) แล้วรีเฟรชตรวจหน้า GitHub
-- **จุดตรวจออก**: บน GitHub มี 3 ไฟล์ (`README.md`, `make_data.py`, `train.py`), มี 2 commits และ**ไม่มี** `complaints.csv`, `model.pkl` หรือ `.ipynb_checkpoints/`
-- **สิ่งที่ต้องคงไว้ให้ LAB 4**: เก็บ `complaints.csv`, `model.pkl` และ `result.txt` (ซึ่งยังเป็น untracked) ไว้ใน `/workspace/complaint-urgency` ตามเดิม
-
-### LAB 4 · หาว่าอะไรเปลี่ยน และกันไฟล์ที่ไม่ควรขึ้น repository ([03_LAB4/README.md](03_LAB4/README.md))
-
-- **จุดเข้า**: สองหน้าต่างคู่กันจาก LAB 3 — PowerShell SSH ที่ `/workspace/complaint-urgency` (ตรวจด้วย `git status` เห็น `.ipynb_checkpoints/`, `complaints.csv`, `model.pkl` และ `result.txt`) และ JupyterLab
-- **ขั้นที่ลงมือ**:
-  1. [ขั้น 1–3 · สร้าง `.gitignore` และเก็บผลฐาน](03_LAB4/README.md#ignore) — สร้าง `.gitignore` 4 บรรทัด (`complaints.csv`, `model.pkl`, `__pycache__/`, `.ipynb_checkpoints/`) ด้วย `printf` ใน PowerShell SSH ตรวจ `cat .gitignore` และ `git status` แล้ว `git add .gitignore result.txt` และ commit C3 (`Ignore data and model files, track result`)
-  2. [ขั้น 4–5 · ตัด `days_late` และตรวจ `git diff`](03_LAB4/README.md#diff) — ใน JupyterLab เปิด `train.py` ลบ `"days_late", ` แล้ว **กด `Ctrl+S`** · กลับ PowerShell รัน `python train.py` ได้ `0.858` แล้วตรวจบรรทัดที่เปลี่ยนด้วย `git status` และ `git diff`
-  3. [ขั้น 6–8 · บันทึกการทดลองและเทียบสอง commit](03_LAB4/README.md#compare) — `git add train.py result.txt`, ตรวจ `git diff --staged`, commit C4 (`Experiment: train without days_late`), ตรวจ `git log --oneline`, `git log -1` และ `git diff HEAD~1 HEAD -- result.txt`
-  4. [ขั้น 9–10 · ใส่ feature กลับและส่งงาน](03_LAB4/README.md#restore) — ใน JupyterLab ใส่ `"days_late", ` กลับแล้ว **กด `Ctrl+S`** · กลับ PowerShell รัน `python train.py` ให้ได้ `0.880` จากนั้น `git add train.py result.txt`, commit C5 (`Put days_late back: accuracy returns to 0.880`) และ `git push`
-- **จุดตรวจออก**: บน GitHub มีครบ **5 ไฟล์** (`.gitignore`, `README.md`, `make_data.py`, `result.txt`, `train.py`) และ **5 commits** ตรงกับ `git log --oneline` และไม่มี `complaints.csv`, `model.pkl` และ `.ipynb_checkpoints/`
-- **สิ่งที่ต้องคงไว้ให้ Week 03**: คงโฟลเดอร์ `/workspace/complaint-urgency` ไว้บน `main` ที่ C5 (`accuracy = 0.880`) ในสถานะสะอาด
-
-### สิ่งที่ต้องส่ง ([รายละเอียดใน LAB 4](03_LAB4/README.md#สิ่งที่ต้องส่ง))
-
-ก่อนส่งภาพหน้าจอทุกครั้ง ให้ตรวจว่าไม่มีชื่อบัญชี อีเมล URL ส่วนตัว หรือ token ติดอยู่ในภาพ
-
-1. ลิงก์ repository `complaint-urgency` (ผู้สอนจะแจ้งวิธีเชิญเข้า repository)
-2. ภาพหน้าจอผลของ `git log --oneline` ที่มีครบ 5 commit
-3. คำตอบสั้น ๆ 2 ข้อ: (ก) ทำไม `model.pkl` จึงไม่ควรอยู่ใน Git (ข) ถ้าเพื่อนรัน `train.py` ของเราแล้วได้ `0.880` เท่ากัน แปลว่าอะไร
-
-### การเลิกใช้ token เมื่อจบการใช้งาน
-
-- หากจะใช้งานต่อใน Week 03 สามารถเก็บ token เดิมไว้ในที่ปลอดภัยได้ (สั่ง `git credential-cache exit` เพื่อล้างหน่วยความจำใน `devtools` แล้วพิมพ์ `exit` ออกจาก SSH)
-- หากไม่ต้องใช้ token นี้ต่อแล้ว ให้เปิด [Tokens (classic)](https://github.com/settings/tokens) ตรวจ Note `devtools-mlops` และวันสร้างให้ตรงกับ LAB 2 แล้วกด **Delete** เฉพาะ token ที่เลิกใช้ จากนั้นค่อยสั่ง `git credential-cache exit` และ `exit` ในหน้าต่าง PowerShell SSH — **ย้ำอีกครั้งว่าการล้าง cache อย่างเดียวไม่ได้เพิกถอน token บน GitHub** และหากเผลอเปิดเผย token ให้กดเพิกถอนบน GitHub ทันที
+1. [สร้าง Private repository](01_LAB2/README.md#repo) ชื่อ `complaint-urgency` และเปิด Add README
+2. [สร้าง PAT](01_LAB2/README.md#pat) ที่มีสิทธิ์อ่าน repo นี้
+3. [เข้า devtools ผ่าน SSH และทดลองทั้งสองวิธี](01_LAB2/README.md#clone) ตรวจ `git status` และเทียบ commit ของ `complaint-urgency` กับ `pat-lab/complaint-urgency` โดยใช้ `git log --oneline -1`
 
 ---
+
+### LAB 3 · [จากเครื่องไป GitHub](02_LAB3/README.md)
+
+เริ่มด้วย SSH และ git init ใน `/workspace/iris-remote-lab` ทดลอง .gitignore หลัง commit ที่สอง สร้าง Private repo ว่าง แล้วใช้ git remote add origin กับ git push -u origin main
+
+### LAB 4 · [รับและรวมงานของทีม](03_LAB4/README.md)
+
+เข้า devtools ด้วย SSH แล้วใช้ `/workspace/iris-team` สร้าง hub.git แยกจาก GitHub เพื่อทดลอง fetch, diff, merge และ pull จบแล็บหลักเมื่อ Bob เห็นบรรทัด Input ใน README.md
 
 <a id="sec-8"></a>
 
 ## 8. กลับไปตอบพี่เลี้ยง
 
-### 8.1 คำตอบของคำถามพี่เลี้ยง 3 ข้อ และคำถามผลตกจาก LAB 4
+### 8.1 คำตอบของคำถามพี่เลี้ยง 3 ข้อ และสาเหตุที่ accuracy ลดลง
 
 1. **ตัวเลขไหนคือของจริง?**
    ทั้ง `0.890` และ `0.885` เกิดขึ้นจริงจากการรันก่อนตั้ง `random_state` เพราะ `train_test_split` สุ่มชุดทดสอบใหม่ทุกรอบ เมื่อเราตรึง `random_state=42` ภายใต้ข้อมูลเดิม ลำดับแถวเดิม โค้ด/ค่าที่ตั้งเดิม และสภาพแวดล้อมเดิม เราเลือก **`0.880`** เป็นค่าฐานอ้างอิงที่ทำซ้ำได้ (ไม่ใช่เพราะเลข 42 ทำให้โมเดลดีขึ้น แต่เพื่อเปรียบเทียบรุ่นถัดไปบนชุดทดสอบเดียวกัน)
@@ -1006,7 +986,7 @@ $ python train.py
 accuracy = 0.880
 ```
 
-4. **คำถามเพิ่มจาก LAB 4 — ทำไม accuracy ลดจาก `0.880` เป็น `0.858`?**
+4. **ทำไม accuracy ลดจาก `0.880` เป็น `0.858`?**
    ในรอบทฤษฎี (รหัส C3 `da3d5ae` → C4 `ef030d6` → C5 `35cc479`; ส่วนรอบ LAB ของแต่ละคนรหัสจะต่างกัน เช่น `b0c6c3e` → `02760e5` → `9348b24` ในภาพจับจริง) เมื่อ `HEAD` ยังเป็น C3 ก่อน `git add` คำสั่ง `git diff` ชี้ได้ทั้งการตัด `"days_late"` ใน `train.py` และผลที่เปลี่ยน หลัง `git add` ตรวจด้วย `git diff --staged` ก่อนบันทึก C4 และหลังบันทึกจึงเทียบ `result.txt` ระหว่างสอง commit ด้วย `git diff HEAD~1 HEAD -- result.txt` เห็น `0.880 → 0.858` เมื่อคืน `"days_late"` กลับแล้วทำซ้ำที่ C5 คำสั่ง `git diff HEAD~1 HEAD -- result.txt` ยืนยันว่าผลกลับจาก `0.858 → 0.880`
 
 ### 8.2 สรุปคำสั่ง Git พื้นฐานของสัปดาห์นี้

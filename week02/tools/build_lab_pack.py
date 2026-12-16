@@ -17,18 +17,18 @@ START = """# Week 02 · คู่มือแล็บ Git สำหรับง
 | เรียนตามลำดับ | ก่อนเริ่ม | เมื่อจบ |
 |---|---|---|
 | [LAB 1 · Git ในเครื่อง](00_LAB1/README.md) | ใช้ Terminal ใน devtools | สร้าง git-local และตรวจประวัติ 5 commit บน main |
-| [LAB 2 · สร้าง Private repo และ clone](01_LAB2/README.md) | เตรียมบัญชีฝึกและ devtools | มีสำเนาโปรเจกต์ Private ในเครื่อง |
-| [LAB 3 · เทรนซ้ำและเก็บโค้ด](02_LAB3/README.md) | ใช้โปรเจกต์เดิมและ [make_data.py](02_LAB3/make_data.py) | ส่งโค้ดที่ให้ผลซ้ำได้ขึ้น GitHub |
-| [LAB 4 · เทียบการทดลอง](03_LAB4/README.md) | เก็บไฟล์ผลลัพธ์จาก LAB 3 ไว้ | อธิบายผลที่เปลี่ยนและตรวจงานก่อนส่ง |
+| [LAB 2 · โคลน Private repository ลงใน devtools](01_LAB2/README.md) | เตรียมบัญชีฝึกและ devtools | โคลนสองวิธี ตรวจ git status และเทียบ git log กับ GitHub |
+| [LAB 3 · .gitignore และ push](02_LAB3/README.md) | SSH เข้า devtools | ส่ง 3 commit ไปยัง Private repo ว่าง |
+| [LAB 4 · fetch, merge และ pull](03_LAB4/README.md) | ใช้โปรเจกต์จาก LAB 3 | รวมงาน Alice กับ Bob ในเครื่อง |
 
 อ่านคู่มือและดู GIF ได้โดยไม่ต้องต่ออินเทอร์เน็ต ส่วนการใช้ GitHub และเปิดลิงก์ภายนอกต้องออนไลน์
-ทำ LAB 1 ใน /workspace/git-local แล้วทำ LAB 2–4 ในโปรเจกต์ที่ clone ใน LAB 2 แยกจากชุดคู่มือนี้
+ทำ LAB 1 ใน /workspace/git-local แล้วทำ LAB 2 ใน /workspace/complaint-urgency และ /workspace/pat-lab/complaint-urgency แยกจากชุดคู่มือนี้
 ห้ามใส่ token ในไฟล์ ภาพ หรือข้อความที่ใช้ส่งงาน
 """
 
 
 def build():
-    files = {"Week02_Git_Slides.html": (ROOT / "Week02_Git_Slides.html").read_bytes(), "START.md": START.encode(), "02_LAB3/make_data.py": (ROOT / "02_LAB3/make_data.py").read_bytes()}
+    files = {"Week02_Git_Slides.html": (ROOT / "Week02_Git_Slides.html").read_bytes(), "START.md": START.encode()}
     for lab in LABS:
         guide = (ROOT / lab / "README.md").read_text(encoding="utf-8")
         guide = re.sub(r"^\*\*เลือกวิธีเรียน\*\*.*$", "[กลับไปหน้ารวมแล็บ](../START.md)", guide, flags=re.M)
