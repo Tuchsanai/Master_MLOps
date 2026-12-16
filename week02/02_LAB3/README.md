@@ -1,8 +1,8 @@
-# LAB 3 · จาก git init ถึงการ push ขึ้น GitHub ครั้งแรก
+# LAB 3 · จากเครื่องเราสู่ GitHub
 
 [Week 02](../README.md) · [สไลด์หน้า 49](../Week02_Git_Slides.html#49)
 
-**เป้าหมาย** เริ่มจากโปรเจกต์ใหม่บนเครื่อง บันทึก 3 commit ทดลองให้ Git ข้ามไฟล์ แล้วส่งสาขา main ขึ้น Private repository ว่างบน GitHub
+**เป้าหมาย** สร้างโปรเจกต์ใน devtools บันทึก 3 commit ใช้ `.gitignore` เลือกไฟล์ที่เก็บไว้ในเครื่อง แล้วส่งสาขา `main` ขึ้น Private repository บน GitHub
 
 <a id="commands"></a>
 
@@ -171,10 +171,9 @@ git remote get-url --all origin
 
 ### [หน้า 57](../Week02_Git_Slides.html#57) · เขียนไฟล์ .gitignore
 
-สร้างไฟล์ข้อความชื่อ `.gitignore` ที่โฟลเดอร์หลักของโปรเจกต์ เขียนกฎบรรทัดละข้อแล้วบันทึกไฟล์ ตัวอย่างนี้เป็นเนื้อหาไฟล์ ส่วนคำสั่งสร้างไฟล์ใน Bash อยู่ใน [ขั้นที่ 5](#write-rules)
+สร้างไฟล์ข้อความชื่อ `.gitignore` ที่โฟลเดอร์หลักของโปรเจกต์ เขียนกฎบรรทัดละข้อแล้วบันทึกไฟล์ ตัวอย่างด้านล่างตรงกับไฟล์ที่สร้างใน [ขั้นที่ 5](#write-rules)
 
 ```gitignore
-# Local files
 .env
 data/
 *.log
@@ -183,7 +182,7 @@ report.txt
 
 | วิธีเขียน | ความหมาย |
 |---|---|
-| `# Local files` | ขึ้นต้นบรรทัดด้วย `#` เพื่อเขียนคำอธิบาย |
+| `# Local files` | ตัวอย่างคำอธิบายที่เขียนเพิ่มได้ ในแล็บนี้ใช้เฉพาะ 4 กฎด้านบน |
 | `.env` หรือ `report.txt` | ระบุชื่อตรงตัว |
 | `data/` | ลงท้ายด้วย `/` เพื่อระบุโฟลเดอร์ รวมไฟล์ข้างใน เช่น `data/sample.csv` |
 | `*.log` | ใช้ `*` แทนข้อความในชื่อ จึงตรงกับทั้ง `debug.log` และ `train.log` |
@@ -209,9 +208,9 @@ report.txt
 ssh -p 2222 root@localhost
 ```
 
-กรอกรหัส SSH จาก Week 01 แล้วทำงานใน `/workspace` ของ devtools ตลอดแล็บ หาก Git แสดงผลเต็มจอ กด `q` เพื่อกลับสู่ Bash
+กรอกรหัส SSH จาก Week 01 ขณะพิมพ์จะไม่เห็นรหัสบนจอ เมื่อเห็น `root@devtools` ให้ทำขั้นถัดไปในหน้าต่างเดิม
 
-> คลิปฝึกบางช่วงใช้ `/workspace/lab3` ส่วนคลิป push ใช้ `/workspace/iris-remote-lab` ให้ทำตามคู่มือในโฟลเดอร์เดียวตลอด
+> ใน GIF บางช่วงใช้พรอมต์แบบย่อ `lab3:iris-remote-lab$` ให้พิมพ์เฉพาะคำสั่งในกรอบโค้ด รหัส commit ของแต่ละคนอาจต่างกัน ถ้า Git แสดงผลเต็มจอ ให้กด `q` เพื่อกลับสู่ Bash
 
 ### 1. เริ่มโปรเจกต์ใหม่
 
@@ -224,48 +223,43 @@ cd /workspace && mkdir iris-remote-lab && cd iris-remote-lab
 pwd
 ```
 
-เมื่อเห็น `/workspace/iris-remote-lab` ให้ใช้ `git init` เริ่มเก็บประวัติในโฟลเดอร์นี้
+เมื่อ `pwd` แสดง `/workspace/iris-remote-lab` ให้เริ่มเก็บประวัติในโฟลเดอร์นี้
 
 ```bash
 git init
+git branch --show-current
 ```
+
+ใน GIF สาขาเริ่มต้นชื่อ `master` บางเครื่องจะเป็น `main`
 
 ### 2. C1 · บันทึก README แล้วตรวจชื่อสาขา
 
 ![บันทึกครั้งแรกและเปลี่ยนชื่อ master เป็น main](images/lab3-03.gif)
 
-ใช้ `git add` เลือกไฟล์ แล้วใช้ `git commit` บันทึกงานในเครื่อง ก่อนเริ่มให้ตรวจชื่อและอีเมลที่ตั้งไว้ใน LAB 1
-
-```bash
-git config user.name
-git config user.email
-```
-
-<details><summary>ถ้ายังไม่มีชื่อหรืออีเมล ให้ตั้งค่าเฉพาะโปรเจกต์นี้</summary>
-
-แทนค่าตัวอย่างด้วยข้อมูลของคุณ
+ตั้งชื่อและอีเมลสำหรับ commit ในโปรเจกต์นี้ แทนค่าตัวอย่างด้วยข้อมูลของคุณ
 
 ```bash
 git config user.name "ML Student"
 git config user.email "student@example.com"
 ```
 
-</details>
+สร้าง README เลือกไฟล์ด้วย `git add` แล้วบันทึกด้วย `git commit`
 
 ```bash
 echo "# Iris remote lab" > README.md
 git add README.md
 git commit -m "Start Iris lab"
-git branch
-git branch --show-current
+git log --oneline
 ```
 
-**ถ้าเห็น main ให้ข้ามไปขั้น 3** ถ้าชื่อเป็น master หรือชื่ออื่น ให้เปลี่ยนชื่อด้วยคำสั่งนี้
+ใน GIF จะเห็น `(HEAD -> master) Start Iris lab` ถ้าชื่อสาขาเป็น `main` แล้ว ให้ข้ามไปขั้น 3 ถ้าชื่อเป็น `master` หรือชื่ออื่น ให้เปลี่ยนชื่อแล้วตรวจอีกครั้ง
 
 ```bash
 git branch -m main
 git branch --show-current
 ```
+
+ผลที่ควรเห็นคือ `main`
 
 ### 3. C2 · เก็บโค้ดและผลลัพธ์
 
@@ -282,13 +276,15 @@ git commit -m "Count short petals and save report"
 git ls-files
 ```
 
+ตรวจว่าได้ `Short petals: 2` และ `git ls-files` แสดง `README.md`, `iris.py` และ `report.txt`
+
 <a id="ignore-practice"></a>
 
 ### 4. ก่อนใช้ .gitignore · [หน้า 59](../Week02_Git_Slides.html#59)
 
 ![ก่อนใช้ .gitignore](images/lab3-05.gif)
 
-สร้างไฟล์ฝึกโดยไม่ใช้ข้อมูลจริง สังเกต ?? หน้าไฟล์ใหม่ และ M หน้า report.txt ที่ Git ติดตามแล้ว
+ใช้ข้อความสมมติใน `.env` เท่านั้น แล้วแก้รายงานที่เก็บไว้ใน C2
 
 ```bash
 mkdir data
@@ -299,37 +295,50 @@ echo "Run 2" >> report.txt
 git status --short
 ```
 
+ดู `M` หน้า `report.txt` และ `??` หน้า `.env`, `data/` และ `debug.log`
+
 <a id="write-rules"></a>
 
 ### 5. เขียน .gitignore แล้วทดสอบกฎ
 
 ![ทดสอบกฎ](images/lab3-06.gif)
 
-ดู !! หน้าไฟล์ที่ถูกข้าม เทียบกับ M หน้า report.txt จากนั้นตรวจว่ากฎบรรทัดใดตรงกับไฟล์
+ใช้ `printf` เขียนกฎ 4 บรรทัด แล้วตรวจว่าไฟล์แต่ละตัวตรงกับกฎข้อไหน
 
 ```bash
-printf "%s\n" "# Local files" ".env" "data/" "*.log" "report.txt" > .gitignore
+printf "%s\n" ".env" "data/" "*.log" "report.txt" > .gitignore
 cat .gitignore
 git status --short --ignored
 git check-ignore -v .env data/sample.csv debug.log
+```
+
+ตอนนี้ `.env`, `data/` และ `debug.log` ขึ้น `!!` ส่วน `report.txt` ยังขึ้น `M` เพราะ Git ติดตามอยู่แล้ว ไฟล์ `.gitignore` เพิ่งสร้างจึงขึ้น `??`
+
+ผลจาก `git check-ignore -v` แสดงเลขบรรทัดของกฎ
+
+```text
+.gitignore:1:.env    .env
+.gitignore:2:data/   data/sample.csv
+.gitignore:3:*.log   debug.log
 ```
 
 ### 6. C3 · หยุดติดตามรายงาน
 
 ![C3 · หยุดติดตามรายงาน](images/lab3-07.gif)
 
-นำ report.txt ออกจาก index เท่านั้น ตรวจว่าไฟล์ยังอ่านได้ ก่อนบันทึกกฎและการนำรายงานออกจาก Git
+ใช้ `--cached` เพื่อเก็บไฟล์ไว้ในเครื่อง แล้วตรวจรายการที่จะบันทึกใน C3
 
 ```bash
 git rm --cached report.txt
 cat report.txt
 git add .gitignore
+git diff --cached --name-status
 git commit -m "Ignore local data and generated reports"
 git ls-files
 git status --short --ignored
 ```
 
-**สังเกต** ยังอ่าน report.txt ได้ในเครื่อง และยังดูสำเนาเก่าจาก C2 ได้ด้วย `git show HEAD~1:report.txt` การหยุดติดตามไม่ลบประวัติ
+ก่อน commit จะเห็น `A .gitignore` และ `D report.txt` แต่ `cat report.txt` ยังแสดง `Short petals: 2` และ `Run 2` หลัง commit รายงานขึ้น `!!` และยังมีสำเนาเดิมใน C2
 
 <a id="github"></a>
 
@@ -347,28 +356,26 @@ git status --short --ignored
 
 ![ตั้งชื่อปลายทางว่า origin](images/lab3-08.gif)
 
-แทน `OWNER` ด้วยชื่อเจ้าของ repo หรือวาง HTTPS URL ที่คัดลอกมาแทน URL ทั้งหมด
+**ก่อนรัน** เปลี่ยน `Tuchsanai` เป็นชื่อเจ้าของ repo ของคุณ หรือใช้ HTTPS URL ที่คัดลอกมาในขั้นก่อนหน้า โค้ดนี้ใช้บัญชีผู้สอนตาม GIF
 
 ```bash
-git remote
-git remote add origin https://github.com/OWNER/iris-remote-lab.git
-git remote
+git remote add origin https://github.com/Tuchsanai/iris-remote-lab.git
 git remote -v
 ```
 
-ตรวจว่า URL ทั้ง fetch และ push ตรงกับ repo ของคุณ ถ้าใส่ผิด ให้ใช้ `git remote set-url origin URL_ที่ถูกต้อง` ก่อน push
+ตรวจว่า `origin` ทั้งบรรทัด `(fetch)` และ `(push)` ชี้ไปยัง repo ของคุณก่อนส่งงาน หาก URL ผิด ให้แก้ตาม [ตัวอย่างหน้า 55](#remote-demo)
 
 ### 8. ส่ง main ครั้งแรก
 
 ![ส่ง main ครั้งแรก](images/lab3-09.gif)
 
-เมื่อ Git ถาม Username ให้พิมพ์ชื่อบัญชี GitHub ที่ช่อง Password ให้วาง PAT ที่เขียน repo นี้ได้ ถ้าใช้ Fine-grained ให้เลือก repo นี้และตั้ง **Contents → Read and write**
+ในหน้าต่าง SSH เดิม ให้ส่งงานจาก devtools ไปยัง GitHub ผ่าน HTTPS เมื่อ Git ถาม Username ให้พิมพ์ชื่อบัญชี GitHub ของคุณ ส่วน Password ให้วาง PAT ที่เขียน repo นี้ได้ หากใช้ Fine-grained ให้เลือก repo นี้และตั้ง **Contents → Read and write**
 
 ```bash
 git push -u origin main
 ```
 
-เมื่อเห็น `main -> main` ให้เปิดหน้า repo บน GitHub แล้วรีเฟรช
+เมื่อส่งครั้งแรกสำเร็จ จะเห็น `[new branch] main -> main` และข้อความว่า `main` ติดตาม `origin/main` แล้ว ให้รีเฟรชหน้า repo บน GitHub
 
 <details><summary>ถ้า push ไม่ผ่าน</summary>
 
@@ -379,14 +386,21 @@ git push -u origin main
 
 ### 9. ตรวจผลในเครื่องและบน GitHub · [หน้า 62](../Week02_Git_Slides.html#62)
 
-![ตรวจปลายทาง](images/lab3-10.gif)
+![ตรวจสาขา ประวัติและไฟล์หลัง push](images/lab3-10.gif)
 
-เทียบรหัส commit ล่าสุดกับ GitHub แล้วตรวจรายชื่อไฟล์ที่ Git ติดตาม
+ตรวจสาขา ประวัติ และไฟล์ตามลำดับเดียวกับ GIF
 
 ```bash
+git branch -vv
+git branch -r
 git log --oneline -3
+git status --short --ignored
 git ls-files
 ```
+
+- `git branch -vv` แสดง `* main` และ `[origin/main]` ส่วน `git branch -r` แสดง `origin/main`
+- เทียบรหัส commit ล่าสุดกับ GitHub ประวัติเรียงจาก C3 ไป C1
+- ไฟล์ที่ขึ้น `!!` มี 4 รายการ ได้แก่ `.env`, `data/`, `debug.log` และ `report.txt`
 
 **จบแล็บหลัก** เมื่อ GitHub แสดง 3 commit และปลายสาขา `main` มีเพียง `.gitignore`, `README.md` และ `iris.py`
 
