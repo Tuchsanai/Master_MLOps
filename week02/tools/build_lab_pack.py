@@ -4,6 +4,8 @@ import re
 from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
+from check_lab3_gifs import check_lab3
+
 ROOT = Path(__file__).resolve().parents[1]
 LABS = ("00_LAB1", "01_LAB2", "02_LAB3", "03_LAB4")
 WEB = "https://github.com/Tuchsanai/Master_MLOps/blob/main/"
@@ -28,6 +30,7 @@ START = """# Week 02 · คู่มือแล็บ Git สำหรับง
 
 
 def build():
+    check_lab3(ROOT / "02_LAB3")
     files = {"Week02_Git_Slides.html": (ROOT / "Week02_Git_Slides.html").read_bytes(), "START.md": START.encode()}
     for lab in LABS:
         guide = (ROOT / lab / "README.md").read_text(encoding="utf-8")

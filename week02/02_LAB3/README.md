@@ -34,7 +34,7 @@
 ssh -p 2222 root@localhost
 ```
 
-![เข้า devtools ด้วย SSH](images/lab3-01-105cd60f.gif)
+![เข้า devtools ด้วย SSH](images/lab3-01-25bebf4a.gif)
 
 **วิธีอ่านเทอร์มินัล** ภาพเคลื่อนไหวบันทึกจากการทำแล็บจริงผ่าน SSH คำสั่งอยู่หลัง `#` ของพรอมต์ `root@devtools` ส่วนบรรทัดที่ Git ตอบกลับเป็นผลลัพธ์ คัดลอกเฉพาะคำสั่งจากกรอบโค้ด
 
@@ -55,7 +55,7 @@ git init
 git branch --show-current
 ```
 
-![สร้างโฟลเดอร์และเริ่ม Git](images/lab3-02-d3d91da6.gif)
+![สร้างโฟลเดอร์และเริ่ม Git](images/lab3-02-3e05483c.gif)
 
 **ตรวจผล** มองหาข้อความ `Initialized empty Git repository` และพาธที่ลงท้ายด้วย `iris-remote-lab/.git/` ถ้าเห็น `hint:` ให้อ่านเป็นคำแนะนำของ Git ถ้าชื่อสาขาเริ่มต้นเป็น `master` เราจะเปลี่ยนเป็น `main` ในขั้นต่อไป
 
@@ -78,7 +78,7 @@ git config --get user.name
 git config --get user.email
 ```
 
-เมื่อเห็น `ML Student` และ `student@example.com` ให้สร้าง README เลือกไฟล์ด้วย `git add` แล้วบันทึกด้วย `git commit` จากนั้นเปลี่ยนชื่อสาขาเป็น `main`
+เมื่อเห็น `ML Student` และ `student@example.com` ให้สร้าง README เลือกไฟล์ด้วย `git add` แล้วบันทึกด้วย `git commit` จากนั้นใช้ `git branch -M main` ตั้งชื่อสาขาของโปรเจกต์ใหม่นี้เป็น `main` ถ้าเป็น `main` อยู่แล้ว ให้ข้ามบรรทัดนี้ได้
 
 ```bash
 echo "# Iris remote lab" > README.md
@@ -89,7 +89,7 @@ git branch -M main
 git branch --show-current
 ```
 
-![บันทึก README แล้วตั้งสาขา main](images/lab3-03-0cb59dd7.gif)
+![บันทึก README แล้วตั้งสาขา main](images/lab3-03-f1a72ce5.gif)
 
 **ตรวจผล** เห็น `Start Iris lab` และสาขา `main` รหัส commit ของแต่ละคนต่างกันได้ ถ้า Git เปิดประวัติเต็มจอให้กด `q`
 
@@ -105,7 +105,7 @@ git status
 git log --oneline
 ```
 
-![บันทึกเฉพาะ iris.py](images/lab3-04-c04fc759.gif)
+![บันทึกเฉพาะ iris.py](images/lab3-04-1eb6372c.gif)
 
 **ตรวจผล** เห็น `Count short petals` และ `working tree clean` ประวัติจะเรียงจากใหม่ไปเก่า บรรทัดแรกเป็น C2 และบรรทัดถัดไปเป็น C1 ทั้งสองยังอยู่ในเครื่อง
 
@@ -121,6 +121,8 @@ git log --oneline
 
 ใช้ `>` เก็บผลโปรแกรมลง `report.txt` แล้วสร้างข้อมูลตัวอย่างอีก 3 รายการ ใช้ข้อความจำลองใน `.env` เท่านั้น **ยังไม่ต้อง git add**
 
+ใช้ `git status --short` ดูสถานะแบบย่อ สังเกตว่าไฟล์ใดมี `??` นำหน้า ซึ่งหมายถึง Git ยังไม่ได้ติดตามไฟล์นั้น
+
 ```bash
 python3 iris.py > report.txt
 cat report.txt
@@ -131,27 +133,32 @@ echo MODE=demo > .env
 git status --short
 ```
 
-![สี่รายการที่ Git ยังไม่ติดตาม](images/lab3-05-6bd6893f.gif)
+![สี่รายการที่ Git ยังไม่ติดตาม](images/lab3-05-5af48d96.gif)
 
-ควรเห็น `Short petals: 2` และ `??` หน้า `.env`, `data/`, `debug.log` และ `report.txt` เครื่องหมาย `??` หมายถึง Git พบไฟล์ใหม่ที่ยังไม่ติดตาม
+ควรเห็น `Short petals: 2` และ `??` หน้า `.env`, `data/`, `debug.log` และ `report.txt`
 
 <a id="write-rules"></a>
 
 ### หลังเขียนกฎ
 
-สร้าง `.gitignore` เพื่อให้ Git ข้ามไฟล์เหล่านี้ กฎ `*.log` ครอบคลุมไฟล์ทุกชื่อที่ลงท้ายด้วย `.log`
+สร้าง `.gitignore` เพื่อให้ Git ข้ามไฟล์เหล่านี้ กฎ `*.log` ครอบคลุมไฟล์ทุกชื่อที่ลงท้ายด้วย `.log` ใช้ `>` เขียนบรรทัดแรก แล้วใช้ `>>` เพิ่มอีกสามบรรทัดโดยเก็บกฎเดิมไว้
 
 ```bash
-printf "%s\n" ".env" "data/" "*.log" "report.txt" > .gitignore
+echo ".env" > .gitignore
+echo "data/" >> .gitignore
+echo "*.log" >> .gitignore
+echo "report.txt" >> .gitignore
 cat .gitignore
 git status --short
 ```
 
-![เหลือเพียงไฟล์กฎที่ยังไม่บันทึก](images/lab3-06-88cbc984.gif)
+![เหลือเพียงไฟล์กฎที่ยังไม่บันทึก](images/lab3-06-0a467735.gif)
 
 **ตรวจผล** เหลือ `?? .gitignore` เพียงรายการเดียว แล้วไฟล์อีก 4 รายการยังอยู่ไหม?
 
 ### C3 · บันทึกกฎแล้วตรวจไฟล์ที่ถูกข้าม
+
+บันทึกเฉพาะไฟล์กฎ แล้วเพิ่ม `--ignored` ในคำสั่งดูสถานะแบบย่อ เพื่อให้ Git แสดงรายการที่ข้ามด้วยเครื่องหมาย `!!` จากนั้นเปิดรายงานอีกครั้ง
 
 ```bash
 git add .gitignore
@@ -160,13 +167,15 @@ git status --ignored --short
 cat report.txt
 ```
 
-![Git แสดงเครื่องหมายสองตัวหน้าไฟล์ที่ถูกข้าม และยังเปิดรายงานได้](images/lab3-07-d730c87e.gif)
+![Git แสดงเครื่องหมายสองตัวหน้าไฟล์ที่ถูกข้าม และยังเปิดรายงานได้](images/lab3-07-492e3dd4.gif)
 
 `!!` หมายถึง Git ข้ามรายการนั้นตามกฎ ยังอ่าน `report.txt` ได้ผล `Short petals: 2` เพราะ `.gitignore` ไม่ได้ลบไฟล์ และกฎจะไม่หยุดติดตามไฟล์ที่เคยบันทึกไว้แล้วโดยอัตโนมัติ
 
 <a id="remote"></a>
 
 ## 3.4 · ตั้งชื่อปลายทางว่า origin · [หน้า 61](../Week02_Git_Slides.html#61)
+
+ใน LAB 2 คำสั่ง `git clone` ตั้งชื่อปลายทางให้แล้ว แต่ครั้งนี้เราเริ่มด้วย `git init` จึงต้องใช้ `git remote add` ตั้งชื่อ `origin` ให้ URL ของเราเอง ส่วน `git remote -v` ใช้ตรวจชื่อและ URL ที่บันทึกไว้
 
 ใช้ HTTPS URL ที่บันทึกไว้ในขั้น **Pre-setup** หรือกลับไปคัดลอกจากหน้า **Quick setup** อีกครั้ง ใน SSH ให้พิมพ์ `git remote add origin` เว้นวรรคแล้ววาง URL กด Enter จากนั้นตรวจด้วย `git remote -v`
 
@@ -177,7 +186,7 @@ git remote add origin https://github.com/ml-student/iris-remote-lab.git
 git remote -v
 ```
 
-![ตรวจปลายทาง fetch และ push](images/lab3-08-e8478642.gif)
+![ตรวจปลายทาง fetch และ push](images/lab3-08-c48fe235.gif)
 
 ตรวจว่าทั้ง `(fetch)` และ `(push)` ชี้ไปยังบัญชีและชื่อ repo ของคุณ ถ้าผิดให้หยุดก่อนส่ง ตอนนี้ GitHub ยังว่างอยู่
 
@@ -185,15 +194,17 @@ git remote -v
 
 ## 3.5 · ส่ง main ขึ้น GitHub ครั้งแรก · [หน้า 61](../Week02_Git_Slides.html#61)
 
+ส่งประวัติของสาขา `main` ไปยัง `origin` โดยใช้ `-u` ในครั้งแรกเพื่อให้ Git จำว่าสาขานี้ติดตาม `origin/main` ต่อไปเราจึงใช้ `git status` ตรวจได้ว่าทั้งสองสาขาตรงกันหรือไม่
+
 ```bash
 git push -u origin main
 ```
 
 ถ้า Git ถาม **Username** ให้ใส่ชื่อบัญชี GitHub เมื่อถาม **Password** ให้วาง PAT แล้วกด Enter ตัวอักษรจะไม่ปรากฏบนจอ ถ้าระบบจำบัญชีไว้อาจไม่ถามอีก ห้ามใส่ PAT ในคำสั่ง URL หรือภาพส่งงาน
 
-![ส่ง main ขึ้น GitHub และตรวจข้อความ new branch](images/lab3-09-ad9da7af.gif)
+![ส่ง main ขึ้น GitHub และตรวจข้อความ new branch](images/lab3-09-5c6c1f58.gif)
 
-**ตรวจผล** เห็น `[new branch] main -> main` ตัวเลือก `-u` ทำให้ `main` ในเครื่องติดตาม `origin/main` ซึ่งเป็นข้อมูลสาขาบน GitHub ที่ Git บันทึกไว้ในเครื่อง
+**ตรวจผล** เห็น `[new branch] main -> main`
 
 <a id="verify"></a>
 
@@ -203,32 +214,22 @@ git push -u origin main
 git status
 git log --oneline
 git status --ignored --short
-git ls-tree -r --name-only origin/main
 ```
 
-![เทียบสถานะ ประวัติ รายการที่ข้าม และไฟล์ใน commit ที่ส่ง](images/lab3-10-fdd9ca32.gif)
+![ตรวจสถานะ ประวัติ 3 commit และ 4 รายการที่ Git ข้ามใน devtools](images/lab3-10-792402a6.gif)
 
 | ตรวจอะไร | ผลที่ควรเห็น |
 |---|---|
 | `git status` | `up to date with 'origin/main'` และ `working tree clean` |
 | `git log --oneline` | มี 3 commit จดรหัสบรรทัดแรกไว้ |
 | `git status --ignored --short` | `!! .env`, `!! data/`, `!! debug.log`, `!! report.txt` ยังอยู่ในเครื่อง |
-| `git ls-tree -r --name-only origin/main` | มีเพียง `.gitignore`, `README.md`, `iris.py` ใน commit ที่ส่ง |
 
-**ตรวจบน GitHub จริง** รีเฟรชหน้า **Code** เลือกสาขา `main` เทียบรหัสล่าสุดกับบรรทัดแรกของ `git log` แล้วเปิด **3 Commits** เพื่อตรวจประวัติ
+**ตรวจบน GitHub** เปิด repository ของคุณแล้วรีเฟรชหน้า **Code**
 
-**ตรวจรหัสโดยตรงจาก devtools** คำสั่งแรกอ่านรหัส commit ปัจจุบันในเครื่อง คำสั่งที่สองถาม GitHub ว่า `main` ชี้ไปที่ commit ใด ถ้า Git ถามข้อมูลเข้าสู่ระบบ ให้ทำเหมือนข้อ 3.5
+1. เลือกสาขา `main` ตรวจว่ามีเพียง `.gitignore`, `README.md` และ `iris.py`
+2. เปิด **3 Commits** แล้วเทียบรหัส commit ล่าสุดกับบรรทัดแรกของ `git log --oneline` ในเครื่อง ถ้า GitHub แสดงรหัสย่อ ให้เทียบตัวอักษรที่ขึ้นต้น รหัสในภาพเป็นของรอบสาธิต
 
-```bash
-git rev-parse HEAD
-git ls-remote origin refs/heads/main
-```
-
-![เปรียบเทียบรหัส HEAD กับ main บน GitHub](images/lab3-11-0ca82f9a.gif)
-
-รอบสาธิตได้รหัสที่ขึ้นต้นด้วย `e4a647a` ทั้งสองบรรทัด ให้เทียบรหัสเต็มทั้งสองค่าของคุณเอง
-
-**ผ่านเมื่อ** รหัสตรงกัน หน้า Code มี 3 ไฟล์ตามตาราง และไม่มี `.env`, `data/`, `debug.log` หรือ `report.txt` ตัวไฟล์ `.gitignore` ขึ้นไปด้วยเพื่อให้คนที่รับงานต่อใช้กฎเดียวกัน
+**ผ่านเมื่อ** รหัสตรงกัน มีประวัติ 3 commit และไม่มีรายการที่ขึ้นต้นด้วย `!!` ในตารางปรากฏบน GitHub ส่วน `.gitignore` ต้องอยู่บน GitHub เพื่อให้ผู้รับงานต่อใช้กฎเดียวกัน
 
 ### ถ้าผลไม่ตรง ให้ตรวจจุดไหน
 
