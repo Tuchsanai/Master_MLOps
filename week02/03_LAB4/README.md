@@ -1,14 +1,13 @@
-# LAB 3 · หาว่าอะไรเปลี่ยน และกันไฟล์ที่ไม่ควรขึ้น repository
+# LAB 4 · หาว่าอะไรเปลี่ยน และกันไฟล์ที่ไม่ควรขึ้น repository
 
-[← LAB 2](../01_LAB2/README.md) · [ทฤษฎี Week 02](../README.md) · [สิ่งที่ต้องส่ง](#สิ่งที่ต้องส่ง)
+[← LAB 3](../02_LAB3/README.md) · [ทฤษฎี Week 02](../README.md) · [สิ่งที่ต้องส่ง](#สิ่งที่ต้องส่ง)
 
 เมื่อ accuracy ลดลงจาก `0.880` คุณจะใช้ Git หาบรรทัดที่เปลี่ยน เทียบผลก่อนและหลัง แล้วนำตัวแปรกลับมาโดยยังเก็บประวัติการทดลองทั้งสองรุ่นไว้
 
-![ภาพรวม LAB 3 กันไฟล์ข้อมูลและโมเดลด้วย .gitignore ดูบรรทัดที่เปลี่ยนด้วย git diff เทียบผลสอง commit แล้วใส่ตัวแปรกลับและ push](images/overview.png)
 
 *ภาพประกอบสร้างด้วย AI*
 
-**เลือกวิธีเรียน** ทำตามขั้นตอนและ GIF ในหน้านี้ หรือ [ดาวน์โหลดชุด LAB 1–3 (.zip)](../assets/week02-labs.zip) แล้วแตกไฟล์ เปิด `START.md`
+**เลือกวิธีเรียน** ทำตามขั้นตอนและ GIF ในหน้านี้ หรือ [ดาวน์โหลดชุด LAB 1–4 (.zip)](../assets/week02-labs.zip) แล้วแตกไฟล์ เปิด `START.md`
 
 | ช่วง | ลองทำอะไร | ตรวจผลอย่างไร |
 |---|---|---|
@@ -17,23 +16,27 @@
 | [ขั้น 6–8](#compare) | ตรวจ `git diff --staged` บันทึกการทดลองแล้วเทียบสอง commit | ผลเปลี่ยนจาก `0.880` เป็น `0.858` ลดลง 2.2 จุดเปอร์เซ็นต์ |
 | [ขั้น 9–10](#restore) | ใส่ `days_late` กลับใน JupyterLab เทรนใหม่ แล้ว commit และ push | ผลกลับเป็น `0.880` บน GitHub มี 5 ไฟล์และ 5 commit ถ้าทำตามลำดับ |
 
-**ก่อนเริ่ม — เปิดสองหน้าต่างคู่กันเหมือน LAB 2**
+**ก่อนเริ่ม — เปิดสองหน้าต่างคู่กันเหมือน LAB 3**
 
 1. **PowerShell (Windows) / Terminal (macOS/Linux)** ที่ SSH เข้า `devtools` (`ssh root@localhost -p 2222`, รหัสผ่าน SSH `passwd` คนละชุดกับ GitHub PAT) สำหรับรันคำสั่งทั้งหมด
 2. **JupyterLab** (`http://localhost:8885/lab`) สำหรับแก้โค้ด `train.py` (**กด `Ctrl+S` ทุกครั้งก่อนกลับไปรันใน PowerShell**)
 
-ย้ายเข้าโฟลเดอร์เดิมจาก LAB 2 และตรวจสถานะในหน้าต่าง PowerShell SSH (ดูวิธีเข้า SSH ใน [LAB 1 ขั้นเตรียม Git](../00_LAB1/README.md#setup))
+ย้ายเข้าโฟลเดอร์เดิมจาก LAB 3 และตรวจสถานะในหน้าต่าง PowerShell SSH (ดูวิธีเข้า SSH ใน [LAB 1 ขั้นเตรียม Git](../00_LAB1/README.md#setup))
 
 ```bash
 cd /workspace/complaint-urgency
 git status
 ```
 
-ควรเห็น `.ipynb_checkpoints/`, `complaints.csv`, `model.pkl` และ `result.txt` อยู่ในรายการ `Untracked files` ถ้าไฟล์ข้อมูลหรือผลวัดหายไป ให้กลับไปสร้างข้อมูลและรัน `train.py` ตาม LAB 2 ก่อน
+ควรเห็น `.ipynb_checkpoints/`, `complaints.csv`, `model.pkl` และ `result.txt` อยู่ในรายการ `Untracked files` ถ้าไฟล์ข้อมูลหรือผลวัดหายไป ให้กลับไปสร้างข้อมูลและรัน `train.py` ตาม LAB 3 ก่อน
 
 <a id="ignore"></a>
 
 ## ขั้นที่ 1 สร้าง `.gitignore` (PowerShell SSH)
+
+[ดูสไลด์หน้า 120](../Week02_Git_Slides.html#120)
+
+![สไลด์หน้า 120 ประกอบขั้นที่ 1](images/slide-120.png)
 
 ![ภาพจริงจากหน้าต่าง PowerShell ที่ SSH เข้า devtools สร้างไฟล์ .gitignore 4 บรรทัด ตรวจ cat และ git status แล้ว git add และ git commit](../assets/lab3-a-gitignore-ssh.gif)
 
@@ -60,6 +63,10 @@ __pycache__/
 
 ## ขั้นที่ 2 ดูผลของ `.gitignore`
 
+[ดูสไลด์หน้า 108](../Week02_Git_Slides.html#108)
+
+![สไลด์หน้า 108 ประกอบขั้นที่ 2](images/slide-108.png)
+
 ```bash
 git status
 ```
@@ -80,6 +87,10 @@ nothing added to commit but untracked files present (use "git add" to track)
 
 ## ขั้นที่ 3 commit `.gitignore` พร้อมผลวัด
 
+[ดูสไลด์หน้า 110](../Week02_Git_Slides.html#110)
+
+![สไลด์หน้า 110 ประกอบขั้นที่ 3](images/slide-110.png)
+
 ```bash
 git add .gitignore result.txt
 git commit -m "Ignore data and model files, track result"
@@ -99,6 +110,10 @@ git commit -m "Ignore data and model files, track result"
 <a id="diff"></a>
 
 ## ขั้นที่ 4 สถานการณ์: ลองแก้แล้วลืม (JupyterLab → PowerShell SSH)
+
+[ดูสไลด์หน้า 111](../Week02_Git_Slides.html#111)
+
+![สไลด์หน้า 111 ประกอบขั้นที่ 4](images/slide-111.png)
 
 จำลองเหตุการณ์เย็นวันศุกร์: คุณอยากรู้ว่าถ้าไม่ใช้จำนวนวันที่ส่งช้า โมเดลจะเป็นอย่างไร
 
@@ -128,6 +143,10 @@ accuracy = 0.858
 สมมติว่าคุณปิดเครื่องกลับบ้าน และวันจันทร์จำไม่ได้แล้วว่าแก้อะไร รู้แค่ว่าผลไม่ใช่ 0.880
 
 ## ขั้นที่ 5 หาสิ่งที่เปลี่ยนด้วย `git status` และ `git diff` (PowerShell SSH)
+
+[ดูสไลด์หน้า 121](../Week02_Git_Slides.html#121)
+
+![สไลด์หน้า 121 ประกอบขั้นที่ 5](images/slide-121.png)
 
 ![ภาพจริงจากหน้าต่าง PowerShell ที่ SSH เข้า devtools รัน python train.py ได้ 0.858 แล้ว git status เห็น modified และ git diff เห็นบรรทัดที่เปลี่ยน](../assets/lab3-b-status-diff-ssh.gif)
 
@@ -189,6 +208,10 @@ index dff7999..acef22b 100644
 
 ## ขั้นที่ 6 ตรวจ `git diff --staged` แล้วเก็บการทดลองนี้เป็น commit
 
+[ดูสไลด์หน้า 112](../Week02_Git_Slides.html#112)
+
+![สไลด์หน้า 112 ประกอบขั้นที่ 6](images/slide-112.png)
+
 ![ภาพจริงจากหน้าต่าง PowerShell ที่ SSH เข้า devtools สั่ง git add สองไฟล์ ตรวจ git diff --staged แล้ว git commit, git log --oneline และ git diff HEAD~1 HEAD -- result.txt](../assets/lab3-c-diff-log-ssh.gif)
 
 *ภาพจริงจากหน้าต่าง PowerShell ที่ SSH เข้า devtools · รหัส commit ของแต่ละคนต่างกัน*
@@ -209,6 +232,10 @@ git commit -m "Experiment: train without days_late"
 ```
 
 ## ขั้นที่ 7 อ่านประวัติด้วย `git log --oneline` และ `git log -1`
+
+[ดูสไลด์หน้า 119](../Week02_Git_Slides.html#119)
+
+![สไลด์หน้า 119 ประกอบขั้นที่ 7](images/slide-119.png)
 
 ```bash
 git log --oneline
@@ -232,11 +259,15 @@ git log -1
 จุดที่ต้องสังเกตในผลลัพธ์ของ `git log -1` (รหัส ชื่อ และวันเวลาของแต่ละคนจะต่างกันตามรอบที่ทำจริง):
 
 - **`commit ... (HEAD -> main)`**: รหัส SHA-1 เต็ม 40 ตัวอักษรของ commit ล่าสุด (7 ตัวแรกตรงกับที่เห็นใน `git log --oneline`)
-- **`Author:`**: ชื่อและอีเมลผู้บันทึกตามที่ตั้งไว้ด้วย `git config` ใน LAB 1
+- **`Author:`**: ชื่อและอีเมลผู้บันทึกตามที่ตั้งไว้ด้วย `git config` ใน LAB 2
 - **`Date:`**: วันและเวลาจริงที่สั่ง `git commit`
 - **บรรทัดข้อความด้านล่าง**: ข้อความ commit (`Experiment: train without days_late`)
 
 ## ขั้นที่ 8 เทียบผลของสอง commit
+
+[ดูสไลด์หน้า 122](../Week02_Git_Slides.html#122)
+
+![สไลด์หน้า 122 ประกอบขั้นที่ 8](images/slide-122.png)
 
 `HEAD` คือ commit ที่เราเปิดใช้อยู่ ตอนนี้เป็นรุ่นที่ตัด `days_late` ออก ส่วน `HEAD~1` คือรุ่นก่อนหน้าที่มีตัวแปรนี้อยู่ คำสั่งด้านล่างเรียงจากรุ่นเก่าไปใหม่ โดย `-- result.txt` จำกัดให้เทียบเฉพาะไฟล์ผลวัด
 
@@ -259,6 +290,10 @@ index 47861fc..c93b5bb 100644
 <a id="restore"></a>
 
 ## ขั้นที่ 9 ใส่ feature กลับ แล้วส่งขึ้น GitHub (JupyterLab → PowerShell SSH)
+
+[ดูสไลด์หน้า 123](../Week02_Git_Slides.html#123)
+
+![สไลด์หน้า 123 ประกอบขั้นที่ 9](images/slide-123.png)
 
 **ส่วนที่ 9.1 แก้โค้ดใน JupyterLab**
 
@@ -297,6 +332,10 @@ git push
 
 ## ขั้นที่ 10 ตรวจผลบน GitHub (PowerShell SSH → หน้าเว็บ)
 
+[ดูสไลด์หน้า 124](../Week02_Git_Slides.html#124)
+
+![สไลด์หน้า 124 ประกอบขั้นที่ 10](images/slide-124.png)
+
 พิมพ์คำสั่งด้านล่างในหน้าต่าง **PowerShell (SSH)** ก่อนเปิดหน้าเว็บ GitHub
 
 ```bash
@@ -321,7 +360,7 @@ b0c6c3e Ignore data and model files, track result
 
 | อาการ | สาเหตุและวิธีแก้ |
 |---|---|
-| `Connection refused` / `Permission denied` / `REMOTE HOST IDENTIFICATION HAS CHANGED` ตอน SSH | ตรวจว่า `devtools` กำลังรันและเปิดพอร์ต `2222:22` ใช้รหัสผ่าน SSH `passwd` (คนละชุดกับ PAT) หาก host key เปลี่ยนให้หยุดและสอบถามผู้สอนตามคู่มือ Week 01 ดูรายละเอียดใน [LAB 1 แก้ปัญหา](../00_LAB1/README.md#help) |
+| `Connection refused` / `Permission denied` / `REMOTE HOST IDENTIFICATION HAS CHANGED` ตอน SSH | ตรวจว่า `devtools` กำลังรันและเปิดพอร์ต `2222:22` ใช้รหัสผ่าน SSH `passwd` (คนละชุดกับ PAT) หาก host key เปลี่ยนให้หยุดและสอบถามผู้สอนตามคู่มือ Week 01 ดูรายละเอียดใน [LAB 2 แก้ปัญหา](../01_LAB2/README.md#help) |
 | `git status` ยังเห็น `complaints.csv` หรือ `.ipynb_checkpoints/` | ชื่อใน `.gitignore` สะกดไม่ตรง หรือไฟล์ชื่อ `gitignore` ไม่มีจุดนำหน้า ตรวจด้วย `cat .gitignore` ถ้าเคย `git add` ไฟล์นั้นไปแล้ว `.gitignore` จะไม่มีผลกับไฟล์นั้น |
 | `git diff` ไม่แสดงอะไร | ยังไม่ได้กด **Ctrl+S** (macOS: **Cmd+S**) บันทึกไฟล์ใน JupyterLab หรือสั่ง `git add` ไปแล้ว ให้ใช้ `git diff --staged` |
 | accuracy ไม่กลับเป็น 0.880 | `FEATURES` ยังไม่เหมือนเดิม เปิด `train.py` ใน JupyterLab ตรวจให้ครบทั้ง 6 ตัวแปรตามขั้นที่ 9 กด **Ctrl+S** แล้วรัน `python train.py` ใหม่ |
@@ -339,8 +378,8 @@ b0c6c3e Ignore data and model files, track result
 
 ### เมื่อจบการใช้งาน
 
-ถ้าไม่ต้องใช้ token นี้ต่อ ให้เปิด [Tokens (classic)](https://github.com/settings/tokens) ตรวจ Note `devtools-mlops` และวันสร้างให้ตรงกับ LAB 1 แล้วกด **Delete** เฉพาะ token ที่เลิกใช้ จากนั้นใช้ `git credential-cache exit` ในหน้าต่าง PowerShell SSH ของ `devtools` เพื่อล้างข้อมูลยืนยันตัวตนที่ Git จำไว้ในหน่วยความจำ แล้วพิมพ์ `exit` เพื่อออกจาก SSH การล้าง cache อย่างเดียวจะไม่ยกเลิก token บน GitHub
+ถ้าไม่ต้องใช้ token นี้ต่อ ให้เปิด [Tokens (classic)](https://github.com/settings/tokens) ตรวจ Note `devtools-mlops` และวันสร้างให้ตรงกับ LAB 2 แล้วกด **Delete** เฉพาะ token ที่เลิกใช้ จากนั้นใช้ `git credential-cache exit` ในหน้าต่าง PowerShell SSH ของ `devtools` เพื่อล้างข้อมูลยืนยันตัวตนที่ Git จำไว้ในหน่วยความจำ แล้วพิมพ์ `exit` เพื่อออกจาก SSH การล้าง cache อย่างเดียวจะไม่ยกเลิก token บน GitHub
 
 ---
 
-[← LAB 2](../01_LAB2/README.md) · [ทฤษฎี Week 02](../README.md) · [Week 03 →](../../week03/README.md)
+[← LAB 3](../02_LAB3/README.md) · [ทฤษฎี Week 02](../README.md) · [Week 03 →](../../week03/README.md)
