@@ -20,7 +20,7 @@
 | [LAB 2 ข · สร้าง PAT](01_LAB2/README.md#pat) | 42–46 | เลือกสิทธิ์และสร้างโทเคนบน GitHub |
 | [LAB 2 ค.1 · โคลนโดยตอบคำถาม Git](01_LAB2/README.md#clone) | 47 | กรอก Username และวาง PAT ที่ Password |
 | [LAB 2 ค.2 · ส่ง PAT ใน URL](01_LAB2/README.md#clone-pat) | 48 | โคลนลงอีกโฟลเดอร์ ล้างโทเคนจาก origin แล้วเทียบ commit |
-| [LAB 3 · จากเครื่องขึ้น GitHub](02_LAB3/README.md) | 49–62 | [ทบทวน branch, remote, push และ .gitignore](02_LAB3/README.md#commands) แล้วทดลองส่ง 3 commit ขึ้น GitHub |
+| [LAB 3 · จากเครื่องเราสู่ GitHub](02_LAB3/README.md) | 49–62 | [SSH เข้า devtools](02_LAB3/README.md#start) สร้างโปรเจกต์ ทดลอง .gitignore แล้วส่ง 3 commit ขึ้น GitHub |
 | [LAB 4 · รับและรวมงาน](03_LAB4/README.md) | 63–72 | จบงานหลักที่หน้า 69 หน้า 70–71 เป็นแบบฝึกเสริม หน้า 72 สรุป |
 
 ## สารบัญเนื้อหาอ้างอิงตามหัวข้อ
@@ -949,7 +949,7 @@ git config --global --get credential.helper
 
 ---
 
-### LAB 3 · [จากเครื่องไป GitHub](02_LAB3/README.md)
+### LAB 3 · [จากเครื่องเราสู่ GitHub](02_LAB3/README.md)
 
 เริ่มด้วย SSH และ git init ใน `/workspace/iris-remote-lab` ทดลอง .gitignore หลัง commit ที่สอง สร้าง Private repo ว่าง แล้วใช้ git remote add origin กับ git push -u origin main
 
