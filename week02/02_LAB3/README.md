@@ -8,15 +8,15 @@
 
 **ก.** เปิด [New repository](https://github.com/new) ตรวจ **Owner** ให้เป็นบัญชีของคุณ ตั้ง **Repository name** เป็น `iris-remote-lab` รอคำว่า **is available** ถ้าชื่อซ้ำให้ใช้ชื่อใหม่ที่ว่าง
 
-![ตรวจเจ้าของและชื่อที่ใช้ได้](images/lab3-07-name.gif)
+![ตรวจเจ้าของและชื่อที่ใช้ได้](images/lab3-07-name-4199e6b3.gif)
 
 **ข.** ใน **Choose visibility** เลือก **Private** ตรวจว่า **Add README** เป็น **Off** เลือก **No .gitignore** และ **No license** แล้วกด **Create repository** เราจะสร้าง commit แรกใน devtools เอง
 
-![เลือก Private และสร้าง repo ว่าง](images/lab3-07-private.gif)
+![เลือก Private และสร้าง repo ว่าง](images/lab3-07-private-7ebceec5.gif)
 
 **ค.** ที่ **Quick setup** เลือก **HTTPS** กดปุ่มคัดลอกข้าง URL ที่ลงท้ายด้วย `.git` แล้ว **บันทึก URL ของคุณไว้ใช้ตั้งค่า `origin` ในข้อ 3.4** เปิดหน้า Quick setup ค้างไว้เพื่อคัดลอกซ้ำได้
 
-![คัดลอก HTTPS URL จาก Quick setup](images/lab3-07-https.gif)
+![คัดลอก HTTPS URL จาก Quick setup](images/lab3-07-https-4d66bc74.gif)
 
 **หยุดที่หน้า Quick setup** ตอนนี้ GitHub ยังไม่มีไฟล์ ข้ามคำสั่งที่อยู่ใต้ URL เตรียม [PAT จาก LAB 2](../01_LAB2/README.md#pat) ที่มีสิทธิ์เขียน repo นี้ ถ้าใช้ Fine-grained PAT ให้ตรวจว่าเลือก repo ที่เพิ่งสร้างและมีสิทธิ์ **Contents → Read and write**
 
@@ -34,7 +34,7 @@
 ssh -p 2222 root@localhost
 ```
 
-![เข้า devtools ด้วย SSH](images/lab3-01.gif)
+![เข้า devtools ด้วย SSH](images/lab3-01-105cd60f.gif)
 
 **วิธีอ่านเทอร์มินัล** ภาพเคลื่อนไหวบันทึกจากการทำแล็บจริงผ่าน SSH คำสั่งอยู่หลัง `#` ของพรอมต์ `root@devtools` ส่วนบรรทัดที่ Git ตอบกลับเป็นผลลัพธ์ คัดลอกเฉพาะคำสั่งจากกรอบโค้ด
 
@@ -55,7 +55,7 @@ git init
 git branch --show-current
 ```
 
-![สร้างโฟลเดอร์และเริ่ม Git](images/lab3-02.gif)
+![สร้างโฟลเดอร์และเริ่ม Git](images/lab3-02-d3d91da6.gif)
 
 **ตรวจผล** มองหาข้อความ `Initialized empty Git repository` และพาธที่ลงท้ายด้วย `iris-remote-lab/.git/` ถ้าเห็น `hint:` ให้อ่านเป็นคำแนะนำของ Git ถ้าชื่อสาขาเริ่มต้นเป็น `master` เราจะเปลี่ยนเป็น `main` ในขั้นต่อไป
 
@@ -89,7 +89,7 @@ git branch -M main
 git branch --show-current
 ```
 
-![บันทึก README แล้วตั้งสาขา main](images/lab3-03.gif)
+![บันทึก README แล้วตั้งสาขา main](images/lab3-03-0cb59dd7.gif)
 
 **ตรวจผล** เห็น `Start Iris lab` และสาขา `main` รหัส commit ของแต่ละคนต่างกันได้ ถ้า Git เปิดประวัติเต็มจอให้กด `q`
 
@@ -105,7 +105,7 @@ git status
 git log --oneline
 ```
 
-![บันทึกเฉพาะ iris.py](images/lab3-04.gif)
+![บันทึกเฉพาะ iris.py](images/lab3-04-c04fc759.gif)
 
 **ตรวจผล** เห็น `Count short petals` และ `working tree clean` ประวัติจะเรียงจากใหม่ไปเก่า บรรทัดแรกเป็น C2 และบรรทัดถัดไปเป็น C1 ทั้งสองยังอยู่ในเครื่อง
 
@@ -131,7 +131,7 @@ echo MODE=demo > .env
 git status --short
 ```
 
-![สี่รายการที่ Git ยังไม่ติดตาม](images/lab3-05.gif)
+![สี่รายการที่ Git ยังไม่ติดตาม](images/lab3-05-6bd6893f.gif)
 
 ควรเห็น `Short petals: 2` และ `??` หน้า `.env`, `data/`, `debug.log` และ `report.txt` เครื่องหมาย `??` หมายถึง Git พบไฟล์ใหม่ที่ยังไม่ติดตาม
 
@@ -147,7 +147,7 @@ cat .gitignore
 git status --short
 ```
 
-![เหลือเพียงไฟล์กฎที่ยังไม่บันทึก](images/lab3-06.gif)
+![เหลือเพียงไฟล์กฎที่ยังไม่บันทึก](images/lab3-06-88cbc984.gif)
 
 **ตรวจผล** เหลือ `?? .gitignore` เพียงรายการเดียว แล้วไฟล์อีก 4 รายการยังอยู่ไหม?
 
@@ -160,7 +160,7 @@ git status --ignored --short
 cat report.txt
 ```
 
-![Git แสดงเครื่องหมายสองตัวหน้าไฟล์ที่ถูกข้าม และยังเปิดรายงานได้](images/lab3-07.gif)
+![Git แสดงเครื่องหมายสองตัวหน้าไฟล์ที่ถูกข้าม และยังเปิดรายงานได้](images/lab3-07-d730c87e.gif)
 
 `!!` หมายถึง Git ข้ามรายการนั้นตามกฎ ยังอ่าน `report.txt` ได้ผล `Short petals: 2` เพราะ `.gitignore` ไม่ได้ลบไฟล์ และกฎจะไม่หยุดติดตามไฟล์ที่เคยบันทึกไว้แล้วโดยอัตโนมัติ
 
@@ -177,7 +177,7 @@ git remote add origin https://github.com/ml-student/iris-remote-lab.git
 git remote -v
 ```
 
-![ตรวจปลายทาง fetch และ push](images/lab3-08.gif)
+![ตรวจปลายทาง fetch และ push](images/lab3-08-e8478642.gif)
 
 ตรวจว่าทั้ง `(fetch)` และ `(push)` ชี้ไปยังบัญชีและชื่อ repo ของคุณ ถ้าผิดให้หยุดก่อนส่ง ตอนนี้ GitHub ยังว่างอยู่
 
@@ -191,7 +191,7 @@ git push -u origin main
 
 ถ้า Git ถาม **Username** ให้ใส่ชื่อบัญชี GitHub เมื่อถาม **Password** ให้วาง PAT แล้วกด Enter ตัวอักษรจะไม่ปรากฏบนจอ ถ้าระบบจำบัญชีไว้อาจไม่ถามอีก ห้ามใส่ PAT ในคำสั่ง URL หรือภาพส่งงาน
 
-![ส่ง main ขึ้น GitHub และตรวจข้อความ new branch](images/lab3-09.gif)
+![ส่ง main ขึ้น GitHub และตรวจข้อความ new branch](images/lab3-09-ad9da7af.gif)
 
 **ตรวจผล** เห็น `[new branch] main -> main` ตัวเลือก `-u` ทำให้ `main` ในเครื่องติดตาม `origin/main` ซึ่งเป็นข้อมูลสาขาบน GitHub ที่ Git บันทึกไว้ในเครื่อง
 
@@ -206,7 +206,7 @@ git status --ignored --short
 git ls-tree -r --name-only origin/main
 ```
 
-![เทียบสถานะ ประวัติ รายการที่ข้าม และไฟล์ใน commit ที่ส่ง](images/lab3-10.gif)
+![เทียบสถานะ ประวัติ รายการที่ข้าม และไฟล์ใน commit ที่ส่ง](images/lab3-10-fdd9ca32.gif)
 
 | ตรวจอะไร | ผลที่ควรเห็น |
 |---|---|
@@ -224,7 +224,7 @@ git rev-parse HEAD
 git ls-remote origin refs/heads/main
 ```
 
-![เปรียบเทียบรหัส HEAD กับ main บน GitHub](images/lab3-11.gif)
+![เปรียบเทียบรหัส HEAD กับ main บน GitHub](images/lab3-11-0ca82f9a.gif)
 
 รอบสาธิตได้รหัสที่ขึ้นต้นด้วย `e4a647a` ทั้งสองบรรทัด ให้เทียบรหัสเต็มทั้งสองค่าของคุณเอง
 
