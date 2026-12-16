@@ -1,14 +1,10 @@
 # LAB 3 · ส่งโปรเจกต์ Iris ขึ้น GitHub แล้วพิสูจน์ผลของ `.gitignore`
 
-[Week 02](../README.md) · [สไลด์ LAB 3](../Week02_Git_Slides.html#49)
-
-**โจทย์** ส่งโค้ดและประวัติ 3 commit ขึ้น GitHub แล้วตรวจว่าไฟล์ข้อมูล รายงาน และค่าที่ใช้ในเครื่องยังอยู่ใน devtools แต่ไม่มีในงานที่ส่ง
-
-[เตรียม GitHub](#github) · [3.1 เข้า devtools](#start) · [3.2 บันทึกโค้ด](#commits) · [3.3 ทดลอง .gitignore](#ignore-practice) · [3.4 เชื่อม origin](#remote) · [3.5 ส่งงาน](#push) · [ตรวจหลักฐาน](#verify)
-
 <a id="github"></a>
 
-## ก่อนเริ่ม · สร้างที่เก็บว่างบน GitHub แล้วเก็บ URL ไว้ · [หน้า 60](../Week02_Git_Slides.html#60)
+## Pre-setup · การสร้าง Private Repository บน GitHub และการบันทึก HTTPS URL · [หน้า 60](../Week02_Git_Slides.html#60)
+
+ในภาพและคลิปใช้ชื่อสมมติ `ml-student` แทนบัญชี GitHub จริง ให้เลือกบัญชีของคุณเองและใช้ URL ของคุณตลอดแล็บ
 
 **ก.** เปิด [New repository](https://github.com/new) ตรวจ **Owner** ให้เป็นบัญชีของคุณ ตั้ง **Repository name** เป็น `iris-remote-lab` รอคำว่า **is available** ถ้าชื่อซ้ำให้ใช้ชื่อใหม่ที่ว่าง
 
@@ -18,7 +14,7 @@
 
 ![เลือก Private และสร้าง repo ว่าง](images/lab3-07-private.gif)
 
-**ค.** ที่ **Quick setup** เลือก **HTTPS** กดปุ่มคัดลอกข้าง URL ที่ลงท้ายด้วย `.git` แล้วเปิดหน้านี้ค้างไว้ กลับมาคัดลอกอีกครั้งได้ในข้อ 3.4
+**ค.** ที่ **Quick setup** เลือก **HTTPS** กดปุ่มคัดลอกข้าง URL ที่ลงท้ายด้วย `.git` แล้ว **บันทึก URL ของคุณไว้ใช้ตั้งค่า `origin` ในข้อ 3.4** เปิดหน้า Quick setup ค้างไว้เพื่อคัดลอกซ้ำได้
 
 ![คัดลอก HTTPS URL จาก Quick setup](images/lab3-07-https.gif)
 
@@ -28,7 +24,11 @@
 
 ## 3.1 · เข้า devtools แล้วเริ่มโปรเจกต์ในเครื่อง · [หน้า 58](../Week02_Git_Slides.html#58)
 
-เปิด devtools ตาม Week 01 แล้วพิมพ์ใน **Windows PowerShell**
+![จาก PowerShell ผ่าน SSH ไปยังโฟลเดอร์งานใน devtools แล้วเริ่ม Git](images/overview1.png)
+
+ขั้นนี้เราจะสร้างพื้นที่ทำงานใน devtools แล้วตรวจว่า Git เริ่มเก็บประวัติในโฟลเดอร์ที่ถูกต้อง ตอนนี้ยังไม่มีไฟล์ส่งไป GitHub
+
+เปิด devtools ตาม Week 01 แล้วพิมพ์ใน **Windows PowerShell** ใช้พอร์ต SSH ของเครื่องคุณ ค่าเริ่มต้นคือ `2222` ส่วนเครื่องที่บันทึกภาพใช้ `12222`
 
 ```powershell
 ssh -p 2222 root@localhost
@@ -36,9 +36,9 @@ ssh -p 2222 root@localhost
 
 ![เข้า devtools ด้วย SSH](images/lab3-01.gif)
 
-ภาพคำสั่งด้านล่างเรียบเรียงจากผลรันจริง สีเขียวคือคำสั่ง สีขาวคือผลลัพธ์ และสีเหลืองคือรายการที่ Git ข้าม
+**วิธีอ่านเทอร์มินัล** ภาพเคลื่อนไหวบันทึกจากการทำแล็บจริงผ่าน SSH คำสั่งอยู่หลัง `#` ของพรอมต์ `root@devtools` ส่วนบรรทัดที่ Git ตอบกลับเป็นผลลัพธ์ คัดลอกเฉพาะคำสั่งจากกรอบโค้ด
 
-ใช้รหัส SSH จาก Week 01 ตอนพิมพ์จะไม่เห็นรหัสบนจอ ถ้าเครื่องของคุณใช้พอร์ตอื่น ให้เปลี่ยน `2222` ตาม Week 01 เช่น `12222` เมื่อเห็น `root@devtools` ให้ทำทุกขั้นที่เหลือในหน้าต่างเดิม พิมพ์เฉพาะคำสั่งในกรอบ ไม่ต้องพิมพ์เครื่องหมาย `#` หรือ `$` หน้าคำสั่ง
+ใช้รหัส SSH จาก Week 01 ตอนพิมพ์จะไม่เห็นรหัสบนจอ เมื่อเห็น `root@devtools` ให้ทำทุกขั้นที่เหลือในหน้าต่างเดิม
 
 สร้างโฟลเดอร์ใหม่ ถ้ามี `iris-remote-lab` อยู่แล้ว ให้เลือกชื่อโฟลเดอร์ใหม่และใช้ชื่อนั้นต่อใน LAB 4
 
@@ -57,19 +57,30 @@ git branch --show-current
 
 ![สร้างโฟลเดอร์และเริ่ม Git](images/lab3-02.gif)
 
-**ตรวจผล** ถ้าชื่อสาขาเริ่มต้นเป็น `master` เราจะเปลี่ยนเป็น `main` ในขั้นต่อไป
+**ตรวจผล** มองหาข้อความ `Initialized empty Git repository` และพาธที่ลงท้ายด้วย `iris-remote-lab/.git/` ถ้าเห็น `hint:` ให้อ่านเป็นคำแนะนำของ Git ถ้าชื่อสาขาเริ่มต้นเป็น `master` เราจะเปลี่ยนเป็น `main` ในขั้นต่อไป
 
 <a id="commits"></a>
 
 ## 3.2 · เก็บ README และโค้ดเป็น 2 commit · [หน้า 58](../Week02_Git_Slides.html#58)
 
+![กำหนดผู้เขียน แล้วบันทึก README.md และ iris.py แยกกันบนสาขา main](images/overview2.png)
+
+เราจะแยกคำอธิบายโปรเจกต์กับโปรแกรมออกเป็นสอง commit เพื่อย้อนดูได้ว่าไฟล์ไหนเพิ่มเข้ามาเมื่อใด **C1 และ C2** เป็นชื่อเรียกลำดับการบันทึกในแล็บ ส่วน Git จะสร้างรหัสให้เอง
+
 ### C1 · บันทึก README แล้วตั้งชื่อสาขา main
 
-สองคำสั่งแรกตั้งชื่อและอีเมลตัวอย่างเฉพาะโปรเจกต์นี้ จากนั้นสร้าง README เลือกไฟล์ด้วย `git add` แล้วบันทึกด้วย `git commit`
+ตั้งชื่อและอีเมลตัวอย่างของผู้เขียนเฉพาะโปรเจกต์นี้ แล้วใช้ `--get` อ่านค่ากลับมาตรวจ ข้อมูลนี้จะปรากฏในประวัติ commit การเข้าสู่ระบบ GitHub จะทำตอน push
 
 ```bash
 git config user.name "ML Student"
 git config user.email "student@example.com"
+git config --get user.name
+git config --get user.email
+```
+
+เมื่อเห็น `ML Student` และ `student@example.com` ให้สร้าง README เลือกไฟล์ด้วย `git add` แล้วบันทึกด้วย `git commit` จากนั้นเปลี่ยนชื่อสาขาเป็น `main`
+
+```bash
 echo "# Iris remote lab" > README.md
 git add README.md
 git commit -m "Start Iris lab"
@@ -91,15 +102,20 @@ echo 'print("Short petals:", sum(x < 2 for x in [1.4, 1.6, 4.5]))' > iris.py
 git add iris.py
 git commit -m "Count short petals"
 git status
+git log --oneline
 ```
 
 ![บันทึกเฉพาะ iris.py](images/lab3-04.gif)
 
-**ตรวจผล** เห็น `Count short petals` และ `working tree clean` ตอนนี้บันทึกครบ 2 commit ในเครื่องแล้ว
+**ตรวจผล** เห็น `Count short petals` และ `working tree clean` ประวัติจะเรียงจากใหม่ไปเก่า บรรทัดแรกเป็น C2 และบรรทัดถัดไปเป็น C1 ทั้งสองยังอยู่ในเครื่อง
 
 <a id="ignore-practice"></a>
 
 ## 3.3 · ทดลองว่า .gitignore ทำอะไร · [หน้า 59](../Week02_Git_Slides.html#59)
+
+![C3 เก็บกฎใน .gitignore ส่วนข้อมูลและรายงานทั้งสี่รายการยังอยู่ในเครื่อง](images/overview3.png)
+
+ลองสังเกตไฟล์ชุดเดิมทั้งก่อนและหลังเขียนกฎ เมื่อจบขั้นนี้เราจะตรวจได้ว่า Git ข้ามไฟล์ใดบ้าง และพิสูจน์ว่าเรายังอ่านรายงานได้
 
 ### ก่อนเขียนกฎ
 
@@ -152,12 +168,12 @@ cat report.txt
 
 ## 3.4 · ตั้งชื่อปลายทางว่า origin · [หน้า 61](../Week02_Git_Slides.html#61)
 
-กลับไปหน้า **Quick setup** คัดลอก HTTPS URL ของคุณอีกครั้ง ใน SSH ให้พิมพ์ `git remote add origin` เว้นวรรคแล้ววาง URL กด Enter จากนั้นตรวจด้วย `git remote -v`
+ใช้ HTTPS URL ที่บันทึกไว้ในขั้น **Pre-setup** หรือกลับไปคัดลอกจากหน้า **Quick setup** อีกครั้ง ใน SSH ให้พิมพ์ `git remote add origin` เว้นวรรคแล้ววาง URL กด Enter จากนั้นตรวจด้วย `git remote -v`
 
-**ตัวอย่างของผู้สอน** เปลี่ยน URL ทั้งเส้นเป็นของคุณก่อนรัน
+**ตัวอย่าง** `ml-student` เป็นชื่อสมมติ เปลี่ยน URL ทั้งเส้นเป็นของคุณก่อนรัน
 
 ```bash
-git remote add origin https://github.com/Tuchsanai/iris-remote-lab.git
+git remote add origin https://github.com/ml-student/iris-remote-lab.git
 git remote -v
 ```
 
@@ -175,7 +191,7 @@ git push -u origin main
 
 ถ้า Git ถาม **Username** ให้ใส่ชื่อบัญชี GitHub เมื่อถาม **Password** ให้วาง PAT แล้วกด Enter ตัวอักษรจะไม่ปรากฏบนจอ ถ้าระบบจำบัญชีไว้อาจไม่ถามอีก ห้ามใส่ PAT ในคำสั่ง URL หรือภาพส่งงาน
 
-![ส่ง main ขึ้น GitHub โดยข้ามช่วงเข้าสู่ระบบ](images/lab3-09.gif)
+![ส่ง main ขึ้น GitHub และตรวจข้อความ new branch](images/lab3-09.gif)
 
 **ตรวจผล** เห็น `[new branch] main -> main` ตัวเลือก `-u` ทำให้ `main` ในเครื่องติดตาม `origin/main` ซึ่งเป็นข้อมูลสาขาบน GitHub ที่ Git บันทึกไว้ในเครื่อง
 
@@ -201,9 +217,16 @@ git ls-tree -r --name-only origin/main
 
 **ตรวจบน GitHub จริง** รีเฟรชหน้า **Code** เลือกสาขา `main` เทียบรหัสล่าสุดกับบรรทัดแรกของ `git log` แล้วเปิด **3 Commits** เพื่อตรวจประวัติ
 
-![ตรวจไฟล์และประวัติบน GitHub](images/lab3-11.gif)
+**ตรวจรหัสโดยตรงจาก devtools** คำสั่งแรกอ่านรหัส commit ปัจจุบันในเครื่อง คำสั่งที่สองถาม GitHub ว่า `main` ชี้ไปที่ commit ใด ถ้า Git ถามข้อมูลเข้าสู่ระบบ ให้ทำเหมือนข้อ 3.5
 
-ในรอบสาธิต รหัสล่าสุดคือ `8e59510` เมื่อลองโคลนใหม่จาก GitHub แล้วตรวจย้อนหลังทั้ง 3 commit พบเฉพาะไฟล์ 3 ชื่อในตาราง รหัสของคุณให้เทียบกับผลในเครื่องของคุณเอง
+```bash
+git rev-parse HEAD
+git ls-remote origin refs/heads/main
+```
+
+![เปรียบเทียบรหัส HEAD กับ main บน GitHub](images/lab3-11.gif)
+
+รอบสาธิตได้รหัสที่ขึ้นต้นด้วย `e4a647a` ทั้งสองบรรทัด ให้เทียบรหัสเต็มทั้งสองค่าของคุณเอง
 
 **ผ่านเมื่อ** รหัสตรงกัน หน้า Code มี 3 ไฟล์ตามตาราง และไม่มี `.env`, `data/`, `debug.log` หรือ `report.txt` ตัวไฟล์ `.gitignore` ขึ้นไปด้วยเพื่อให้คนที่รับงานต่อใช้กฎเดียวกัน
 
