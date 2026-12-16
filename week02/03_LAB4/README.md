@@ -2,22 +2,17 @@
 
 [Week 02](../README.md) · [สไลด์หน้า 63](../Week02_Git_Slides.html#63)
 
-**โจทย์** Alice กับ Bob มีงานรุ่นเดียวกัน เมื่อ Alice ส่ง commit ใหม่ ดูว่าไฟล์ของ Bob เปลี่ยนตอนไหน ทำขั้น 1–8 ให้จบในเทอร์มินัลเดียว ส่วนขั้น 9–11 เป็นแบบฝึกเสริม
+**โจทย์** สลับบทบาทระหว่าง Alice กับ Bob ในหน้าต่าง SSH เดียวกัน ลองส่งงานสองรอบแล้วสังเกตว่า README ของ Bob เปลี่ยนตอนไหน
 
-ต้องมี `/workspace/iris-remote-lab` จาก [LAB 3](../02_LAB3/README.md) แล็บนี้ใช้ `hub.git` เป็น bare repo ในเครื่อง ทุก push ส่งไปที่โฟลเดอร์นี้ จึงฝึกได้โดยไม่ต้องใช้ PAT
+[4.1 เตรียมทีม](#start) · [4.2 ส่งงานและ fetch](#fetch) · [4.3 รวมด้วย merge](#fast-forward) · [4.4 รับด้วย pull](#pull) · [4.5 แบบฝึกเสริม](#merge)
 
-| ชื่อ | ความหมาย |
-|---|---|
-| `main` | สาขาที่กำลังทำงานในโฟลเดอร์ของเรา |
-| `origin` | ชื่อปลายทางที่แต่ละ clone ตั้งไว้ |
-| `origin/main` | ตำแหน่งสาขา main ของปลายทางที่ clone นี้รับรู้ล่าสุด |
-| `HEAD` | ตำแหน่งที่กำลังใช้งาน ปกติชี้ไปยังสาขาปัจจุบัน |
+ทำ 4.1–4.4 ตามลำดับ เตรียมโฟลเดอร์ `/workspace/iris-remote-lab` จาก [LAB 3](../02_LAB3/README.md) ไว้บนสาขา `main` ทุกครั้งที่ push ในแล็บนี้จะส่งไปที่ `hub.git` ใน devtools จึงไม่ต้องใช้ PAT
 
 <a id="start"></a>
 
-## เริ่มใน Windows PowerShell
+## LAB 4.1 · เข้า devtools แล้วเตรียมโฟลเดอร์ของทีม · [หน้า 65](../Week02_Git_Slides.html#65)
 
-เปิด devtools ตาม Week 01 แล้วพิมพ์คำสั่งนี้
+เปิด devtools ตาม Week 01 แล้วพิมพ์ใน **Windows PowerShell**
 
 ![เข้า devtools ด้วย SSH](images/lab4-00.gif)
 
@@ -25,48 +20,51 @@
 ssh -p 2222 root@localhost
 ```
 
-กรอกรหัส SSH เมื่อระบบถาม แล้วใช้ Bash ในหน้าต่างเดิม หากมีโฟลเดอร์ชื่อเดียวกับแล็บอยู่แล้ว ให้ตรวจงานเดิมก่อนเริ่มรอบใหม่ รหัส commit ของคุณอาจต่างจากตัวอย่าง
+**ตรวจผล** กรอกรหัสผ่านจาก Week 01 เมื่อเห็น `root@devtools:~#` ให้พิมพ์คำสั่งถัดไปในหน้าต่างเดิม คัดลอกเฉพาะคำสั่งในกรอบโค้ด
 
-### 1. สร้างโฟลเดอร์ของ Alice และ Bob
+### 1. สร้าง hub.git แล้วโคลนให้ Alice และ Bob
 
-![สร้างสนามทดลอง](images/lab4-01.gif)
+สร้างโฟลเดอร์ใหม่ใน `/workspace` ถ้ามี `iris-team` อยู่แล้ว ให้ใช้ชื่อใหม่แทน `iris-team` ทุกจุดในแล็บนี้เพื่อเก็บงานเดิมไว้
 
-ใช้ประวัติจาก LAB 3 สร้าง bare repo เป็นศูนย์กลางในเครื่อง แล้วโคลนสองครั้ง ทุก push ในแล็บนี้ส่งไปที่ hub.git
+![สร้าง hub.git แล้วโคลนให้ Alice และ Bob](images/lab4-01.gif)
 
 ```bash
 cd /workspace
-mkdir iris-team && cd iris-team &&
-git clone --bare ../iris-remote-lab hub.git &&
-git clone hub.git alice && git clone hub.git bob
+mkdir iris-team
+cd iris-team
+git clone --bare ../iris-remote-lab hub.git
+git clone hub.git alice
+git clone hub.git bob
 ```
 
-### 2. แยกผู้เขียนสองคน
+**ตรวจผล** เห็น `done.` หลังโคลนแต่ละครั้ง และยังอยู่ใน `/workspace/iris-team`
 
-![แยกผู้เขียนสองคน](images/lab4-02.gif)
+### 2. ตั้งชื่อผู้เขียนและตรวจปลายทางของ Bob
 
-ตรวจว่า origin ของ Bob ชี้ไปที่ hub.git และเห็น origin/main ใช้ชื่อจาก LAB 1 ได้เลย หากยังไม่มีชื่อผู้เขียน ให้ตั้งค่าตามตัวอย่างในคลิปก่อน commit
+ตั้งชื่อแยกกันด้วย `git -C alice` และ `git -C bob` โดยอยู่ในโฟลเดอร์ทีมเหมือนเดิม
 
-```bash
-git -C bob remote -v
-git -C bob branch -r
-```
-
-<details><summary>ตั้งชื่อแยกสองคนตามคลิป (ทำเมื่อยังไม่ได้ตั้งค่าหรือต้องการแยกผู้เขียน)</summary>
+![ตั้งชื่อผู้เขียนและตรวจปลายทางของ Bob](images/lab4-02.gif)
 
 ```bash
 git -C alice config user.name Alice
 git -C alice config user.email alice@example.com
 git -C bob config user.name Bob
 git -C bob config user.email bob@example.com
+git -C bob remote -v
+git -C bob branch -r
 ```
 
-</details>
+**ตรวจผล** ทั้ง `(fetch)` และ `(push)` ชี้ไปที่ `/workspace/iris-team/hub.git` และในรายชื่อสาขามี `origin/main`
 
-### 3. Alice ส่งงานรอบแรก
+<a id="fetch"></a>
 
-![Alice ส่งงานรอบแรก](images/lab4-03.gif)
+## LAB 4.2 · Alice ส่งงาน แล้ว Bob ใช้ fetch ดูสิ่งที่เปลี่ยน · [หน้า 65–67](../Week02_Git_Slides.html#65)
 
-ดูสถานะก่อน push จะเห็นว่า main นำ origin/main หนึ่ง commit หลัง push ปลายทางมีข้อความใหม่แล้ว
+### 3. Alice เพิ่มวิธีรันโปรแกรม
+
+เข้าโฟลเดอร์ของ Alice เพิ่มบรรทัด `Run` แล้วส่ง commit แรกของทีม
+
+![Alice เพิ่มวิธีรันโปรแกรม](images/lab4-03.gif)
 
 ```bash
 cd /workspace/iris-team/alice
@@ -77,15 +75,13 @@ git status -sb
 git push origin main
 ```
 
-<a id="fetch"></a>
+**ตรวจผล** ก่อนส่งจะเห็น `ahead 1` หลังส่งจะเห็น `main -> main` รหัส commit ของคุณอาจต่างจากภาพ
 
-## รอบที่ 1 · ตรวจงานก่อนรวม · [สไลด์หน้า 66](../Week02_Git_Slides.html#66)
+### 4. Bob ตรวจ README ก่อนและหลัง fetch
 
-### 4. Bob · ดึงข้อมูลก่อน
+เข้าโฟลเดอร์ของ Bob แล้วเทียบผล `cat README.md` ทั้งสองครั้ง ถ้า Git แสดงผลเต็มจอ ให้กด `q` เพื่อกลับมาพิมพ์คำสั่ง
 
-![Bob · ดึงข้อมูลก่อน](images/lab4-04.gif)
-
-ก่อน fetch สถานะยังอ้างข้อมูลเดิม หลัง fetch ดูว่า origin/main ขยับ แต่เนื้อหาของ README.md ยังเหมือนเดิม
+![Bob ตรวจ README ก่อนและหลัง fetch](images/lab4-04.gif)
 
 ```bash
 cd /workspace/iris-team/bob
@@ -97,13 +93,13 @@ git log --oneline HEAD..origin/main
 cat README.md
 ```
 
-**จุดตรวจ** หลัง fetch สถานะเป็น behind 1 แต่ README.md ในเครื่องยังไม่มีบรรทัด Run หากอยู่ในหน้าดูผลของ Git กด `q` เพื่อกลับสู่ Bash
+**ตรวจผล** หลัง fetch เห็น `behind 1` และ commit `Document the run command` แต่ไฟล์ของ Bob ยังไม่มีบรรทัด `Run`
 
-### 5. อ่านก่อนรวม
+### 5. เทียบไฟล์ของ Alice กับไฟล์ของ Bob
 
-![อ่านก่อนรวม](images/lab4-05.gif)
+อยู่ในโฟลเดอร์ Bob ต่อ ดูบรรทัดที่เพิ่มด้วย `git diff` แล้วเทียบผล `git show` กับ `cat`
 
-ดูส่วนต่างของไฟล์และเปิด README.md จาก origin/main โดยตรง คำสั่งนี้ยังไม่เปลี่ยนไฟล์ในเครื่อง
+![เทียบไฟล์ของ Alice กับไฟล์ของ Bob](images/lab4-05.gif)
 
 ```bash
 git diff HEAD origin/main -- README.md
@@ -111,11 +107,17 @@ git show origin/main:README.md
 cat README.md
 ```
 
-### 6. รวมแบบ fast-forward
+**ตรวจผล** เห็น `+Run: python3 iris.py` ในส่วนต่าง และเห็นบรรทัดนี้เมื่อดูไฟล์จาก `origin/main` แต่ยังไม่เห็นในไฟล์ของ Bob
 
-![รวมแบบ fast-forward](images/lab4-06.gif)
+<a id="fast-forward"></a>
 
-เลื่อน main ไปยัง commit ที่ดึงมาแล้ว ตรวจว่าบรรทัด Run ปรากฏและสถานะไม่ขึ้น behind แล้ว
+## LAB 4.3 · Bob รวมงานด้วย merge · [หน้า 67](../Week02_Git_Slides.html#67)
+
+### 6. รวมงานที่ fetch มาแล้ว
+
+ใช้ `git merge` ในโฟลเดอร์ Bob จากนั้นเปิด README อีกครั้ง
+
+![รวมงานที่ fetch มาแล้ว](images/lab4-06.gif)
 
 ```bash
 git merge --ff-only origin/main
@@ -124,15 +126,17 @@ git status -sb
 git log --oneline --decorate -2
 ```
 
+**ตรวจผล** เห็น `Fast-forward` และบรรทัด `Run: python3 iris.py` ในไฟล์ของ Bob สถานะไม่มี `behind` แล้ว
+
 <a id="pull"></a>
 
-## รอบที่ 2 · ให้ pull รับและรวมในครั้งเดียว · [สไลด์หน้า 68](../Week02_Git_Slides.html#68)
+## LAB 4.4 · รับงานรอบสองด้วย pull · [หน้า 68–69](../Week02_Git_Slides.html#68)
 
-### 7. Alice ส่งงานรอบสอง
+### 7. Alice เพิ่มหน่วยของข้อมูล
 
-![Alice ส่งงานรอบสอง](images/lab4-07.gif)
+กลับไปที่ Alice เพิ่มบรรทัด `Input` แล้วส่งงาน สองคำสั่งสุดท้ายจะกลับมาเปิด README ฝั่ง Bob
 
-สร้างการเปลี่ยนแปลงใหม่เพื่อให้ Bob ฝึก pull แล้วตรวจว่าไฟล์ฝั่ง Bob ยังไม่มีบรรทัด Input
+![Alice เพิ่มหน่วยของข้อมูล](images/lab4-07.gif)
 
 ```bash
 cd /workspace/iris-team/alice
@@ -144,11 +148,13 @@ cd /workspace/iris-team/bob
 cat README.md
 ```
 
-### 8. Bob ใช้ pull
+**ตรวจผล** ไฟล์ของ Bob มีบรรทัด `Run` แต่ยังไม่มี `Input`
 
-![Bob ใช้ pull](images/lab4-08.gif)
+### 8. Bob รับและรวมงานในครั้งเดียว
 
-เมื่อไม่มีงานค้าง ให้รับและรวมในคำสั่งเดียว ตรวจว่า README.md มีบรรทัด Input และ main ตรงกับ origin/main
+รัน `git status --short` ก่อน ถ้าไม่มีรายชื่อไฟล์แสดงขึ้นมา ให้ทำคำสั่งที่เหลือ
+
+![Bob รับและรวมงานในครั้งเดียว](images/lab4-08.gif)
 
 ```bash
 git status --short
@@ -157,27 +163,24 @@ cat README.md
 git branch -vv
 ```
 
-**จบแล็บหลัก** เมื่อ Bob เห็นทั้งสองบรรทัดนี้ใน README.md และสถานะตรงกับ origin/main
+**ตรวจผล** เห็น `[origin/main]` ข้างสาขา `main` และพบทั้งสองบรรทัดนี้ใน README ของ Bob
 
 ```text
 Run: python3 iris.py
 Input: petal length in cm
 ```
 
-รอบแรกใช้ fetch เพื่อดูก่อน แล้ว merge จึงเปลี่ยนไฟล์ รอบสองใช้ pull รับและรวมครั้งเดียว ตัวเลือก --ff-only ให้หยุดเมื่อประวัติแยกกัน
+**จบแล็บหลัก** ไปที่ [สรุปหน้า 72](../Week02_Git_Slides.html#72) หรือทำแบบฝึกเสริมต่อในหน้าต่างเดิม
 
 <a id="merge"></a>
 
-<details>
-<summary>แบบฝึกเสริม · เมื่อทั้งคู่มี commit ใหม่</summary>
+## LAB 4.5 · แบบฝึกเสริม · รวมงานเมื่อทั้งสองคนมี commit ใหม่ · [หน้า 70–71](../Week02_Git_Slides.html#70)
 
-## รวมประวัติที่แยกกัน · [สไลด์หน้า 70](../Week02_Git_Slides.html#70)
+### 9. Bob และ Alice เพิ่มคนละไฟล์
 
-### 9. งานแยกเป็นสองทาง
+ให้ Bob บันทึก `checks.md` ไว้ในเครื่อง จากนั้นให้ Alice บันทึกและส่ง `setup.md` ไปที่ hub.git
 
-![งานแยกเป็นสองทาง](images/lab4-09.gif)
-
-Bob บันทึกไฟล์ของตน ส่วน Alice ส่งอีกไฟล์ขึ้นศูนย์กลาง ทั้งคู่เริ่มจาก commit เดียวกัน
+![Bob และ Alice เพิ่มคนละไฟล์](images/lab4-09.gif)
 
 ```bash
 cd /workspace/iris-team/bob
@@ -192,11 +195,13 @@ git push origin main
 cd /workspace/iris-team/bob
 ```
 
-### 10. อ่านกราฟก่อนตัดสินใจ
+**ตรวจผล** Alice ส่งงานสำเร็จ และคำสั่งสุดท้ายพากลับมาที่ `/workspace/iris-team/bob`
 
-![อ่านกราฟก่อนตัดสินใจ](images/lab4-10.gif)
+### 10. Bob ดูกราฟก่อนรวมงาน
 
-ครั้งนี้ทั้งสองฝั่งมี commit ของตัวเอง จึงเลื่อน main ไปข้างหน้าอย่างเดียวไม่ได้ ลองชี้ว่าบรรทัดใดเป็นของใคร
+ดึงข้อมูลล่าสุดแล้วหาข้อความ `Add output checks` และ `Add setup notes` ในกราฟ
+
+![Bob ดูกราฟก่อนรวมงาน](images/lab4-10.gif)
 
 ```bash
 git fetch origin
@@ -204,43 +209,20 @@ git status -sb
 git log --graph --oneline --decorate --all -5
 ```
 
-### 11. รวมงานแล้วตรวจผล
+**ตรวจผล** เห็น `ahead 1, behind 1` และ commit ใหม่แยกกันสองทาง
 
-![รวมงานแล้วตรวจผล](images/lab4-11.gif)
+### 11. Bob รวมงานแล้วส่งกลับให้ทีม
 
-สองคนเพิ่มคนละไฟล์ Git รวมได้อัตโนมัติ commit ใหม่มีสอง parent ส่งผลลัพธ์ไปที่ hub.git แล้วตรวจทั้งสองไฟล์
+รวมงานของ Alice เข้ากับงานของ Bob ดูกราฟอีกครั้ง แล้วส่งผลไปที่ hub.git
+
+![Bob รวมงานแล้วส่งกลับให้ทีม](images/lab4-11.gif)
 
 ```bash
 git merge -m "Merge setup and checks" origin/main
 git log --graph --oneline --decorate -5
 git push origin main
 git status -sb
-git ls-files
+cat checks.md setup.md
 ```
 
-### ตรวจผลแบบฝึกเสริม
-
-```bash
-git log -1 --format=%P
-git status -sb
-git -C ../hub.git rev-parse main
-git rev-parse HEAD
-```
-
-บรรทัดแรกต้องแสดง parent สองค่า รหัสจากสองคำสั่งสุดท้ายต้องตรงกัน ตรวจว่าไฟล์ `checks.md` และ `setup.md` อยู่ครบ
-
-หากเกิด conflict ให้เปิด `git status` และตกลงกับทีมว่าจะเก็บเนื้อหาใด แก้ไฟล์และเอาเครื่องหมาย conflict ออก แล้วใช้ `git add <ไฟล์>` และ `git commit` หากต้องการยกเลิกการ merge ที่ยังค้างอยู่ ใช้ `git merge --abort`
-
-</details>
-
-### คำถามท้ายแล็บ · [สรุปหน้า 72](../Week02_Git_Slides.html#72)
-
-1. ทำไมก่อน fetch คำสั่ง git status จึงอาจบอกว่าตรงกันทั้งที่ Alice ส่งงานใหม่แล้ว
-2. หลัง fetch จะดู README.md ของปลายทางโดยไม่เปลี่ยนไฟล์ในเครื่องได้อย่างไร
-3. (เสริม) เหตุใดรอบที่สามจึงใช้ --ff-only ไม่ได้ แต่ merge สำเร็จโดยไม่เกิด conflict
-
-<details><summary>เฉลย</summary>
-
-git status เปรียบเทียบกับข้อมูลที่เครื่องจำไว้ ใช้ `git show origin/main:README.md` อ่านไฟล์หลัง fetch ได้โดยไม่ต้องเปลี่ยนสาขา รอบสุดท้ายทั้งสองคนมี commit ใหม่จึงเลื่อน main ตรง ๆ ไม่ได้ แต่เพิ่มคนละไฟล์ Git จึงรวมได้อัตโนมัติ
-
-</details>
+**ตรวจผล** กราฟมี `Merge setup and checks` สถานะไม่มี `ahead` หรือ `behind` และอ่านได้ทั้ง `Check the output` กับ `Use Python 3`
