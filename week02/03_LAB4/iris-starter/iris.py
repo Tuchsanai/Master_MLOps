@@ -1,9 +1,11 @@
-"""Count short petals in the three-sample Iris exercise."""
-import csv
-from pathlib import Path
+import pandas as pd
+from sklearn.model_selection import train_test_split
+from sklearn.neighbors import KNeighborsClassifier
 
-data = Path(__file__).with_name("petals.csv")
-with data.open(encoding="utf-8", newline="") as source:
-    lengths = [float(row["petal_length_cm"]) for row in csv.DictReader(source)]
-
-print("Short petals:", sum(length < 2 for length in lengths))
+df = pd.read_csv("petals.csv", index_col="sample_id")
+y = df.pop("species")
+X = df[["sepal_length_cm", "sepal_width_cm"]]
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=9, stratify=y, random_state=42)
+model = KNeighborsClassifier(n_neighbors=3).fit(X_train, y_train)
+print(f"Accuracy: {model.score(X_test, y_test):.1%}")

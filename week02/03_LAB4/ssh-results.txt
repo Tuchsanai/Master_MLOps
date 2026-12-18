@@ -1,111 +1,145 @@
-LAB 4 · ผลรันผ่าน SSH เข้า devtools
-ใช้ Git remote แยกในคอนเทนเนอร์จากสำเนา iris-fetch-pull-lab ที่ 188c77e
-มินกับพลอยใช้คนละโฟลเดอร์ ไม่มีการเปลี่ยนแปลงต้นฉบับบน GitHub
-แสดงคำสั่งและผลของมิน โดยตัดขั้นเตรียมระบบและคำสั่งตรวจอัตโนมัติออก
+LAB 4 · SSH สองหน้าต่างใน devtools · Git remote ทดสอบแยกใต้ /workspace/test-iris-7a420584
+ใช้ไฟล์ใน iris-starter ชุดเดียวกับแล็บ ไม่มีการส่งงานไป GitHub
 
-
-$ hostname
-devtools
-
-$ whoami
-root
-
-$ python3 --version
-Python 3.12.3
-
-$ git --version
-git version 2.56.1
-
+หน้า 67 · มิน
+$ mkdir min
+$ cd min
+$ git clone /workspace/test-iris-7a420584/Iris-demo.git
+Cloning into 'Iris-demo'...
+done.
+$ cd Iris-demo
+$ pwd
+/workspace/test-iris-7a420584/min/Iris-demo
 $ cat README.md
-# Iris remote lab
-
+# Iris-demo
 $ python3 iris.py
-Short petals: 2
+Accuracy: 77.8%
 
-$ echo 'python3 iris.py' >> README.md
-
+หน้า 68 · มิน
+$ git config user.name "Min"
+$ git config user.email "min@example.com"
+$ echo 'KNN (n_neighbors=3)' >> README.md
 $ git add README.md
-
-$ git commit -m 'Update README'
-[main 9d17e26] Update README
+$ git commit -m "Record KNN parameters"
+[main c44f0fa] Record KNN parameters
  1 file changed, 1 insertion(+)
-
 $ git push origin main
-To /workspace/iris-git-lesson.Pv8q1O/./remote.git
-   188c77e..9d17e26  main -> main
+To /workspace/test-iris-7a420584/Iris-demo.git
+   034323d..c44f0fa  main -> main
 
-พลอยบันทึกผลบน remote เป็น v3
+หน้า 69 · พลอย
+$ cd /workspace/test-iris-7a420584
+$ mkdir ploy
+$ cd ploy
+$ git clone /workspace/test-iris-7a420584/Iris-demo.git
+Cloning into 'Iris-demo'...
+done.
+$ cd Iris-demo
+$ pwd
+/workspace/test-iris-7a420584/ploy/Iris-demo
+$ cat README.md
+# Iris-demo
+KNN (n_neighbors=3)
+$ python3 iris.py
+Accuracy: 77.8%
+$ git config user.name "Ploy"
+$ git config user.email "ploy@example.com"
+$ sed -i 's/^X = .*/X = df/' iris.py
+$ python3 iris.py
+Accuracy: 100.0%
+$ echo 'Accuracy: 100.0%' >> README.md
+$ git add iris.py README.md
+$ git commit -m "Add petal features"
+[main 059a84a] Add petal features
+ 2 files changed, 2 insertions(+), 1 deletion(-)
+$ git push origin main
+To /workspace/test-iris-7a420584/Iris-demo.git
+   c44f0fa..059a84a  main -> main
 
+หน้า 70 · มิน
+$ pwd
+/workspace/test-iris-7a420584/min/Iris-demo
 $ git fetch origin
-From /workspace/iris-git-lesson.Pv8q1O/./remote
-   9d17e26..30f0bd1  main       -> origin/main
-
+From /workspace/test-iris-7a420584/Iris-demo
+   c44f0fa..059a84a  main       -> origin/main
 $ git status
 On branch main
 Your branch is behind 'origin/main' by 1 commit, and can be fast-forwarded.
   (use "git pull" to update your local branch)
 
 nothing to commit, working tree clean
-
 $ cat README.md
-# Iris remote lab
-python3 iris.py
-
-$ git merge origin/main
-Updating 9d17e26..30f0bd1
-Fast-forward
- README.md | 1 +
- 1 file changed, 1 insertion(+)
-
-$ cat README.md
-# Iris remote lab
-python3 iris.py
-Short petals: 2
-
-$ git status
-On branch main
-Your branch is up to date with 'origin/main'.
-
-nothing to commit, working tree clean
-
-พลอยเพิ่มเกณฑ์บน remote เป็น v4
-
-$ git status
-On branch main
-Your branch is up to date with 'origin/main'.
-
-nothing to commit, working tree clean
-
-$ git pull --no-rebase origin main
-From /workspace/iris-git-lesson.Pv8q1O/./remote
- * branch            main       -> FETCH_HEAD
-   30f0bd1..a2eccdd  main       -> origin/main
-Updating 30f0bd1..a2eccdd
-Fast-forward
- README.md | 1 +
- 1 file changed, 1 insertion(+)
-
-$ cat README.md
-# Iris remote lab
-python3 iris.py
-Short petals: 2
-Short = petal length < 2 cm
-
-$ cat petals.csv
-petal_length_cm
-1.4
-1.6
-4.5
-
+# Iris-demo
+KNN (n_neighbors=3)
 $ python3 iris.py
-Short petals: 2
+Accuracy: 77.8%
 
+หน้า 71 · มิน
+$ git merge origin/main
+Updating c44f0fa..059a84a
+Fast-forward
+ README.md | 1 +
+ iris.py   | 2 +-
+ 2 files changed, 2 insertions(+), 1 deletion(-)
 $ cat README.md
-# Iris remote lab
-python3 iris.py
-Short petals: 2
-Short = petal length < 2 cm
+# Iris-demo
+KNN (n_neighbors=3)
+Accuracy: 100.0%
+$ git status
+On branch main
+Your branch is up to date with 'origin/main'.
 
+nothing to commit, working tree clean
+$ python3 iris.py
+Accuracy: 100.0%
+
+หน้า 72 · พลอย
+$ pwd
+/workspace/test-iris-7a420584/ploy/Iris-demo
+$ echo 'Train: 21, test: 9' >> README.md
+$ git add README.md
+$ git commit -m "Document KNN split"
+[main 40c442d] Document KNN split
+ 1 file changed, 1 insertion(+)
+$ git push origin main
+To /workspace/test-iris-7a420584/Iris-demo.git
+   059a84a..40c442d  main -> main
+
+หน้า 73 · มิน
+$ pwd
+/workspace/test-iris-7a420584/min/Iris-demo
+$ git status
+On branch main
+Your branch is up to date with 'origin/main'.
+
+nothing to commit, working tree clean
+$ git pull --no-rebase origin main
+Updating 059a84a..40c442d
+Fast-forward
+ README.md | 1 +
+ 1 file changed, 1 insertion(+)
+From /workspace/test-iris-7a420584/Iris-demo
+ * branch            main       -> FETCH_HEAD
+   059a84a..40c442d  main       -> origin/main
+$ cat README.md
+# Iris-demo
+KNN (n_neighbors=3)
+Accuracy: 100.0%
+Train: 21, test: 9
+
+หน้า 74 · มิน
+$ head -n 4 petals.csv
+sample_id,species,sepal_length_cm,sepal_width_cm,petal_length_cm,petal_width_cm
+1,setosa,5.1,3.5,1.4,0.2
+51,versicolor,7.0,3.2,4.7,1.4
+101,virginica,6.3,3.3,6.0,2.5
+$ python3 iris.py
+Accuracy: 100.0%
+$ cat README.md
+# Iris-demo
+KNN (n_neighbors=3)
+Accuracy: 100.0%
+Train: 21, test: 9
 $ git status
 On branch main
 Your branch is up to date with 'origin/main'.
