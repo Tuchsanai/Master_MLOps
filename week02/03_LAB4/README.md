@@ -10,7 +10,7 @@
 
 ![มินเปิดโฟลเดอร์ที่มี README.md, iris.py และ petals.csv](images/iris-scene-1.png)
 
-**บน GitHub ดูที่แท็บ Code** ตรวจสาขา `main` แล้วดูรายชื่อในกรอบสีส้ม ภาพสาธิตจากโปรเจกต์เดิมใช้ชื่อ `iris-fetch-pull-demo` ส่วนแล็บนี้ใช้ `Iris-demo`
+**บน GitHub ดูที่แท็บ Code** ตรวจชื่อ `Iris-demo` ป้าย **Private** และสาขา `main` แล้วดูรายชื่อไฟล์ในกรอบสีส้ม
 
 ![หน้าจอจริงของ GitHub แสดง Private, main, 1 Commit และรายชื่อไฟล์ทั้งสาม](images/files.png)
 
@@ -60,11 +60,9 @@
 <a id="new"></a>
 ### สร้าง Private repository
 
-ใช้ชื่อ repo **Iris-demo** แล้วคัดลอก URL ของคุณเองให้ครบทั้งสองหน้าต่าง
+GIF นี้มี 9 ขั้น เริ่มจากสร้าง **Iris-demo** แบบ **Private** และจบเมื่ออัปโหลดครบ 3 ไฟล์บน `main` แล้วเห็น **1 Commit** ลูกศรสีส้มชี้จุดที่ต้องคลิก หลังจากนั้นให้ทำตามขั้นตอน[คัดลอก HTTPS URL](#copy-https)
 
-ดูภาพรวมตั้งแต่สร้างโปรเจกต์จนถึงคัดลอกลิงก์ HTTPS กรอบสีส้มชี้ตำแหน่งที่ต้องใช้ คลิกภาพแต่ละขั้นด้านล่างเพื่อดูขนาดจริง
-
-![สร้าง Private repository อัปโหลดสามไฟล์ ตรวจ commit แรก และคัดลอก HTTPS](images/upload-v1.gif)
+![สร้าง Iris-demo แบบ Private อัปโหลด README.md, iris.py และ petals.csv แล้วตรวจ commit แรกบน main](images/iris-demo-upload-d66e08bb.gif)
 
 1. เปิด [New repository](https://github.com/new) ใช้บัญชีของคุณเป็น Owner ตั้งชื่อ `Iris-demo` ถ้าชื่อซ้ำ ให้เลือกชื่อใหม่แล้วเปลี่ยนชื่อใน URL และคำสั่ง cd ให้ตรงกัน
 
@@ -79,7 +77,7 @@
 ![ตรวจตัวเลือกก่อนสร้าง](images/create.png)
 
 <a id="upload"></a>
-### อัปโหลดสามไฟล์แล้วคัดลอก URL
+### อัปโหลดสามไฟล์ไปยัง Iris-demo
 
 เริ่มจาก **Iris-demo** ที่เพิ่งสร้างในบัญชีของคุณ ภาพด้านล่างมาจากการอัปโหลดจริงบน Windows และ GitHub
 
@@ -107,7 +105,7 @@
 
 ![รายชื่อที่ GitHub รับแล้ว](images/review.png)
 
-พิมพ์ `Start Iris lab` ในช่องแรก แล้วกด **Commit changes** ครั้งเดียว
+ใช้ข้อความ `Add files via upload` ในช่องแรก แล้วกด **Commit changes** ครั้งเดียว
 
 ![ข้อความและปุ่มบันทึกจริง](images/commit.png)
 
@@ -115,9 +113,14 @@
 
 [เทียบกับภาพรายชื่อสามไฟล์บน GitHub](images/files.png)
 
-กด **Code → HTTPS** แล้วคัดลอก URL ของบัญชีคุณเอง เพื่อนำไปใช้ในหน้าต่าง SSH
+<a id="copy-https"></a>
+### คัดลอก HTTPS URL สำหรับมินและพลอย
 
-![ปุ่มคัดลอกลิงก์](images/https.png)
+บนหน้า **Iris-demo** กด **Code → HTTPS** แล้วกดปุ่มคัดลอกข้าง URL ใช้ลิงก์เดียวกันกับคำสั่ง `git clone` ในหน้าต่าง SSH ทั้งสองหน้าต่าง
+
+ตัวอย่าง `https://github.com/OWNER/Iris-demo.git` ในภาพใช้ `OWNER` แทนชื่อบัญชี ให้ใช้ URL ที่คัดลอกจากโปรเจกต์ของคุณ
+
+![ตัวอย่างปุ่มคัดลอก HTTPS URL ของ Iris-demo ในเมนู Code](images/https.png)
 
 <a id="part1"></a>
 ## 2 · มินเข้า devtools โคลน v1 แล้วลองรัน
