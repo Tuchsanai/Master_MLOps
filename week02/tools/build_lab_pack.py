@@ -7,7 +7,7 @@ from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 from check_lab3_gifs import check_lab3
 
 ROOT = Path(__file__).resolve().parents[1]
-LABS = ("00_LAB1", "01_LAB2", "02_LAB3", "03_LAB4")
+LABS = ("00_LAB1", "01_LAB2", "02_LAB3")
 WEB = "https://github.com/Tuchsanai/Master_MLOps/blob/main/"
 START = """# Week 02 · คู่มือแล็บ Git สำหรับงาน MLOps
 
@@ -21,7 +21,6 @@ START = """# Week 02 · คู่มือแล็บ Git สำหรับง
 | [LAB 1 · Git ในเครื่อง](00_LAB1/README.md) | ใช้ Terminal ใน devtools | สร้าง git-local และตรวจประวัติ 5 commit บน main |
 | [LAB 2 · โคลน Private repository ลงใน devtools](01_LAB2/README.md) | เตรียมบัญชีฝึกและ devtools | โคลนสองวิธี ตรวจ git status และเทียบ git log กับ GitHub |
 | [LAB 3 · .gitignore และ push](02_LAB3/README.md) | สร้าง Private repo ว่างและเก็บ HTTPS URL | ส่ง 3 commit แล้วตรวจว่าไฟล์ที่ Git ข้ามไม่ขึ้น GitHub |
-| [LAB 4 · fetch, merge และ pull](03_LAB4/README.md) | ใช้โปรเจกต์จาก LAB 3 | รวมงาน Alice กับ Bob ในเครื่อง |
 
 อ่านคู่มือและดู GIF ได้โดยไม่ต้องต่ออินเทอร์เน็ต ส่วนการใช้ GitHub และเปิดลิงก์ภายนอกต้องออนไลน์
 ทำ LAB 1 ใน /workspace/git-local แล้วทำ LAB 2 ใน /workspace/complaint-urgency และ /workspace/pat-lab/complaint-urgency แยกจากชุดคู่มือนี้
