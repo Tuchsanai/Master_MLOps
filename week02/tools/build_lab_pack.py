@@ -7,7 +7,7 @@ from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 from check_lab3_gifs import check_lab3
 
 ROOT = Path(__file__).resolve().parents[1]
-LABS = ("00_LAB1", "01_LAB2", "02_LAB3")
+LABS = ("00_LAB1", "01_LAB2", "02_LAB3", "03_LAB4")
 WEB = "https://github.com/Tuchsanai/Master_MLOps/blob/main/"
 START = """# Week 02 · คู่มือแล็บ Git สำหรับงาน MLOps
 
@@ -21,6 +21,7 @@ START = """# Week 02 · คู่มือแล็บ Git สำหรับง
 | [LAB 1 · Git ในเครื่อง](00_LAB1/README.md) | ใช้ Terminal ใน devtools | สร้าง git-local และตรวจประวัติ 5 commit บน main |
 | [LAB 2 · โคลน Private repository ลงใน devtools](01_LAB2/README.md) | เตรียมบัญชีฝึกและ devtools | โคลนสองวิธี ตรวจ git status และเทียบ git log กับ GitHub |
 | [LAB 3 · .gitignore และ push](02_LAB3/README.md) | สร้าง Private repo ว่างและเก็บ HTTPS URL | ส่ง 3 commit แล้วตรวจว่าไฟล์ที่ Git ข้ามไม่ขึ้น GitHub |
+| [LAB 4 · รับงานจากเพื่อน](03_LAB4/README.md) | เปิด [เรื่องของมินกับพลอย](Week02_Git_Slides.html#62) เข้า [SSH หน้า 63](Week02_Git_Slides.html#63) แล้วใช้ 3 ไฟล์ใน 03_LAB4/iris-starter | สร้าง Private repo ของตัวเอง รับ README.md สองรอบแล้วรัน Iris ซ้ำ |
 
 อ่านคู่มือและดู GIF ได้โดยไม่ต้องต่ออินเทอร์เน็ต ส่วนการใช้ GitHub และเปิดลิงก์ภายนอกต้องออนไลน์
 ทำ LAB 1 ใน /workspace/git-local แล้วทำ LAB 2 ใน /workspace/complaint-urgency และ /workspace/pat-lab/complaint-urgency แยกจากชุดคู่มือนี้
@@ -42,6 +43,10 @@ def build():
             if image.parent not in (ROOT / lab / "images", ROOT / "assets") or image.suffix not in (".png", ".gif"):
                 raise ValueError(f"Unexpected image in {lab}: {link}")
             files[image.relative_to(ROOT).as_posix()] = image.read_bytes()
+
+    for name in ("ssh-results.txt", "iris-starter.zip", "iris-starter/README.md", "iris-starter/iris.py", "iris-starter/petals.csv"):
+        rel = f"03_LAB4/{name}"
+        files[rel] = (ROOT / rel).read_bytes()
 
     # Fixed timestamps keep unchanged guides byte-identical across rebuilds.
     with ZipFile(ROOT / "assets/week02-labs.zip", "w") as archive:

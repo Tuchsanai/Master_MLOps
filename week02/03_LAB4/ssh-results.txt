@@ -1,0 +1,113 @@
+LAB 4 · ผลรันผ่าน SSH เข้า devtools พอร์ต 12222
+ใช้ Git remote แยกในคอนเทนเนอร์จากสำเนา iris-fetch-pull-lab ที่ 188c77e
+มินกับพลอยใช้คนละโฟลเดอร์ ไม่มีการเปลี่ยนแปลงต้นฉบับบน GitHub
+แสดงคำสั่งและผลของมิน โดยตัดขั้นเตรียมระบบและคำสั่งตรวจอัตโนมัติออก
+
+
+$ hostname
+devtools
+
+$ whoami
+root
+
+$ python3 --version
+Python 3.12.3
+
+$ git --version
+git version 2.56.1
+
+$ cat README.md
+# Iris remote lab
+
+$ python3 iris.py
+Short petals: 2
+
+$ echo 'python3 iris.py' >> README.md
+
+$ git add README.md
+
+$ git commit -m 'Update README'
+[main 9d17e26] Update README
+ 1 file changed, 1 insertion(+)
+
+$ git push origin main
+To /workspace/iris-git-lesson.Pv8q1O/./remote.git
+   188c77e..9d17e26  main -> main
+
+พลอยบันทึกผลบน remote เป็น v3
+
+$ git fetch origin
+From /workspace/iris-git-lesson.Pv8q1O/./remote
+   9d17e26..30f0bd1  main       -> origin/main
+
+$ git status
+On branch main
+Your branch is behind 'origin/main' by 1 commit, and can be fast-forwarded.
+  (use "git pull" to update your local branch)
+
+nothing to commit, working tree clean
+
+$ cat README.md
+# Iris remote lab
+python3 iris.py
+
+$ git merge origin/main
+Updating 9d17e26..30f0bd1
+Fast-forward
+ README.md | 1 +
+ 1 file changed, 1 insertion(+)
+
+$ cat README.md
+# Iris remote lab
+python3 iris.py
+Short petals: 2
+
+$ git status
+On branch main
+Your branch is up to date with 'origin/main'.
+
+nothing to commit, working tree clean
+
+พลอยเพิ่มเกณฑ์บน remote เป็น v4
+
+$ git status
+On branch main
+Your branch is up to date with 'origin/main'.
+
+nothing to commit, working tree clean
+
+$ git pull --no-rebase origin main
+From /workspace/iris-git-lesson.Pv8q1O/./remote
+ * branch            main       -> FETCH_HEAD
+   30f0bd1..a2eccdd  main       -> origin/main
+Updating 30f0bd1..a2eccdd
+Fast-forward
+ README.md | 1 +
+ 1 file changed, 1 insertion(+)
+
+$ cat README.md
+# Iris remote lab
+python3 iris.py
+Short petals: 2
+Short = petal length < 2 cm
+
+$ cat petals.csv
+petal_length_cm
+1.4
+1.6
+4.5
+
+$ python3 iris.py
+Short petals: 2
+
+$ cat README.md
+# Iris remote lab
+python3 iris.py
+Short petals: 2
+Short = petal length < 2 cm
+
+$ git status
+On branch main
+Your branch is up to date with 'origin/main'.
+
+nothing to commit, working tree clean
