@@ -1,69 +1,66 @@
-# LAB 4 · รับงานจาก GitHub แล้วตรวจผล Iris
+# LAB 4 · Iris Demo
 
-[ดูแผนภาพหน้า 61](../Week02_Git_Slides.html#61) · [ดูเรื่องของมินกับพลอยหน้า 62](../Week02_Git_Slides.html#62) · [เปิดแล็บหน้า 63](../Week02_Git_Slides.html#63) · [กลับหน้ารวมแล็บ](../README.md)
+**พลอยส่งโค้ดที่ทายถูก 9 จาก 9 ตัวอย่างขึ้น GitHub แล้ว ทำไมมินรันได้แค่ 7 จาก 9 เหมือนเดิม?** ลองเปิดสองหน้าต่างเพื่อดูว่า `git fetch`, `git merge` และ `git pull` เปลี่ยนไฟล์ตอนไหน
 
-มินกับพลอยใช้ **Iris-demo** ร่วมกันบน GitHub มีสาขาเดียวคือ `main` มินลอง KNN ด้วยกลีบเลี้ยง 2 ค่า ทายถูก 7 จาก 9 ตัวอย่าง พลอยจึงแก้ iris.py ให้ใช้กลีบดอกเพิ่มอีก 2 ค่า แล้วส่งโค้ดกับผลให้มินลองซ้ำ
+[ดาวน์โหลดชุดเริ่มต้นจาก GitHub](https://github.com/Tuchsanai/Master_MLOps/raw/refs/heads/main/week02/03_LAB4/iris-starter.zip) · [เริ่มลงมือ](#setup) · [เทียบผล](#results)
+
+## 1 · เปิดโปรเจกต์ของมินบน GitHub
+
+มินมีโปรเจกต์ **Iris Demo** อยู่ใน Private repository ชื่อ `Iris-demo` มีสาขาเดียวคือ `main` เมื่อบันทึกครั้งแรกจะเห็น **1 Commit** และไฟล์ 3 ไฟล์ที่ระดับบนสุด เราเรียกจุดนี้ว่า **v1**
+
+![มินเปิดโฟลเดอร์ที่มี README.md, iris.py และ petals.csv](images/iris-scene-1.png)
+
+**บน GitHub ดูที่แท็บ Code** ตรวจสาขา `main` แล้วดูรายชื่อในกรอบสีส้ม ภาพสาธิตจากโปรเจกต์เดิมใช้ชื่อ `iris-fetch-pull-demo` ส่วนแล็บนี้ใช้ `Iris-demo`
+
+![หน้าจอจริงของ GitHub แสดง Private, main, 1 Commit และรายชื่อไฟล์ทั้งสาม](images/files.png)
+
+### เปิดดูข้างในทั้งสามไฟล์
+
+**[README.md](iris-starter/README.md) · สมุดบันทึกการทดลอง** ตอนนี้มีเพียงชื่อโครงการ ต่อไปมินจะจดชื่อโมเดล พารามิเตอร์ และผลครั้งแรก ส่วนพลอยจะเติมผลรอบใหม่และวิธีแบ่งข้อมูล
+
+![เนื้อหา README.md รุ่นแรก มีบรรทัดเดียวคือ # Iris Demo](images/v1-readme.png)
+
+**[iris.py](iris-starter/iris.py) · โปรแกรมทำนายสายพันธุ์** มองหาบรรทัด `X =` มินเลือกเฉพาะความยาวและความกว้างของกลีบเลี้ยง บรรทัดนี้คือจุดที่พลอยจะเปลี่ยนในการทดลองรอบถัดไป
+
+![โค้ด iris.py ครบทุกบรรทัด เน้นบรรทัดที่เลือกตัวแปรสองตัวและ KNN ที่ k เท่ากับ 3](images/v1-iris.png)
+
+**[petals.csv](iris-starter/petals.csv) · ข้อมูล Iris 30 แถว 6 คอลัมน์** แต่ละแถวแทนดอกไม้หนึ่งตัวอย่าง `species` คือคำตอบ มีค่าที่วัดได้สี่ค่า แต่โค้ดรุ่นแรกใช้แค่สองคอลัมน์สีเขียว ส่วนอีกสองคอลัมน์สีม่วงเป็นข้อมูลที่พลอยจะลองเพิ่ม
+
+![ตัวอย่าง 6 แถวแรกจากไฟล์จริง มีรหัส สายพันธุ์ และค่าที่วัดได้สี่ค่าในหน่วยเซนติเมตร](images/v1-petals.png)
+
+[เปิดดูครบ 30 แถว](iris-starter/petals.csv) · ข้อมูลจาก `sklearn.datasets.load_iris()` เลือกทุก 5 แถว เริ่มที่แถวแรกของแต่ละสายพันธุ์ ได้ setosa, versicolor และ virginica อย่างละ 10 ตัวอย่าง
+
+## แผนการทดลอง
+
+[มินโคลน](#part1) · [มิน push](#part2) · [พลอยโคลน](#part3) · [พลอยเพิ่ม features](#features) · [มิน fetch](#part4) · [ทดสอบ v3](#preview) · [merge](#part5) · [บันทึกขนาดชุดข้อมูล](#part6) · [pull](#pull)
+
+| รุ่นบน GitHub | ใครทำอะไร | สิ่งที่มินจะตรวจ |
+| --- | --- | --- |
+| v1 | มินตั้งต้นด้วยสามไฟล์ | ใช้กลีบเลี้ยง 2 ค่า ได้ 77.8% |
+| v2 | มินส่งชื่อโมเดล ค่า k และผล 77.8% | พลอยโคลนแล้วได้คะแนนเท่ามิน |
+| v3 | พลอยส่งโค้ดใหม่และผลการทดลอง | มิน fetch แล้วทดสอบ v3 ชั่วคราวก่อน merge |
+| v4 | พลอยเพิ่มขนาดชุดฝึกและชุดทดสอบ | มินลอง pull แล้วตรวจว่าคะแนนเปลี่ยนไหม |
+
+<a id="setup"></a>
+## คนเดียว สองบท สองหน้าต่าง SSH
 
 | หน้าต่าง | โฟลเดอร์หลัง clone | งาน |
 | --- | --- | --- |
-| SSH 1 · มิน | `/workspace/min/Iris-demo` | ฝึกโมเดล จดชื่อโมเดลและพารามิเตอร์ แล้วรับงานของพลอย |
+| SSH 1 · มิน | `/workspace/min/Iris-demo` | ฝึกโมเดล จดพารามิเตอร์และผลครั้งแรก แล้วรับงานของพลอย |
 | SSH 2 · พลอย | `/workspace/ploy/Iris-demo` | ลองเพิ่มตัวแปร ส่งโค้ดและผล แล้วจดวิธีแบ่งข้อมูล |
 
-**ทำคนเดียว** ใช้ GitHub บัญชีเดียว เปิด PowerShell สองหน้าต่างเพื่อจำลองสองเครื่อง ทำทีละบทตามลำดับ ทั้งสองหน้าต่างใช้ devtools เดียวกัน จึงต้องแยกโฟลเดอร์
+**ใช้บัญชี GitHub ของคุณเพียงบัญชีเดียว** มินกับพลอยเป็นบทที่คุณสลับเล่นเอง เริ่มที่หน้าต่างมิน แล้วเปิด PowerShell อีกหน้าต่างเมื่อถึงขั้น 4 ทั้งสองหน้าต่างเข้า devtools เดียวกัน แต่โคลนแยกกันคนละโฟลเดอร์
 
-**ทำเป็นคู่** มินสร้าง Private repo แล้วเชิญพลอยเป็น collaborator ที่ Settings → Collaborators → Add people พลอยรับคำเชิญก่อน clone ใช้บัญชีของตัวเองและ URL ของมิน ห้ามส่งรหัสผ่านหรือ token ให้กัน
+ทั้งสองโฟลเดอร์ใช้ URL ของ Private repo เดียวกัน ถ้า GitHub ขอให้ยืนยันตัวตนอีกครั้ง ให้ใช้บัญชีเดิม เก็บรหัสผ่านและ token ไว้กับตัว
 
-v1–v4 คือรุ่นของโปรเจกต์ ในเรื่อง ทั้งคู่ทำงานบน main ผลัดกัน push เพื่อให้ประวัติต่อกัน
-
-## เรื่องของมินกับพลอยใน 9 ฉาก
-
-หน้า 62 กด **ดูแผนภาพ** แล้วเลือกแถวเพื่อเปิดฉากนั้น เปรียบเทียบผลรันของมินในฉาก 6 กับฉาก 7
-
-| ภาพ | ใครทำอะไร |
-| --- | --- |
-| ![มิน สามไฟล์](images/iris-scene-1.png) | **[1 · มิน · สามไฟล์](../Week02_Git_Slides.html#63)**　GitHub · Private<br>“มินมี Iris-demo อยู่บน GitHub แล้ว”<br>มีสาขาเดียวคือ main ที่ v1 เลือกดูเนื้อหาแต่ละไฟล์<br> |
-| ![มิน มิน clone](images/min-dir.png) | **[2 · มิน · มิน clone](../Week02_Git_Slides.html#67)**　PowerShell → SSH · devtools<br>“เริ่มจากกลีบเลี้ยงสองค่าก่อน”<br>แทน OWNER ด้วยชื่อบัญชีของมิน แล้วลองรัน KNN<br>Accuracy: 77.8%　·　ทายถูก 7 จาก 9 ตัวอย่าง |
-| ![มิน push](images/iris-scene-3.png) | **[3 · มิน · push](../Week02_Git_Slides.html#68)**　devtools · /workspace/min/Iris-demo<br>“รอบนี้ใช้ KNN กับเพื่อนบ้าน 3 ตัว”<br>มินจดชื่อโมเดลกับค่า n_neighbors ที่ใช้จริง แล้วส่ง README.md ให้พลอย<br>มินให้พลอยเข้าถึง repo นี้ได้ พลอยจึงโคลน v2 ไปลองรันได้ |
-| ![พลอย พลอย clone](images/ploy-dir.png) | **[4 · พลอย · พลอย clone](../Week02_Git_Slides.html#69)**　PowerShell → SSH · devtools<br>“ขอลองรันโค้ดของมินก่อน”<br>พลอยเปิด SSH หน้าต่างที่สอง ใช้ URL เดียวกับมิน<br>ได้ 77.8% เท่ามิน ลองเพิ่มความยาวและความกว้างกลีบดอกดีไหม? |
-| ![พลอย แก้โค้ด](images/ploy-result.png) | **[5 · พลอย · แก้โค้ด](../Week02_Git_Slides.html#69)**　devtools · /workspace/ploy/Iris-demo<br>“เพิ่มกลีบดอกแล้ว ทายถูกอีกสองตัว!”<br>พลอยแก้ iris.py จากที่เลือกสองคอลัมน์เป็น X = df ใช้ทั้ง 4 ค่า คง k = 3 และชุดทดสอบเดิม<br>พลอยได้ 9/9 แล้วส่งทั้งโค้ดและผลเป็น v3 |
-| ![มิน fetch](images/iris-scene-5.png) | **[6 · มิน · fetch](../Week02_Git_Slides.html#70)**　devtools · /workspace/min/Iris-demo<br>“พลอยได้ 100% ทำไมฉันยังได้ 77.8%?”<br>มินรับประวัติแล้วลองรันในโฟลเดอร์ของตัวเอง<br>origin/main เป็น v3 แต่ main กับ iris.py ยังอยู่ v2 จึงใช้เพียง 2 ค่า |
-| ![มิน merge](images/iris-scene-6.png) | **[7 · มิน · merge](../Week02_Git_Slides.html#71)**　devtools · /workspace/min/Iris-demo<br>“ตอนนี้ฉันได้ผลเท่าพลอยแล้ว!”<br>มินรวม origin/main เข้า main แบบ Fast-forward แล้วรันโค้ดใหม่<br>iris.py ใช้ 4 ค่าแล้ว ทายถูก 9/9 ในชุดทดสอบเดิม |
-| ![พลอย ชุดทดสอบ](images/ploy-rule.png) | **[8 · พลอย · ชุดทดสอบ](../Week02_Git_Slides.html#72)**　devtools · /workspace/ploy/Iris-demo<br>“เราทดสอบกับข้อมูลกี่แถวนะ?”<br>พลอยกลับหน้าต่างเดิม จดชื่อโมเดลและขนาดชุดฝึกกับชุดทดสอบ<br>พลอยส่ง v4 ขึ้น GitHub ส่วนไฟล์ของมินยังเป็น v3 |
-| ![มิน pull](images/iris-scene-8.png) | **[9 · มิน · pull](../Week02_Git_Slides.html#73)**　devtools · /workspace/min/Iris-demo<br>“รอบนี้ pull แล้วคะแนนจะเปลี่ยนไหม?”<br>มินใช้ pull แบบ --no-rebase เพื่อ fetch แล้ว merge ก่อนทดสอบซ้ำ<br>ยังได้ 100.0% เพราะ v4 แก้แค่ README.md ลองดูว่าบรรทัดไหนเพิ่มมา |
-
-<a id="ssh"></a>
-## เข้า devtools ผ่าน SSH [หน้า 63](../Week02_Git_Slides.html#63)
-
-มินเปิด PowerShell หน้าต่างที่ 1 บน Windows แล้วเข้าสู่ devtools
-
-```powershell
-ssh -p 2222 root@localhost
-```
-
-ใช้รหัสผ่านจาก Week 01 ขณะพิมพ์รหัสผ่านจะไม่มีตัวอักษรขึ้นบนจอ เมื่อเข้าได้แล้วรันในหน้าต่างเดิม
-
-```bash
-hostname
-cd /workspace
-pwd
-```
-
-ตรวจว่าได้ `devtools` และ `/workspace` เปิด SSH ค้างไว้ แล้วไปเตรียมไฟล์บน Windows
-
-## เตรียมชุดเริ่มต้น [หน้า 64](../Week02_Git_Slides.html#64)
+### เตรียมชุดเริ่มต้นบน Windows
 
 [ดาวน์โหลด iris-starter.zip จาก GitHub](https://github.com/Tuchsanai/Master_MLOps/raw/refs/heads/main/week02/03_LAB4/iris-starter.zip) แล้วแตกไฟล์บน Windows เปิดโฟลเดอร์ `iris-starter` และตรวจว่ามีครบทั้ง 3 ไฟล์
 
-| ไฟล์ | หน้าที่ |
-|---|---|
-| `README.md` | มีชื่อโครงการอยู่แล้ว เราจะจดค่าโมเดล ผล และขนาดชุดทดสอบ |
-| `iris.py` | ฝึก KNN ด้วย pandas และ scikit-learn ใน devtools เพื่อทำนายสายพันธุ์ |
-| `petals.csv` | ข้อมูล Iris 30 แถว 6 คอลัมน์ อ่านจากโฟลเดอร์ที่รันโปรแกรม |
-
 <a id="new"></a>
-## สร้าง Private repository [หน้า 65](../Week02_Git_Slides.html#65)
+### สร้าง Private repository
 
-ภาพหน้าจอจริงใช้ชื่อเดิม `iris-fetch-pull-demo` ให้ตั้งชื่อ **Iris-demo** และใช้ URL ของคุณทั้งสองหน้าต่าง
+ใช้ชื่อ repo **Iris-demo** แล้วคัดลอก URL ของคุณเองให้ครบทั้งสองหน้าต่าง
 
 ดูภาพรวมตั้งแต่สร้างโปรเจกต์จนถึงคัดลอกลิงก์ HTTPS กรอบสีส้มชี้ตำแหน่งที่ต้องใช้ คลิกภาพแต่ละขั้นด้านล่างเพื่อดูขนาดจริง
 
@@ -82,7 +79,7 @@ pwd
 ![ตรวจตัวเลือกก่อนสร้าง](images/create.png)
 
 <a id="upload"></a>
-## อัปโหลดสามไฟล์แล้วคัดลอก URL [หน้า 66](../Week02_Git_Slides.html#66)
+### อัปโหลดสามไฟล์แล้วคัดลอก URL
 
 เริ่มจาก **Iris-demo** ที่เพิ่งสร้างในบัญชีของคุณ ภาพด้านล่างมาจากการอัปโหลดจริงบน Windows และ GitHub
 
@@ -116,18 +113,37 @@ pwd
 
 ตรวจป้าย **Private** สาขา **main** และ **1 Commit** ทั้งสามไฟล์ต้องอยู่หน้าแรกของโปรเจกต์ นี่คือ **v1** ของมิน
 
-![ผลจริงบน GitHub หลังบันทึกรุ่นแรก](images/files.png)
+[เทียบกับภาพรายชื่อสามไฟล์บน GitHub](images/files.png)
 
 กด **Code → HTTPS** แล้วคัดลอก URL ของบัญชีคุณเอง เพื่อนำไปใช้ในหน้าต่าง SSH
 
 ![ปุ่มคัดลอกลิงก์](images/https.png)
 
-
 <a id="part1"></a>
-## 4.1 · มินสร้างโฟลเดอร์และโคลน v1 [หน้า 67](../Week02_Git_Slides.html#67)
+## 2 · มินเข้า devtools โคลน v1 แล้วลองรัน
 
-เริ่มในหน้าต่างที่ 1 ที่ `/workspace` ทั้งคู่แทน `OWNER` ด้วยชื่อบัญชี GitHub ของมิน หรือใช้ URL จากหน้า 66 ยืนยันตัวตนตาม LAB 2 ถ้าโฟลเดอร์มีอยู่แล้วให้ตรวจงานเดิมก่อน อย่าโคลนทับ
+![มินสร้างโฟลเดอร์ min เพื่อแยกสำเนาของตัวเอง](images/min-dir.png)
 
+<a id="ssh"></a>
+### เข้า devtools ผ่าน SSH
+
+มินเปิด PowerShell หน้าต่างที่ 1 บน Windows แล้วเข้าสู่ devtools
+
+```powershell
+ssh -p 2222 root@localhost
+```
+
+ใช้รหัสผ่านจาก Week 01 ขณะพิมพ์รหัสผ่านจะไม่มีตัวอักษรขึ้นบนจอ เมื่อเข้าได้แล้วรันในหน้าต่างเดิม
+
+```bash
+hostname
+cd /workspace
+pwd
+```
+
+ตรวจว่าได้ `devtools` และ `/workspace` จากนั้นสร้างโฟลเดอร์ของมินในหน้าต่างนี้
+
+เริ่มในหน้าต่างที่ 1 ที่ `/workspace` แทน `OWNER` ด้วยชื่อบัญชี GitHub ของคุณ หรือใช้ URL ที่คัดลอกจาก Code → HTTPS เมื่อ Git ขอเข้าสู่ระบบ ให้ใช้บัญชี GitHub ของตัวเองและใช้ Personal Access Token ในช่องรหัสผ่าน ถ้าโฟลเดอร์มีอยู่แล้วให้ตรวจงานเดิมก่อน อย่าโคลนทับ
 
 ```bash
 mkdir min
@@ -139,43 +155,37 @@ cat README.md
 python3 iris.py
 ```
 
-ตรวจว่า `pwd` ได้ `/workspace/min/Iris-demo` และ README.md มีเพียง `# Iris-demo` ผลที่คาดคือ `Accuracy: 77.8%`
+ตรวจว่า `pwd` ได้ `/workspace/min/Iris-demo` และ README.md มีเพียง `# Iris Demo` ผลที่คาดคือ `Accuracy: 77.8%`
 
-### โมเดลทายอะไร
-
-เราเลือกข้อมูลจาก `sklearn.datasets.load_iris()` ทุก 5 แถว เริ่มที่แถวแรกของแต่ละสายพันธุ์ ได้ setosa, versicolor และ virginica อย่างละ 10 ตัวอย่าง
-
-| คอลัมน์ | ใช้ทำอะไร |
-| --- | --- |
-| `sample_id` | ลำดับแถวในชุดเดิม เริ่มที่ 1 ใช้ระบุตัวอย่าง |
-| `species` | สายพันธุ์ที่ต้องทำนาย |
-| `sepal_length_cm`, `sepal_width_cm` | ความยาวและความกว้างของกลีบเลี้ยง |
-| `petal_length_cm`, `petal_width_cm` | ความยาวและความกว้างของกลีบดอก |
-
-[เปิด iris.py](iris-starter/iris.py) · [ดูข้อมูล 30 แถว](iris-starter/petals.csv)
-
-มินใช้เพียงสองค่าของกลีบเลี้ยง แบ่งข้อมูลเป็นชุดฝึก 21 แถวกับชุดทดสอบ 9 แถวด้วย `random_state=42` ทั้งสองคนจึงได้ชุดเดียวกัน KNN ดูตัวอย่างฝึกที่ใกล้ที่สุด 3 ตัวเพื่อทายสายพันธุ์ มินทายถูก 7 จาก 9 ตัวอย่าง
+มินใช้เพียงสองค่าของกลีบเลี้ยง แบ่งข้อมูลเป็นชุดฝึก 21 แถวกับชุดทดสอบ 9 แถวด้วย `random_state=42` ทั้งสองรอบจึงใช้ชุดเดียวกัน KNN ดูตัวอย่างฝึกที่ใกล้ที่สุด 3 ตัวเพื่อทายสายพันธุ์ มินทายถูก 7 จาก 9 ตัวอย่าง
 
 <a id="part2"></a>
-## 4.2 · มินบันทึกชื่อโมเดลและพารามิเตอร์เป็น v2 [หน้า 68](../Week02_Git_Slides.html#68)
+## 3 · มินบันทึกพารามิเตอร์ KNN และผลครั้งแรก แล้ว push เป็น v2
+
+> **Min** — “My KNN model reached 77.8% accuracy with n_neighbors=3.”
+
+![มินจด KNN, n_neighbors=3 และ Baseline Accuracy 77.8% ลงใน README.md](images/iris-scene-3.png)
 
 มินใช้ `KNeighborsClassifier(n_neighbors=3)` ใน iris.py จึงจด `KNN (n_neighbors=3)` ให้พลอยตรวจซ้ำ ค่า 3 กำหนดก่อนฝึกและยังไม่ได้เปรียบเทียบกับค่าอื่น
 
-ใช้หน้าต่างมิน ตั้งชื่อและอีเมลสำหรับสำเนานี้ แล้วบันทึกค่าที่ใช้จริงครั้งเดียว
+ใช้หน้าต่างมิน บันทึกค่าที่ใช้จริง รันแต่ละคำสั่งที่มี `>>` เพียงครั้งเดียว เพราะการรันซ้ำจะเพิ่มบรรทัดเดิมอีกครั้ง
 
 ```bash
-git config user.name "Min"
-git config user.email "min@example.com"
 echo 'KNN (n_neighbors=3)' >> README.md
+echo 'Baseline Accuracy: 77.8%' >> README.md
 git add README.md
-git commit -m "Record KNN parameters"
+git commit -m "Record KNN parameters and baseline accuracy"
 git push origin main
 ```
 
-ตรวจใน GitHub ว่า README.md มีบรรทัดที่สอง `KNN (n_neighbors=3)` แล้วเปิดหน้าต่างมินค้างไว้
+> **เฉพาะเมื่อ Git แจ้ง `Author identity unknown`** ให้ตั้งชื่อและอีเมลของคุณในโฟลเดอร์ที่แจ้งเตือนด้วย `git config user.name "YOUR_NAME"` และ `git config user.email "YOUR_EMAIL"` แล้วรันซ้ำตั้งแต่ `git commit` ใช้ข้อมูลเดียวกันทั้งสองบท การตั้งค่าแบบนี้มีผลเฉพาะโฟลเดอร์ที่กำลังใช้อยู่
+
+ตรวจใน GitHub ว่า README.md มีทั้ง `KNN (n_neighbors=3)` และ `Baseline Accuracy: 77.8%` แล้วเปิดหน้าต่างมินค้างไว้
 
 <a id="part3"></a>
-## 4.3 · พลอยโคลน v2 แก้โค้ดแล้วส่ง v3 [หน้า 69](../Week02_Git_Slides.html#69)
+## 4 · พลอยโคลน v2 แล้วตรวจผลเดิม
+
+![พลอยใช้ SSH หน้าต่างที่สองและสร้างโฟลเดอร์ ploy](images/ploy-dir.png)
 
 เปิด PowerShell **หน้าต่างที่ 2** แล้วเข้า devtools
 ```powershell
@@ -195,14 +205,14 @@ cat README.md
 python3 iris.py
 ```
 
-ตรวจว่าอยู่ที่ `/workspace/ploy/Iris-demo` เห็น `KNN (n_neighbors=3)` ตรงกับ iris.py และได้ผลตรงกันก่อนบันทึก ถ้าได้ค่าต่างกันให้ตรวจไฟล์และเวอร์ชันที่โคลนมา
+ตรวจว่าอยู่ที่ `/workspace/ploy/Iris-demo` เห็น `KNN (n_neighbors=3)` ตรงกับ iris.py และรันได้ 77.8% เท่ากับมินก่อนบันทึก ถ้าได้ค่าต่างกันให้ตรวจไฟล์และเวอร์ชันที่โคลนมา
 
-```bash
-git config user.name "Ploy"
-git config user.email "ploy@example.com"
-```
+<a id="features"></a>
+## 5 · พลอยเพิ่ม 2 features ใน iris.py แล้ว push เป็น v3
 
-### พลอยลองเพิ่มตัวแปรใน iris.py
+> **Ploy** — “I added petal length and width. Accuracy went from 77.8% to 100% on the same nine samples.”
+
+![พลอยส่งทั้งโค้ดและผลที่วัดได้ขึ้น GitHub](images/ploy-result.png)
 
 เริ่มจากผล 77.8% เหมือนมิน พลอยเปลี่ยนแค่บรรทัดที่เลือกตัวแปรใน `iris.py` จาก `X = df[["sepal_length_cm", "sepal_width_cm"]]` เป็น `X = df` ตอนนี้โปรแกรมแยก ID กับคำตอบ species ออกแล้ว จึงเหลือเฉพาะค่าที่วัดได้สี่ช่อง
 
@@ -215,17 +225,31 @@ python3 iris.py
 
 ผลที่ได้คือ `Accuracy: 100.0%` หรือถูก 9 จาก 9 บนชุดเดิม โดยยังใช้ k = 3 และ random_state = 42 ผลจากตัวอย่างเพียง 9 แถวนี้ยังสรุปไม่ได้ว่าโมเดลจะทายถูกทุกครั้งกับข้อมูลใหม่
 
-บันทึกผลจริงแล้วส่ง **ทั้งสองไฟล์** ใน commit เดียว
+พลอยจดสิ่งที่เปลี่ยนและผลครั้งใหม่ต่อจากผลของมินใน README.md แล้วส่ง **iris.py และ README.md** ใน commit เดียว
 
 ```bash
-echo 'Accuracy: 100.0%' >> README.md
+echo 'Added petal length and width' >> README.md
+echo 'New Accuracy: 100.0%' >> README.md
 git add iris.py README.md
-git commit -m "Add petal features"
+git commit -m "Add petal features and record accuracy"
 git push origin main
 ```
 
 <a id="part4"></a>
-## 4.4 · มิน fetch [หน้า 70](../Week02_Git_Slides.html#70)
+หลัง push สำเร็จ เปิด GitHub ที่สาขา `main` จะเห็น commit ใหม่ **Add petal features and record accuracy** ต่อจาก commit ของมิน
+
+| v2 · มิน | → | v3 · พลอย |
+| --- | :---: | --- |
+| กลีบเลี้ยง 2 ค่า | เพิ่มความยาวและความกว้างกลีบดอก | รวม 4 ค่า |
+| 7/9 ถูก · 77.8% | ใช้ชุดทดสอบเดิม | 9/9 ถูก · 100.0% |
+
+## 6 · มินเห็น commit ใหม่ อยากทดสอบก่อนรวม
+
+> **Min** — “Can I try your commit before merging it?”
+
+### 6.1 รับประวัติด้วย fetch
+
+![มินรับประวัติใหม่แล้ว แต่ยังรันไฟล์เดิม](images/iris-scene-5.png)
 
 กลับหน้าต่างที่ 1 ตรวจว่ามี `min` ใน path
 
@@ -237,22 +261,59 @@ cat README.md
 python3 iris.py
 ```
 
-`origin/main` เป็น v3 แต่ `main` และไฟล์ยังอยู่ v2 สังเกตคำว่า `behind` และ README ที่มีเพียงสองบรรทัด ลองดูผลที่มินรัน ยังได้ 77.8% เพราะ iris.py ในโฟลเดอร์ยังเป็นโค้ดเดิม เก็บภาพก่อนทำขั้นถัดไป
+`origin/main` เป็น v3 แต่ `main` และไฟล์ยังอยู่ v2 สังเกตคำว่า `behind` และ README ที่มีเพียงสามบรรทัด ลองดูผลที่มินรัน ยังได้ 77.8% เพราะ iris.py ในโฟลเดอร์ยังเป็นโค้ดเดิม เก็บภาพผลนี้ไว้เทียบกับตอนทดสอบ v3
 
-<a id="part5"></a>
-## 4.5 · มิน merge [หน้า 71](../Week02_Git_Slides.html#71)
+<a id="preview"></a>
+### 6.2 เปิด v3 ชั่วคราว อ่าน README แล้วรันจริง
+
+![มินอ่านบันทึกการทดลองและทดสอบโค้ด v3 ของพลอย](images/min-test-v3.png)
+
+ตรวจผล `git status` จากข้อ 6.1 ว่ามี `working tree clean` ถ้ามีงานที่ยังไม่ได้บันทึก ให้หยุดตรวจสอบก่อน ในแล็บนี้ให้ทดสอบเฉพาะโค้ดของคู่ที่ตรวจสอบแล้ว
 
 ```bash
+git switch --detach origin/main
+cat README.md
+```
+
+คำว่า **detached HEAD** หมายถึงเราเปิดดู commit โดยตรง ตอนนี้ไฟล์ในโฟลเดอร์มินเปลี่ยนเป็น v3 ชั่วคราว ส่วนสาขา `main` ยังชี้ที่ v2 ในขั้นนี้ให้อ่านและทดสอบเท่านั้น
+
+```text
+# Iris Demo
+KNN (n_neighbors=3)
+Baseline Accuracy: 77.8%
+Added petal length and width
+New Accuracy: 100.0%
+```
+
+ลองรันโค้ดเพื่อตรวจว่าคะแนนตรงกับบันทึกของพลอย
+
+```bash
+python3 iris.py
+```
+
+**ผลที่คาด** `Accuracy: 100.0%` ถ้าตรงกันจึงไปต่อ ถ้าไม่ตรง ให้กลับด้วย `git switch main` แล้วตรวจสอบกับพลอยก่อนรวมงาน
+
+<a id="part5"></a>
+## 7 · มินกลับ main แล้ว merge หลังทดสอบผ่าน
+
+![มินรวมงานจาก origin/main เข้าสาขา main](images/iris-scene-6.png)
+
+กลับไปที่ `main` ก่อน ตอนนี้ไฟล์จะกลับเป็น v2 แล้วจึงรวม v3 จาก `origin/main` ด้วยคำสั่งถัดไป
+
+```bash
+git switch main
 git merge origin/main
 cat README.md
 git status
 python3 iris.py
 ```
 
-เมื่อเห็น `Fast-forward` และผล Accuracy ในบรรทัดที่สาม แสดงว่า main มาถึง v3 แล้ว มินรันโค้ดที่ใช้ 4 ค่าได้ 100.0% เท่ากับพลอย
+เมื่อเห็น `Fast-forward` และ `New Accuracy: 100.0%` ในบรรทัดที่ห้า แสดงว่า main มาถึง v3 แล้ว มินรันโค้ดที่ใช้ 4 ค่าได้ 100.0% เท่ากับพลอย
 
 <a id="part6"></a>
-## 4.6 · พลอยบันทึกวิธีแบ่งข้อมูล [หน้า 72](../Week02_Git_Slides.html#72)
+## 8 · พลอยบันทึกวิธีแบ่งข้อมูลเป็น v4
+
+![พลอยเพิ่มขนาดชุดฝึกและชุดทดสอบใน README.md](images/ploy-rule.png)
 
 กลับหน้าต่างที่ 2 ตรวจว่ามี `ploy` ใน path ใช้สำเนาเดิม
 
@@ -265,21 +326,27 @@ git push origin main
 ```
 
 <a id="pull"></a>
-### มินใช้ pull เพื่อรับ v4 [หน้า 73](../Week02_Git_Slides.html#73)
+## 9 · มินใช้ pull เพื่อรับ v4
+
+![มินรับเอกสารใหม่แล้วตรวจคะแนนอีกครั้ง](images/iris-scene-8.png)
 
 กลับหน้าต่างที่ 1 ตรวจว่าไม่มีงานค้างก่อน pull หากพบงานค้างให้หยุดตรวจสอบกับผู้สอน
 
 ```bash
 pwd
 git status
-git pull --no-rebase origin main
+git pull
 cat README.md
 ```
 
-`git pull --no-rebase` ทำ fetch แล้ว merge ในคำสั่งเดียว เห็นบรรทัดที่สี่ `Train: 21, test: 9`
+**ตรวจผล** มองหาคำว่า `Fast-forward` แล้วอ่านบรรทัดที่หก `Train: 21, test: 9`
+
+ในแล็บนี้ `main` ติดตาม `origin/main` ตั้งแต่ clone และมินไม่มี commit แยกออกไป จึงพิมพ์ `git pull` ได้เลย Git รับประวัติใหม่แล้วเลื่อน `main` จาก v3 ไป v4 รอบนี้มีเพียง `README.md` ที่เปลี่ยน ส่วน `iris.py` และ `petals.csv` ยังเหมือนเดิม
+
+ถ้า Git แจ้งว่าจะเขียนทับงานที่ยังไม่ได้บันทึกหรือประวัติแยกกัน ให้หยุดตรวจสอบก่อน
 
 <a id="part7"></a>
-## 4.7 · ตรวจผลและส่งงาน [หน้า 74](../Week02_Git_Slides.html#74)
+## ตรวจผลและส่งงาน
 
 ```bash
 head -n 4 petals.csv
@@ -288,18 +355,32 @@ cat README.md
 git status
 ```
 
-ส่งภาพจากหน้าต่างมินหลัง fetch หลัง merge และหลัง pull พร้อมผลรัน README.md ครบสี่บรรทัดและ `working tree clean` ปิดข้อมูลส่วนตัวก่อนส่ง อธิบายว่าทำไมไฟล์ยังอยู่ v2 หลัง fetch ทำไมคะแนนจึงเปลี่ยนหลัง merge และทำไม pull รอบสุดท้ายคะแนนคงเดิม
+เมื่อจบแล็บ `cat README.md` ควรได้หกบรรทัดนี้
 
+```text
+# Iris Demo
+KNN (n_neighbors=3)
+Baseline Accuracy: 77.8%
+Added petal length and width
+New Accuracy: 100.0%
+Train: 21, test: 9
+```
+
+ส่งภาพจากหน้าต่างมินหลัง fetch ระหว่างทดสอบ v3 หลัง merge และหลัง pull พร้อมผลรัน README.md ครบหกบรรทัดและ `working tree clean` ปิดข้อมูลส่วนตัวก่อนส่ง อธิบายว่าทำไมไฟล์ยังอยู่ v2 หลัง fetch ทำไมคะแนนจึงเปลี่ยนหลัง merge และทำไม pull รอบสุดท้ายคะแนนคงเดิม
+
+<a id="results"></a>
 ## เทียบกับผลรันจริง
 
 [ดาวน์โหลดบันทึก SSH](ssh-results.txt) ตัวอย่างนี้ใช้ไฟล์ iris-starter ในโฟลเดอร์ทดสอบใต้ /workspace ใน devtools โดยมี Git remote แยกและโฟลเดอร์ของมินกับพลอยคนละชุด รหัส commit และที่อยู่ remote ของคุณจึงต่างจากตัวอย่างได้
 
 | หลังคำสั่งของมิน | main | origin/main | สิ่งที่เห็นใน README.md |
 |---|---|---|---|
-| `git fetch origin` | v2 | v3 | 2 บรรทัด · รันได้ 77.8% |
-| `git merge origin/main` | v3 | v3 | 3 บรรทัด · รันได้ 100.0% |
-| `git pull --no-rebase origin main` | v4 | v4 | 4 บรรทัด · ยังได้ 100.0% |
+| `git fetch origin` | v2 | v3 | 3 บรรทัด · รันได้ 77.8% |
+| `git switch --detach origin/main` | v2 | v3 | 5 บรรทัด · ทดสอบ v3 ได้ 100.0% |
+| `git switch main` | v2 | v3 | 3 บรรทัด · กลับมาใช้ไฟล์ v2 |
+| `git merge origin/main` | v3 | v3 | 5 บรรทัด · รันได้ 100.0% |
+| `git pull` | v4 | v4 | 6 บรรทัด · ยังได้ 100.0% |
 
-หลัง fetch มินยังได้ 77.8% เมื่อ merge จึงได้ 100.0% เพราะรับโค้ดใหม่ด้วย ส่วน pull รอบสุดท้ายได้ 100.0% เท่าเดิม เพราะ v4 แก้เพียง README.md
+หลัง fetch มินยังได้ 77.8% เมื่อเปิด v3 ชั่วคราวจึงได้ 100.0% พอ merge แล้ว main ก็ใช้โค้ดใหม่ด้วย ส่วน pull รอบสุดท้ายได้ 100.0% เท่าเดิม เพราะ v4 แก้เพียง README.md
 
 แนวทางฝึกสองบทดัดแปลงจาก [DevTools · Two Machines, One Project](https://github.com/Tuchsanai/DevTools/tree/main/01_Version_Control_Git/02_Git_Workflow_and_Remote_Sync/02_LAB_fetch_pull)
