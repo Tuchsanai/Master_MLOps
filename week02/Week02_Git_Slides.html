@@ -2436,7 +2436,7 @@ body.notes-on #notesToggle{display:none}
 .trackgit .commit-path{position:relative}
 .trackgit .commit-path .tg-action{display:block}
 .trackgit .commit-path .tg-arrow{top:calc(76px + var(--file-row) * 41px);left:-6px}
-.trackgit .readme-flow .stage-clear{position:absolute;inset:90px 0 auto;text-align:center;color:#536b80;font-size:21px}
+.trackgit :is(.readme-flow,.tg-add) .stage-clear{position:absolute;inset:90px 0 auto;text-align:center;color:#536b80;font-size:21px}
 .trackgit .readme-flow .tg-row small{font-size:18px}
 .labPlayer .source47{font-size:21px;line-height:1.45}
 .labPlayer .guide strong{font-size:36px}
@@ -6041,7 +6041,7 @@ const IMG_ASSETS = {
   }
   // LAB 1. Each stop corresponds to a shell command or a point on the commit graph.
   const lessonSteps={
-    TrackThree:['เขียน train.py','สร้าง config.py','สร้าง README.md'],
+    TrackThree:['เขียนทับ train.py','สร้าง config.py','สร้าง README.md'],
     TrackSelect:['ก่อนเลือกไฟล์','เลือกเฉพาะ train.py'],
     TrackFirst:['ก่อนบันทึกครั้งแรก','บันทึกเฉพาะ train.py'],
     TrackAll:['ก่อนเลือกไฟล์','เลือก config.py และ README.md'],
@@ -6121,13 +6121,39 @@ const IMG_ASSETS = {
         parts[1].append(before);
       });
     }
+    const fileLesson=parts.length>0;
+    const multiFile=fileLesson && !single;
+    const caption=slide.querySelector('.caption');
+    const originalCaption=caption?.textContent;
+    const beforeCaption={
+      TrackThree:['train.py จากหน้าก่อนมี 4 บรรทัด • > จะเขียนทับเนื้อหาเดิม',
+        'เขียนทับ train.py ด้วยโค้ด 2 บรรทัดแล้ว • ยังไม่ได้สร้าง config.py และ README.md',
+        'สร้าง config.py แล้ว • ตอนนี้มี train.py และ config.py ในโฟลเดอร์งาน'],
+      TrackFirst:['เลือก train.py ไว้แล้ว • ยังไม่มี commit บน main'],
+      TrackSecond:['เลือก config.py และ README.md ไว้แล้ว • รุ่นแรกยังมีเพียง train.py'],
+      TrackNodes:['รุ่นที่ 2 มีครบ 3 ไฟล์ • README.md ยังตรงกับรุ่นที่บันทึกไว้',
+        'เพิ่มวิธีรันใน README.md แล้ว • ยังไม่ได้เลือกการแก้ไขนี้ด้วย git add',
+        'เลือก README.md ที่แก้ไขแล้ว • main ยังชี้ที่โหนดที่ 2']
+    }[id];
+    if(add)parts[1].insertAdjacentHTML('beforeend','<span class="stage-clear">ไม่มีการเปลี่ยนแปลงรอบันทึก</span>');
+    if(readme){
+      // The other two files still match the second snapshot.
+      parts[0].querySelectorAll('.tg-row:not(:has(small))').forEach(row=>{
+        row.insertAdjacentHTML('afterbegin','<small>บันทึกแล้ว</small>');
+      });
+    }
     const flags=all('.tg-part:first-of-type .tg-row small');
     const flagText=flags.map(el=>el.textContent);
     function drawFiles(done){
+      if(beforeCaption)caption.textContent=beforeCaption[done] ?? originalCaption;
       if(id==='TrackThree'){
-        all('.tg-new').forEach((row,i)=>reveal(row,i<done));
+        // The first echo replaces the existing file from the preceding tutorial.
+        flags[0].textContent=['จากหน้าก่อน','เขียนทับแล้ว','เขียนทับแล้ว',flagText[0]][done];
+        all('.tg-new').forEach((row,i)=>reveal(row,i===0 || i<done));
       }else if(add || commit){
         const saved=done>0;
+        all('.tg-action,.tg-arrow').forEach(el=>show(el,saved));
+        if(add)show(one('.stage-clear'),!saved);
         all('.tg-new:not(.before-commit)').forEach(el=>reveal(el,saved));
         flags.forEach((el,i)=>{
           const changed=id==='TrackFirst'||id==='TrackSelect'?i===0:i>0;
@@ -6138,10 +6164,13 @@ const IMG_ASSETS = {
           one('.tg-empty').hidden=!saved;
         }
       }else if(readme){
-        flags[0].textContent=['','แก้ไข','เลือกแล้ว','บันทึกแล้ว'][done];
+        const [select,save]=all('.flow-step');
+        show(select,done===2);
+        show(save,done===3);
+        flags[2].textContent=['บันทึกแล้ว','แก้ไข','เลือกแล้ว','บันทึกแล้ว'][done];
         reveal(one('.staged'),done===2);
         show(one('.saved-version'),done===3);
-        show(one('.stage-clear'),done===3);
+        show(one('.stage-clear'),done!==2);
       }
     }
     const commitAt=commands.findIndex(c=>c.text.startsWith('$ git commit'));
@@ -6185,7 +6214,7 @@ const IMG_ASSETS = {
       one('.lesson-step').textContent='ขั้นที่ '+(index+1)+' / '+steps.length;
       const staged=box.classList.contains('tg-ml') && index===commitAt-1 && elapsed>=typing;
       one('.lesson-tip').textContent=overview?'ทบทวนทั้งหน้า':staged?'เลือก train.py แล้ว รอ commit':steps[index];
-      back.disabled=index===0;
+      back.disabled=index===0 && !(multiFile && elapsed>=typing);
       next.disabled=finished();
       full.setAttribute('aria-pressed',String(overview));
       full.textContent=overview?'กลับทีละขั้น':'แสดงทั้งหมด';
@@ -6230,7 +6259,7 @@ const IMG_ASSETS = {
       controls();
       if(on){previousTime=performance.now();frame=requestAnimationFrame(tick)}
     }
-    function seek(step,auto,whole=false){
+    function seek(step,auto,whole=false,position){
       effects.forEach(motion=>motion.cancel());
       effects.clear();
       index=step;
@@ -6239,19 +6268,27 @@ const IMG_ASSETS = {
       commandIndex=Math.min(index,commands.length-1);
       const command=commands[index];
       typing=!command || reduced.matches?0:Math.min(4300,Math.max(1350,command.text.length*(single?65:47)));
+      // Preserve a distinct pre-command stop even when typing animation is disabled.
+      if(fileLesson && command && reduced.matches)typing=1;
       hold=3300;
-      elapsed=auto?0:typing;
+      elapsed=position ?? (auto?0:typing);
+      if(elapsed<typing)stepped=false;
       updateStep();
       if(elapsed<typing)type();
       play(auto && !finished());
     }
-    let returnStep=0;
+    let returnStep=0,returnPosition;
     reset.onclick=()=>seek(0,true);
-    back.onclick=()=>seek(Math.max(0,index-1),false);
-    next.onclick=()=>seek(Math.min(end,index+1),false);
+    // A manual step finishes the command being typed before advancing to the next.
+    back.onclick=()=>{
+      const rewind=fileLesson && (single || index===0);
+      seek(Math.max(0,index-1),false,false,rewind?0:undefined);
+    };
+    next.onclick=()=>seek(multiFile && elapsed<typing?index:Math.min(end,index+1),false);
     full.onclick=()=>{
-      if(overview){seek(returnStep,false);return}
+      if(overview){seek(returnStep,false,false,returnPosition);return}
       returnStep=index;
+      returnPosition=fileLesson?elapsed:undefined;
       seek(end,false,true);
     };
     toggle.onclick=()=>{
@@ -6262,7 +6299,7 @@ const IMG_ASSETS = {
     };
     top.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' ')e.stopPropagation()});
     function activate(){
-      if(slide.classList.contains('active'))seek(0,!reduced.matches);
+      if(slide.classList.contains('active'))seek(0,!reduced.matches,false,fileLesson?0:undefined);
       else seek(end,false,true);
     }
     new MutationObserver(activate).observe(slide,{attributes:true,attributeFilter:['class']});
