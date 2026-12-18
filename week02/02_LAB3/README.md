@@ -2,7 +2,7 @@
 
 <a id="github"></a>
 
-## Pre-setup · สร้าง Private Repository บน GitHub และบันทึก HTTPS URL · [หน้า 60](../Week02_Git_Slides.html#60)
+## Pre-setup · สร้าง Private Repository บน GitHub และบันทึก HTTPS URL · [หน้า 57](../Week02_Git_Slides.html#57)
 
 สร้าง repository ว่างบน GitHub เพื่อรับประวัติทั้ง 3 commit จาก devtools ภาพตัวอย่างใช้ชื่อสมมติ `ml-student` ให้ใช้บัญชีและ URL ของคุณเองตลอดแล็บ
 
@@ -22,7 +22,7 @@
 
 <a id="start"></a>
 
-## 3.1 · เตรียมโฟลเดอร์งานและเริ่มใช้ Git ใน devtools · [หน้า 58](../Week02_Git_Slides.html#58)
+## 3.1 · เตรียมโฟลเดอร์งานและเริ่มใช้ Git ใน devtools · [หน้า 55](../Week02_Git_Slides.html#55)
 
 ![จาก PowerShell ผ่าน SSH ไปยังโฟลเดอร์งานใน devtools แล้วเริ่ม Git](images/overview1.png)
 
@@ -63,7 +63,7 @@ git branch --show-current
 
 <a id="commits"></a>
 
-## 3.2 · บันทึก `README.md` และ `iris.py` แยกเป็น 2 commit · [หน้า 58](../Week02_Git_Slides.html#58)
+## 3.2 · บันทึก `README.md` และ `iris.py` แยกเป็น 2 commit · [หน้า 55](../Week02_Git_Slides.html#55)
 
 ![กำหนดผู้เขียน แล้วบันทึก README.md และ iris.py แยกกันบน branch main](images/overview2.png)
 
@@ -121,7 +121,7 @@ git log --oneline
 
 <a id="ignore-practice"></a>
 
-## 3.3 · ตรวจผลของกฎใน `.gitignore` · [หน้า 59](../Week02_Git_Slides.html#59)
+## 3.3 · ตรวจผลของกฎใน `.gitignore` · [หน้า 56](../Week02_Git_Slides.html#56)
 
 ![C3 เก็บกฎใน .gitignore ส่วนข้อมูลและรายงานทั้งสี่รายการยังอยู่ในเครื่อง](images/overview3.png)
 
@@ -187,7 +187,7 @@ cat report.txt
 
 <a id="remote"></a>
 
-## 3.4 · กำหนด `origin` ให้ชี้ไปยัง repository บน GitHub · [หน้า 61](../Week02_Git_Slides.html#61)
+## 3.4 · กำหนด `origin` ให้ชี้ไปยัง repository บน GitHub · [หน้า 58](../Week02_Git_Slides.html#58)
 
 `git clone` ใน LAB 2 กำหนด `origin` ให้อัตโนมัติ ส่วน `git init` ในแล็บนี้สร้าง repository ในเครื่อง จึงต้องกำหนดปลายทางเอง
 
@@ -204,7 +204,7 @@ git remote -v
 
 <a id="push"></a>
 
-## 3.5 · Push branch `main` ขึ้น GitHub ครั้งแรก · [หน้า 61](../Week02_Git_Slides.html#61)
+## 3.5 · Push branch `main` ขึ้น GitHub ครั้งแรก · [หน้า 58](../Week02_Git_Slides.html#58)
 
 ส่งทั้ง 3 commit ไปยัง `origin` ตัวเลือก `-u` ตั้งให้ branch `main` ในเครื่องติดตาม `origin/main` เพื่อเปรียบเทียบสถานะด้วย `git status`
 
@@ -234,7 +234,7 @@ git push -u origin main
 
 <a id="verify"></a>
 
-## ตรวจผลหลัง push · เปรียบเทียบ devtools กับ GitHub · [หน้า 62](../Week02_Git_Slides.html#62)
+## ตรวจผลหลัง push · เปรียบเทียบ devtools กับ GitHub · [หน้า 59](../Week02_Git_Slides.html#59)
 
 กลับไปที่เทอร์มินัลใน devtools แล้วตรวจสถานะของ branch ประวัติ commit และรายการที่ Git ข้ามตามลำดับ
 

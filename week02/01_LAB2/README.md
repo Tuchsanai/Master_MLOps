@@ -1,14 +1,14 @@
 # LAB 2 · โคลน Private repository ลงใน devtools
 
-[← LAB 1](../00_LAB1/README.md) · [Week 02](../README.md) · [สไลด์หน้า 39–48](../Week02_Git_Slides.html#39)
+[← LAB 1](../00_LAB1/README.md) · [Week 02](../README.md) · [สไลด์หน้า 36–45](../Week02_Git_Slides.html#36)
 
 **โจทย์** ใช้ `git clone` ผ่าน HTTPS โคลน Private repository ชื่อ `complaint-urgency` ของคุณจาก GitHub ลงใน `/workspace` ของคอนเทนเนอร์ `devtools` ด้วยสองวิธี แล้วตรวจว่า commit ล่าสุดของทั้งสองโฟลเดอร์ตรงกับ GitHub
 
-ถ้ามี repo และ PAT พร้อมแล้ว [เริ่มที่ Windows PowerShell](#clone) ได้เลย ถ้าเปิดสไลด์ในเบราว์เซอร์ [หน้า 47](../Week02_Git_Slides.html#47) มี 5 คลิปสำหรับวิธีที่ 1 และ [หน้า 48](../Week02_Git_Slides.html#48) มี 5 คลิปสำหรับวิธีที่ 2 กด **ถัดไป** เพื่อเล่นตอนต่อไป
+ถ้ามี repo และ PAT พร้อมแล้ว [เริ่มที่ Windows PowerShell](#clone) ได้เลย ถ้าเปิดสไลด์ในเบราว์เซอร์ [หน้า 44](../Week02_Git_Slides.html#44) มี 5 คลิปสำหรับวิธีที่ 1 และ [หน้า 45](../Week02_Git_Slides.html#45) มี 5 คลิปสำหรับวิธีที่ 2 กด **ถัดไป** เพื่อเล่นตอนต่อไป
 
 <a id="repo"></a>
 
-## LAB 2 ก · สร้าง Private repository บน GitHub · [หน้า 39–41](../Week02_Git_Slides.html#41)
+## LAB 2 ก · สร้าง Private repository บน GitHub · [หน้า 36–38](../Week02_Git_Slides.html#38)
 
 ### 1. สร้าง complaint-urgency
 
@@ -46,7 +46,7 @@ https://github.com/OWNER/complaint-urgency.git
 <a id="pat"></a>
 <a id="classic-menu"></a>
 
-## LAB 2 ข · สร้าง Personal Access Token · [สาธิตหน้า 46](../Week02_Git_Slides.html#46)
+## LAB 2 ข · สร้าง Personal Access Token · [สาธิตหน้า 43](../Week02_Git_Slides.html#43)
 
 ### 3. เลือกประเภท PAT และกำหนดสิทธิ์
 
@@ -75,7 +75,7 @@ devtools-mlops
 
 <a id="clone"></a>
 
-## LAB 2 ค.1 · กรอก Username และ PAT เมื่อ Git ถาม · [หน้า 47](../Week02_Git_Slides.html#47)
+## LAB 2 ค.1 · กรอก Username และ PAT เมื่อ Git ถาม · [หน้า 44](../Week02_Git_Slides.html#44)
 
 ### 4. เข้า devtools ผ่าน SSH
 
@@ -141,9 +141,9 @@ git log --oneline
 
 <a id="clone-pat"></a>
 
-## LAB 2 ค.2 · ส่ง PAT ใน URL ของ git clone · [หน้า 48](../Week02_Git_Slides.html#48)
+## LAB 2 ค.2 · ส่ง PAT ใน URL ของ git clone · [หน้า 45](../Week02_Git_Slides.html#45)
 
-### เริ่มจาก Windows PowerShell เหมือนหน้า 47
+### เริ่มจาก Windows PowerShell เหมือนหน้า 44
 
 ถ้าอยู่ใน devtools แล้ว ให้ข้ามไปที่ `cd /workspace` ได้เลย
 

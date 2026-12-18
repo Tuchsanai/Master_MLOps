@@ -4,7 +4,7 @@
 
 สัปดาห์นี้เราจะใช้ **Git** บันทึกประวัติโปรเจกต์ในเครื่อง ฝึกโคลนโปรเจกต์จาก **GitHub** และเลือกไฟล์ที่จะส่งกลับขึ้นไป
 
-[เปิดสไลด์ 62 หน้า](Week02_Git_Slides.html) · [ดาวน์โหลดสไลด์และคู่มือ LAB 1–3 พร้อมภาพสาธิต](assets/week02-labs.zip)
+[เปิดสไลด์ 59 หน้า](Week02_Git_Slides.html) · [ดาวน์โหลดสไลด์และคู่มือ LAB 1–3 พร้อมภาพสาธิต](assets/week02-labs.zip)
 
 เปิดไฟล์ HTML ในเบราว์เซอร์ ใช้ลูกศรซ้ายขวาเปลี่ยนหน้า กด `O` ดูสารบัญ `N` ดูคำอธิบาย หรือคลิกเลขหน้ามุมขวาล่างเพื่อไปยังหน้าที่ต้องการ
 
@@ -15,9 +15,9 @@
 | สไลด์ | คู่มือ | โฟลเดอร์ | เริ่มจากอะไร |
 |---|---|---|---|
 | [1–14](Week02_Git_Slides.html#1) | [เตรียม devtools](00_LAB1/README.md#setup) | `/workspace` | เข้าเครื่องฝึกจาก PowerShell |
-| [15–38](Week02_Git_Slides.html#15) | [LAB 1 · บันทึกงานในเครื่อง](00_LAB1/README.md) | `git-local` | สร้างโปรเจกต์ Iris และบันทึก 5 commit |
-| [39–48](Week02_Git_Slides.html#39) | [LAB 2 · รับงานจาก GitHub](01_LAB2/README.md) | `complaint-urgency` | สร้าง Private repository **พร้อม README** แล้วโคลนลงเครื่อง |
-| [49–62](Week02_Git_Slides.html#49) | [LAB 3 · ส่งงานขึ้น GitHub](02_LAB3/README.md) | `iris-remote-lab` | สร้างโปรเจกต์ Iris ใหม่ในเครื่อง แล้วส่ง 3 commit ไปยัง Private repository **ว่าง** |
+| [15–35](Week02_Git_Slides.html#15) | [LAB 1 · บันทึกงานในเครื่อง](00_LAB1/README.md) | `git-local` | สร้างโปรเจกต์ Iris และบันทึก 5 commit |
+| [36–45](Week02_Git_Slides.html#36) | [LAB 2 · รับงานจาก GitHub](01_LAB2/README.md) | `complaint-urgency` | สร้าง Private repository **พร้อม README** แล้วโคลนลงเครื่อง |
+| [46–59](Week02_Git_Slides.html#46) | [LAB 3 · ส่งงานขึ้น GitHub](02_LAB3/README.md) | `iris-remote-lab` | สร้างโปรเจกต์ Iris ใหม่ในเครื่อง แล้วส่ง 3 commit ไปยัง Private repository **ว่าง** |
 
 **LAB 1–3 แยกโปรเจกต์กัน** แม้ LAB 1 และ LAB 3 จะใช้ตัวอย่าง Iris เหมือนกัน แต่ LAB 1 ฝึกโมเดลใน `train.py` ส่วน LAB 3 ใช้ `iris.py` นับกลีบดอก จึงไม่ต้องย้ายไฟล์หรือรวมประวัติของทั้งสองแล็บ
 
@@ -281,8 +281,8 @@ python train.py
 
 1. [สร้าง repository บน GitHub](01_LAB2/README.md#repo) เลือก **Private** เปิด **Add README** และเว้น .gitignore กับ license ไว้ จากหน้า Code คัดลอก HTTPS URL ของตัวเอง
 2. [เตรียม Personal Access Token (PAT)](01_LAB2/README.md#pat) เพื่อใช้แทนรหัสผ่านเมื่อ Git ถามระหว่างโคลนผ่าน HTTPS สำหรับ Fine-grained PAT เลือก `complaint-urgency` และให้สิทธิ์ **Contents → Read-only** ก็เพียงพอ
-3. [วิธีที่ 1 · หน้า 47](01_LAB2/README.md#clone) เริ่มที่ `/workspace` ใช้ URL ที่คัดลอกมา แล้วกรอกชื่อบัญชีและ PAT เมื่อ Git ถาม จะได้ `/workspace/complaint-urgency`
-4. [วิธีที่ 2 · หน้า 48](01_LAB2/README.md#clone-pat) ดูการสาธิตส่งโทเคนฝึกใน URL แยกไว้ที่ `/workspace/pat-lab/complaint-urgency` แล้วเปลี่ยน URL ของ `origin` ให้ไม่มีโทเคน
+3. [วิธีที่ 1 · หน้า 44](01_LAB2/README.md#clone) เริ่มที่ `/workspace` ใช้ URL ที่คัดลอกมา แล้วกรอกชื่อบัญชีและ PAT เมื่อ Git ถาม จะได้ `/workspace/complaint-urgency`
+4. [วิธีที่ 2 · หน้า 45](01_LAB2/README.md#clone-pat) ดูการสาธิตส่งโทเคนฝึกใน URL แยกไว้ที่ `/workspace/pat-lab/complaint-urgency` แล้วเปลี่ยน URL ของ `origin` ให้ไม่มีโทเคน
 
 > **เมื่อใช้บัญชีจริง ให้ใช้วิธีที่ 1** คลิปวิธีที่ 2 ใช้เซิร์ฟเวอร์จำลองและโทเคนฝึก การใส่ PAT จริงใน URL อาจทิ้งค่าไว้ในประวัติคำสั่งหรือไฟล์ตั้งค่า Git หากต้องการเทียบสองโฟลเดอร์ด้วยบัญชีจริง ให้ทำวิธีที่ 1 ซ้ำจาก `/workspace/pat-lab` หลังสร้างโฟลเดอร์นี้แล้ว
 

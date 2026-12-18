@@ -238,9 +238,9 @@ nothing added to commit but untracked files present (use "git add" to track)
 
 <a id="commits"></a>
 
-**ตั้งแต่ขั้นนี้ให้รันแต่ละบล็อกครั้งเดียวตามลำดับ** สไลด์สรุปหน้า 30, 33 และ 35 ใช้ตรวจงาน คำสั่งที่ซ้ำในสไลด์จึงไม่ต้องรันอีก โดยเฉพาะ `>>` ซึ่งจะต่อท้ายซ้ำทุกครั้ง
+**ตั้งแต่ขั้นนี้ให้รันแต่ละบล็อกครั้งเดียวตามลำดับ** หลัง commit ให้เทียบรหัสใน Terminal กับโหนดใหม่กลางสไลด์ อย่ารันคำสั่งที่ใช้ `>>` ซ้ำ เพราะจะเพิ่มข้อความเดิมต่อท้ายไฟล์อีกครั้ง
 
-## 8. Commit 1 · เลือกเฉพาะ train.py · [หน้า 28–30](../Week02_Git_Slides.html#28)
+## 8. Commit 1 · เลือกเฉพาะ train.py · [หน้า 28–29](../Week02_Git_Slides.html#28)
 
 ![ขั้นที่ 8 · เลือก train.py และตรวจประวัติรุ่นแรก](images/lab1-08.gif)
 
@@ -294,7 +294,7 @@ d2d0420 Add Iris script
 
 **ตรวจผล** เหลือ README.md กับ config.py ใต้ Untracked files บรรทัดแรกของ `git log --oneline` ต้องมีข้อความ `Add Iris script` รวมทั้งหมด 1 รายการ
 
-## 9. Commit 2 · บันทึกสองไฟล์พร้อมกัน · [หน้า 31–33](../Week02_Git_Slides.html#31)
+## 9. Commit 2 · บันทึกสองไฟล์พร้อมกัน · [หน้า 30–31](../Week02_Git_Slides.html#30)
 
 ![ขั้นที่ 9 · เลือกไฟล์ที่เหลือแล้วตรวจประวัติสองรุ่น](images/lab1-09.gif)
 
@@ -336,7 +336,7 @@ d2d0420 Add Iris script
 
 **ตรวจผล** เห็น working tree clean และประวัติสองรายการ แม้มีสามไฟล์ บรรทัดแรกของ `git log --oneline` ต้องมีข้อความ `Add config and README` รวมทั้งหมด 2 รายการ
 
-## 10. Commit 3 · เพิ่มวิธีรันใน README.md · [หน้า 34–35](../Week02_Git_Slides.html#34)
+## 10. Commit 3 · เพิ่มวิธีรันใน README.md · [หน้า 32](../Week02_Git_Slides.html#32)
 
 ![ขั้นที่ 10 · เพิ่มวิธีรันใน README.md แล้วตรวจประวัติสามรุ่น](images/lab1-10.gif)
 
@@ -368,7 +368,7 @@ d2d0420 Add Iris script
 
 **ตรวจผล** ชื่อไฟล์ยังเหมือนเดิม แต่มีรหัส commit ใหม่ บรรทัดแรกของ `git log --oneline` ต้องมีข้อความ `Add run instructions` รวมทั้งหมด 3 รายการ
 
-## 11. Commit 4 · โหลดข้อมูล Iris · [หน้า 36](../Week02_Git_Slides.html#36)
+## 11. Commit 4 · โหลดข้อมูล Iris · [หน้า 33](../Week02_Git_Slides.html#33)
 
 ![ขั้นที่ 11 · โหลดข้อมูล Iris แล้วตรวจประวัติสี่รุ่น](images/lab1-11.gif)
 
@@ -412,7 +412,7 @@ d2d0420 Add Iris script
 
 **ตรวจผล** มีโค้ดโหลดข้อมูลแล้ว ยังไม่ได้ฝึกโมเดล บรรทัดแรกของ `git log --oneline` ต้องมีข้อความ `Load Iris data` รวมทั้งหมด 4 รายการ
 
-## 12. Commit 5 · ฝึกต้นไม้ตัดสินใจ · [หน้า 37](../Week02_Git_Slides.html#37)
+## 12. Commit 5 · ฝึกต้นไม้ตัดสินใจ · [หน้า 34](../Week02_Git_Slides.html#34)
 
 ![ขั้นที่ 12 · ฝึกโมเดลและตรวจประวัติห้ารุ่น](images/lab1-12.gif)
 
@@ -462,7 +462,7 @@ d2d0420 Add Iris script
 
 <a id="check"></a>
 
-## 13. ตรวจประวัติบน main · [หน้า 38](../Week02_Git_Slides.html#38)
+## 13. ตรวจประวัติบน main · [หน้า 35](../Week02_Git_Slides.html#35)
 
 ![ขั้นที่ 13 · ตรวจสาขา จำนวน commit และผู้เขียน แล้วออกจาก SSH](images/lab1-13.gif)
 
