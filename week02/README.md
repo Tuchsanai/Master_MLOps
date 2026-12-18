@@ -19,7 +19,7 @@
 | [36–45](Week02_Git_Slides.html#36) | [LAB 2 · รับงานจาก GitHub](01_LAB2/README.md) | `complaint-urgency` | สร้าง Private repository **พร้อม README** แล้วโคลนลงเครื่อง |
 | [46–59](Week02_Git_Slides.html#46) | [LAB 3 · ส่งงานขึ้น GitHub](02_LAB3/README.md) | `iris-remote-lab` | สร้างโปรเจกต์ Iris ใหม่ในเครื่อง แล้วส่ง 3 commit ไปยัง Private repository **ว่าง** |
 | [60–62](Week02_Git_Slides.html#60) | [LAB 4 · เรื่องของมินกับพลอย](Week02_Git_Slides.html#62) | ดูภาพรวมก่อนลงมือ | [แผนภาพ fetch, merge และ pull](Week02_Git_Slides.html#61) เล่นที่ 2× ปรับได้ |
-| [63–74](Week02_Git_Slides.html#63) | [LAB 4 · รับงานจาก GitHub แล้วตรวจผล Iris](03_LAB4/README.md) | SSH เข้า devtools | รับ [ไฟล์ตั้งต้น 3 ไฟล์](03_LAB4/iris-starter.zip) แล้วสร้าง Private repo ตาม [หน้า 65](Week02_Git_Slides.html#65) · [ผลรัน SSH](03_LAB4/ssh-results.txt) |
+| [63–74](Week02_Git_Slides.html#63) | [LAB 4 · รับงานจาก GitHub แล้วตรวจผล Iris](03_LAB4/README.md) | SSH เข้า devtools | [ดาวน์โหลด iris-starter.zip จาก GitHub](https://github.com/Tuchsanai/Master_MLOps/raw/refs/heads/main/week02/03_LAB4/iris-starter.zip) แล้วสร้าง Private repo ตาม [หน้า 65](Week02_Git_Slides.html#65) · [ผลรัน SSH](03_LAB4/ssh-results.txt) |
 
 **LAB 1–4 แยกโปรเจกต์กัน** แม้ LAB 1 และ LAB 3 จะใช้ตัวอย่าง Iris เหมือนกัน แต่ LAB 1 ฝึกโมเดลใน `train.py` ส่วน LAB 3 ใช้ `iris.py` นับกลีบดอก จึงไม่ต้องย้ายไฟล์หรือรวมประวัติของทั้งสองแล็บ
 

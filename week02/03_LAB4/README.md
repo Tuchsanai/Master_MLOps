@@ -11,16 +11,10 @@
 <a id="ssh"></a>
 ## เข้า devtools ผ่าน SSH [หน้า 63](../Week02_Git_Slides.html#63)
 
-เปิด Docker Desktop ตรวจว่า devtools ทำงานอยู่ เปิด PowerShell บน Windows แล้วดูพอร์ต
+เปิด PowerShell บน Windows แล้วเข้าสู่ devtools
 
 ```powershell
-docker port devtools 22
-```
-
-เครื่องสาธิตแสดง `127.0.0.1:12222` ให้ใช้เลขท้ายบรรทัดจากเครื่องของคุณ ถ้าได้ `2222` ให้แทน `12222` ด้วย `2222`
-
-```powershell
-ssh -p 12222 root@localhost
+ssh -p 2222 root@localhost
 ```
 
 ใช้รหัสผ่านจาก Week 01 ขณะพิมพ์รหัสผ่านจะไม่มีตัวอักษรขึ้นบนจอ เมื่อเข้าได้แล้วรันในหน้าต่างเดิม
@@ -35,7 +29,7 @@ pwd
 
 ## เตรียมชุดเริ่มต้น [หน้า 64](../Week02_Git_Slides.html#64)
 
-[ดาวน์โหลด iris-starter.zip](iris-starter.zip) แล้วแตกไฟล์ หรือเปิด [iris-starter](iris-starter) ในชุดแล็บได้เลย ทุกคนใช้ไฟล์ชุดเดียวกันได้โดยไม่ต้องขอสิทธิ์เข้าต้นฉบับ
+[ดาวน์โหลด iris-starter.zip จาก GitHub](https://github.com/Tuchsanai/Master_MLOps/raw/refs/heads/main/week02/03_LAB4/iris-starter.zip) แล้วแตกไฟล์บน Windows เปิดโฟลเดอร์ `iris-starter` และตรวจว่ามีครบทั้ง 3 ไฟล์
 
 | ไฟล์ | หน้าที่ |
 |---|---|
@@ -61,27 +55,49 @@ pwd
 <a id="upload"></a>
 ## อัปโหลดสามไฟล์แล้วคัดลอก URL [หน้า 66](../Week02_Git_Slides.html#66)
 
-ภาพหลังขั้นสร้างใช้ต้นฉบับ `iris-fetch-pull-lab` ของผู้สอนเพื่อชี้ตำแหน่งบน GitHub ให้ทำใน **iris-fetch-pull-demo ของคุณ** ตลอดแล็บ
+เริ่มจาก **iris-fetch-pull-demo** ที่เพิ่งสร้างในบัญชีของคุณ ภาพด้านล่างมาจากการอัปโหลดจริงบน Windows และ GitHub
 
-1. ใน Quick setup กด **uploading an existing file** ตามตัวอย่างจาก LAB 3
+![ตั้งแต่เลือกไฟล์จนถึง commit แรก](images/upload-v1.gif)
 
-![ลิงก์สำหรับโปรเจกต์ว่าง](images/quick.png)
+### เลือกไฟล์ให้ถูก
 
-2. ลากสามไฟล์จากข้างในโฟลเดอร์ iris-starter มาวาง ไม่ลากไฟล์ ZIP หรือโฟลเดอร์ครอบ
+1. ที่ **Quick setup** กด **uploading an existing file**
 
-![กรอบวางไฟล์](images/upload.png)
+![ตำแหน่งลิงก์ใน Quick setup](images/quick.png)
 
-3. ตั้งข้อความ `Start Iris lab` เลือกบันทึกลง main โดยตรงถ้ามีตัวเลือก แล้วกด **Commit changes**
+2. กด **choose your files** แล้วเข้าโฟลเดอร์ `iris-starter` ที่แตก ZIP แล้ว
 
-![บันทึกบน main](images/commit.png)
+![เลือกไฟล์จากเครื่อง](images/upload.png)
 
-4. ตรวจป้าย Private และสาขา main ต้องเห็นทั้งสามไฟล์ที่หน้าแรก นี่คือ **v1** จำนวน commit ในภาพเป็นของโปรเจกต์ต้นฉบับ
+![ตรวจชื่อทั้งสามก่อนเลือก](images/pick.png)
 
-![รายการไฟล์ตัวอย่าง](images/files.png)
+3. เมื่อมีเพียงสามไฟล์นี้ ให้คลิกในรายการแล้วกด **Ctrl + A** ตรวจชื่อ `iris.py`, `petals.csv` และ `README.md` ในช่อง File name จากนั้นกด **Open**
 
-5. กด **Code → HTTPS** คัดลอก URL ของคุณเองด้วยปุ่มข้างช่องลิงก์
+![เลือกสามไฟล์ใน Windows](images/select.png)
 
-![ตำแหน่งคัดลอก HTTPS ในโปรเจกต์ตัวอย่าง](images/https.png)
+![ตรวจ File name แล้วกด Open](images/open.png)
+
+ถ้าเปิด File Explorer ไว้แล้ว ให้เลือกสามไฟล์ในโฟลเดอร์เหมือนภาพนี้ กดเมาส์ค้างบนไฟล์ที่เลือก ลากไปยังกรอบ **Drag files here** บน GitHub แล้วปล่อย
+
+![สามไฟล์ที่เลือกจริงใน File Explorer](images/explorer.png)
+
+### ตรวจแล้วบันทึก v1
+
+ตรวจว่ามีสามชื่อดังภาพ หากมี `.zip` หรือมี `iris-starter/` นำหน้า ให้กด × ข้างรายการที่ผิดแล้วเลือกไฟล์ใหม่
+
+![รายชื่อที่ GitHub รับแล้ว](images/review.png)
+
+พิมพ์ `Start Iris lab` ในช่องแรก แล้วกด **Commit changes** ครั้งเดียว
+
+![ข้อความและปุ่มบันทึกจริง](images/commit.png)
+
+ตรวจป้าย **Private** สาขา **main** และ **1 Commit** ทั้งสามไฟล์ต้องอยู่หน้าแรกของโปรเจกต์ นี่คือ **v1** ของมิน
+
+![ผลจริงบน GitHub หลังบันทึกรุ่นแรก](images/files.png)
+
+กด **Code → HTTPS** แล้วคัดลอก URL ของบัญชีคุณเอง เพื่อนำไปใช้ในหน้าต่าง SSH
+
+![ปุ่มคัดลอกลิงก์](images/https.png)
 
 <a id="part1"></a>
 ## 4.1 · มินลองรันโค้ด [หน้า 67](../Week02_Git_Slides.html#67)
